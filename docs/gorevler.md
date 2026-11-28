@@ -1,6 +1,8 @@
 # Görevler
 
 ## Yapılacak — Faz 1: Temel tasarım (öncelikli)
+- [ ] bas-muhendis: Kamyon içi kullanım için yük durumlarını tanımla (frenleme/ivmelenme, viraj, titreşim; EN 12195-1 yük emniyeti katsayılarını referans al) ve tavan yüksekliği sınırını belirle
+- [ ] bas-muhendis: Katlanmış ölçü hedefi öner (en az 2 seçenek, gerekçeli) ve Sami'nin onayına sun
 - [ ] bas-muhendis: Mevcut konsepti (2 ünite, X diyagonaller, 4 kol) `sartname.md`'ye ilk sürüm olarak yaz, katlanmış ölçü hedeflerini belirle
 - [ ] cad-tasarimci: `cad/parametreler.py` ve açık/katlanmış pozisyonlar için ilk build123d modeli
 - [ ] analiz-optimizasyon: PyNite çerçeve modeli; 1,75 m'de 750 kg için burkulma ve pim ön hesabı
