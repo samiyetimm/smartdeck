@@ -7,3 +7,7 @@
 | 2026-11-28 | Tek ünite ağırlığı en fazla 12 kg | Tek kişinin taşıyabilmesi | 8 kg (mukavemet zor), 18 kg (taşıması zor) | Sami |
 | 2026-11-28 | İlk model: kamyon içi çift katlı yükleme | Ana kullanım senaryosu. Titreşim, frenleme/ivmelenme yükleri ve düşük tavan yüksekliği dikkate alınmalı | Depo içi istifleme (sonraki model) | Sami |
 | 2026-11-28 | Katlanmış ölçü hedefini ekip önerecek | Sami hedefi ekibin önermesini istedi | — | Sami |
+| 2026-11-29 | Analiz varsayımları (geçici, Sami onayı bekliyor): ivmeler 0,8/0,5/0,5 g (devrilmede 0,6), düşey dinamik φ = 2,0, eksantriklik e_x = 200 / e_y = 133 mm, yük ağırlık merkezi üst palet tahtasının 500 mm üstünde, μ = 0,20 | EN 12195-1 (ikincil kaynaklar) ve Ahlbeck 1971; ayrıntı: sartname §5 | φ = 2,75 (yaprak yay, duyarlılık olarak hesaplanıyor), ASTM D4169 3σ (aşırı) | Ar-Ge Lideri (öneri) |
+| 2026-11-29 | V1 topolojisi: iki ünite 180° döndürülmüş özdeş; her uzun kenarda bir ünitenin A dikmesinden karşı ünitenin B dikmesine 1 yatay + 1 diyagonal kol | Özdeş üniteler, her uzun kenar çaprazlı | — | Ar-Ge Lideri (öneri) |
+| 2026-11-29 | CAD ve FEA araçları yerine numpy tel kafes geometri + numpy 3D çerçeve çözücü (doğrulandı, hata < %0,01) | build123d/PyNite kurulamadı (ağ kapalı), build123d-mcp bağlanamadı | — | Ar-Ge Lideri |
+| 2026-11-29 | V1 RED (baz): SF_akma 0,87, SF_burkulma 2,12, 19,3 kg | analiz/sonuclar/V1_H1750.csv | — | Analiz (Kalite denetimi 3. vardiyada) |
