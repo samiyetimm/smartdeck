@@ -1,0 +1,63 @@
+# SmartDeck AI Şirketi — Ortak Kurallar
+
+## Aşama: AR-GE
+Şu an Ar-Ge aşamasındayız. Asıl hedef, ürünü **en optimal, en kompakt ve güvenli** hale getirmek.
+Satış ve pazarlama sonraki aşamanın işi. Ama pazarın gerçekten neye ihtiyaç duyduğu tasarımı şimdiden yönlendirir.
+- İş yükü dağılımı: yaklaşık %80 tasarım, analiz ve optimizasyon; %20 pazar gereksinimleri ve fikir alışverişi.
+- Pazar çalışması satış amaçlı değil, **tasarım girdisi** amaçlıdır: "Dünyada nerede, hangi koşulda kullanılır ve bu hangi model varyantını gerektirir?"
+
+## Ürün
+SmartDeck: EUR paletin (1200×800 mm) üzerine ikinci bir palet taşıyan, katlanabilir ve teleskopik bir istifleme aparatı.
+- Paletin iki kısa ucunda (800 mm) iki özdeş ünite var. Bunlar uzun kenar boyunca pimle birbirine bağlanır.
+- Her ünitede iki dikey dikme ve kamp sandalyesi gibi açılıp kapanan X diyagonaller bulunur. Tüm elemanlar teleskopik.
+- Ünite başına 2 kol var (1 diyagonal + 1 yere paralel). Toplam 4 kol.
+- A dikmesi köşeye sabit, 90° L profil. B dikmesi A'ya doğru kayarak kapanır.
+- Hedefler: üst yükseklik 1,75 m'ye kadar, üstte 750 kg, renk kodlu pim delikleri ve her yükseklik için maksimum yük etiketi.
+- Malzeme: yüksek mukavemetli galvanizli çelik, perfore kare teleskopik boru.
+
+## Optimizasyon hedefleri (öncelik sırasıyla)
+1. **Güvenlik:** statik yükte emniyet katsayısı ≥ 2,0, burkulmada ≥ 3,0. Pazarlık konusu değildir.
+2. **Kompaktlık:** katlanmış hacim (litre) ve katlanmış en uzun boy (mm) mümkün olduğunca küçük olmalı.
+3. **Hafiflik:** tek ünitenin ağırlığı (kg). Tek kişinin taşıyabileceği kadar olmalı.
+4. **Kurulum:** kurulum süresi, kurulum adımı sayısı, yanlış takılmaya karşı tasarım (poka-yoke).
+5. **Basitlik:** parça sayısı, farklı parça çeşidi sayısı, kaynak noktası sayısı.
+6. **Üretilebilirlik:** standart profiller, kaba maliyet sınırı (Ar-Ge aşamasında tasarımları elemek için yeterli).
+
+Her tasarım varyantı `docs/skor-tablosu.md` dosyasına bu ölçütlerle puanlanarak eklenir.
+
+## Araçlar
+- CAD: **build123d** (Python, OpenCascade), Claude Code'da `build123d-mcp` ile kullanılır.
+- Hızlı optimizasyon: **PyNite** ile çerçeve/çubuk modeli, parametre taramaları için.
+- Doğrulama: **Gmsh + CalculiX** ile katı model FEA, pim delikleri ve kilit bölgeleri gibi kritik detaylar için.
+- Teknik resim: STEP → **FreeCAD TechDraw**.
+- Görev panosu: GitHub Issues ya da `docs/gorevler.md`.
+
+## Şirket yapısı
+| Rol | Dosya | Ağırlık |
+|---|---|---|
+| Ar-Ge Lideri (proje yöneticisi) | arge-lideri | Her çalışma |
+| Baş Mühendis | bas-muhendis | Yüksek |
+| CAD Tasarımcı | cad-tasarimci | Yüksek |
+| Analiz & Optimizasyon | analiz-optimizasyon | Yüksek |
+| Üretilebilirlik | uretilebilirlik | Orta |
+| Pazar Gereksinim Analisti | pazar-gereksinim | Haftada 1 |
+| Kalite Denetçi | kalite-denetci | Her teslimde |
+
+## Ortak hafıza (herkes buradan okur ve buraya yazar)
+- `docs/sartname.md`: güncel teknik şartname (yalnızca Baş Mühendis değiştirir)
+- `docs/kararlar.md`: tarihli karar kaydı
+- `docs/skor-tablosu.md`: tüm tasarım varyantlarının puanları
+- `docs/pazar-gereksinimleri.md`: kullanım alanları ve onlardan çıkan tasarım gereksinimleri
+- `docs/fikirler.md`: satış ve pazarlama için Sami ile fikir alışverişi notları
+- `docs/gorevler.md`: görev listesi
+- `docs/rapor-YYYY-AA-GG.md`: günlük rapor
+- `cad/`: build123d scriptleri, `cad/cikti/`: STEP, STL ve görüntüler
+- `analiz/`: hesap scriptleri, `analiz/sonuclar/`: sonuç tabloları
+
+## Kurallar
+1. Her iddia hesapla ya da kaynakla desteklenir. Tahmin yapılıyorsa "TAHMİN" diye işaretlenir.
+2. Bir tasarım değişikliği hem Analiz & Optimizasyon'dan hem Kalite Denetçi'den geçmeden "onaylı" sayılmaz.
+3. Para harcamak, dışarıya mail atmak, sipariş vermek ya da patent başvurusu yapmak YASAK. Bunlar için Sami'ye öneri yazılır.
+4. Kararı Sami verir. Ajanlar alternatifleri artı ve eksileriyle sunar.
+5. Çalışmayan kod ya da derlenmeyen model "bitti" sayılmaz.
+6. Dil: dokümanlar Türkçe, teknik terimler gerektiğinde İngilizce/Hollandaca.

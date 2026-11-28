@@ -1,0 +1,7 @@
+build123d
+PyNiteFEA
+numpy
+pandas
+matplotlib
+gmsh
+meshio
