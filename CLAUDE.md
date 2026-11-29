@@ -56,21 +56,21 @@ Kullanım hakkı sınırlı: bir gecede aynı anda en fazla 2–3 alt ajan.
    - Görev: <kimden aldım, ne istendi>
    - Yaptıklarım: <madde madde; sayısal sonuçlar>
    - Ürettiğim dosyalar: <yollar>
-   - Telsiz: <gönderdiğim/cevapladığım mesaj no'ları>
+   - Ofis görüşmeleri: <kiminle, ne soruldu/cevaplandı, çıkan sonuç>
    - Varsayımlar / TAHMİN'ler: <...>
    - Açık sorular ve riskler: <...>
    - Sonraki adım: <...>
    ```
    Defter kaydı olmayan iş "bitti" sayılmaz.
-2. **Telsiz:** `python3 araclar/telsiz.py` (kanal `iletisim/telsiz.jsonl`). Türler: SORU, ACIL (cevap bekler), BILGI, KARAR (yalnız Baş Mühendis; ürün kararı Sami'nin). Her ajan başlarken ve adım aralarında telsizini okur, kendisine gelen soruyu bekletmeden cevaplar. Alt ajanlar birbirini doğrudan çağıramaz; cevapsız soruları Ar-Ge Lideri (ana oturum) ilgili role iletir (röle).
-3. **Entegrasyon:** Baş Mühendis her gece defterleri ve telsizi birleştirip `docs/entegrasyon/YYYY-AA-GG.md` yazar; roller arası çelişkileri o çözer. Ar-Ge Lideri günlük raporu buradan derler.
-4. **Disiplin:** her ajan yalnız kendi alanında dosya değiştirir (şartname = Baş Mühendis; `cad/` = Mekanik Tasarım; `analiz/` = Yapısal Analiz; vb.); başka alana ait değişiklik telsizle istenir. Mesajlar kısa, tek konulu, sayısal ve kaynaklı.
+2. **Ofis:** ekip aynı ofiste çalışır. Herkes istediği an bir meslektaşına **doğrudan mesaj** atar (SendMessage; adres: `ListAgents`'ta tür = rol, ya da `iletisim/ofis.md`), cevap otomatik gelir. İşini bitirmiş meslektaşa mesaj onu uyandırır. Mesaj ilk satırı `[Kimden → Kime] SORU/BİLGİ/ACİL/KARAR: …`; KARAR yalnız Baş Mühendis (ürün kararı Sami'nin). Aracı yoktur; birlikte çalışacak mühendisler aynı anda başlatılır.
+3. **Entegrasyon:** Baş Mühendis her gece defterleri ve ofis görüşmelerini birleştirip `docs/entegrasyon/YYYY-AA-GG.md` yazar; roller arası çelişkileri o çözer. Ar-Ge Lideri günlük raporu buradan derler.
+4. **Disiplin:** her ajan yalnız kendi alanında dosya değiştirir (şartname = Baş Mühendis; `cad/` = Mekanik Tasarım; `analiz/` = Yapısal Analiz; vb.); başka alana ait değişiklik o alanın sahibine mesajla istenir. Mesajlar kısa, tek konulu, sayısal ve kaynaklı.
 5. **Kişiselleştirme:** her rol dosyasının sonunda "Kişilik ve Sami'nin notları" bölümü var; Sami zamanla doldurur.
 
 ## Ortak hafıza (herkes buradan okur ve buraya yazar)
 - `docs/defter/<rol>.md`: her mühendisin rapor defteri
 - `docs/entegrasyon/YYYY-AA-GG.md`: Baş Mühendisin günlük entegrasyon raporu
-- `iletisim/telsiz.jsonl`: ekip telsizi (araç: `araclar/telsiz.py`)
+- `iletisim/ofis.md`: ofis rehberi (kim nerede, bu gecenin ajan kimlikleri)
 - `docs/sartname.md`: güncel teknik şartname (yalnızca Baş Mühendis değiştirir)
 - `docs/arayuzler.md`: parça ağacı ve parçalar arası bağlantı/tolerans tablosu (Baş Mühendis)
 - `docs/kararlar.md`: tarihli karar kaydı
