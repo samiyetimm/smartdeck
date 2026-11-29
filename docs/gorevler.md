@@ -1,5 +1,12 @@
 # Görevler
 
+## BU GECE (2026-11-30 00:21) — Sami'nin 2026-11-29 kararları (docs/kararlar.md, docs/pazar-gereksinimleri.md)
+- [ ] bas-muhendis: Şartname v1.3 — yük durumlarını form kilitli yüklemeye göre yeniden tanımla (yatay ivme komşu paletler/duvar üzerinden; aparatın payı ne kadar — kaynaklı). Son sıra = destek direği. Streç film yapısal kabul edilmez
+- [ ] bas-muhendis: Kurulum + forklift hatası yük durumları (LC-K): çatalla yatay itme/çarpma, eksantrik/eğik bırakma, düşürerek bırakma, sürtme — değerler kaynaklı ya da TAHMİN; kurulumda devrilmeme ve alt yapının bozulmaması kriterleri; poka-yoke/pençe çözümü
+- [ ] analiz-optimizasyon: V2 ve V4'ü v1.3 yük durumlarıyla yeniden boyutlandır → 12 kg'a ne kadar yaklaşılıyor (V3 düşük öncelik)
+- [ ] kalite-denetci: v1.2 yönteminin (analiz/v12.py) denetimi — v1.3 yük durumlarından bağımsız, yöntem aynen kullanılacak
+- [ ] Sami'ye sor: tipik palet yükseklikleri (alt/üst), dorse iç yüksekliği, üst palet ağırlık dağılımı (750 kg gerçekçi mi)
+
 ## Yapılacak — Faz 1: Temel tasarım (öncelikli)
 - [ ] kalite-denetci: v1.2 yeniden denetimi (analiz/v12.py, P1–P10, etiket bisection, V2–V4) — ÖNCELİK 1
 - [ ] bas-muhendis: LC7b kurulum devrilmesi çözümü (kurulum sırası/ankraj), bacak alt bağlantısı 75 mm kararı

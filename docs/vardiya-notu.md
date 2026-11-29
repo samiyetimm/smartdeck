@@ -1,5 +1,23 @@
 # Vardiya Notu
 
+## 2026-11-29 gündüz — Sami ile görüşme (09:00–10:00) ve yeni çalışma düzeni
+- 04:21 ve 06:21 vardiyaları **kullanım sınırı** nedeniyle çalışmadı. Zamanlama değişti: artık her gece **00:21 çalışma vardiyası** (rapor dosyasını kendisi yazar) + **06:21 rapor vardiyası** (analiz yok, yalnız gönderim). Tutumlu çalış: en fazla 2 paralel alt ajan, sık commit.
+- Sabah raporu sonradan yazıldı: `docs/rapor-2026-11-29.md`.
+- **Sami'nin yeni kararları** (`docs/kararlar.md` 2026-11-29 son 5 satır, `docs/pazar-gereksinimleri.md`):
+  1. Ana kullanım standart dorsede çift katlı taşıma (33 → 66 palet); depo modeli kapsam dışı.
+  2. Yükleme **form kilitli**: paletler yan yana birbirini destekler, iki palet streç filmle sarılır.
+  3. Son sıra dorsedeki taban–tavan **destek direkleriyle** desteklenir.
+  4. **Kurulum güvenliği öncelikli**: 2. palet konurken devrilme ve alt yapının bozulması yok; **forklift kullanıcı hataları** tasarım yükü.
+- Bu kararlar v1.2'nin en ağır varsayımını (serbest duran istifte 0,8 g, LC6H) kaldırıyor → kütle düşmeli; kurulum/forklift durumları yeni belirleyici olabilir.
+
+### Bu gece (2026-11-30, 00:21) ilk iş — sırayla
+1. bas-muhendis: Şartname v1.3 (form kilitli yük durumları + kurulum/forklift hata yük durumları), `docs/gorevler.md` "BU GECE" bölümü.
+2. analiz-optimizasyon: V2 ve V4'ü v1.3 ile yeniden boyutlandır; hedef: 12 kg'a ne kadar yaklaşılıyor.
+3. kalite-denetci: v1.2 yöntem denetimi (paralel yapılabilir).
+4. Rapor: sabah özetinde "form kilitli yüklemeyle yeni kütle" ana başlık olsun; Sami'ye palet yükseklikleri sorusu.
+
+---
+
 ## 2026-11-29 — 2. vardiya (02:21–03:40): 3. vardiyanın işi yapıldı, 4. vardiyanın denetim düzeltmeleri de yapıldı
 
 ### Araç durumu
