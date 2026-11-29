@@ -1,6 +1,6 @@
 """Kısa BOM ve kaba birim maliyet (1.000 adet). TÜM fiyatlar TAHMİN — yalnız
 varyantları karşılaştırmak içindir (CLAUDE.md: Ar-Ge elemesi).
-Kullanım: python3 analiz/bom.py V2 [V3 ...] -> analiz/sonuclar/bom_<V>.csv
+Kullanım: python3 analiz/bom.py V2 [V3 V4 ...]  (V4: halat X + üst başlık desteklenir) -> analiz/sonuclar/bom_<V>.csv
 """
 import os, sys
 import numpy as np
@@ -43,6 +43,17 @@ def bom(vad):
         if g != "dikme":
             pim_sayisi += 2 * k                     # uç mafsal pimleri
             kaynak += 2 * k                         # uç kulakları
+    if v.get("ust_baslik"):
+        # V4: A tepe–B tepe diz mafsallı üst başlık, iki yarım boru (deliksiz) + diz mafsalı (TAHMİN)
+        ub = v["ust_baslik"]; s_ub = GEO.kare_boru(ub["b"], ub["t"])
+        yarim = (P.PALET_W - 2 * GEO.ic_mesafe(v)) / 2
+        kg = yarim * s_ub["A"] * P.RHO
+        sat.append(("üst başlık yarım", f"□{ub['b']}x{ub['t']}", f"{yarim:.0f}", 2, 2 * kg,
+                    2 * (kg * eur_kg + EUR_KESIM)))
+        sat.append(("üst başlık diz mafsalı + kilit", "sac/çelik", "-", 1, ub.get("mafsal_kg", 0.3),
+                    ub.get("mafsal_kg", 0.3) * EUR_KG_SAC_PARCA))
+        pim_sayisi += 3                             # 2 uç mafsal + 1 diz pimi (kalıcı perçin-pim, TAHMİN)
+        kaynak += 4                                 # 2 uç kulağı + 2 diz plakası
     for ad, kg in P.EK_KUTLE_UNITE.items():
         if ad.startswith("pimler"):
             continue
@@ -68,5 +79,5 @@ def bom(vad):
 
 
 if __name__ == "__main__":
-    for vad in sys.argv[1:] or ["V1"]:
+    for vad in sys.argv[1:] or ["V1", "V2", "V3", "V4"]:
         print(vad, {k: round(x, 2) if isinstance(x, float) else x for k, x in bom(vad).items()})

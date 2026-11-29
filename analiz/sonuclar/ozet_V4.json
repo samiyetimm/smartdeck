@@ -1,0 +1,108 @@
+{
+ "varyant": "V4",
+ "aciklama": "Ters V (chevron), 2 kademeli dikme, kısa uçta Ø8 halat X (ön gerilmeli) + diz mafsallı üst başlık 30x1,5, 3 kademeli bacak. Katlanmış ≈ 1000 mm (seçenek A)",
+ "H1750": {
+  "SF_akma": [
+   2.137449953827528,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A1"
+  ],
+  "SF_burkulma": [
+   4.008903625776628,
+   "LC6H ex+ey+ x+0.8g",
+   "Dikme A2"
+  ],
+  "SF_pim_kademe": [
+   2.3184828397894184,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A1"
+  ],
+  "SF_pim_uc": [
+   2.4040343938157123,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A1"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 3057.4627883553235
+ },
+ "H1000": {
+  "SF_akma": [
+   2.486548300439956,
+   "LC6H ex+ey+ x+0.8g",
+   "Dikme A2"
+  ],
+  "SF_burkulma": [
+   20.0825689740522,
+   "LC6H ex+ey+ x+0.8g",
+   "Dikme A2"
+  ],
+  "SF_pim_kademe": [
+   3.0131603481867737,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A2"
+  ],
+  "SF_pim_uc": [
+   3.7136387702778872,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A2"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 3163.2569052713225
+ },
+ "min_SF_akma": 2.137449953827528,
+ "min_SF_burkulma": 4.008903625776628,
+ "min_SF_pim": 2.3184828397894184,
+ "katlanmis_mm": [
+  161,
+  135,
+  995
+ ],
+ "en_uzun_mm": 995,
+ "hacim_L": 21.6,
+ "katlanma_uyum": {
+  "X çapraz en kısa hâliyle kapalı dikmelere sığıyor": true,
+  "Yatay kol kapalı ≤ dikme kapalı": true,
+  "Diyagonal kol kapalı ≤ dikme kapalı": true
+ },
+ "kg_geometri": 21.99,
+ "bom": {
+  "kg": 22.19,
+  "eur_unite": 112.16,
+  "eur_set": 224.32,
+  "pim": 16,
+  "parca": 38,
+  "boru_cesidi": 7,
+  "kaynak": 20
+ },
+ "izinli_yuk": [
+  [
+   1000,
+   932
+  ],
+  [
+   1125,
+   931
+  ],
+  [
+   1250,
+   926
+  ],
+  [
+   1375,
+   900
+  ],
+  [
+   1500,
+   869
+  ],
+  [
+   1625,
+   837
+  ],
+  [
+   1750,
+   802
+  ]
+ ],
+ "onay": true
+}

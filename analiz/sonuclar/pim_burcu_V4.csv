@@ -1,0 +1,13 @@
+pim_d;t_dis;t_ic;burc;SF_kesme;SF_ezilme_dis;SF_ezilme_ic;SF_pim_min;ligament_a_mm;a_gerek_cekme_SF2_mm;a_gerek_maks_SF2_mm;ligament_cekme_ok;ligament_maks_ok;dikme_kg_adet;SF_akma_dikme_tahmin;uygun;unite_kg_farki
+14;2.0;2.0;hayır;4.77;2.32;2.32;2.32;10.5;15.8;18.7;False;False;4.144;2.14;False;0.0
+14;2.0;2.5;hayır;4.77;2.32;2.9;2.32;10.5;14.6;16.9;False;False;4.575;2.14;False;0.86
+14;2.0;2.0;evet;4.77;5.8;2.32;2.32;10.5;15.8;18.7;False;False;4.229;2.14;False;0.17
+14;2.0;2.5;evet;4.77;5.8;2.9;2.9;10.5;14.6;16.9;False;False;4.66;2.14;False;1.03
+12;2.0;2.0;hayır;3.5;1.99;1.99;1.99;12.5;14.4;17.4;False;False;4.324;2.25;False;0.36
+12;2.0;2.5;hayır;3.5;1.99;2.48;1.99;12.5;13.2;15.6;False;False;4.78;2.25;False;1.27
+12;2.0;2.0;evet;3.5;4.97;1.99;1.99;12.5;14.4;17.4;False;False;4.409;2.25;False;0.53
+12;2.0;2.5;evet;3.5;4.97;2.48;2.48;12.5;13.2;15.6;False;False;4.865;2.25;False;1.44
+10;2.0;2.0;hayır;2.43;1.66;1.66;1.66;14.5;13.1;16.1;True;False;4.477;2.36;False;0.67
+10;2.0;2.5;hayır;2.43;1.66;2.07;1.66;14.5;11.9;14.2;True;True;4.955;2.36;False;1.62
+10;2.0;2.0;evet;2.43;4.14;1.66;1.66;14.5;13.1;16.1;True;False;4.562;2.36;False;0.84
+10;2.0;2.5;evet;2.43;4.14;2.07;2.07;14.5;11.9;14.2;True;True;5.04;2.36;True;1.79

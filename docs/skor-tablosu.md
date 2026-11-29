@@ -5,13 +5,14 @@
 - Akma: perfore net kesit + teleskop boşluğu başlangıç kusuru (2. mertebe), tüm LC'ler, H = 1750 ve 1000. Burkulma: doğrusal sistem burkulması.
 - Tasarım yükleri LC1–LC7a, φ = 2,0, ileri/yanal 0,8 g her iki yatay yönde (sartname §5.4).
 - Katlanmış ölçü: tel kafes zarfı (`cad/geometri.py`). Kütle ve maliyet: `analiz/bom.py` (birim fiyatlar TAHMİN; ek parçalar TAHMİN).
-- **Kalite denetiminden henüz geçmedi** (3. vardiya). "Onaylı" değil.
+- **Kalite denetimi 2026-11-29 (`docs/denetim-2026-11-29.md`): V2 RED, V3 RED** (dikme pim köprüsü 10,5 mm → yırtılma SF 1,2–1,34; teleskop kusuru n−1 eklem düzeltmesiyle X SF_y 1,89 / 1,32; etiket doğrusal ölçeklemesi muhafazakâr değil). Aşağıdaki SF değerleri **düzeltme öncesidir**; düzeltmeler yapılınca yeniden hesaplanacak. Tarama tablosundaki S550 sonuçları (18,7 / 18,3 kg) kesit sınıfı sınırı hatası nedeniyle **geçersiz**.
 
 | Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
 |---|---|---|---|---|---|---|---|---|---|
 | V1 — V1 topolojisi, şartname v1 kesitleri | **0,44** (X çapraz, LC6H) | **2,12** | 23,6 | 990 | 21,1 | ~17 pim (TAHMİN) | 37 | 181 €/set (TAHMİN) | **RED** |
-| V2 — chevron, 2 kademeli dikme (seçenek A) | 2,23 (X çapraz, LC6H y) | 3,37 | 25,9 | 995 | **23,7** | 21 pim (TAHMİN) | 44 | 204 €/set (TAHMİN) | Analiz: uygun. 12 kg: **sağlamıyor**. Denetim bekliyor. |
-| V3 — chevron, 3 kademeli dikme (seçenek B) | 2,07 (X çapraz, LC6H y) | 3,89 | **20,6** | **733** | 25,7 | 27 pim (TAHMİN) | 56 | 230 €/set (TAHMİN) | Analiz: uygun. 12 kg: **sağlamıyor**. Bacak kapalıyken dikmeden 5 mm taşıyor. Denetim bekliyor. |
+| V2 — chevron, 2 kademeli dikme (seçenek A) | 2,23 (X çapraz, LC6H y) | 3,37 | 25,9 | 995 | **23,7** | 21 pim (TAHMİN) | 44 | 204 €/set (TAHMİN) | **Denetim: RED** (B1 pim, B2 kusur, B3 etiket). 12 kg: sağlamıyor. |
+| V3 — chevron, 3 kademeli dikme (seçenek B) | 2,07 (X çapraz, LC6H y) | 3,89 | **20,6** | **733** | 25,7 | 27 pim (TAHMİN) | 56 | 230 €/set (TAHMİN) | Analiz: uygun. 12 kg: **sağlamıyor**. **Denetim: RED** (B1, B2: X SF_y 1,32). Bacak kapalıyken dikmeden 5 mm taşıyor. |
+| V4 — chevron, 2 kademeli dikme, Ø8 halat X + diz mafsallı üst başlık | 2,14 (Dikme A1, LC6H y) | 4,01 | 21,6 | 995 | 22,2 | 16 pim (3 kalıcı) + 2 halat stopu (TAHMİN) | 38 | 224 €/set (TAHMİN) | Düzeltme öncesi analiz: uygun; ancak B1 pim bulgusu V4'te de var → **denetlenmedi, koşullu RED**. Halat değerleri TAHMİN; tepe ötelemesi 12,8 mm. |
 
 ## Kesitler (□ b×t mm, S350GD; kademeler 5 mm küçülerek iç içe; bindirme 150 mm)
 | Varyant | Dikme | X çapraz | Yatay kol | Bacak / diyagonal | Kademe pimi | Uç pimi |
@@ -19,6 +20,7 @@
 | V1 | 40×2,0 / 2 kademe | 30×1,5 / 3 | 40×2,0 / 2 | 35×1,5 / 3 (1 adet) | Ø10 | Ø12 |
 | V2 | 45×2,0 / 2 | 35×1,25 / 3 | 30×1,5 / 2 (*) | 40×1,25 / 3 (2 bacak) | dikme Ø14, X ve kol Ø8, bacak Ø10 | Ø12 |
 | V3 | 45×2,0 / 3 | 40×1,25 / 4 | 30×1,5 / 2 (*) | 45×1,25 / 4 (2 bacak) | dikme Ø14, X ve kol Ø8, bacak Ø10 | Ø12 |
+| V4 | 45×2,0 / 2 | Ø8 halat (TAHMİN) + üst başlık 30×1,5 | 30×1,5 / 2 (*) | 40×1,25 / 3 (2 bacak) | dikme Ø14, kol Ø8, bacak Ø10 | Ø12 |
 
 (*) Tarama 25×1,0 buldu. Kolun üstüne forkliftle palet konduğu için ezilme ve darbeye karşı pratik alt sınır 30×1,5 alındı (TAHMİN).
 
@@ -29,7 +31,8 @@
 | V1 | 325 | 325 | 325 | 325 | 325 | 325 | 164 |
 | V2 | 1049 | 1043 | 1027 | 983 | 942 | 904 | **837** |
 | V3 | 1017 | 1004 | 986 | 963 | 936 | 904 | **777** |
-Etikette hedef 750 kg olduğundan V2 ve V3 tüm kademelerde 750 kg yazılabilir (kademe farkı küçük).
+| V4 | 932 | 931 | 926 | 900 | 869 | 837 | **802** |
+**Geçersiz (denetim B3):** bu değerler doğrusal ölçeklemeyle bulundu; gerçek kütleyle V2 837 kg'da SF 1,83, V3 777 kg'da 1,94. Etiket en çok 750 kg ve her kademe bisection ile yeniden hesaplanacak.
 
 ## Ortak bulgular (V2, V3)
 - Ayak kalkma kuvveti −8,55 kN (LC6H): ayak, alt palete AK1 pençesiyle ankrajlanmalı (sartname §6A). Ayak yatay kuvveti ≤ 1,95 kN.

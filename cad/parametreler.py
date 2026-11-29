@@ -171,3 +171,20 @@ TABANLAR["T-K2H"] = {**TABANLAR["T-K2G"], "aciklama": "Chevron + halat X + diz m
                      "gergi": HALAT_8}
 VARYANTLAR["T-K2H"] = TABANLAR["T-K2H"]
 
+
+# --- 3. vardiya: V4 sabitlendi (analiz/sonuclar/tarama_T-K2H_ov150_p10.json; S350GD, varsayılan yükler) ---
+# Kısa uçta ön gerilmeli Ø8 çelik halat X (yalnız çekme) + A tepe–B tepe diz mafsallı üst başlık 30x1,5.
+# Halat değerleri (MBL, WLL, A, E_oran, kg/m, uç kütlesi, T0) HALAT_8'den: TÜMÜ TAHMİN, tedarikçi sertifikasıyla doğrulanacak.
+# Yatay kol: tarama 25x1,0 buldu -> V2/V3 ile aynı pratik alt sınır 30x1,5 uygulandı (TAHMİN).
+# Uç pimi: tarama Ø14 buldu (en ince uç cidarı 1,0 mm, 25x1,0 kol). 30x1,5 kolla en ince uç cidarı 1,25 mm
+# (bacak) olur; Ø12 ile SF_pim_uc = 2,40 (H1750, LC6H, ön kontrol) -> V2/V3 ile aynı Ø12 seçildi.
+# Halat boyunun H'ye göre ayarı: docs/v4-halat-ayar.md (henüz modelde/BOM'da TAHMİN ek parça olarak).
+VARYANTLAR["V4"] = {
+    "aciklama": "Ters V (chevron), 2 kademeli dikme, kısa uçta Ø8 halat X (ön gerilmeli) + diz mafsallı "
+                "üst başlık 30x1,5, 3 kademeli bacak. Katlanmış ≈ 1000 mm (seçenek A)",
+    "topoloji": "K", "kisa_uc": "x_gergi", "gergi": HALAT_8,
+    "ust_baslik": {"b": 30, "t": 1.5, "mafsal_kg": 0.3},
+    "dikme": _tp(45, 2.0, 2, 14), "x_capraz": teleskop(30, 1.5, 1),   # x_capraz: halat kullanılıyor, boru yok
+    "yatay_kol": _tp(30, 1.5, 2, 8), "diyag_kol": _tp(40, 1.25, 3, 10),
+    "pim_kademe_d": 10.0, "pim_kol_d": 12.0,
+}
