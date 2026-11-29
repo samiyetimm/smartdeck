@@ -217,7 +217,7 @@ class Sayfa:
         x0 = x1 - 180.0
         sat = [9.0, 9.0, 9.0, 9.0, 9.0, 9.0]  # 54 mm
         Ht = sum(sat)
-        self.ax.add_patch(Rectangle((x0, y0), 180, Ht, fc="white", ec="none", zorder=4))
+        self.ax.add_patch(Rectangle((x0, y0), 180, Ht, fc="white", ec="none", zorder=0))
         self.cizgi([(x0, y0), (x1, y0), (x1, y0 + Ht), (x0, y0 + Ht)], "cerceve", kapali=True, z=5)
 
         def kutu(xa, ya, w, h, etiket, deger, hv=3.2, kalin=False):
@@ -252,7 +252,7 @@ class Sayfa:
         kutu(x0 + 45, y, 45, 9, "Teknik referans", a.get("ref", "V2 · şartname v1.3"), 2.4)
         kutu(x0 + 90, y, 35, 9, "Firma", "SmartDeck", 3.0, True)
         kutu(x0 + 125, y, 55, 9, "İzdüşüm (ISO 5456-2) · ölçüler mm", "", 2.6)
-        self.izdusum_sembolu(x0 + 128, y + 3.4, 0.55)
+        self.izdusum_sembolu(x0 + 128, y + 3.0, 0.5)
         self.yazi((x0 + 150, y + 1.4), "birinci açı", 2.4, z=6)
         return x0, y0 + Ht
 

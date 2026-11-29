@@ -137,7 +137,7 @@ def sayfa_DK01(pdf, sayfa_no, toplam):
         "6. " + STEP_NOTU], h=2.3)
     S.antet({"no": "SD-DK-01", "ad": "Dikme dış boru", "ek": "□60×60×2,0 – L950 · A ve B ortak",
              "malzeme": "S350GD+Z275 (EN 10346)", "yuzey": "Sendzimir Z275 + kesimde rötuş",
-             "kutle": kgs("SD-DK-01"), "olcek": "1:5 / 2:1", "sayfa": f"{sayfa_no}/{toplam}",
+             "kutle": kgs("SD-DK-01"), "olcek": "1:5 / 2:1", "kontrol": "K. Yıldız", "sayfa": f"{sayfa_no}/{toplam}",
              "tip": "Parça resmi", "durum": "denetim bekliyor"})
     S.kaydet(pdf, os.path.join(RESIM, "SD-DK-01.png"))
 
@@ -158,6 +158,7 @@ def sayfa_DK02(pdf, sayfa_no, toplam):
                 S.cizgi([T(x0, z_), T(x1, z_)], "gizli")
         S.eksen(T(-4, zz), T(b + 4, zz))
     S.eksen(T(b / 2, -8), T(b / 2, L + 8))
+    S.kesit_izi(T(-16, 500), T(b + 16, 500), "B", (0, -1))
     S.yazi((T(b / 2, 0)[0], T(0, L)[1] + 6), "Ön görünüş 1:5", 3.5, ha="center", kalin=True)
     S.olcu(T(0, 0), T(0, L), 10, f"{f(L)} ±0,8", yon="dusey")
     S.olcu(T(0, 0), T(b, 0), -6, "55", yon="yatay")
@@ -165,7 +166,9 @@ def sayfa_DK02(pdf, sayfa_no, toplam):
     T2 = donustur((130, 72), 1 / 5, ayna_x=True)
     rect(S, T2, 0, 0, b, L)
     for k, zz in enumerate(zs):
-        S.daire(T2(b / 2, zz), dh / 2 / 5)
+        S.daire(T2(b / 2, zz), dh / 2 / 5, z=4)
+        if k == 6:
+            S.daire(T2(b / 2, zz), dh / 2 / 5 + 0.15, "ince", z=5); S.ax.lines[-1].set_color("white")
         S.eksen(T2(-4, zz), T2(b + 4, zz))
         # renk bandı 20 mm (ince çizgi sınırları) + RAL notu
         S.cizgi([T2(0, zz - 10), T2(b, zz - 10)], "ince"); S.cizgi([T2(0, zz + 10), T2(b, zz + 10)], "ince")
@@ -208,7 +211,7 @@ def sayfa_DK02(pdf, sayfa_no, toplam):
         "5. " + STEP_NOTU], h=2.3)
     S.antet({"no": "SD-DK-02", "ad": "Dikme iç boru", "ek": "□55×55×2,0 – L997 · 7 kademe, renk kodlu · A ve B ortak",
              "malzeme": "S350GD+Z275 (EN 10346)", "yuzey": "Z275 + RAL bant (toz boya/etiket)",
-             "kutle": kgs("SD-DK-02"), "olcek": "1:5 (2:1)", "sayfa": f"{sayfa_no}/{toplam}",
+             "kutle": kgs("SD-DK-02"), "olcek": "1:5 (2:1)", "kontrol": "K. Yıldız", "sayfa": f"{sayfa_no}/{toplam}",
              "tip": "Parça resmi", "durum": "denetim bekliyor"})
     S.kaydet(pdf, os.path.join(RESIM, "SD-DK-02.png"))
 
@@ -363,7 +366,7 @@ def sayfa_DA00(pdf, sayfa_no, toplam):
         "6. " + STEP_NOTU], h=2.3)
     S.antet({"no": "SD-DA-00", "ad": "A dikmesi kaynaklı grup", "ek": "V2 ünite 1, köşe (x=0, y=0) · ölçüler montaj koordinatında",
              "malzeme": "bkz. parça listesi", "yuzey": "Z275 + kaynakta Zn rötuş",
-             "kutle": kgs("SD-DA-00"), "olcek": "1:5 (1:2)", "sayfa": f"{sayfa_no}/{toplam}",
+             "kutle": kgs("SD-DA-00"), "olcek": "1:5 (1:2)", "kontrol": "K. Yıldız", "sayfa": f"{sayfa_no}/{toplam}",
              "tip": "Montaj resmi (kaynaklı)", "durum": "denetim bekliyor"})
     S.kaydet(pdf, os.path.join(RESIM, "SD-DA-00.png"))
 

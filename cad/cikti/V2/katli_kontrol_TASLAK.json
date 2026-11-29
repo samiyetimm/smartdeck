@@ -1,0 +1,26 @@
+{
+ "geometri.py varsayımı (eksen arası 70, yüzler arası 10)": {
+  "B köşesi y": 130.0,
+  "A–B dış yüz arası (mm)": 10.0,
+  "X kulağı çakışma örnek sayısı": 3000,
+  "zarf x×y×z (mm)": [
+   202.0,
+   133.0,
+   1000.0
+  ],
+  "hacim (L)": 26.9,
+  "en uzun (mm)": 1000.0
+ },
+ "öneri: kulak uçları arası 25": {
+  "B köşesi y": 225,
+  "A–B dış yüz arası (mm)": 105.0,
+  "X kulağı çakışma örnek sayısı": 0,
+  "zarf x×y×z (mm)": [
+   202.0,
+   228.0,
+   1000.0
+  ],
+  "hacim (L)": 46.1,
+  "en uzun (mm)": 1000.0
+ }
+}

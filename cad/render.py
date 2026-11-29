@@ -133,7 +133,7 @@ def sahne(aglar, yol, elev=22, azim=-58, sinir=None, baslik=None, alt_yazi=None,
         zz = np.where(m, zb, -1e9)
         e = np.zeros((Hp, Wp), bool)
         cosmax = np.cos(np.deg2rad(kenar_aci))
-        dz_esik = 1.5  # mm
+        dz_esik = max(1.5, 6.0 / px_mm)  # mm; eğik yüzde piksel başı derinlik değişimi kenar sayılmasın
         for dy, dx in ((0, 1), (1, 0), (1, 1)):
             a_ = (slice(0, Hp - dy), slice(0, Wp - dx)); b_ = (slice(dy, Hp), slice(dx, Wp))
             ikisi = m[a_] & m[b_]

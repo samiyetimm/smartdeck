@@ -135,7 +135,7 @@ def kesit_kapaklari(H, y=Y_PIM + 0.05, e=0.05):
             serit(x0, x1, zs[i], zs[i + 1])
     # pim (takılı): x 0..160, Ø14
     out.append(kapak(0, P.PM1_L, y - e, y, zp - P.PM1_D / 2, zp + P.PM1_D / 2))
-    out.append(kapak(P.PM1_YAKA_X, P.PM1_YAKA_X + P.PM1_YAKA_L, y - e, y, zp - P.PM1_YAKA_D / 2,
+    out.append(kapak(P.PM1_YAKA_X, P.PM1_YAKA_X + P.PM1_YAKA_L, y - e + 0.02, y + 0.02, zp - P.PM1_YAKA_D / 2,
                        zp + P.PM1_YAKA_D / 2))
     # yay gövdesi duvarları
     t2 = (P.PM2_DD - P.PM2_ID) / 2
@@ -257,15 +257,15 @@ def renderler_h1000_detay():
             kirpma_disi=pp[3:],
             baslik="Detay A — kademe pimi bölgesi, y = 30 düzleminde yarım kesit (H1000; kesit yüzleri kırmızı)",
             alt_yazi=alt + " · teleskop boşluğu 0,5 mm/taraf nominal (0,05…0,95 tolerans dahil)", boyut=(11.7, 7.0),
-            etiketler=[("SD-DK-01 dış boru, et 2,0 (kesit)", (1, 30, 940), (-30, 30)),
+            etiketler=[("SD-DK-01 dış boru, et 2,0 (kesit)", (1, 30, 940), (40, 70)),
                        ("SD-DK-02 iç boru, et 2,0 (kesit)", (56.5, 30, 944), (30, 40)),
-                       ("teleskop boşluğu 0,5 / taraf", (2.25, 30, 925), (-40, 0)),
+                       ("teleskop boşluğu 0,5 / taraf (bkz. Detay A1)", (2.25, 30, 925), (70, 30)),
                        ("SD-PM-01 pim Ø14 h11 — uç x = 0 yüzünde gömme, çıkıntı 0", (5, 30, 902), (30, -95)),
                        ("delik Ø14,5 +0,2/0 (4 duvar)", (58.5, 30, 916), (-10, 70)),
                        ("yaka Ø22 (yay dayama), yay SD-PM-03 (gösterilmedi)", (67, 30, 919), (40, 55)),
                        ("SD-PM-02 yay gövdesi Ø28×2,5 L87, kaynaklı", (110, 30, 894), (10, -45)),
                        ("kapak Ø14,6", (148.5, 30, 897), (40, -25)),
-                       ("halka iç Ø30, çekme +x, strok 62", (200, 30, 925), (10, 40))])
+                       ("halka iç Ø30, çekme +x, strok 62", (200, 30, 925), (-60, 60))])
     # büyütülmüş detay: dört duvar ve 0,5 mm boşluk (x = −1…9, z = 885…932), ≈ 8:1
     R.sahne(grp + pp[:3] + [ib] + kesit_kapaklari(H), os.path.join(CIKTI, "SD-DA-00_detay_bosluk.png"),
             elev=0.5, azim=-90.5, kirp=((-40, 29.99, 862), (240, 100, 955)),
@@ -294,7 +294,7 @@ def renderler_h1000_detay():
             olcek=((-3, -30, -144), 100, "x", "100 mm"))
 
 
-if __name__ == "__main__":
+def _ana():
     da = sd_da_00()
     g = AG.kaynak_vertex(AG.birlestir(list(da.values()), "SD-DA-00"))
     AG.stl_yaz(g, os.path.join(STL, "SD-DA-00.stl"), "SD-DA-00")
@@ -315,6 +315,94 @@ if __name__ == "__main__":
                 etiketler=[("SD-DK-02 iç boru, renk kodlu 7 kademe (RAL 9016…9005)", (0, 30, 1450), (30, 15)),
                            ("SD-DK-01 dış boru", (0, 30, 600), (-30, 20)),
                            ("SD-PM-01 pim, z = 908", (150, 30, 908), (35, 10)),
-                           ("bacak / X ucu (şematik)", (250, 30, 230), (40, 25)),
+                           ("bacak ucu (x–z düzlemi, +x'e; şematik)", tuple(bacak_ekseni(H)[0] + (bacak_ekseni(H)[1] - bacak_ekseni(H)[0]) / np.linalg.norm(bacak_ekseni(H)[1] - bacak_ekseni(H)[0]) * 300), (40, 25)),
+                           ("X ucu (y–z düzlemi, B'ye; şematik)", tuple(x_ekseni(H)[0] + (x_ekseni(H)[1] - x_ekseni(H)[0]) / np.linalg.norm(x_ekseni(H)[1] - x_ekseni(H)[0]) * 300), (-40, 40)),
                            ("EUR palet 1200×800×144", (800, 0, -70), (20, -30))],
                 olcek=((0, -120, -144), 500, "x", "500 mm"))
+
+
+# ------------------------------------------------------------------ B dikmesi, sistem pozları (TASLAK: kollar/X modellenmedi)
+AYNA_Y = np.diag([1.0, -1.0, 1.0])
+
+
+def sd_db_00():
+    """B dikmesi kaynaklı grup (SD-DB-00 = SD-DK-01 + SD-AY-01 + 4×SD-BK-02 + SD-PM-02, L kılıf yok):
+    A'nın y aynası (X kulağı −y'ye, A'ya bakar). Yerel: köşe (0, 0), malzeme y ≤ 0 tarafında → montajda y = 800'e taşınır."""
+    p = {k: v.dondur(AYNA_Y) for k, v in sd_da_00().items() if k != "SD-DA-01"}
+    return p
+
+
+def unite(H, y_B=P.PALET_W, katli=False):
+    """ünite 1: A (0,0) köşesinde, B (0, y_B) köşesinde; iç borular H'de, pimler takılı."""
+    out = list(sd_da_00().values()) + [ic_boru(H)] + pim()
+    for v in list(sd_db_00().values()) + [ic_boru(H).dondur(AYNA_Y)] + [a.dondur(AYNA_Y) for a in pim()]:
+        out.append(v.tasi((0, y_B, 0)))
+    return out
+
+
+def unite2(aglar):
+    R = AG.Rz(np.pi)
+    return [a.dondur(R, merkez=(P.PALET_L / 2, P.PALET_W / 2, 0)) for a in aglar]
+
+
+def katli_kontrol():
+    """Katlanmış poz (TASLAK): B, A'ya y yönünde yaklaşır. X kulakları karşılıklı (A: y 60–100, B: y_B−100…y_B−60).
+    geometri.py tel kafes varsayımı: eksenler arası 70 (yüzler arası 10) → kulak çakışması kontrolü."""
+    r = {}
+    A = sd_da_00(); B = sd_db_00()
+    for ad, yB in (("geometri.py varsayımı (eksen arası 70, yüzler arası 10)", 30.0 + 70 + 30), ("öneri: kulak uçları arası 25", 60 + 40 + 25 + 40 + 60)):
+        n = 0
+        for ka in ("SD-BK-02 X-1", "SD-BK-02 X-2"):
+            for kb in ("SD-BK-02 X-1", "SD-BK-02 X-2"):
+                n += AG.girisim(A[ka], B[kb].tasi((0, yB, 0)), 1500)[0]
+        tum = AG.birlestir(list(A.values()) + [b.tasi((0, yB, 0)) for b in B.values()] + [ic_boru(H_kademe(0)), ic_boru(H_kademe(0)).dondur(AYNA_Y).tasi((0, yB, 0))]
+                           + pim() + [a.dondur(AYNA_Y).tasi((0, yB, 0)) for a in pim()])
+        lo, hi = tum.sinir(); d = hi - lo
+        r[ad] = {"B köşesi y": yB, "A–B dış yüz arası (mm)": yB - 2 * P.DK1_B, "X kulağı çakışma örnek sayısı": n,
+                 "zarf x×y×z (mm)": [round(float(v), 1) for v in d], "hacim (L)": round(float(np.prod(d)) / 1e6, 1),
+                 "en uzun (mm)": round(float(d.max()), 1)}
+    return r
+
+
+def renderler_sistem():
+    import render as R
+    alt = "TASLAK — yalnız dikmeler (SD-DA-00, SD-DB-00, iç boru, pim) modellendi; yatay kol, bacak, X, köşe başlığı yok · STEP YOK · E. Kaya 2026-11-30"
+    H = H_kademe(6)
+    u1 = unite(H); u2 = unite2(u1)
+    pal = palet()
+    ust = [a.tasi((0, 0, H + P.PALET_H + 160)) for a in palet(renk=(0.86, 0.74, 0.55))]
+    R.sahne(pal + u1 + u2 + ust, os.path.join(CIKTI, "SD-sistem_kurulum_H1750_TASLAK.png"), elev=18, azim=-50,
+            sinir=((-60, -60, -160), (1260, 860, 2100)), zoom=1.05, boyut=(11.7, 8.3),
+            baslik="TASLAK — kurulum anı: ikinci EUR palet iniyor (H1750, 160 mm yukarıda) · 4 dikme palet köşelerinde",
+            alt_yazi=alt,
+            etiketler=[("üst palet iniyor (z alt = H + 160)", (900, 0, H + 160 + 144), (20, 25)),
+                       ("A dikmesi (ünite 1)", (0, 30, 1300), (-30, 0)),
+                       ("B dikmesi (ünite 1)", (0, 770, 1300), (-30, 20)),
+                       ("A ve B (ünite 2, 180° döndürülmüş)", (1200, 770, 1300), (30, 0)),
+                       ("alt EUR palet", (600, 0, -70), (30, -30))],
+            olcek=((0, -120, -144), 500, "x", "500 mm"))
+    yB = 60 + 40 + 25 + 40 + 60
+    A = list(sd_da_00().values()); B = [b.tasi((0, yB, 0)) for b in sd_db_00().values()]
+    ib = [ic_boru(H_kademe(0)), ic_boru(H_kademe(0)).dondur(AYNA_Y).tasi((0, yB, 0))]
+    pp = pim() + [a.dondur(AYNA_Y).tasi((0, yB, 0)) for a in pim()]
+    g = AG.birlestir(A + B + ib + pp); lo, hi = g.sinir(); zab = hi - lo
+    g = AG.birlestir(A + ib[:1] + pim()); lo, hi = g.sinir(); za = hi - lo
+    R.sahne(A + B + ib + pp, os.path.join(CIKTI, "SD-dikmeler_katli_TASLAK.png"), elev=20, azim=-35,
+            zoom=0.92, boyut=(8.3, 11.0),
+            baslik="Katlanmış (TASLAK): A + B dikmesi, iç borular H1000\nX kulak uçları arası 25 mm",
+            alt_yazi=(f"Zarf A+B: {zab[0]:.0f}×{zab[1]:.0f}×{zab[2]:.0f} mm; SD-DA-00+iç boru+pim: {za[0]:.0f}×{za[1]:.0f}×{za[2]:.0f} mm "
+                      f"(x'te yay gövdesi+halka 202 dahil) · TASLAK: kollar/X/bacak yok · STEP YOK · E. Kaya 2026-11-30"),
+            etiketler=[("A (SD-DA-00)", (0, 30, 700), (-30, 0)), ("B (SD-DB-00)", (0, yB - 30, 700), (-30, 0)),
+                       ("X kulakları karşılıklı: uçlar arası 25", (30, 112, 100), (40, -20))],
+            olcu3d=[((0, 100, 125), (0, yB - 100, 125), "25", (0, 0, 0))],
+            olcek=((0, -40, 0), 100, "z", "100 mm (düşey)"))
+
+
+if __name__ == "__main__":
+    _ana()
+    rk = katli_kontrol()
+    with open(os.path.join(CIKTI, "katli_kontrol_TASLAK.json"), "w") as f:
+        json.dump(rk, f, ensure_ascii=False, indent=1)
+    print(json.dumps(rk, ensure_ascii=False, indent=1))
+    if "--render" in sys.argv:
+        renderler_sistem()
