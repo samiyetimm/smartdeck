@@ -1,5 +1,7 @@
 # Görevler
 
+## 2026-11-30 GECESİ — Sami talimatı: ofiste yalnız Kerem, Emre, Zeynep (aynı anda). Can, Ayşe, Elif, Burak çalışmaz; Deniz yalnız gerekirse 2. aşamada kısa kontrol. Ayrıntı: `docs/vardiya-notu.md`.
+
 ## TASARIM ODAĞI (Sami, 2026-11-29): ürün gerçek bir mühendis gibi çizilecek
 - [ ] bas-muhendis: Parça ağacı + parça numaraları + arayüz tablosu (`docs/arayuzler.md`) — önde giden varyant (V2/V4) için
 - [ ] mekanik-tasarim: build123d kurulumu bir kez dene; yoksa yedek yol. Önce dikme (A, L profil + B) ve ayak/pençe parçaları: katı model (STL/STEP) + ölçülü A3 teknik resim (PDF); sonra kol/X, pim/mandal, montaj; açık-yüksek, açık-alçak, katlanmış ve kurulum ara pozisyonu

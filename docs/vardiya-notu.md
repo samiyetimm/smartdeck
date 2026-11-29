@@ -15,12 +15,13 @@
 
 - **Ekip protokolü (Sami):** rapor defterleri `docs/defter/`, **ofis**: mühendisler birbirine doğrudan mesaj atar (SendMessage/ListAgents, rehber `iletisim/ofis.md`, birlikte çalışacaklar aynı anda başlatılır), Kerem Yıldız entegrasyon raporu `docs/entegrasyon/`. Ekip isimli (CLAUDE.md tablosu). Defter kaydı olmadan iş bitmiş sayılmaz.
 
-### Bu gece (2026-11-30, 00:21) ilk iş — sırayla
-1. bas-muhendis: Şartname v1.3 (form kilitli yük durumları + kurulum/forklift hata yük durumları), `docs/gorevler.md` "BU GECE" bölümü.
-2. yapisal-analiz: V2 ve V4'ü v1.3 ile yeniden boyutlandır; hedef: 12 kg'a ne kadar yaklaşılıyor.
-3. kalite-test: v1.2 yöntem denetimi (paralel yapılabilir).
-3b. mekanik-tasarim (bas-muhendis yönetiminde): parça ağacı + ilk parçaların (dikme, ayak/pençe) katı modeli ve ölçülü teknik resmi — v1.3 yükleri netleşmeden de geometri başlayabilir (paralel).
-4. Rapor: sabah özetinde "form kilitli yüklemeyle yeni kütle" ana başlık olsun; Sami'ye palet yükseklikleri sorusu.
+### Bu gece (2026-11-30, 00:21) — SAMİ TALİMATI (bağlayıcı)
+**Ofiste bu gece yalnız Kerem Yıldız, Emre Kaya ve Zeynep Çelik çalışır; üçü aynı anda başlatılır ve birbirine doğrudan mesaj atar.** Can, Ayşe, Elif ve Burak bu gece ÇALIŞMAZ (başlatılmaz, uyandırılmaz). Deniz Arslan bu gece başlatılmaz; üçlü bitirdikten sonra kullanım hakkı açıkça yetiyorsa yalnız Kerem'in istediği kısa bir kesit/kütle kontrolü için ikinci aşamada çağrılabilir. Ayşe çalışmadığı için bu gece hiçbir şey "onaylı" sayılmaz (CLAUDE.md kural 2); her çıktı "denetim bekliyor".
+
+1. **Kerem Yıldız (bas-muhendis):** şartname v1.3 — form kilitli yük durumları, son sıra destek direği, kurulum + forklift hatası yük durumları (çarpma, eğik/eksantrik bırakma, düşürme, sürtme; değerler kaynaklı ya da TAHMİN); parça ağacı + parça numaraları + `docs/arayuzler.md` (önde giden varyant V2/V4); Emre'nin modeline tasarım incelemesi; gece sonunda `docs/entegrasyon/2026-11-30.md`.
+2. **Emre Kaya (mekanik-tasarim):** build123d kurulumunu bir kez dene; yoksa yedek yol. Önce dikme (A, L profil + B) ve ayak/pençe parçaları: katı model (STL, varsa STEP) + ölçülü A3 PDF teknik resim; sonra kurulum ara pozisyonu (ünite açık, ikinci palet iniyor) ve katlanmış pozisyon. Zeynep'in sıkışma/kurulum bulgularını modele işler.
+3. **Zeynep Çelik (endustriyel-tasarim):** kurulum senaryosu (`docs/kurulum-senaryosu.md`: adım, süre, el sayısı, eldiven), forklift kullanıcı hatalarına karşı poka-yoke (forklift hedef işaretleri, eğik bırakmaya tolerans, pençe), el sıkışma noktaları listesi, etiket/piktogram taslakları (yükseklik–yük, "yüksek paletin yanına" kuralı), boş set istifleme. Bulgularını Emre ve Kerem'e doğrudan mesajla iletir.
+4. Rapor: sabah özetinde "bu gece çizilen parçalar + kurulum senaryosu" ana başlık; ekip katkıları isimle.
 
 ---
 
