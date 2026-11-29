@@ -107,6 +107,15 @@ BAGLAM = (0.55, 0.60, 0.68)
 KESIT = (0.80, 0.22, 0.18)
 
 
+def kapak(x0, x1, y0, y1, z0, z1, h=5.0):
+    """y yönünde ince kutu; x–z yüzü h ızgaralı (kırpmada kaybolmasın)."""
+    a = AG.plaka(x1 - x0, z1 - z0, y1 - y0, (), h, h, "kesit", KESIT)
+    V = a.V.copy(); a.V = np.column_stack([x0 + V[:, 0], y0 + V[:, 2], z0 + V[:, 1]]); a.T = a.T[:, ::-1]
+    if AG.hacim(a) < 0:
+        a.T = a.T[:, ::-1]
+    return a
+
+
 def kesit_kapaklari(H, y=Y_PIM + 0.05, e=0.05):
     """y = 30 kesit düzleminde kesilen duvarların kapakları (ince kutular), delik boşlukları hariç."""
     out = []
@@ -114,7 +123,7 @@ def kesit_kapaklari(H, y=Y_PIM + 0.05, e=0.05):
 
     def serit(x0, x1, z0, z1):
         if z1 > z0:
-            out.append(AG.kutu(x0, x1, y - e, y, z0, z1, 10.0, "kesit", KESIT))
+            out.append(kapak(x0, x1, y - e, y, z0, z1))
     for (x0, x1, za, zb) in ((0, P.DK1_T, Z0, Z0 + P.DK1_L), (P.DK1_B - P.DK1_T, P.DK1_B, Z0, Z0 + P.DK1_L)):
         serit(x0, x1, za, zp - r); serit(x0, x1, zp + r, zb)
     c = (P.DK1_B - P.DK2_B) / 2
@@ -125,14 +134,14 @@ def kesit_kapaklari(H, y=Y_PIM + 0.05, e=0.05):
         for i in range(0, len(zs) - 1, 2):
             serit(x0, x1, zs[i], zs[i + 1])
     # pim (takılı): x 0..160, Ø14
-    out.append(AG.kutu(0, P.PM1_L, y - e, y, zp - P.PM1_D / 2, zp + P.PM1_D / 2, 10.0, "kesit", KESIT))
-    out.append(AG.kutu(P.PM1_YAKA_X, P.PM1_YAKA_X + P.PM1_YAKA_L, y - e, y, zp - P.PM1_YAKA_D / 2,
-                       zp + P.PM1_YAKA_D / 2, 5.0, "kesit", KESIT))
+    out.append(kapak(0, P.PM1_L, y - e, y, zp - P.PM1_D / 2, zp + P.PM1_D / 2))
+    out.append(kapak(P.PM1_YAKA_X, P.PM1_YAKA_X + P.PM1_YAKA_L, y - e, y, zp - P.PM1_YAKA_D / 2,
+                       zp + P.PM1_YAKA_D / 2))
     # yay gövdesi duvarları
     t2 = (P.PM2_DD - P.PM2_ID) / 2
     for sg in (-1, 1):
         z0_ = zp + sg * P.PM2_ID / 2; z1_ = zp + sg * P.PM2_DD / 2
-        out.append(AG.kutu(60, 60 + P.PM2_L, y - e, y, min(z0_, z1_), max(z0_, z1_), 10.0, "kesit", KESIT))
+        out.append(kapak(60, 60 + P.PM2_L, y - e, y, min(z0_, z1_), max(z0_, z1_)))
         z0_ = zp + sg * P.PM2_KAPAK_ID / 2
         out.append(AG.kutu(60 + P.PM2_L, 60 + P.PM2_L + P.PM2_KAPAK_T, y - e, y, min(z0_, z1_), max(z0_, z1_),
                            3.0, "kesit", KESIT))
@@ -257,15 +266,28 @@ def renderler_h1000_detay():
                        ("SD-PM-02 yay gövdesi Ø28×2,5 L87, kaynaklı", (110, 30, 894), (10, -45)),
                        ("kapak Ø14,6", (148.5, 30, 897), (40, -25)),
                        ("halka iç Ø30, çekme +x, strok 62", (200, 30, 925), (10, 40))])
+    # büyütülmüş detay: dört duvar ve 0,5 mm boşluk (x = −1…9, z = 885…932), ≈ 8:1
+    R.sahne(grp + pp[:3] + [ib] + kesit_kapaklari(H), os.path.join(CIKTI, "SD-DA-00_detay_bosluk.png"),
+            elev=0.5, azim=-90.5, kirp=((-40, 29.99, 862), (240, 100, 955)),
+            sinir=((-2.0, 30, 893), (10.0, 31, 923)), zoom=1.0, boyut=(11.7, 7.0), kenar_aci=50,
+            baslik="Detay A1 (≈ 8:1) — −x duvarları y = 30 kesitinde: dış boru | 0,5 boşluk | iç boru | pim Ø14",
+            alt_yazi=alt + " · kesit yüzleri kırmızı; delik Ø14,5 içinde pim Ø14 (çap boşluğu 0,5…0,81)",
+            etiketler=[("SD-DK-01 dış boru duvarı, t = 2,0 (x = 0…2)", (1.0, 30, 921), (-20, 20)),
+                       ("SD-DK-02 iç boru duvarı, t = 2,0 (x = 2,5…4,5)", (3.5, 30, 921), (30, 30)),
+                       ("SD-PM-01 pim Ø14 (uç x = 0'da gömme)", (6.5, 30, 905), (40, -40)),
+                       ("delik Ø14,5: pim üstünde 0,25 boşluk", (1.0, 30, 915.1), (-40, 40))],
+            olcu3d=[((2.0, 30, 896), (2.5, 30, 896), "0,5 (nominal, teleskop boşluğu / taraf)", (0, 0, 0)),
+                    ((0.0, 30, 918.5), (2.0, 30, 918.5), "2,0", (0, 0, 0))])
     # yakın plan: ayak — L kılıf, taban plakası, kulaklar, palet köşesi
     R.sahne(palet(kes=(210, 210)) + grp, os.path.join(CIKTI, "SD-DA-00_detay_ayak.png"), elev=28, azim=-40,
             kirp=((-60, -60, -150), (230, 230, 300)), sinir=((-30, -30, -150), (170, 170, 300)), zoom=1.1,
             baslik="Detay B — ayak: taban plakası köşe takozunun üstünde, L kılıf palet dış yüzlerinde, çatal kulaklar",
             alt_yazi=alt, boyut=(11.7, 8.3),
-            etiketler=[("SD-DA-01 L kılıf (palet yüzlerinin 3 mm dışında)", (-3, 40, 260), (-30, 10)),
+            etiketler=[("SD-DA-01 L kılıf: dikme dış yüzlerinde, palet ayak izinin 3 mm dışında, z = 0…300", (-3, 40, 260), (-30, 10)),
                        ("SD-AY-01 taban plakası, Ø8 drenaj", (90, 75, 3), (30, -20)),
                        ("SD-BK-02 X kulağı, Ø10,5, iç açıklık 52", (58, 100, 118), (60, 45)),
-                       ("SD-BK-02 bacak kulağı, Ø10,5", (100, 2, 150), (50, -30)),
+                       ("SD-BK-02 bacak kulağı (çatal, 2 plaka y = 0–4 / 56–60)", (100, 2, 150), (50, -30)),
+                       ("2. plaka", (100, 58, 165), (60, 10)),
                        ("üst tahta 145×22", (170, 60, -11), (30, -25)),
                        ("enine tahta 145×22", (60, 170, -33), (30, -10)),
                        ("köşe takozu 145×100×78", (100, 0, -90), (-30, -20))],
