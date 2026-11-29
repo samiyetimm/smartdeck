@@ -63,7 +63,7 @@ Kullanım hakkı sınırlı: bir gecede aynı anda en fazla 2–3 alt ajan.
 
 ## Kurallar
 1. Her iddia hesapla ya da kaynakla desteklenir. Tahmin yapılıyorsa "TAHMİN" diye işaretlenir.
-2. Bir tasarım değişikliği hem Analiz & Optimizasyon'dan hem Kalite Denetçi'den geçmeden "onaylı" sayılmaz.
+2. Bir tasarım değişikliği hem Yapısal Analiz (yapisal-analiz) hem Kalite-Test (kalite-test) denetiminden geçmeden "onaylı" sayılmaz.
 3. Para harcamak, dışarıya mail atmak, sipariş vermek ya da patent başvurusu yapmak YASAK. Bunlar için Sami'ye öneri yazılır.
 4. Kararı Sami verir. Ajanlar alternatifleri artı ve eksileriyle sunar.
 5. Çalışmayan kod ya da derlenmeyen model "bitti" sayılmaz.
