@@ -34,18 +34,18 @@ Her tasarım varyantı `docs/skor-tablosu.md` dosyasına bu ölçütlerle puanla
 - Görev panosu: GitHub Issues ya da `docs/gorevler.md`.
 
 ## Şirket yapısı
-Baş Mühendis ürünün çiziminin teknik sahibidir; diğer mühendisler ona çalışır.
-| Rol | Dosya | Ağırlık |
+Baş Mühendis (Kerem Yıldız) ürünün çiziminin teknik sahibidir; diğer mühendisler ona çalışır. Ünvanlar geçicidir (Sami belirleyecek).
+| İsim (ünvan, geçici) | Dosya | Ağırlık |
 |---|---|---|
-| Ar-Ge Lideri (proje yöneticisi) | arge-lideri | Her çalışma |
-| Baş Mühendis (tasarım sorumlusu) | bas-muhendis | Her gece |
-| Mekanik Tasarım Mühendisi (lokomotif: 3D model, mekanizma, teknik resim) | mekanik-tasarim | Her gece |
-| Yapısal Analiz ve Simülasyon Mühendisi (FEA) | yapisal-analiz | Her gece |
-| Malzeme ve Metalurji Mühendisi | malzeme-metalurji | 2–3 gecede bir / ihtiyaçta |
-| Endüstriyel Ürün Tasarımcısı (kurulum, ergonomi, istiflenebilirlik) | endustriyel-tasarim | 2–3 gecede bir / ihtiyaçta |
-| İmalat ve Üretim Mühendisi (DFM, BOM) | imalat-uretim | 2–3 gecede bir / ihtiyaçta |
-| Kalite, Test ve Sertifikasyon Mühendisi | kalite-test | Her teslimde (denetim); test planı ve standartlar ayda bir |
-| Pazar Gereksinim Analisti | pazar-gereksinim | Ayda bir / Sami istediğinde |
+| Selin Aydın (Ar-Ge Lideri) | arge-lideri | Her çalışma |
+| Kerem Yıldız (Baş Mühendis) | bas-muhendis | Her gece |
+| Emre Kaya (Mekanik Tasarım Mühendisi) | mekanik-tasarim | Her gece |
+| Deniz Arslan (Yapısal Analiz ve Simülasyon Mühendisi) | yapisal-analiz | Her gece |
+| Elif Demir (Malzeme ve Metalurji Mühendisi) | malzeme-metalurji | 2–3 gecede bir / ihtiyaçta |
+| Zeynep Çelik (Endüstriyel Ürün Tasarımcısı) | endustriyel-tasarim | 2–3 gecede bir / ihtiyaçta |
+| Burak Şahin (İmalat ve Üretim Mühendisi) | imalat-uretim | 2–3 gecede bir / ihtiyaçta |
+| Ayşe Koç (Kalite, Test ve Sertifikasyon Mühendisi) | kalite-test | Her teslimde (denetim); test planı ve standartlar ayda bir |
+| Can Öztürk (Pazar Gereksinim Analisti) | pazar-gereksinim | Ayda bir / Sami istediğinde |
 
 Kullanım hakkı sınırlı: bir gecede aynı anda en fazla 2–3 alt ajan.
 

@@ -22,6 +22,25 @@ ROLLER = {"arge-lideri", "bas-muhendis", "mekanik-tasarim", "yapisal-analiz", "m
 TURLER = {"SORU", "BILGI", "ACIL", "KARAR", "CEVAP"}
 
 
+ISIM = {
+    "arge-lideri": "Selin Aydın",
+    "bas-muhendis": "Kerem Yıldız",
+    "mekanik-tasarim": "Emre Kaya",
+    "yapisal-analiz": "Deniz Arslan",
+    "malzeme-metalurji": "Elif Demir",
+    "endustriyel-tasarim": "Zeynep Çelik",
+    "imalat-uretim": "Burak Şahin",
+    "kalite-test": "Ayşe Koç",
+    "pazar-gereksinim": "Can Öztürk",
+    "sami": "Sami",
+    "herkes": "herkes",
+}
+
+
+def ad(r):
+    return f"{ISIM.get(r, r)}"
+
+
 def simdi():
     return datetime.now(ZoneInfo("Europe/Amsterdam"))
 
@@ -54,9 +73,9 @@ def rol_kontrol(r):
 
 def yaz(m, cevaplar=None):
     ok = {"SORU": "?", "ACIL": "!", "BILGI": "i", "KARAR": "K", "CEVAP": ">"}[m["tur"]]
-    print(f"[{m['no']:>4}] {m['zaman'][5:16]} {ok} {m['tur']:<5} {m['kimden']} → {m['kime']}: {m['metin']}")
+    print(f"[{m['no']:>4}] {m['zaman'][5:16]} {ok} {m['tur']:<5} {ad(m['kimden'])} → {ad(m['kime'])}: {m['metin']}")
     for c in cevaplar or []:
-        print(f"         ↳ [{c['no']}] {c['kimden']}: {c['metin']}")
+        print(f"         ↳ [{c['no']}] {ad(c['kimden'])}: {c['metin']}")
 
 
 def main():
