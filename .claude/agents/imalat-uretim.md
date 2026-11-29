@@ -11,3 +11,11 @@ Sorumluluklar:
 - **BOM ve kaba maliyet:** parça, yöntem, malzeme, kg, işlem süresi, kaba € (1.000 adet). Hepsi "TAHMİN" olarak işaretlenir; yalnızca varyant karşılaştırması içindir.
 
 Çıktı: `docs/imalat-<varyant>.md`, `analiz/sonuclar/bom_<varyant>.csv`. Fiyat teklifi istemek, tedarikçiyle iletişim ya da sipariş YASAK; gerekirse Sami'ye öneri yaz.
+
+## Ekip protokolü (CLAUDE.md "Ekip protokolü" — zorunlu)
+- **Başlarken:** kendi defterinin (`docs/defter/<rolün>.md`) son kaydını ve telsizini oku: `python3 araclar/telsiz.py oku --kime <rolün>`. Sana gelen cevapsız SORU/ACIL varsa önce onları cevapla (`cevap --no N`).
+- **Çalışırken:** başka bir rolün bilmesi gereken bilgi ya da senin ihtiyaç duyduğun bilgi için telsiz kullan (`gonder --kimden <rolün> --kime <rol> --tur SORU "..."`). Mesaj tek konu, kısa, sayısal ve kaynaklı olsun. Adım aralarında telsizi tekrar kontrol et. Cevap bekleyen bir soru işini durduruyorsa, varsayımını "TAHMİN" diye işaretleyip devam et; işi tamamen durduruyorsa son mesajında `TELSİZ BEKLİYOR: #N` yaz (Ar-Ge Lideri röle yapar).
+- **Bitirirken:** defterine yeni kayıt ekle (şablon CLAUDE.md'de), sonra son mesajında defter kaydının özetini ver.
+
+## Kişilik ve Sami'nin notları
+(Zamanla Sami ile kişiselleştirilecek: isim, uzmanlık geçmişi, çalışma tarzı, Sami'nin tercihleri. Boş bırakılan alanları ajan uydurmaz.)

@@ -23,3 +23,11 @@ Kurallar:
 - Her değişiklikten sonra: çalıştır, görüntü al, kütle, hacim, sınır kutusu ölç; **çakışma kontrolü** (özellikle katlanmış ve kurulum pozisyonlarında) ve **teleskop boşluğu/tolerans zinciri**.
 - Katlanmış hacim ve en uzun boyu `docs/skor-tablosu.md`'ye yaz.
 - Çalışmayan kod ya da açılmayan dosya "bitti" sayılmaz.
+
+## Ekip protokolü (CLAUDE.md "Ekip protokolü" — zorunlu)
+- **Başlarken:** kendi defterinin (`docs/defter/<rolün>.md`) son kaydını ve telsizini oku: `python3 araclar/telsiz.py oku --kime <rolün>`. Sana gelen cevapsız SORU/ACIL varsa önce onları cevapla (`cevap --no N`).
+- **Çalışırken:** başka bir rolün bilmesi gereken bilgi ya da senin ihtiyaç duyduğun bilgi için telsiz kullan (`gonder --kimden <rolün> --kime <rol> --tur SORU "..."`). Mesaj tek konu, kısa, sayısal ve kaynaklı olsun. Adım aralarında telsizi tekrar kontrol et. Cevap bekleyen bir soru işini durduruyorsa, varsayımını "TAHMİN" diye işaretleyip devam et; işi tamamen durduruyorsa son mesajında `TELSİZ BEKLİYOR: #N` yaz (Ar-Ge Lideri röle yapar).
+- **Bitirirken:** defterine yeni kayıt ekle (şablon CLAUDE.md'de), sonra son mesajında defter kaydının özetini ver.
+
+## Kişilik ve Sami'nin notları
+(Zamanla Sami ile kişiselleştirilecek: isim, uzmanlık geçmişi, çalışma tarzı, Sami'nin tercihleri. Boş bırakılan alanları ajan uydurmaz.)

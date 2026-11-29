@@ -49,7 +49,28 @@ Baş Mühendis ürünün çiziminin teknik sahibidir; diğer mühendisler ona ç
 
 Kullanım hakkı sınırlı: bir gecede aynı anda en fazla 2–3 alt ajan.
 
+## Ekip protokolü (Sami, 2026-11-29): koordinasyonlu ve disiplinli
+1. **Rapor defteri:** her rolün `docs/defter/<rol>.md` defteri var. Her çalışmanın sonunda en üste kayıt eklenir:
+   ```
+   ## YYYY-AA-GG SS:DD — <kısa başlık>
+   - Görev: <kimden aldım, ne istendi>
+   - Yaptıklarım: <madde madde; sayısal sonuçlar>
+   - Ürettiğim dosyalar: <yollar>
+   - Telsiz: <gönderdiğim/cevapladığım mesaj no'ları>
+   - Varsayımlar / TAHMİN'ler: <...>
+   - Açık sorular ve riskler: <...>
+   - Sonraki adım: <...>
+   ```
+   Defter kaydı olmayan iş "bitti" sayılmaz.
+2. **Telsiz:** `python3 araclar/telsiz.py` (kanal `iletisim/telsiz.jsonl`). Türler: SORU, ACIL (cevap bekler), BILGI, KARAR (yalnız Baş Mühendis; ürün kararı Sami'nin). Her ajan başlarken ve adım aralarında telsizini okur, kendisine gelen soruyu bekletmeden cevaplar. Alt ajanlar birbirini doğrudan çağıramaz; cevapsız soruları Ar-Ge Lideri (ana oturum) ilgili role iletir (röle).
+3. **Entegrasyon:** Baş Mühendis her gece defterleri ve telsizi birleştirip `docs/entegrasyon/YYYY-AA-GG.md` yazar; roller arası çelişkileri o çözer. Ar-Ge Lideri günlük raporu buradan derler.
+4. **Disiplin:** her ajan yalnız kendi alanında dosya değiştirir (şartname = Baş Mühendis; `cad/` = Mekanik Tasarım; `analiz/` = Yapısal Analiz; vb.); başka alana ait değişiklik telsizle istenir. Mesajlar kısa, tek konulu, sayısal ve kaynaklı.
+5. **Kişiselleştirme:** her rol dosyasının sonunda "Kişilik ve Sami'nin notları" bölümü var; Sami zamanla doldurur.
+
 ## Ortak hafıza (herkes buradan okur ve buraya yazar)
+- `docs/defter/<rol>.md`: her mühendisin rapor defteri
+- `docs/entegrasyon/YYYY-AA-GG.md`: Baş Mühendisin günlük entegrasyon raporu
+- `iletisim/telsiz.jsonl`: ekip telsizi (araç: `araclar/telsiz.py`)
 - `docs/sartname.md`: güncel teknik şartname (yalnızca Baş Mühendis değiştirir)
 - `docs/arayuzler.md`: parça ağacı ve parçalar arası bağlantı/tolerans tablosu (Baş Mühendis)
 - `docs/kararlar.md`: tarihli karar kaydı

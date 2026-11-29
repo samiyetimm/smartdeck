@@ -13,6 +13,8 @@
 
 - **Ekip yeniden kuruldu (Sami):** tasarım/çizim ağırlıklı; yeni roller `.claude/agents/` altında (mekanik-tasarim, yapisal-analiz, malzeme-metalurji, endustriyel-tasarim, imalat-uretim, kalite-test). Görevler: `docs/gorevler.md` "TASARIM ODAĞI". CAD araçları bu ortamda yok (build123d/Gmsh/FreeCAD); kurulum bir kez denenir, olmazsa yedek yol (STL + PDF teknik resim).
 
+- **Ekip protokolü kuruldu (Sami):** rapor defterleri `docs/defter/`, telsiz `python3 araclar/telsiz.py` (röle: ana oturum/Ar-Ge Lideri), Baş Mühendis entegrasyon raporu `docs/entegrasyon/`. Bu gece ilk kez uygulanacak: her alt ajan defter kaydı yazmadan bitmiş sayılmaz.
+
 ### Bu gece (2026-11-30, 00:21) ilk iş — sırayla
 1. bas-muhendis: Şartname v1.3 (form kilitli yük durumları + kurulum/forklift hata yük durumları), `docs/gorevler.md` "BU GECE" bölümü.
 2. yapisal-analiz: V2 ve V4'ü v1.3 ile yeniden boyutlandır; hedef: 12 kg'a ne kadar yaklaşılıyor.

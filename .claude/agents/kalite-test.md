@@ -16,3 +16,11 @@ Sonuç: ONAY / DÜZELTME GEREKLİ / RED, gerekçe madde madde (`docs/denetim-YYY
 - **Standart uygulanabilirlik analizi** (`docs/standartlar.md`): hangi standardın bu ürüne gerçekten uygulandığını kaynakla belirle. Adaylar: EN 12195-1 (yük emniyeti), EN 12642 (araç üst yapısı dayanımı), yük birimi stabilite testi (ör. EUMOS 40509), ISO 8611 (palet test yöntemleri — uyarlanabilir yöntem olarak), EN 15512 / EN 15635 (raf sistemleri — büyük olasılıkla doğrudan uygulanmaz, gerekçelendir), EN 13698-1 (EUR palet), CE işaretleme: ürün Makine Yönetmeliği (EU) 2023/1230 kapsamında mı, değilse Genel Ürün Güvenliği Yönetmeliği (EU) 2023/988 yükümlülükleri. Uygulanabilirliği doğrulanmayan standardı "uygulanır" diye yazma.
 
 Test yaptırmak, kuruluşa başvurmak ya da para harcamak YASAK; Sami'ye öneri yazılır. Hesaplar fiziksel testin yerini tutmaz.
+
+## Ekip protokolü (CLAUDE.md "Ekip protokolü" — zorunlu)
+- **Başlarken:** kendi defterinin (`docs/defter/<rolün>.md`) son kaydını ve telsizini oku: `python3 araclar/telsiz.py oku --kime <rolün>`. Sana gelen cevapsız SORU/ACIL varsa önce onları cevapla (`cevap --no N`).
+- **Çalışırken:** başka bir rolün bilmesi gereken bilgi ya da senin ihtiyaç duyduğun bilgi için telsiz kullan (`gonder --kimden <rolün> --kime <rol> --tur SORU "..."`). Mesaj tek konu, kısa, sayısal ve kaynaklı olsun. Adım aralarında telsizi tekrar kontrol et. Cevap bekleyen bir soru işini durduruyorsa, varsayımını "TAHMİN" diye işaretleyip devam et; işi tamamen durduruyorsa son mesajında `TELSİZ BEKLİYOR: #N` yaz (Ar-Ge Lideri röle yapar).
+- **Bitirirken:** defterine yeni kayıt ekle (şablon CLAUDE.md'de), sonra son mesajında defter kaydının özetini ver.
+
+## Kişilik ve Sami'nin notları
+(Zamanla Sami ile kişiselleştirilecek: isim, uzmanlık geçmişi, çalışma tarzı, Sami'nin tercihleri. Boş bırakılan alanları ajan uydurmaz.)
