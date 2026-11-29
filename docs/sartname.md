@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.1
+# SmartDeck Teknik Şartname — v1.2
 
 | Alan | Değer |
 |---|---|
-| Sürüm | v1.1 (taslak, ONAYSIZ) |
+| Sürüm | v1.2 (taslak, ONAYSIZ). v1.2'nin bağlayıcı yeniliği Bölüm 13 (Analiz yöntemi). Bölüm 13 ile çelişen eski ifadelerde Bölüm 13 geçerlidir. |
 | Tarih | 2026-11-29 |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -21,7 +21,7 @@ Etiketler:
 SmartDeck, bir EUR paletin (1200×800×144 mm) üzerine, alt paletin yüküne değmeden ikinci bir yüklü EUR palet taşımaya yarayan, katlanabilir ve teleskopik bir aparattır. İlk modelin kullanım yeri tenteli ve mega treylerlerdir. Bu nedenle tasarım yük durumları karayolu taşımacılığı ivmelerine göre belirlenir. Depo içi statik istifleme sonraki modelin işidir.
 
 Pazarlık konusu olmayan şartlar (CLAUDE.md):
-- Akmaya karşı statik emniyet katsayısı **S_y ≥ 2,0**, burkulmaya karşı **S_b ≥ 3,0**. Bu katsayılar, Bölüm 5'teki tasarım yüklerinin (ivmeler ve φ dahil) **üstüne** uygulanır.
+- Akmaya karşı statik emniyet katsayısı **S_y ≥ 2,0**, burkulmaya karşı **S_b ≥ 3,0**. Bu katsayılar, Bölüm 5'teki tasarım yüklerinin (ivmeler ve φ dahil) **üstüne** uygulanır. v1.2: Her iki katsayı da **yük çarpanı** olarak tanımlanır. S_b, kusursuz sistemin elastik özdeğeri değildir; kusurlu ve 2. mertebe bir kontroldür (tanım: Bölüm 13.2).
 - Tek ünite ≤ **12 kg** (karar 2026-11-28).
 
 ## 2. Koordinat sistemi ve referanslar
@@ -104,6 +104,7 @@ Kütle = (b² − (b−2t)²)·ρ, köşe radyüsleri ihmal edildi. Perforasyon 
 | Teleskop kademe pimleri | Ø10 mm, yaylı kilit (R klips ya da yaylı bilyalı pim), kayışla üniteye bağlı (kaybolmaz) | Ø10,5 mm (+0,5) | HESAP-BEKLİYOR: çift kesme, ezilme (bearing), delik kenar mesafesi ≥ 2·d |
 | Kol–dikme bağlantı pimleri | Ø12 mm | Ø12,5 mm | Asimetrik (bkz. Bölüm 9) |
 | Pim malzemesi | C45 ıslah ya da 42CrMo4, elektro galvaniz ya da Dacromet benzeri kaplama (TAHMİN) | — | −25 °C'de yay çeliği klipsler test edilmeli |
+| **v1.2 güncel (Bölüm 13.3–13.4 bu tablonun yerini alır)** | Dikme kademe pimi **Ø14**, delik Ø14,5, **yalnız H kademe delikleri (adım 125 mm)**. X, kol, bacak ve uç pimleri **Ø10**, delik Ø10,5 (S6, 2 çeşit). Tüm pimler **tutsak pim**dir (kendi yuvasından tamamen çıkmaz). | — | Ø12 kol pimi kaldırıldı |
 
 Perfore boruda delik sırası, pim deliklerinin yük taşıyan kesiti azaltmasıyla birlikte kontrol edilmelidir (net kesit). Kritik detay olduğu için CalculiX doğrulaması gerekir (CLAUDE.md araçları).
 
@@ -438,6 +439,192 @@ Sami'nin konsepti (CLAUDE.md): "Ünite başına 2 kol (1 diyagonal + 1 yere para
 
 Baş Mühendis önerisi (A9 sonrası): **S1 (3 kol/ünite) tek geçerli chevron seçeneğidir. S3, V1 topolojisinin daha ağır kesitle yapılmış halidir.** Sami'ye sunulan karar S1 ile S3 arasındadır: "2 kol" konseptinden vazgeçip ünite başına +1 bacak ve ≈ +1,3 kg eklemek mi, yoksa konsepti koruyup kol kesitini (ve kütleyi) büyütmek mi. Her iki seçenekte de kol ortası düğümü üst yüzde çıkıntısız olmalıdır (6.3.5). Bölüm 11 notu analizle teyit edildi: halat ya da zincir X için üst başlık şarttır.
 
+## 13. § Analiz yöntemi (v1.2) — bağlayıcı
+
+Hazırlayan: Baş Mühendis (öneri, 2026-11-29). Girdi: `docs/denetim-2026-11-29.md` (B1, B2, B3, B5, B6, B7, B8, B9, Y3, Y5, T1, C2), `docs/uretilebilirlik-2026-11-29.md`, `docs/devrilme-duyarlilik.md`. Bu bölüm analiz-optimizasyon için **tek yöntem** tanımlar. Kalite Denetçi bu bölüme göre denetler. Onay kuralı değişmez (CLAUDE.md kural 2).
+
+Norm atıfları EN 1993-1-1:2005, EN 1993-1-3:2006 ve EN 1993-1-8:2005 metinlerine yapılmıştır. Bu çalışmada norm metinleri açılıp okunamadı (ücretli). Madde ve tablo numaraları hafızadan yazılmıştır. Emin olunmayanlar **(doğrulanmalı)** diye işaretlidir. Genel olarak tüm atıflar DOĞRULANMADI sayılır, A6 (norm edinimi) kapanana kadar.
+
+### 13.0 Genel kurallar
+| No | Kural | Gerekçe |
+|---|---|---|
+| G1 | Tüm dayanımlar **karakteristik** değerle alınır: γM0 = γM1 = 1,0. Emniyet, yüklere **yük çarpanı α** olarak uygulanır: S = α_göçme (ilk akma ya da kapasite). | CLAUDE.md emniyet katsayısı tanımı global. Kısmi katsayılarla karıştırılmaz. |
+| G2 | **f_u tabanlı** (gevrek ya da yırtılma türü) kontroller, yani ezilme (Tablo 3.4), net kesit kopması, blok yırtılmasının çekme kısmı ve pim kesmesi, dayanımları **1/1,25** ile azaltılarak yapılır (γM2/γM0 = 1,25 oranı korunur). Bu, f_u tabanlı modlarda fiilen S ≥ 2,5 demektir. | Eurocode'un akma ve kopma modları arasındaki güvenilirlik farkını korumak. EN 1993-1-1 §6.1 Not 2B (γM0 = 1,0, γM2 = 1,25 önerilen değerler, doğrulanmalı). |
+| G3 | 2. mertebe etkileri doğrusal değildir. **SF, gerilme oranı olarak (fy/σ) raporlanmaz.** α, yükler α ile çarpılarak çözülür ve kapasiteye ulaşılan α aranır (kapalı form ya da bisection, 13.1.4). | Denetim B3: doğrusal ölçekleme muhafazakâr değil. |
+| G4 | Tasarım kalınlığı **t = t_nom − 0,04 mm** (Z275 kaplama payı). Tüm kesit, delik ve pim hesaplarında kullanılır. | EN 1993-1-3 §3.2.4(3) (doğrulanmalı). Denetim B7. |
+| G5 | Kesit sınıfı, kare boruda c = b − 3t (Tablo 5.2 notu) ile hesaplanır. Basınçtaki iç parça için sınıf 3 sınırı **c/t ≤ 42ε**, ε = √(235/fy). Kodda sabit 34 değeri kaldırılır. Sınıf 4 kesitlerde etkin kesit EN 1993-1-3 §5.5 ve EN 1993-1-5 §4.4 ile alınır (doğrulanmalı). | EN 1993-1-1 Tablo 5.2. Denetim T1. S350: 42ε = 34,4. S550: 27,5. |
+| G6 | Kesme ve burulma gerilmesi çerçeve elemanlarında ihmal edilebilir. Pençe, kol kulağı ve kanca detaylarında ihmal edilmez (von Mises). | Denetim C3. |
+| G7 | Duyarlılık koşuları paylaşılan `analiz/sonuclar/<V>_H<H>.csv` dosyalarına yazmaz (`yaz=False`). | Denetim §1 notu. |
+
+### 13.1 Eleman kontrol yöntemi (Madde 1)
+
+**Karar: BİRİNCİL yöntem (a), 2. mertebe elastik analiz ve eşdeğer kusurlar artı teleskop eklem kırıkları. (b) χ yöntemi duyarlılık olarak raporlanır.**
+
+Gerekçe:
+1. (a), EN 1993-1-1 §5.2.2(3)a ve (7)a'nın (doğrulanmalı) izin verdiği yoldur: tüm kusurlar analize girerse ayrıca eleman stabilite kontrolü gerekmez, kesit kontrolü yeterlidir.
+2. SmartDeck'in asıl zayıflığı teleskop boşluğundan gelen **eklem kırıklarıdır**. Bu bir geometrik kusurdur ve χ eğrilerinin kalibrasyonunda yoktur (χ, düz ve sürekli çubuk için yay + artık gerilme kapsar). (a) bu kırığı fiziksel konumuyla doğrudan modele alır. (b)'de ise kırık yalnızca "ek moment" olarak yapay şekilde eklenebilir.
+3. Kademeli (değişken kesitli) elemanda χ için tek bir A, I ve λ̄ tanımı belirsizdir. (a)'da her kesit kendi N + M değeriyle kontrol edilir.
+4. Mevcut kod (`kusurlu_gerilme`) zaten (a) yapısındadır. Değişiklik katsayı ve kusur tabanı düzeltmesiyle sınırlı kalır, bu da hızlı uygulanabilir demektir.
+
+#### 13.1.1 Kusurlar
+| Kusur | Değer | Kaynak |
+|---|---|---|
+| Eleman yayı (bow) e0 | **e0 = L/200** (soğuk şekillendirilmiş boru, eğri c, elastik analiz). L: eleman mafsal–mafsal boyu, en büyük H'de. | EN 1993-1-1 §5.3.2(3)b, Tablo 5.1 (eğri c, elastik: e0/L = 1/200) |
+| Teleskop eklem kırığı | n kademeli elemanda **n − 1 eklem**. Eklem j'de kırık açısı **θ_j = δ_max,j / L_ov,j**. δ_max tolerans dahil en büyük çap boşluğudur (13.8). L_ov,j o eklemin en büyük H'deki (en kısa) bindirme boyudur. Bütün kırıklar **aynı yöne** bakar (en kötü durum). Kırıklı çizginin kirişe göre en büyük sapması: **e_k = max_x |w(x)|**. w, uçları sabit ve eklemlerde θ_j kadar kırılan çokgen çizgidir. Gerçek eklem konumlarıyla hesaplanır. Kontrol değerleri (H1750): e_k / (θ·L) = 0,248 (n = 2), 0,357 (n = 3), 0,515 (n = 4). | Denetim B2. Geometri, TAHMİN değil. |
+| Toplam eleman kusuru | **e_tot = e0 + e_k**. Aynı yönde, en büyük sapma noktasında toplanır. Kırık ile yay ayrı fiziksel nedenlerdir, çift sayım değildir. | Muhafazakâr toplama, Baş Mühendis kararı |
+| Global yatıklık (sway) | φ = φ0·αh·αm. φ0 = 1/200, αh = 2/√h (2/3 ≤ αh ≤ 1, h metre), αm = √(0,5·(1 + 1/m)), m = düzlemde dikme sayısı (2). H1750 için φ ≈ 1/231. Dikme tepelerine **H_φ = φ·N_dikme** eşdeğer yatay kuvvet olarak uygulanır. Yalnız düşey LC'lerde (LC1, LC2, LC6, LC6D, LC7c) uygulanır. Yatay ivmeli LC'lerde H_Ed ≥ 0,15·V_Ed olduğu için ihmal edilir. | EN 1993-1-1 §5.3.2(3)a, denk. 5.5 ve §5.3.2(4) (doğrulanmalı) |
+
+#### 13.1.2 Ncr (büyütme için)
+- X, bacak ve kollar (uçları pimli): **Ncr,el = kademeli elemanın tek başına, iki ucu mafsallı özdeğer analizi**. Her kademe kendi kesitiyle, bindirme bölgesi iki borunun EI toplamıyla modellenir. Mevcut "en ince kesit bütün boyda" kabulü kaldırılır (aşırı muhafazakâr: V2 X için 7,5 kN, özdeğerle ≈ 12,7 kN).
+- Dikmeler (yatıklık modu): **Ncr,el = λ_cr,sis · N_Ed,el**. λ_cr,sis, ilgili LC'nin sistem özdeğeridir (en düşük mod).
+- Her durumda ayrıca **λ_cr,sis ≥ 3,0** sağlanmalıdır (13.2'nin gerekli ama yeterli olmayan koşulu).
+
+#### 13.1.3 Kesit kontrolü
+Her basınç elemanında, en kritik kesitte (net kesit, perfore):
+
+σ(α) = α·N/A_net + [α·M_I + α·N·e_tot] / (1 − α·N/Ncr,el) / W_net,el ≤ fy
+
+Burada M_I çerçeveden gelen 1. mertebe momenttir (Cm = 1 alınır, muhafazakâr). A_net ve W_net, 13.0-G4'teki t ile ve gerçek delik çapıyla (Ø10,5 / Ø14,5) hesaplanır. Sınıf 4 ise A_eff ve W_eff kullanılır (G5).
+
+#### 13.1.4 α'nın kapalı formu
+a = N/A_net, m = (M_I + N·e_tot)/W_net, r = N/Ncr,el ile:
+
+**α = [(a + m + fy·r) − √((a + m + fy·r)² − 4·a·r·fy)] / (2·a·r)** (küçük kök)
+
+Kural: α < 1/r = λ_cr olmalıdır. Kod bunu ayrıca kontrol eder. Çekme elemanlarında α = fy/σ (doğrusal) geçerlidir.
+
+#### 13.1.5 Duyarlılık: (b) χ yöntemi (her koşuda raporlanır, onay kapısı değildir)
+- λ̄ = √(A_net·fy / Ncr,el), Φ = 0,5·[1 + α_imp·(λ̄ − 0,2) + λ̄²], χ = 1 / (Φ + √(Φ² − λ̄²)) ≤ 1. EN 1993-1-1 §6.3.1.2, denk. 6.49; Tablo 6.1: eğri c için α_imp = 0,49.
+- A olarak A_net alınır. EN 1993-1-1 §6.3.1.1(4), yalnızca uçlardaki bağlantı deliklerinin ihmaline izin verir (doğrulanmalı). Boy boyu perforasyon bu kapsamda değildir.
+- Teleskop kırığı ek moment olarak eklenir: N_Ed/(χ·A_net·fy) + [(M_I + N_Ed·e_k) / (1 − N_Ed/Ncr,el)] / (W_net·fy) ≤ 1/S_b,χ. Buradan S_b,χ raporlanır.
+- (a) ile (b) arasında %15'ten büyük fark çıkarsa Kalite Denetçi'ye not düşülür.
+
+#### 13.1.6 Burkulma eğrisi seçimi
+**Eğri c.** Malzeme, EN 10346 S350GD+Z bobinden soğuk şekillendirilmiş, boyuna kaynaklı kare borudur.
+- EN 1993-1-1 Tablo 6.2: soğuk şekillendirilmiş boru kesitler için eğri c.
+- EN 1993-1-3 Tablo 6.3 (§6.2.2, doğrulanmalı): kapalı (hollow) kesitler için f_yb kullanıldığında eğri b, f_ya (ortalama artırılmış akma) kullanıldığında eğri c verir (doğrulanmalı). Bu çalışmada soğuk şekillendirme artışı (f_ya) **kullanılmaz** (perforasyon ve delikler f_ya'nın koşulu olan tam etkin kesiti bozar). Bu nedenle 1-3'e göre eğri b de savunulabilir. Yine de **eğri c seçilir**. Gerekçe: EN 1993-1-1 Tablo 6.2 ile tutarlıdır, denetimle aynı tabandır, kademeli ve delikli elemanda ek muhafazakârlık sağlar. Fark (λ̄ ≈ 1,8'de χ_b ≈ 0,25 ve χ_c ≈ 0,23) %10'un altındadır (TAHMİN, el hesabı).
+- Eşdeğer kusur da aynı eğriye göre alınır: Tablo 5.1, eğri c → L/200.
+
+### 13.2 Burkulma emniyeti S_b ≥ 3,0'ın tanımı (Madde 2)
+
+**Karar: S_b, kusurlu 2. mertebe göçme yük çarpanıdır. Her basınç elemanı için S_b = α (13.1.4 formülü, e_tot ile) ≥ 3,0. Ek olarak λ_cr,sis ≥ 3,0 (gerekli koşul). Kusursuz sistem özdeğeri λ_cr tek başına S_b SAYILMAZ.**
+
+| Tanım | Ne ölçer | V2 X (H1750, mevcut kesit) | Hüküm |
+|---|---|---|---|
+| T-a: λ_cr,sis ≥ 3,0 (kusursuz, elastik) | Çatallanma. Kusur ve teleskop boşluğu yok. | 3,37 (geçer) | **Tek başına RED.** Kusura en duyarlı ürün özelliğini (boşluklu teleskop) görmez. λ̄ ≈ 1,8 olan narin elemanda gerçek göçme payı λ_cr'nin ≈ %70–76'sıdır (χ/χ_Euler, eğri c). |
+| T-b: χ tabanlı, χ·N_Rk/N_Ed ≥ 3,0 | Kusurlu düz çubukta gerçek göçme | ≈ 2,3–2,6 (denetim; kırık hariç) | Duyarlılık olarak tutulur (13.1.5) |
+| **T-c (seçilen): kusurlu 2. mertebe ilk akma, α ≥ 3,0** (e0 = L/200 + n−1 eklem kırığı, δ_max) | Kusurlu ve boşluklu teleskopta gerçek göçme | Henüz hesaplanmadı. Kırık düzeltmesi ve L/200 ile S = 2'de bile 1,30 çıkmış (denetim B5). **Mevcut X kesiti yetmez.** | **BİRİNCİL** |
+
+Gerekçe:
+1. CLAUDE.md burkulma için akmadan (2,0) **daha yüksek** bir katsayı (3,0) istiyor. Bunun mühendislik anlamı, ani ve sünek olmayan, kusura duyarlı göçmeye ek pay verilmesidir. λ_cr ≥ 3,0 tanımı, kusur ve boşluk sıfır kabul edildiği için bu niyeti karşılamaz. Bu üründe kusurun ana kaynağı boşluklu teleskoptur.
+2. T-c, EN 1993-1-1'in eşdeğer kusur yaklaşımıyla χ yöntemine eşdeğerdir (Tablo 5.1'deki e0 değerleri χ eğrilerinden kalibre edilmiştir). Ayrıca teleskop kırığını fiziksel olarak içerir.
+3. Basınç elemanlarında S_b ≥ 3,0, S_y ≥ 2,0'ı otomatik olarak sağlar. Çekme elemanları, pimler ve bağlantılar S_y ≥ 2,0 (f_u modlarında 13.0-G2) ile kontrol edilir.
+
+Sonuç (öngörü, TAHMİN): V2, V3 ve V4'ün basınç çalışan X ve bacak kesitleri büyüyecek, ünite kütlesi artacak. Kütle ile güvenlik çatışmasında güvenlik önceliklidir (CLAUDE.md öncelik 1). **[SAMİ KARARI] K-13.2:** T-c'nin onaylanması. Sami T-a'yı seçerse kural şu olur: λ_cr,sis ≥ 3,0 **ve** T-c kontrolünde α ≥ 2,0. Analiz her iki değeri de her koşuda raporlar, böylece karar sonuç beklemeden verilebilir.
+
+### 13.3 Dikme pim delik düzeni ve pim kontrolleri (Madde 3)
+
+**Karar: Dikmede yalnız H kademe delikleri açılır, adım p1 = 125 mm (iç borular). Dış boruda kademe pimi yuvası 1 adet (çift duvar). 31,25 mm adım RED. 25 mm adım RED.**
+
+| Seçenek | p1/d0 (d0 = 14,5) | EN 1993-1-8 Tablo 3.3, p1 ≥ 2,2·d0 = 31,9 mm | αb (iç delik) = p1/(3d0) − 1/4 | Tablo 3.9, a ≥ 18,7 mm (V2 H1750) | Poka-yoke | Hüküm |
+|---|---|---|---|---|---|---|
+| 25 mm (mevcut) | 1,72 | **sağlamıyor** | 0,32 | köprü 10,5: sağlamıyor | Yanlış deliğe takılabilir | RED (denetim B1) |
+| 31,25 mm (üretilebilirlik önerisi) | 2,16 | **sağlamıyor** (31,25 < 31,9) | 0,47 | köprü 16,8: sağlamıyor (a, delik kenarından ölçülür: 16,8 < 18,7) | 4 delikten 3'ü yanlış | **RED** |
+| 62,5 mm | 4,31 | sağlar | 1,0 | 48 sağlar | 2 delikten 1'i yanlış | Yedek (yalnız 3 kademeli dikmede, kinematik gerektirirse) |
+| **125 mm (seçilen)** | 8,6 | sağlar | 1,0 | 110,5 sağlar | Her delik bir kademedir | **SEÇİLDİ** |
+
+Gerekçe: Tek seçenek, Tablo 3.3 ve 3.9 şartlarını pay ile sağlar. Kontrol formüllerini (αb = 1) en basit hale getirir. Yanlış ara deliğe takmayı geometrik olarak imkânsız kılar (poka-yoke). Delik sayısını azaltır (zımba maliyeti düşer). Kütle farkı, modelin nominal Ø10,5 delik kabulüne göre +0,67 kg/ünite; gerçek Ø14,5 deliğe göre net etkisi ≈ 0 (devrilme-duyarlilik Ek, TAHMİN). CLAUDE.md "perfore kare boru" ifadesi dikmede "kademe delikli" olarak yorumlanır. X, kol ve bacak gibi Ø10 gruplarında sürekli perforasyon (25 mm adım, p1/d0 = 2,38 ≥ 2,2) korunabilir, ama aşağıdaki kontrollerden geçmek şartıyla (αb = 0,54).
+
+**Uç mesafesi (yeni şart):** Her teleskop borusunun ucu ile o uca en yakın pim deliği merkezi arasında **e1 ≥ max(3·d0; a_gerekli + d0/2)**. Dikmede (d0 = 14,5) bu **e1 ≥ 45 mm** demektir. İç borunun alt ucu ve dış borunun üst ucu için geçerlidir. Ø10 gruplarında e1 ≥ 32 mm. Yan mesafe: delik kare borunun yüz ortasındadır, e2 = b/2.
+
+**pim_kontrol'e eklenecek kontroller** (duvar başına, F_w = eleman kuvveti / 2, pim çift kesmeli; t: G4'e göre; tüm kuvvetler LC değeri, S yük çarpanı):
+| No | Kontrol | Formül (karakteristik) | Şart | Kaynak |
+|---|---|---|---|---|
+| P1 | Pim kesmesi | F_v,Rk = 0,6·A_pim·f_up / 1,25 (C45: f_up ≥ 600, TAHMİN). Mevcut 2·A·fy_p/√3 kalır, ikisinden küçük olan alınır. | F_v,Rk / F_kesme ≥ 2,0 | EN 1993-1-8 Tablo 3.10 |
+| P2 | Duvar ezilmesi, pim tipi | F_b,Rk = 1,5·t·d·fy (mevcut). **Yalnız P5 sağlanırsa geçerlidir.** | ≥ 2,0 | Tablo 3.10 |
+| P3 | Duvar ezilmesi, delik dizisi (cıvata tipi) | F_b,Rk = k1·αb·fu·d·t / 1,25. αb = min(e1/(3d0); p1/(3d0) − 1/4; f_up/fu; 1,0). k1 = min(2,8·e2/d0 − 1,7; 2,5). | ≥ 2,0 | Tablo 3.4 |
+| P4 | Uç ve köprü yırtılması | F_to,Rk = 2·t·(min(e1; p1) − d0/2)·fy/√3 | ≥ 2,0 | §3.10.2 blok yırtılma, kesme düzlemleri (doğrulanmalı) |
+| P5 | Pim plakası geometrisi | a ≥ S·F_w/(2·t·fy) + 2·d0/3 ve c ≥ S·F_w/(2·t·fy) + d0/3. a: delik kenarından yük yönündeki uca (ya da komşu deliğe) mesafe. c: delik kenarından yan kenara mesafe, c = (b − d0)/2 − t. S = 2,0. | Geometrik, evet/hayır | Tablo 3.9, tip A |
+| P6 | Pim eğilmesi | M_Rk = 1,5·W_el,p·f_yp. Teleskopta 4 duvar dizilimi: M_Ed = (F/2)·((t_dış + t_iç)/2 + g), g = δ_max/2. Tablo 3.10'daki çatal formülü (F/8)(b + 4c + 2a) bu geometriye uymaz. Eşdeğer kol TAHMİN, CalculiX ile doğrulanacak (A15). | ≥ 2,0 | Tablo 3.10 |
+| P7 | Kesme + eğilme | (M_Ed·S / M_Rk)² + (F_v·S / F_v,Rk)² ≤ 1 | — | Tablo 3.10 |
+| P8 | Sökülebilir pim, servis ezilmesi | F_b,Ed,ser ≤ 0,6·t·d·fy / γM6,ser (γM6,ser = 1,0) | Servis yükünde, S uygulanmaz | Tablo 3.10, §3.13.2(2) (doğrulanmalı) |
+| P9 | Sökülebilir pim, servis eğilmesi | M_Ed,ser ≤ 0,8·W_el,p·f_yp | Servis yükünde | Tablo 3.10 |
+| P10 | Sökülebilir pim, temas gerilmesi | σ_h,Ed = 0,591·√(E·F_ser·(d0 − d) / (d²·t)) ≤ 2,5·fy / γM6,ser | Servis yükünde | §3.13.2, denk. 3.14 (doğrulanmalı) |
+
+- **Servis yükü tanımı (P8–P10):** Karakteristik zarf (LC1, LC6, LC4 0,5 g), katsayısız. Gerekçe: §3.13 sökülebilir pim şartı aşınma ve sökülebilirlik içindir. Pim sık takılıp çıkarılır ve normal kullanım yükü altında aşınır. LC3 (0,8 g), LC2 (φ = 2) ve LC6H nadir tepe değerleridir, ULS'de kalır. Denetim B8'deki "LC6H'de aşılıyor" bulgusu bu tanıma göre yeniden değerlendirilir. LC6 statik dikme kuvveti ≈ 3,1 kN, duvar başına ≈ 1,6 kN < 5,9 kN (TAHMİN, el hesabı).
+- Ezilme kontrolü hem iç hem dış boru duvarında yapılır (iki farklı t).
+- Kritik eleman raporunda pim için grup adı ayrıca yazılır (denetim B10).
+
+### 13.4 Pim çeşidi ve poka-yoke (Madde 4)
+
+**Karar: S6 = Ø10 + Ø14 (2 çeşit). Dikme kademe pimi Ø14. X, kol, bacak ve uç pimleri Ø10. X teleskobu bir kademe büyür (bacakla aynı boru seti). S8 (3 çeşit) RED.**
+
+| Ölçüt | S6: Ø10 + Ø14 | S8: Ø8 + Ø10 + Ø14 | S7: tümü Ø12 (yalnız S550 ile) |
+|---|---|---|---|
+| 1. Güvenlik | + X payı artar (2,07 → ≥ 2,28, el hesabı). 13.2'deki sıkı tanımda bu pay zaten gerekli. | − X payı artmaz, X zaten kritik | + (pim olarak); S550 sünekliği ve sınıf 4 riski (T1) |
+| Poka-yoke | 0 (Ø10, Ø14,5 deliğe girer; aşağıdaki önlemlerle çözülür) | − (Ø8 her deliğe girer, en kötüsü) | + (tek çap, risk yok) |
+| 3. Hafiflik | − (+0,45 / +0,55 kg) | + (−0,24 kg) | + (−2,1 kg, S550 taraması geçersiz, T1) |
+| 5. Basitlik | + (2 çeşit; boru çeşidi −1) | − (3 çeşit) | + (1 çeşit) |
+| 6. Üretilebilirlik | + (stok kalite S350GD) | + | − (S550GD hassas boruda stokta yok) |
+| Hüküm | **SEÇİLDİ** | RED | S550 kararına bağlı, ayrı varyant ([SAMİ KARARI], malzeme) |
+
+**Poka-yoke önlemleri (zorunlu, birlikte uygulanır):**
+1. **Tutsak pim (birincil önlem):** Ø14 dikme pimi, dış borunun kademe yuvasına kaynaklı ya da perçinli bir kılavuz burçta durur. Yaylı geri çekmelidir. Bir durdurma pimi pimin burçtan tamamen çıkmasını önler. Geri çekilmiş konumda pimin ucu dış borunun yakın duvarında kalır. **Böylece dikme deliği hiçbir zaman boş kalmaz ve Ø10 pim takılamaz.** Takılı konumda pim dört duvardan geçer, çift kesme korunur. Ø10 pimler de kendi eleman ucundaki kulakta aynı şekilde tutsak olur. Bu önlem "kayıp pim" riskini de kaldırır (Bölüm 9.3). Ek kütle ≈ 0,1 kg/yuva (TAHMİN). Bilyalı hızlı pim kullanılmaz (−25 °C buzlanma, üretilebilirlik). −25 °C'de yay testi gerekir.
+2. **Boy kodlaması (ikincil):** Ø10 pimin boyu, Ø14 yuvasının boyundan (dikme b + burç) kısadır. Ø10 pim dikmeye takılsa bile kilit halkası ya da klips takılamaz ve yanlış takma açıkça görünür.
+3. Renk ve halka: Ø14 pimin halkası farklı renkte ve büyüktür (iç çap ≥ 30 mm, Bölüm 9.2). Renk tek başına önlem sayılmaz (denetim B9).
+
+### 13.5 Yük ağırlık merkezi h_G (Madde 5)
+
+**Karar: Korunuyor ve kodda uygulanacak. h_G(H) = max(500; (2940 − 144 − H − 144)/2) mm. H_iç = 2940 (mega treyler, en kötü durum). Forklift payı s = 0 alınır (muhafazakâr, Bölüm 7'deki s = 50 yalnız etiket için).**
+
+| H | 1000 | 1125 | 1250 | 1375 | 1500 | 1625 | 1750 |
+|---|---|---|---|---|---|---|---|
+| h_G (mm) | 826 | 764 | 701 | 639 | 576 | 514 | 500 |
+
+Gerekçe: Bölüm 5.3'teki şart. Denetim Y3: sabit 500 mm, düşük H kademelerinde muhafazakâr değil (V2 H1000 SF_y 2,80 → 2,47, ayak kalkması 5,63 → 6,90 kN). Uygulama: `analiz/yukler.py` içinde `hG(H)` fonksiyonu yazılır ve `yuk_durumu`'na parametre olarak geçirilir. Yük tablosu, devrilme tablosu, kanca kuvveti (6.3) ve AK1 tasarım çekmesi (6A.1) bu değerle yeniden hesaplanır.
+
+### 13.6 Yük durumları: bu turun kapsamı ve taşıma koşulu (Madde 6)
+
+**Taşıma koşulu, geçici varsayım [SAMİ KARARI] K-13.6:** Taşımada istif **form kilitli** (araç duvarına ya da komşu yüke dayalı, EN 12195-1 form kilidi) ya da **araca doğrudan bağlı** olur (döngü ya da çapraz bağlama, kayış araç bağlama noktasına gider). **Üstten bastırmalı bağlama (top-over tie-down), istifin devrilme güvenliği için yöntem olarak YASAKTIR.** Etikete yazılır: "Üstten bastırmalı bağlama yapmayın. İstif bir bütün olarak forkliftle taşınmaz."
+
+Gerekçe: İstif yanal 0,12–0,17 g'da devriliyor (devrilme-duyarlilik §1). Top-over ile önlemek için gereken düşey kuvvet 16–47 kN. Bu, LC2'deki φ = 2 düşey yükten (14,7 kN) büyüktür ve aparatın tasarım yükünü 2–3 katına çıkarır. Bu nedenle kompaktlık ve hafiflik hedefiyle uyumsuzdur. Form kilidi ve doğrudan bağlama yatay kuvvetleri doğrudan alır. Aparat bunları LC3–LC5 ile zaten taşıyor.
+
+| LC | Bu tur? | Tanım (v1.2) | Kabul ölçütü |
+|---|---|---|---|
+| **LC2u** | **EVET** | Net düşey 0 g (c_z = 1 − 1) ve aynı anda yanal 0,5 g, sürtünme yok. Yatay kuvvet yalnız köşe başlıklarından (6.3.1) dikme tepelerine verilir. Kalkma, tepe kancalarına (TK1) verilir: kanca kuvveti = 6.3'teki el hesabının h_G(H) ile yeniden yapılmış hali. | Çerçevede S_y ≥ 2,0. Kanca ve başlık kuvvetleri raporlanır (CAD girdisi). Pim kilidi yük altında açılmaz (P8 servis zarfına dahil değil). |
+| **LC7b** | **EVET** | Boş ve tam kurulu ünite (ankrajsız ve ankrajlı iki koşu). Üst kol ortasına 1,0 kN düşey ve dikme tepesine 0,3 kN yatay (yaslanma, TAHMİN). Yarım kurulu ara konumlar CAD gelince eklenir (A14). | Ankrajsız durumda devrilme yok (rijit cisim). S_y ≥ 2,0. |
+| **LC8** | **EVET (parametrik)** | LC1 + üst palet köşelerinden ΣF_T düşey. ΣF_T bisection ile, tüm SF şartları sağlanacak şekilde en büyük değer olarak bulunur (ΣF_T,izin). Ayrıca bilgi için ΣF_T = 20 kN (4 × 500 daN) koşulur. | Sonuç etikete "üstten bağlama yasak; zorunluysa ΣF_T ≤ X kN" olarak yazılır. LC8, "yasak olan ama yapılabilecek kötüye kullanım" kontrolüdür. |
+| LC7c | HAYIR | LC6D zarfında kalıyor (denetim Y5: 1,35 > 1,15). | — |
+| LC7a | mevcut | Değişiklik yok | — |
+| Düşey dinamik + yatay birlikte | HAYIR | EN 12195-1 bu iki etkiyi birleştirmez. Kalite Denetçi'ye açık soru olarak kalır. | — |
+
+### 13.7 Etiket (izinli yük) tablosu ve malzeme (Madde 7)
+
+**Karar:**
+1. **m_etiket(H) = min(750; ⌊m*(H)/25⌋·25) kg.** m*(H), her H kademesinde kütle üzerinde **bisection** ile bulunur: tüm LC'ler gerçek kütleyle yeniden çözülür ve S_y ≥ 2,0, S_b ≥ 3,0 (13.2), P1–P7 ≥ 2,0, P8–P10 (servis) şartlarının hepsinin sağlandığı en büyük m alınır. Tolerans 5 kg. Doğrusal ölçekleme yasaktır (denetim B3). `yuk_durumu`'nun `m` varsayılanının import anında bağlanmasına dikkat edilir: m açıkça geçirilir. Ayak ankrajı doğrulanmadan (B4) etiket "geçici" damgalıdır.
+2. **Malzeme: S350GD+Z275 (alternatif +ZM310), EN 10346 bobin, boyut toleransı EN 10305-5, iç kaynak dikişi kazınmış kare boru.** Hesap değerleri: f_yb = 350, f_u = 420 MPa (EN 1993-1-3 Tablo 3.1a, doğrulanmalı), E = 210 GPa.
+3. **Galvaniz: Sendzimir (önceden galvanizli bobin). Parça sıcak daldırma galvanizi (EN ISO 1461) teleskop borularda yasaktır.** Kesme ve kaynak yerleri çinkoca zengin boyayla rötuşlanır. Gerekçe: Sıcak daldırma t = 2,0 dikme çiftinde −0,1 ile −0,4 mm girişim yaratır (teleskop sıkışır), delikleri ≈ 0,2 mm daraltır ve damla bırakır. Maliyeti de 8–20 €/ünite yüksektir (üretilebilirlik §1.3). Bölüm 3.4'teki M1 önerisi kesinleşir. Kaynaklı ayak ve L kılıf bölgeleri için −25 °C tokluk sorusu (M2/M3) açık kalır.
+4. **S550GD senaryoları geçersizdir ve yeniden hesaplanır.** Sınıf sınırı 42ε ile alınır (G5; S550 için 27,5, yani 45×1,25 ve 40×1,25 sınıf 4 → etkin kesit). Gergi SF'si `P.FY_BORU` ile hesaplanır (denetim C2). Ezilmiş uç detayı S550'de uygulanmaz. Skor tablosundaki 18,7 / 18,3 kg değerleri "geçersiz, yeniden hesaplanacak" diye işaretlenir.
+
+### 13.8 Teleskop boşluğu (Madde 8)
+
+**Karar: Kusur (eklem kırığı, 13.1.1) ve pim eğilmesi (P6) hesaplarında tolerans dahil EN BÜYÜK boşluk kullanılır. Rijitlik ve özdeğer modelinde nominal geometri kullanılır.**
+
+δ_max = (b_dış − b_iç) + 2·Δb − 2·0,9·t_dış
+
+Burada b_dış − b_iç nominal ölçü farkıdır (5 mm adım), Δb = 0,25 mm dış ölçü toleransı (EN 10305-5, TAHMİN, ölçü bazında doğrulanmalı) ve 0,9·t_dış et kalınlığı alt sınırıdır (−%10, TAHMİN). 5 mm adımda bu δ_max = 5,5 − 1,8·t_dış olur: t = 1,25 → 3,25 mm (nominal 2,5); t = 1,5 → 2,8 mm (nominal 2,0); t = 2,0 → 1,9 mm (nominal 1,0).
+
+Gerekçe: Kırık açısı θ = δ/L_ov doğrudan boşlukla orantılıdır ve X kusurla kritik hale gelen elemandır. Nominal boşluk, toleransın üst sınırında üretilen bir partide emniyeti %30–90 oranında abartır. Güvenlik şartı her üretilen parça için geçerli olmalıdır. Kaplama payı Sendzimir'de ihmal edilebilir. Aşınma payı bu turda eklenmez (TAHMİN: yorulma ve aşınma testi sonrası değerlendirilir). Alt sınır (sıkışma) riski ayrıca vardır: t = 2,0 çiftinde en kötü durumda +0,1 mm kalıyor (üretilebilirlik §3.2). Bu bir montaj sorunudur, emniyet hesabına girmez, ama özel tolerans siparişi (±0,15) gerektirir.
+
+### 13.9 Analiz ajanına iş listesi (bu tur, öncelik sırasıyla)
+1. G4 (t − 0,04), G5 (42ε) ve 13.8 (δ_max) parametrelerini `cad/parametreler.py` ya da `analiz/` içine ekle.
+2. `kusurlu_gerilme`: e_tot = L/200 + e_k (gerçek eklem konumları), Ncr,el (13.1.2), α kapalı formu (13.1.4). Çıktılar: S_y, S_b (T-c), λ_cr,sis, S_b,χ (duyarlılık).
+3. `pim_kontrol`: P1–P10. Dikme delik adımı 125 mm, e1 ≥ 45 mm.
+4. `yukler.py`: hG(H) (13.5), sway kuvveti H_φ, LC2u, LC7b ve LC8 (parametrik).
+5. S6 varyantlarını (X bir kademe büyük, pim Ø10/Ø14) V2, V3 ve V4 için yeniden tara. Kesit, T-c ile S_b ≥ 3,0 sağlanana kadar büyütülür.
+6. Etiket tablosu bisection ile (13.7). `onay` = tüm SF şartları ∧ katlanma uyumu ∧ (ankraj doğrulandı ∨ kalkma yok).
+7. A15 (yeni): Dikme pim bölgesinin CalculiX modeli (4 duvar, boşluklu temas): P4, P5 ve P6'nın doğrulanması.
+
 ## Kaynaklar (bu çalışmada açılıp okunanlar)
 1. Health and Safety Authority (IE) / Avrupa Komisyonu, *European Best Practice Guidelines on Cargo Securing for Road Transport*, 2014. EN 12195-1 ivmeleri (s. 12, 16–17) ve Ek 3 sürtünme tablosu (s. 89). https://www.HSA.ie/eng/Vehicles_at_Work/Load_Securing/Guidance_and_Publications/2014_European_Best_Practice.pdf
 2. TIS-GDV, karayolu ivmeleri. https://tis-gdv.de/?p=39087
@@ -460,3 +647,4 @@ Baş Mühendis önerisi (A9 sonrası): **S1 (3 kol/ünite) tek geçerli chevron 
 |---|---|---|
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
 | v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |
+| v1.2 | 2026-11-29 | Kalite denetimi (B1–B10, Y3, Y5, T1, C2) ve üretilebilirlik raporu işlendi. Yeni Bölüm 13 (Analiz yöntemi, bağlayıcı): birincil yöntem 2. mertebe + L/200 + n−1 teleskop kırığı (δ_max ile); S_b ≥ 3,0 kusurlu 2. mertebe yük çarpanı olarak tanımlandı ([SAMİ KARARI] K-13.2); dikmede yalnız 125 mm kademe delikleri, e1 ≥ 45 mm, 31,25 mm adım RED (p1 < 2,2·d0); pim kontrolleri P1–P10 (EN 1993-1-8 Tablo 3.4, 3.9, 3.10); pimler S6 (Ø10 + Ø14) ve tutsak pim poka-yoke; h_G(H) koda; LC2u, LC7b, LC8 (parametrik) bu turda; taşımada form kilidi ya da doğrudan bağlama, top-over yasak ([SAMİ KARARI] K-13.6); etiket bisection ile en çok 750 kg; S350GD+Z275 Sendzimir, sıcak daldırma yasak; S550 senaryoları geçersiz. Bölüm 1 ve 3.6 buna göre güncellendi. |
