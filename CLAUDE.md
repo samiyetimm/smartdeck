@@ -33,6 +33,28 @@ Her tasarım varyantı `docs/skor-tablosu.md` dosyasına bu ölçütlerle puanla
 - Bu araçlar kurulamazsa yedek yol: numpy ile katı ağ → ASCII STL, matplotlib ile ölçülü A3 PDF teknik resim (bkz. `.claude/agents/mekanik-tasarim.md`). STEP yoksa raporda açıkça yazılır.
 - Görev panosu: GitHub Issues ya da `docs/gorevler.md`.
 
+## Çizim teslim standardı (Sami, 2026-11-29 — bağlayıcı)
+"Çizim" kelimesi yalnız aşağıdaki şartları sağlayan çıktı için kullanılır. Sağlamayan her şey **"taslak"** diye adlandırılır ve Sami'ye çizim olarak sunulmaz. Tel kafes (çizgi) görüntüler çizim DEĞİLDİR; yalnız analiz şeması olarak kullanılabilir. Az ama standarda uygun iş, çok ama yarım işten iyidir: bir gecede tek parça bile olsa tam çizilir.
+
+**A. Katı model (her parça)**
+- Gerçek kesit: kare/L profilin dış ölçüsü, et kalınlığı ve köşe radyüsü (EN 10219-2 / EN 10305-5); iç–dış teleskop borular ayrı ayrı, aralarındaki boşluk görünür.
+- Bütün işlevsel detaylar: pim delikleri (çap, adım, kenar mesafesi), pimler ve tutsak pim yayı/halkası, mafsallar, kaynak/bağlantı plakaları, ayak/pençe, uç tapaları.
+- Bağlam: EUR palet EN 13698-1 ölçüleriyle (üst tahtalar, bloklar, alt tahtalar) — aparatın palete nasıl oturduğu görünür.
+- Görsel: **gölgelendirilmiş katı render** (ışıklı yüzeyler, malzeme rengi, renk kodlu kademeler), izometrik + en az bir yakın plan detay (pim bölgesi ya da mafsal). Ölçek çubuğu ve parça etiketleri.
+- Montaj pozisyonları: açık en yüksek, açık en alçak, katlanmış, kurulum anı (ikinci palet iniyor). Çakışma kontrolü raporlanır.
+- Kütle ve hacim modelden ölçülür; BOM ile farkı yazılır.
+
+**B. Teknik resim (her parça + montaj)**
+- A3, ISO 5457 çerçeve; antet (ISO 7200): parça no (SD-…), parça adı, malzeme ve yüzey işlemi, kütle, ölçek, izdüşüm sembolü, tarih, çizen, kontrol eden, revizyon.
+- Birinci açı izdüşümü (ISO 5456-2), en az 3 görünüş + gereken kesit ve detay görünüşleri.
+- Üretim için gereken **bütün ölçüler** (ISO 129-1), tekrar eden delikler için delik tablosu ya da adım ölçüsü; genel tolerans notu (ISO 2768-m) ve kritik toleranslar ayrıca (teleskop geçme boşluğu, delik konumu, pim çapı).
+- Montaj resmi: balonlar ve parça listesi (no, ad, adet, malzeme, kütle).
+
+**C. Kalite kapısı**
+- Emre çıktıyı bu listeye göre kendisi kontrol eder; Kerem Yıldız tasarım incelemesinde madde madde kontrol eder ve antetteki "kontrol eden" alanını doldurur. Bir maddesi eksik olan çıktı rapora "taslak — eksik: …" diye girer.
+- Ayşe Koç'un denetimi yapılmamışsa antette "denetim bekliyor" yazar.
+- Araç sınırı (build123d/FreeCAD yoksa) standardı düşürmez; yalnız STEP dosyasının olmadığı raporda belirtilir.
+
 ## Şirket yapısı
 Baş Mühendis (Kerem Yıldız) ürünün çiziminin teknik sahibidir; diğer mühendisler ona çalışır. Ünvanlar geçicidir (Sami belirleyecek).
 | İsim (ünvan, geçici) | Dosya | Ağırlık |

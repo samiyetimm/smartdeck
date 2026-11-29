@@ -24,6 +24,8 @@ Kurallar:
 - Katlanmış hacim ve en uzun boyu `docs/skor-tablosu.md`'ye yaz.
 - Çalışmayan kod ya da açılmayan dosya "bitti" sayılmaz.
 
+**Teslim standardı:** CLAUDE.md "Çizim teslim standardı" (A ve B) bağlayıcıdır. Tel kafes görüntü çizim değildir. Yedek yolda: gerçek et kalınlıklı katı ağ, matplotlib `Poly3DCollection` ile ışıklı/gölgeli render (yüz normallerinden aydınlatma, kenar çizgileri ince), yakın plan detaylar; teknik resimde ISO 5457 çerçeve, ISO 7200 antet, ölçü çizgileri ve okları, kesit taraması, delik tablosu. Teslimden önce listeyi madde madde işaretle ve defterine yaz; eksik madde varsa çıktıya "taslak" de.
+
 ## Ekip protokolü (CLAUDE.md "Ekip protokolü" — zorunlu)
 - **Başlarken:** kendi defterinin (`docs/defter/<rolün>.md`) son kaydını oku. `ListAgents` ile ofiste kimin çalıştığına, `iletisim/ofis.md` ile bu gece daha önce kimin çalıştığına bak. SendMessage ve ListAgents araçlarını gerekirse ToolSearch ile yükle (`select:SendMessage,ListAgents`).
 - **Çalışırken (ofis):** bilmediğin ya da bir meslektaşının alanına giren bilgiyi **doğrudan ona sor**: SendMessage, `to` = meslektaşın kimliği. Mesajın ilk satırı: `[Senin adın → Onun adı] SORU: …` (ya da BİLGİ / ACİL / KARAR — KARAR yalnız Kerem Yıldız). Tek konu, kısa, sayısal, kaynaklı. Cevabı beklerken işine devam et; cevap bir sonraki adımında otomatik gelir. Sana gelen soruyu bekletmeden, `from` adresine cevapla. Bekleme için boş `sleep` döngüsü kurma; cevap gelmeden ilerlemen gerekiyorsa varsayımını "TAHMİN" diye işaretle. İşini bitirmiş meslektaşa mesaj onu uyandırır — gerçekten gerektiğinde kullan.

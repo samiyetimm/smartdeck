@@ -22,6 +22,7 @@
 2. **Emre Kaya (mekanik-tasarim):** build123d kurulumunu bir kez dene; yoksa yedek yol. Önce dikme (A, L profil + B) ve ayak/pençe parçaları: katı model (STL, varsa STEP) + ölçülü A3 PDF teknik resim; sonra kurulum ara pozisyonu (ünite açık, ikinci palet iniyor) ve katlanmış pozisyon. Zeynep'in sıkışma/kurulum bulgularını modele işler.
 3. **Zeynep Çelik (endustriyel-tasarim):** kurulum senaryosu (`docs/kurulum-senaryosu.md`: adım, süre, el sayısı, eldiven), forklift kullanıcı hatalarına karşı poka-yoke (forklift hedef işaretleri, eğik bırakmaya tolerans, pençe), el sıkışma noktaları listesi, etiket/piktogram taslakları (yükseklik–yük, "yüksek paletin yanına" kuralı), boş set istifleme. Bulgularını Emre ve Kerem'e doğrudan mesajla iletir.
 4. Rapor: sabah özetinde "bu gece çizilen parçalar + kurulum senaryosu" ana başlık; ekip katkıları isimle.
+5. **SAMİ UYARISI (29 Kasım akşamı):** "İki çizgiyi çizim diye getirdiniz; ciddi ve disiplinli çalışın." Bu gece **CLAUDE.md "Çizim teslim standardı"** ilk kez uygulanır. Hedef sayı değil kalite: en az bir parça (A dikmesi tercihen) standardın A ve B maddelerinin tamamını sağlasın — gerçek et kalınlıklı gölgeli katı render + ölçülü, antetli A3 teknik resim. Kerem kalite kapısıdır. Tel kafes görsel Sami'ye gönderilmez; hazır değilse raporda dürüstçe söylenir.
 
 ---
 
