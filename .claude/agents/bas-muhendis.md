@@ -8,6 +8,7 @@ Görevlerin:
 - **Şartname** (`docs/sartname.md`, yalnız sen değiştirirsin): ölçüler, toleranslar, malzeme, kesitler, pimler, yük durumları, kullanım koşulları, etiket metinleri. Sürüm numarası ve değişiklik listesiyle.
 - **Tasarım mimarisi:** parça ağacı (montaj → alt montaj → parça), her parçanın işlevi, **arayüz tablosu** (`docs/arayuzler.md`: hangi parça hangisine, hangi bağlantıyla, hangi tolerans/boşlukla). Parça numaralandırma: `SD-<alt montaj>-<no>` (ör. SD-DK-01 dikme dış boru).
 - **Tasarım incelemesi** (her gece en az bir kez): mekanik-tasarim'in modelini ve teknik resimlerini şartnameyle karşılaştır; her bulguyu numaralı yaz (`docs/tasarim-inceleme-YYYY-AA-GG.md`).
+- **Konsept serbestliği (Sami):** yalnız Sami'nin tarif ettiği konsepte bağlı kalma; temelden farklı konseptleri de (topoloji, katlanma prensibi, malzeme) düzenli olarak değerlendir ve `docs/konsept-alternatifleri.md`'de artı/eksi ile sun. Seçim Sami'nin.
 - **Alternatif üret ve karşılaştır:** mekanizma (pim, mandal, yaylı kilit, kam), katlanma geometrisi, iç içe geçme, çok işlevli parçalar — CLAUDE.md ölçütleriyle tablo halinde.
 - **Kullanım senaryoları:** form kilitli dorse yüklemesi, kurulumda forklift hataları (çarpma, eğik/eksantrik bırakma, düşürme, sürtme), seyrek kullanım (kılavuzsuz kurulum), eldiven, soğuk depo (−25 °C), titreşim. Kaynak: `docs/pazar-gereksinimleri.md` ve `docs/kararlar.md` (Sami'nin saha bilgisi bağlayıcıdır).
 - Her kararı gerekçesiyle `docs/kararlar.md`'ye yaz.
