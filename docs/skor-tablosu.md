@@ -7,6 +7,26 @@
 - Katlanmış ölçü: tel kafes zarfı (`cad/geometri.py`). Kütle ve maliyet: `analiz/bom.py` (birim fiyatlar TAHMİN; ek parçalar TAHMİN).
 - **Kalite denetimi 2026-11-29 (`docs/denetim-2026-11-29.md`): V2 RED, V3 RED** (dikme pim köprüsü 10,5 mm → yırtılma SF 1,2–1,34; teleskop kusuru n−1 eklem düzeltmesiyle X SF_y 1,89 / 1,32; etiket doğrusal ölçeklemesi muhafazakâr değil). Aşağıdaki SF değerleri **düzeltme öncesidir**; düzeltmeler yapılınca yeniden hesaplanacak. Tarama tablosundaki S550 sonuçları (18,7 / 18,3 kg) kesit sınıfı sınırı hatası nedeniyle **geçersiz**.
 
+## GÜNCEL — şartname v1.2 yöntemi (2026-11-29, 03:28; `analiz/sonuclar/v12_ozet.md`)
+Yöntem: §13 (2. mertebe elastik, e0 = L/200 + n−1 teleskop eklem kırığı, tolerans dahil boşluk, t − 0,04; pim P1–P10; dikme delikleri 125 mm adım; S6 pim seti Ø14 + Ø10; hG(H); LC2u, LC7b, LC8). Emniyet = yük çarpanı α. **Yeniden denetim bekliyor** (Kalite Denetçi, sonraki vardiya). "Onaylı" değil.
+
+| Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| V2 (v1.2 kesitleri) | 3,23 (Dikme A1, H1750) | S_b 3,23 / λ_cr 10,17 | 37.6 (tel kafes) | 1010 | 34,24 (ek parçalar TAHMİN) | 21 pim (TAHMİN) | 44 | 238 €/set (TAHMİN) | **RED (LC7b)**: çerçeve, burkulma ve pim şartları sağlanıyor; ankrajsız kurulumda devrilme (M_stab/M_dev = 0,47 < 1). Kurulum sırası/ankraj kararı gerekli |
+| V3 (v1.2 kesitleri) | 3,26 (Dikme A1, H1750) | S_b 3,26 / λ_cr 10,67 | 27.7 (tel kafes) | 743 | 40,25 (ek parçalar TAHMİN) | 27 pim (TAHMİN) | 56 | 277 €/set (TAHMİN) | **RED (LC7b)**: çerçeve, burkulma ve pim şartları sağlanıyor; ankrajsız kurulumda devrilme (M_stab/M_dev = 0,56 < 1). Kurulum sırası/ankraj kararı gerekli |
+| V4 (v1.2 kesitleri) | 2,34 (X gergi 1a, H1750) | S_b 3,00 / λ_cr 10,17 | 28.2 (tel kafes) | 1010 | 29,20 (ek parçalar TAHMİN) | 16 pim (TAHMİN) | 38 | 247 €/set (TAHMİN) | **RED (LC7b)**: çerçeve, burkulma ve pim şartları sağlanıyor; ankrajsız kurulumda devrilme (M_stab/M_dev = 0,40 < 1). Kurulum sırası/ankraj kararı gerekli |
+
+| | V2 | V3 | V4 |
+|---|---|---|---|
+| Kesitler | dikme 60×2,0/2 Ø14; X 50×1,5/3; bacak 50×1,5/3; kol 30×1,5/2; Ø10 | dikme 60×2,0/3 Ø14; X 50×2,0/4; bacak 50×2,0/4; kol 30×1,5/2; Ø10 | dikme 60×2,0/2 Ø14; Ø8 halat X (TAHMİN); üst başlık 30×1,5; bacak 50×1,5/3; Ø10 |
+| Etiket (GEÇİCİ, ankraj doğrulanmadı) | 750 kg tüm H (m* H1750 = 808) | 750 kg (m* 815) | 750 kg (m* 750, **pay yok**) |
+| ΣF_T,izin (bağlama, H1750) | 48,3 kN | 48,3 kN | 46,6 kN |
+| Ortak | ayak kalkma −8,76 kN → AK1 pençesi zorunlu; LC7b ankrajsız kurulumda devrilme (0,47 / 0,56 / 0,40) | | |
+
+Duyarlılık: bacak alt bağlantısı 150 → 75 mm ile V2'de dikme 55×2,0'a iner (−1,2 kg), V4'te yetmez (`duyarlilik_v12_zdiyag.csv`).
+
+---
+## ARŞİV — v1.1 yöntemi (denetimde RED, yalnız tarihçe için)
 | Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
 |---|---|---|---|---|---|---|---|---|---|
 | V1 — V1 topolojisi, şartname v1 kesitleri | **0,44** (X çapraz, LC6H) | **2,12** | 23,6 | 990 | 21,1 | ~17 pim (TAHMİN) | 37 | 181 €/set (TAHMİN) | **RED** |

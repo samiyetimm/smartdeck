@@ -1,0 +1,73 @@
+{
+ "etiket": "V2_v12",
+ "yontem": "v1.2",
+ "uygun": true,
+ "kg": 33.79,
+ "katlanmis_mm": [
+  248,
+  150,
+  1010
+ ],
+ "hacim_L": 37.6,
+ "katlanma_uyum": true,
+ "lam": 10.17,
+ "oranlar": {
+  "a": {
+   "dikme": 1.035,
+   "x_capraz": 1.578,
+   "yatay_kol": 1.919,
+   "diyag_kol": 1.108
+  },
+  "pk": {
+   "dikme": 1.117,
+   "x_capraz": 1.594,
+   "yatay_kol": 2.439,
+   "diyag_kol": 1.174
+  },
+  "pu": {
+   "x_capraz": 1.594,
+   "yatay_kol": 2.439,
+   "diyag_kol": 1.174
+  }
+ },
+ "kesitler": {
+  "dikme": "60x2.0 n=2 pim Ø14",
+  "x_capraz": "50x1.5 n=3 pim Ø10",
+  "yatay_kol": "30x1.5 n=2 pim Ø10",
+  "diyag_kol": "50x1.5 n=3 pim Ø10"
+ },
+ "v": {
+  "aciklama": "Ters V (chevron) uzun kenar, 2 kademeli dikme, 3 kademeli X ve bacak. Katlanmış ≈ 1000 mm (seçenek A)",
+  "topoloji": "K",
+  "dikme": {
+   "b0": 60,
+   "t": 2.0,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 14
+  },
+  "x_capraz": {
+   "b0": 50,
+   "t": 1.5,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 10
+  },
+  "yatay_kol": {
+   "b0": 30,
+   "t": 1.5,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 10
+  },
+  "diyag_kol": {
+   "b0": 50,
+   "t": 1.5,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 10
+  },
+  "pim_kademe_d": 10.0,
+  "pim_kol_d": 10.0
+ }
+}

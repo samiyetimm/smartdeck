@@ -1,8 +1,8 @@
-H_mm;renk;izinli_ust_yuk_kg;kullanim_orani_750kg
-1000;beyaz;1049;0.71
-1125;sarı;1043;0.72
-1250;turuncu;1027;0.73
-1375;kırmızı;983;0.76
-1500;mavi;942;0.80
-1625;yeşil;904;0.83
-1750;siyah;837;0.90
+H_mm;renk;etiket_kg_GECICI;dogrusal_tahmin_kg;cozum_sayisi;not
+1000;beyaz;750.0;889;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1125;sarı;750.0;914;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1250;turuncu;750.0;923;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1375;kırmızı;750.0;904;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1500;mavi;750.0;885;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1625;yeşil;750.0;859;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7
+1750;siyah;750.0;808;1;GEÇİCİ: ayak ankrajı doğrulanmadı (B4); v1.2 §13.7

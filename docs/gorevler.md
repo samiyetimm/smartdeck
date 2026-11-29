@@ -1,11 +1,10 @@
 # Görevler
 
 ## Yapılacak — Faz 1: Temel tasarım (öncelikli)
-- [ ] kalite-denetci: Çözücü, yük durumları, kusur modeli, tarama, V1–V3 sonuçları ve skor tablosunun bağımsız denetimi — 3. vardiya (ÖNCELİK 1)
-- [ ] analiz-optimizasyon: Devrilme (tüm istif, b/h) ve ayak/pençe kuvvetleri tablosu; φ = 2,75 duyarlılığı raporu — 3. vardiya
-- [ ] uretilebilirlik: `analiz/bom.py` birim fiyatlarını ve parça listesini gözden geçir, pim çeşidini azalt (Ø8/10/12/14 → 2 çeşit?), tapa/burç detayı — 3. vardiya
-- [ ] analiz-optimizasyon: V4 (halat X + katlanır üst başlık, sartname §11) modelle ve tara — 12 kg'a en büyük kaldıraç
-- [ ] analiz-optimizasyon: Dikme kademe pimi ezilmesi için pim yatağı burcu (dış boru üstüne kalın bilezik) ile Ø10'a inme denemesi
+- [ ] kalite-denetci: v1.2 yeniden denetimi (analiz/v12.py, P1–P10, etiket bisection, V2–V4) — ÖNCELİK 1
+- [ ] bas-muhendis: LC7b kurulum devrilmesi çözümü (kurulum sırası/ankraj), bacak alt bağlantısı 75 mm kararı
+- [ ] analiz-optimizasyon: devrilme/halat/pim_burcu scriptlerini v1.2 kesitleriyle yeniden koş; S550GD v1.2 senaryosu
+- [ ] analiz-optimizasyon: A15 dikme pim bölgesi FEA (Gmsh/CalculiX yok — araç bekliyor)
 - [ ] analiz-optimizasyon: Alt palet tahtasında ayak/pençe basıncı; AK1 pençesi CalculiX (Faz 2)
 - [ ] Sami'ye: 750 kg palet dahil mi, katlanmış ölçü A/B/C, tie-down sınırı/yasağı, yaprak yaylı araç izni (sartname [SAMİ KARARI] maddeleri)
 
@@ -21,6 +20,11 @@
 ## Devam eden
 
 ## Bitti
+- [x] 2026-11-29 kalite-denetci: v1.1 bağımsız denetim → V2/V3 RED (docs/denetim-2026-11-29.md)
+- [x] 2026-11-29 bas-muhendis: Şartname v1.2 §13 analiz yöntemi
+- [x] 2026-11-29 analiz-optimizasyon: v1.2 uygulandı, V2–V4 yeniden boyutlandı (analiz/sonuclar/v12_ozet.md): kontroller geçiyor, LC7b RED
+- [x] 2026-11-29 analiz-optimizasyon: V4 sabitlendi; devrilme/φ=2,75 (docs/devrilme-duyarlilik.md); halat ayarı (docs/v4-halat-ayar.md); pim burcu (önerilmez)
+- [x] 2026-11-29 uretilebilirlik: BOM, pim standardizasyonu, profil/tolerans incelemesi (docs/uretilebilirlik-2026-11-29.md)
 - [x] 2026-11-29 analiz-optimizasyon: Tarama (`analiz/tarama.py`): 3 topoloji × bindirme 100/150/200 × kademe pim çapı (grup başına seçim) × S350/S550 × y-ivme senaryosu; V2, V3 sabitlendi
 - [x] 2026-11-29 analiz-optimizasyon: V1–V3 tam analiz + izinli yük tablosu (`analiz/tam_analiz.py`), BOM/kaba maliyet (`analiz/bom.py`, TAHMİN)
 - [x] 2026-11-29 analiz-optimizasyon: Teleskop boşluğu başlangıç kusuru (2. mertebe) akma kontrolüne eklendi

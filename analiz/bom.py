@@ -36,7 +36,7 @@ def bom(vad):
             continue
         for i, s in enumerate(tb[g]["kesitler"]):
             Ls = tb[g]["Ls"]
-            kg = Ls * s["A"] * P.RHO * (1 - GEO.perf_orani(s))
+            kg = Ls * s.get("A_nom", s["A"]) * P.RHO * (1 - GEO.perf_orani(s))
             eur = kg * eur_kg + Ls / 1000 * EUR_M_PERFORASYON + EUR_KESIM
             sat.append((f"{g} kademe {i + 1}", f"□{s['b']:.0f}x{s['t']}", f"{Ls:.0f}", k, kg * k, eur * k))
         pim_sayisi += (tb[g]["n"] - 1) * k          # kademe pimleri

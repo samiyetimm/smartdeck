@@ -34,14 +34,30 @@ def perf_d(v):
     return v.get("pim_kademe_d", 10.0) + 0.5
 
 
-def kesitler(tel, pd=P.PERF_D):
+def kesitler(tel, pd=P.PERF_D, grup=None):
     """kademe_tip 'pim' (varsayılan): tüm kademeler 4 yüzden perfore, pim iç ve dış
     borudan geçer. 'oturma': iç borunun kapaklı alt ucu dış borudan geçen pime oturur;
-    yalnız dış kademeler 2 yüzden delikli, en iç kademe deliksiz."""
+    yalnız dış kademeler 2 yüzden delikli, en iç kademe deliksiz.
+    v1.2 (§13.0 G4, §13.3): kesit değerleri tasarım kalınlığı t − 0,04 ile; dikmede yalnız
+    125 mm adımlı H kademe delikleri (pim tek doğrultuda -> 2 yüz), diğer gruplarda 25 mm adım,
+    4 yüz. Kütle için nominal alan 'A_nom', gerçek delik çapı 'perf_d', yüz sayısı 'yuz',
+    delik adımı 'adim' kesite yazılır."""
     if tel.get("kademe_tip", "pim") == "oturma":
         n = tel["n"]
         return [kare_boru(tel["b0"] - 5 * k, tel["t"], pd if k < n - 1 else 0.0, yuz=2) for k in range(n)]
-    return [kare_boru(tel["b0"] - 5 * k, tel["t"], pd) for k in range(tel["n"])]
+    if P.YONTEM != "v1.2":
+        return [kare_boru(tel["b0"] - 5 * k, tel["t"], pd) for k in range(tel["n"])]
+    out = []
+    t = P.t_tasarim(tel["t"])
+    dikme = grup == "dikme"
+    for k in range(tel["n"]):
+        b = tel["b0"] - 5 * k
+        yuz = 2 if dikme else 4
+        s = kare_boru(b, t, pd if tel["n"] > 1 or not dikme else 0.0, yuz=yuz)
+        s.update({"A_nom": kare_boru(b, tel["t"])["A"], "perf_d": pd if tel["n"] > 1 else 0.0, "yuz": yuz,
+                  "adim": P.DIKME_KADEME_ADIM if dikme else P.PERF_ADIM, "t_nom": tel["t"], "kademe": k})
+        out.append(s)
+    return out
 
 
 def zx(v):
@@ -93,14 +109,21 @@ def teleskop_bilgi(v, Hmax=max(P.H_KADEMELER)):
         tel = v[ad]
         n, ov = tel["n"], tel["bindirme"]
         Ls = (Lmax[ad] + (n - 1) * ov) / n
-        out[ad] = {"Lmax": Lmax[ad], "Ls": Ls, "n": n, "bindirme": ov, "kesitler": kesitler(tel, tel.get("pim_d", v.get("pim_kademe_d", 10.0)) + 0.5)}
+        out[ad] = {"Lmax": Lmax[ad], "Ls": Ls, "n": n, "bindirme": ov, "kesitler": kesitler(tel, tel.get("pim_d", v.get("pim_kademe_d", 10.0)) + 0.5, ad)}
+        if P.YONTEM == "v1.2" and ad == "dikme" and n > 1:
+            out[ad]["kesitler"][0]["adim"] = Ls   # dış boru: tek kademe pimi yuvası (çift duvar)
     return out
 
 
 def perf_orani(s):
-    """Perforasyonla giden kütle oranı (Ø d, adım p; deliksiz kesitte 0)."""
+    """Perforasyonla giden kütle oranı (Ø d, adım p; deliksiz kesitte 0).
+    v1.2: kesitteki gerçek delik çapı, yüz sayısı ve adım (B11 düzeltmesi)."""
     if s["A_net"] >= s["A"]:
         return 0.0
+    if "perf_d" in s:
+        d, p, yuz = s["perf_d"], s["adim"], s["yuz"]
+        A = s.get("A_nom", s["A"]); t = s.get("t_nom", s["t"])
+        return yuz * (np.pi * d * d / 4) * t / (A * p)
     yuz = round((s["A"] - s["A_net"]) / (P.PERF_D * s["t"])) if s["t"] > 0 else 4
     d, p = P.PERF_D, P.PERF_ADIM  # kütle için nominal delik
     return min(yuz, 4) * (np.pi * d * d / 4) * s["t"] / (s["A"] * p)
@@ -116,7 +139,7 @@ def kutle(v):
             kalem[ad] = (g["kg_m"] * (tb[ad]["Lmax"] + 100) / 1000 + g["uc_kg"]) * adet(v, ad)
             continue
         for s in tb[ad]["kesitler"]:
-            m += tb[ad]["Ls"] * s["A"] * P.RHO * (1 - perf_orani(s))
+            m += tb[ad]["Ls"] * s.get("A_nom", s["A"]) * P.RHO * (1 - perf_orani(s))
         kalem[ad] = m * adet(v, ad)
     if v.get("ust_baslik"):
         ub = v["ust_baslik"]; s_ub = kare_boru(ub["b"], ub["t"])
@@ -271,7 +294,7 @@ def katlanmis_tel(v):
     if v.get("ust_baslik"):
         ub = v["ust_baslik"]; yarim = (P.PALET_W - 2 * ic_mesafe(v)) / 2
         for xo in (-(bd / 2 + ub["b"] / 2 + 2), (bd / 2 + ub["b"] / 2 + 2)):
-            seg.append((np.array([xo, yB / 2, Lp]), np.array([xo, yB / 2, Lp - yarim]), ub["b"], "x_capraz"))
+            seg.append((np.array([xo, yB / 2, Lp]), np.array([xo, yB / 2, Lp - yarim]), ub["b"], "ust_baslik"))
     pts = []
     for p1, p2, b, _ in seg:
         for p in (p1, p2):

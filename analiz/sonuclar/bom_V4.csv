@@ -1,13 +1,13 @@
 parca;malzeme;boy_mm;adet;kg;eur_TAHMIN
-dikme kademe 1;□45x2.0;950;2;4.72;9.49
-dikme kademe 2;□40x2.0;950;2;4.12;8.53
-x_capraz gergi;Ø8 çelik halat;1860;2;1.67;24.00
-yatay_kol kademe 1;□30x1.5;652;1;0.80;2.07
-yatay_kol kademe 2;□25x1.5;652;1;0.64;1.82
-diyag_kol kademe 1;□40x1.25;667;2;1.85;4.56
-diyag_kol kademe 2;□35x1.25;667;2;1.59;4.14
-diyag_kol kademe 3;□30x1.25;667;2;1.32;3.72
-üst başlık yarım;□30x1.5;378;2;1.01;2.42
+dikme kademe 1;□60x1.96;950;2;6.91;13.00
+dikme kademe 2;□55x1.96;950;2;6.25;11.93
+x_capraz gergi;Ø8 çelik halat;1854;2;1.66;24.00
+yatay_kol kademe 1;□30x1.46;645;1;0.76;2.00
+yatay_kol kademe 2;□25x1.46;645;1;0.61;1.76
+diyag_kol kademe 1;□50x1.46;666;2;2.83;6.12
+diyag_kol kademe 2;□45x1.46;666;2;2.51;5.62
+diyag_kol kademe 3;□40x1.46;666;2;2.20;5.12
+üst başlık yarım;□30x1.5;370;2;0.99;2.39
 üst başlık diz mafsalı + kilit;sac/çelik;-;1;0.30;1.20
 L köşe pabucu 50x50x3, 300 mm (A dikmesi);sac/çelik;-;1;0.70;2.80
 ayak taban plakaları 2x (100x80x3);sac/çelik;-;1;0.38;1.52
@@ -18,4 +18,4 @@ pimler (kademe + uç);C45, yaylı kilit;-;16;0.80;19.20
 etiket + renk kodu;-;-;1;0.00;1.50
 kaynak;-;-;20;0.00;10.00
 montaj;-;-;1;0.00;6.00
-TOPLAM (ünite);;;38;22.19;112.16
+TOPLAM (ünite);;;38;29.20;123.36

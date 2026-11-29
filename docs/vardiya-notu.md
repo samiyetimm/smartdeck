@@ -1,30 +1,30 @@
 # Vardiya Notu
 
-## 2026-11-29 — 1. vardiya (00:21–01:35) — 1. ve 2. vardiyanın işi bitti, 3. vardiyanın bir kısmı da yapıldı
+## 2026-11-29 — 2. vardiya (02:21–03:40): 3. vardiyanın işi yapıldı, 4. vardiyanın denetim düzeltmeleri de yapıldı
 
 ### Araç durumu
-- `pip install build123d PyNiteFEA` engelli (ağ kapalı). build123d-mcp bağlanamadı. **Tekrar deneme.**
-- Yerine: `cad/geometri.py` (numpy tel kafes) + `analiz/cerceve.py` (numpy 3D çerçeve + Kg burkulma + yalnız çekme gergi elemanı + ön gerilme). `python3 analiz/dogrulama.py` → 8/8 GEÇTİ.
-- Ortam değişkenleri: `SMARTDECK_FY=550` (S550GD duyarlılığı), `SMARTDECK_CY=0.5` (y yönü 0,5 g senaryosu). Varsayılan: 350 / 0,8.
+- Ağ kapalı (paket kurulumu yok), build123d-mcp yine bağlanamadı (CONNECTION_CLOSED). **Tekrar deneme.** numpy tel kafes + numpy çerçeve çözücü ile devam.
+- `python3 analiz/dogrulama.py` → 8/8, `python3 analiz/dogrulama_v12.py` → 8/8.
+- Yöntem bayrağı: `SMARTDECK_YONTEM=v1.2` (varsayılan) / `v1.1` (eski yol). `varyant_analiz.analiz(..., yaz=False)` duyarlılık koşularında kullanılmalı (sonuç CSV'lerini kirletmesin).
 
 ### Yapılanlar
-1. Şartname v1 → v1.1 (bas-muhendis): yük durumları (kaynaklı), φ = 2,0, ayak ankrajı AK1 (+1,5 kg TAHMİN), üst palet tutma, V4 fikri, [SAMİ KARARI] maddeleri.
-2. V1 analizi → **RED** (SF_y 0,44 kusur dahil, SF_b 2,12).
-3. Topoloji: tek bacaklı K denendi → mekanizma benzeri zayıf mod (RED). **Ters V (chevron)** çalışıyor: her ünite A ve B altından birer bacak, kol ortasında birleşir. Ünite başına 3 kol (Sami kararı gerekiyor).
-4. Tarama (`analiz/tarama.py`): sonuçlar `analiz/sonuclar/tarama_*.json`, özet `docs/skor-tablosu.md`.
-5. V2 (2 kademe, 995 mm, 23,7 kg) ve V3 (3 kademe, 733 mm, 25,7 kg) `cad/parametreler.py`'de sabitlendi. Tam analiz `python3 analiz/tam_analiz.py V1 V2 V3` → `analiz/sonuclar/ozet_V*.json`. **İkisi de SF koşullarını sağlıyor**, 1,75 m'de izinli yük 837 / 777 kg. 12 kg'ı ikisi de sağlamıyor.
-6. Görseller: `cad/cikti/V1|V2|V3/` (açık H1750, açık H1000, katlanmış, 2D görünüşler).
-7. BOM ve kaba maliyet: `analiz/bom.py` (TAHMİN fiyatlar): 181 / 204 / 230 €/set.
+1. **Kalite denetimi** (`docs/denetim-2026-11-29.md`): v1.1 sonuçlarıyla V2 RED, V3 RED. Çözücü doğru (8/8 + 15 ek el hesabı, mesh yakınsamış, tekrarlanabilir). Hatalar yöntemdeydi: dikme Ø14,5 delik 25 mm adım (köprü 10,5 mm, yırtılma SF 1,2–1,34), teleskop kusurunda tek eklem, L/1000 kusur, etiket doğrusal ölçeklemesi, S550 sınıf sınırı (34 sabit), gergi SF fy ölçeklemesi, hG sabit 500.
+2. **V4 sabitlendi** (halat Ø8 X + diz mafsallı üst başlık), halat boy ayarı seçenekleri `docs/v4-halat-ayar.md` (öneri S1: renk kodlu preslenmiş stop + anahtar deliği yuva).
+3. **Devrilme / φ = 2,75** (`docs/devrilme-duyarlilik.md`): tüm istif kendi başına yanal 0,12–0,17 g'da devriliyor → taşımada form kilidi ya da araca bağlama zorunlu. φ = 2,75 belirleyici durumu değiştirmiyor. Ø14 → Ø10 dikme pimi (burçla) önerilmez.
+4. **Üretilebilirlik** (`docs/uretilebilirlik-2026-11-29.md`): kaba maliyet BOM'un ~%50 üstünde olabilir (TAHMİN: V2 ≈ 305 €/set), Sendzimir boru (sıcak daldırma yasak), kaynak 30 → 7 önerisi, t = 2,0'da 5 mm adımlı teleskopta tolerans sıkışma riski, gerçek parça sayısı ~100/120. Not: önerdiği 31,25 mm delik adımı Baş Mühendis tarafından RED (p1 < 2,2·d0).
+5. **Şartname v1.2** (`docs/sartname.md` §13): bağlayıcı analiz yöntemi, P1–P10 pim kontrolleri, 125 mm dikme delik adımı, S6 pim seti (Ø14 + Ø10, tutsak pim poka-yoke), hG(H), LC2u/LC7b/LC8.
+6. **v1.2 yeniden analiz** (`analiz/sonuclar/v12_ozet.md`, skor tablosunun GÜNCEL bölümü): V2 34,2 kg / 37,6 L / 1010 mm; V3 40,3 kg / 27,7 L / 743 mm; V4 29,2 kg / 28,2 L / 1010 mm. Üçü de çerçeve, burkulma ve pim şartlarını sağlıyor, etiket 750 kg (GEÇİCİ). **Üçü de LC7b'de (ankrajsız kurulum, kolda 1 kN + tepede 0,3 kN — TAHMİN yükler) devriliyor → RED.** `onay` = False (ankraj doğrulanmadı).
 
 ### Ana bulgu
-12 kg, mevcut varsayımlarla (φ = 2,0, iki yönde 0,8 g, SF 2/3, çelik) ulaşılamıyor. En iyi senaryo 18,3 kg (V4 halat X + S550GD + palet yönü etiketle sabit). Kütleyi belirleyenler: kısa uç X çaprazları (yanal 0,8 g'de burkulma ve kusur), dikme kademe pimi ezilmesi (Ø14 pim, büyük delik), iki bacak.
+Doğru yöntemle kütle 12 kg hedefinin 2,4–3,4 katı. Belirleyici eleman artık dikme (LC6H x, H1750, kusurlu burkulma α ≥ 3). V4 en hafif ama burkulmada payı yok (3,001) ve tepe ötelemesi büyük (halat elastik).
 
 ### 3. vardiya (04:21) ilk iş
-1. **kalite-denetci**: bağımsız denetim. Kontrol edilecekler: `analiz/cerceve.py` (Kg işaretleri, mafsal yayı), `analiz/yukler.py` (6 nokta dağılımı, devirme kuvvet çifti), `varyant_analiz.kusurlu_gerilme` (e0 formülü), pim kontrolü (1,5·fy·d·t ezilme), tarama mantığı, yatay kol 30×1,5 pratik alt sınırı, skor tablosu. Scriptleri yeniden çalıştırıp aynı sonucu aldığını teyit etmeli (tam_analiz ≈ 4 dk/varyant).
-2. analiz-optimizasyon: devrilme (b/h) tablosu, φ = 2,75 duyarlılık raporu (LC2s zaten CSV'lerde var), ayak kuvvetleri tablosu.
-3. V4 modellendi ve tarandı (01:35–01:43): `TABANLAR["T-K2G"]` (zincir) ve `["T-K2H"]` (halat Ø8), üst başlık `v["ust_baslik"]` (grup "ust_baslik", taranmıyor, elle 30×1,5). Halat sonucu 21,3 kg ve 21,0 L, V2'den iyi. 3. vardiya isterse `T-K2H` sonucunu V4 olarak sabitlesin (kesitler `analiz/sonuclar/tarama_T-K2H_ov150_p10.json`; yatay kol 30×1,5 kuralını uygula). Ardından `python3 analiz/tam_analiz.py V4` ve `python3 cad/ciz.py V4` çalıştırılsın. Açık soru: halat boyunun H'ye göre ayarı (kanca + boy ayar plakası?). Kalite denetçi halat değerlerini (TAHMİN) işaretlemeli.
-4. Dikkat: `tarama.py` yaklaşık 5–6 dakika sürüyor, 2 çekirdek var. `pgrep -f` ile bekleme döngüsü yazma; kendi komut satırını eşleştirip kilitleniyor.
+1. **kalite-denetci: v1.2 yeniden denetimi.** Kontrol: `analiz/v12.py` (kapalı form α, e_k eklem konumları, Ncr eleman bazında, dikme Ncr = λ_cr,sis·N), pim P1–P10 (P5 sağlanmazsa P3'e geçiş kararı), sway kuvveti H_φ = φ·ΣV/4 iki yönde aynı anda, servis zarfı, etiket bisection, tarama kurulumu (H1750 + azaltılmış LC — tüm H'de tam_analiz ile doğrulandığı iddia ediliyor), kütle modeli (gerçek delikler). Analiz ajanının "Yöntem kararları" listesi `analiz/sonuclar/v12_ozet.md` içinde.
+2. bas-muhendis: LC7b devrilme için kurulum sırası / ankraj çözümü (ör. "önce AK1 pençesi", ya da kurulumda geçici ayak), 1 kN / 0,3 kN değerlerinin gerekçesi. V2'de bacak alt bağlantısı 75 mm önerisi (−1,2 kg) geometri kararı.
+3. analiz-optimizasyon: `devrilme.py`, `halat_ayar.py`, `pim_burcu.py` yeni kesitlerle yeniden koşulsun; S550GD senaryosu v1.2 ile (kütle kaldıracı); alüminyum ön değerlendirmesi isteğe bağlı.
+4. Skor tablosuna 6 ölçütün tamamı (kurulum, basitlik — üretilebilirlik raporundaki gerçek parça/kaynak sayıları) işlenmeli.
 
-### 4. vardiya için not
-- En iyi varyant seçimi CLAUDE.md sırasıyla: güvenlikte ikisi de uygun. Kompaktlıkta V3 önde (733 / 20,6 L, V2: 995 / 25,9 L). Hafiflik, parça sayısı ve kurulumda V2 önde (−2 kg, 21 / 27 pim). Kompaktlık hafiflikten önce gelir, ama V3'ün +6 pim kurulum yükü de var. Karar 4. vardiyada gerekçelendirilecek.
-- Sami'ye karar maddeleri: (1) 12 kg hedefi ve yük varsayımları, (2) chevron ile ünite başına 3 kol, (3) katlanmış ölçü A (≈ 1000) mı B (≈ 730) mı.
+### 4. vardiya (06:21) için not
+- En iyi varyant seçimi CLAUDE.md sırasıyla: güvenlik (üçü de LC7b hariç uygun) → kompaktlık (V3 743 mm / 27,7 L; V4 28,2 L / 1010 mm) → hafiflik (V4 29,2 kg, V2 34,2, V3 40,3). V4 hacimde V3'e çok yakın ve 11 kg hafif; ama burkulma payı yok ve halat değerleri TAHMİN.
+- Sami'ye karar maddeleri: (1) 12 kg hedefi ve yük varsayımları (doğru yöntemle 29–40 kg) — gevşetme seçenekleri: yön sabit 0,5 g, S550GD, kullanım yeri; (2) K-13.2 burkulma emniyeti tanımı (kusurlu α ≥ 3 vs λ_cr ≥ 3); (3) K-13.6 taşıma koşulu (form kilidi/araca bağlama) ve chevron ile ünite başına 3 kol.
+- Raporda: hesaplar fiziksel testin yerini tutmaz; prototip test planı `v12_ozet.md` (analiz ajanı raporu) içinde 7 madde.

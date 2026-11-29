@@ -39,7 +39,7 @@ def coz(vad, H, phi, burkulma=True):
     P.VARYANTLAR[ad] = P.VARYANTLAR[vad]
     P.PHI_DIN = phi
     try:
-        return analiz(ad, float(H), burkulma=burkulma, yazdir=False)
+        return analiz(ad, float(H), burkulma=burkulma, yazdir=False, yaz=False)   # G7: sonuç CSVlerine yazmaz
     finally:
         P.PHI_DIN = phi0
         P.VARYANTLAR.pop(ad, None)

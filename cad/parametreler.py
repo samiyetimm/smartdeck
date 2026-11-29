@@ -51,6 +51,36 @@ RENKLER = ["beyaz", "sarı", "turuncu", "kırmızı", "mavi", "yeşil", "siyah"]
 PERF_D = 10.5         # mm delik çapı (Ø10 pim + 0,5)
 PERF_ADIM = 25.0      # mm delik adımı (dört yüzde aynı seviyede)
 
+# --- Analiz yöntemi v1.2 (docs/sartname.md §13) -------------------------------
+# YONTEM = "v1.1": eski kontroller (L/1000 + tek kırık, 1,5·fy·d·t, nominal t) — yalnız karşılaştırma için.
+YONTEM = _os.environ.get("SMARTDECK_YONTEM", "v1.2")
+T_KAPLAMA = 0.04      # mm, Z275 kaplama payı: tasarım t = t_nom − 0,04 (G4)
+FU_BORU = 420.0       # MPa, S350GD f_u (EN 1993-1-3 Tablo 3.1a, doğrulanmalı)
+FU_PIM = 600.0        # MPa, C45 pim f_up (TAHMİN, §13.3 P1)
+GAMMA_FU = 1.25       # f_u tabanlı modlarda dayanım azaltması (G2)
+DIKME_KADEME_ADIM = 125.0   # mm, dikme iç borusunda yalnız H kademe delikleri (§13.3)
+E1_DIKME = 45.0       # mm, uç mesafesi dikme (d0 = 14,5)
+E1_D10 = 32.0         # mm, uç mesafesi Ø10 grupları
+DELTA_TOL_DB = 0.25   # mm, dış ölçü toleransı (EN 10305-5, TAHMİN)
+
+
+def t_tasarim(t_nom):
+    """G4: kesit/delik/pim hesaplarında kullanılan et kalınlığı."""
+    return t_nom - T_KAPLAMA if YONTEM == "v1.2" else t_nom
+
+
+def delta_max(t_nom, adim=5.0):
+    """§13.8: tolerans dahil en büyük teleskop çap boşluğu (kusur ve pim eğilmesi)."""
+    if YONTEM != "v1.2":
+        return adim - 2 * t_nom
+    return adim + 2 * DELTA_TOL_DB - 2 * 0.9 * t_nom
+
+
+def sinif_siniri(fy=None):
+    """G5: kare boru basınç iç parça sınıf 3 sınırı c/t ≤ 42ε, c = b − 3t."""
+    fy = FY_BORU if fy is None else fy
+    return 42.0 * (235.0 / fy) ** 0.5
+
 # --- Bağlantı detay sabitleri (V1 geometrisi) -------------------------------
 Z_X_ALT = 100.0       # X çaprazın dikmeye alt bağlantı yüksekliği
 DZ_X_UST = 60.0       # X çapraz üst bağlantısı tepe altından
@@ -121,7 +151,7 @@ def _tp(b, t, n, pim, ov=150.0):
     return d
 
 
-# --- 2. vardiya tarama sonuçlarından sabitlenen varyantlar (analiz/sonuclar/tarama_*.json) ---
+# --- 2. vardiya tarama sonuçlarından sabitlenen varyantlar (v1.1 kesitleri; v1.2 kesitleri dosya sonunda) (analiz/sonuclar/tarama_*.json) ---
 # Yatay kol taramada 25x1,0 çıktı; üstüne forkliftle palet konduğu için yerel ezilme/darbe
 # riskine karşı pratik alt sınır 30x1,5 uygulandı (TAHMİN, kalite denetçi değerlendirecek).
 VARYANTLAR["V2"] = {
@@ -188,3 +218,38 @@ VARYANTLAR["V4"] = {
     "yatay_kol": _tp(30, 1.5, 2, 8), "diyag_kol": _tp(40, 1.25, 3, 10),
     "pim_kademe_d": 10.0, "pim_kol_d": 12.0,
 }
+
+
+# --- v1.2 (2026-11-29 gece): şartname §13 yöntemiyle yeniden boyutlandırma (analiz/tarama.py v12) ---------
+# S6 pim seti: dikme kademe Ø14 (125 mm adım, e1 ≥ 45), diğer tüm kademe ve uç pimleri Ø10; X = bacak boru seti.
+# Kaynak: analiz/sonuclar/tarama_<V>_v12.json (H = 1750, azaltılmış LC) + analiz/tam_analiz.py (tüm LC, tüm H).
+# v1.1 kesitleri (karşılaştırma için, artık geçersiz):
+#   V2: dikme 45x2,0/2 Ø14, X 35x1,25/3 Ø8, yatay kol 30x1,5/2 Ø8, bacak 40x1,25/3 Ø10, uç Ø12
+#   V3: dikme 45x2,0/3 Ø14, X 40x1,25/4 Ø8, yatay kol 30x1,5/2 Ø8, bacak 45x1,25/4 Ø10, uç Ø12 (z_diyag_alt 150)
+#   V4: dikme 45x2,0/2 Ø14, X Ø8 halat, yatay kol 30x1,5/2 Ø8, bacak 40x1,25/3 Ø10, uç Ø12
+VARYANTLAR_V11 = {k: VARYANTLAR[k] for k in ("V2", "V3", "V4")}
+if YONTEM == "v1.2":
+    VARYANTLAR["V2"] = {
+        **VARYANTLAR_V11["V2"],
+        "aciklama": "v1.2: chevron, 2 kademeli dikme, 3 kademeli X ve bacak (aynı boru seti), S6 pim (Ø14 + Ø10). Katlanmış ≈ 1010 mm",
+        "dikme": _tp(60, 2.0, 2, 14), "x_capraz": _tp(50, 1.5, 3, 10),
+        "yatay_kol": _tp(30, 1.5, 2, 10), "diyag_kol": _tp(50, 1.5, 3, 10),
+        "pim_kademe_d": 10.0, "pim_kol_d": 10.0,
+    }
+    VARYANTLAR["V4"] = {
+        **VARYANTLAR_V11["V4"],
+        "aciklama": "v1.2: chevron, 2 kademeli dikme, kısa uçta Ø8 halat X + diz mafsallı üst başlık 30x1,5, "
+                    "3 kademeli bacak, S6 pim (Ø14 + Ø10). Katlanmış ≈ 1010 mm",
+        "dikme": _tp(60, 2.0, 2, 14),
+        "yatay_kol": _tp(30, 1.5, 2, 10), "diyag_kol": _tp(50, 1.5, 3, 10),
+        "pim_kademe_d": 10.0, "pim_kol_d": 10.0,
+    }
+    # V3: z_diyag_alt 150 -> 140 (bacak kapalıyken dikmeden 5 mm taşıyordu, denetim S5). Kesitler tarama ile.
+    VARYANTLAR["V3"] = {
+        **VARYANTLAR_V11["V3"], "z_diyag_alt": 140.0,
+        "aciklama": "v1.2: chevron, 3 kademeli dikme, 4 kademeli X ve bacak (aynı boru seti), alçak X bağlantıları, "
+                    "S6 pim (Ø14 + Ø10). Katlanmış ≈ 745 mm",
+        "dikme": _tp(60, 2.0, 3, 14), "x_capraz": _tp(50, 2.0, 4, 10),
+        "yatay_kol": _tp(30, 1.5, 2, 10), "diyag_kol": _tp(50, 2.0, 4, 10),
+        "pim_kademe_d": 10.0, "pim_kol_d": 10.0,
+    }

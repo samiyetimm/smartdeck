@@ -1,0 +1,9 @@
+test;hesap;el;hata_yuzde;gecti
+Kırık çizgi, tek eklem ortada, e/(θL);0.25;0.25;0.0000;True
+Kırık çizgi, 3 eklem L/4 aralıklı, e/(θL);0.5;0.5;0.0000;True
+Kademeli Ncr, uniform kesit = Euler;25907.7;25907.7;0.0000;True
+α kapalı form: σ(α) = fy;350;350;0.0000;True
+χ eğri c, λ̄ = 1,0 (EN 1993-1-1 Tablo 6.1/Şekil 6.4: 0,5399);0.539939;0.5399;0.0072;True
+Sway φ, H=1750 (1/φ);230.94;231;0.0259;True
+δ_max(t=1,5);2.8;2.8;0.0000;True
+42ε, fy=350;34.4151;34.4;0.0439;True

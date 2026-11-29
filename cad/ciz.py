@@ -104,12 +104,12 @@ def gorunusler(vad, H, yol):
 
 
 if __name__ == "__main__":
-    vad = sys.argv[1] if len(sys.argv) > 1 else "V1"
-    out = os.path.join(KOK, "cad", "cikti", vad)
-    os.makedirs(out, exist_ok=True)
-    Hmax, Hmin = max(P.H_KADEMELER), min(P.H_KADEMELER)
-    acik_3d(vad, Hmax, os.path.join(out, f"{vad}_acik_H{Hmax}.png"))
-    acik_3d(vad, Hmin, os.path.join(out, f"{vad}_acik_H{Hmin}.png"))
-    katlanmis_3d(vad, os.path.join(out, f"{vad}_katlanmis.png"))
-    gorunusler(vad, Hmax, os.path.join(out, f"{vad}_gorunusler_H{Hmax}.png"))
-    print("yazıldı:", sorted(os.listdir(out)))
+    for vad in sys.argv[1:] or ["V1"]:          # birden çok varyant: python3 cad/ciz.py V2 V3 V4
+        out = os.path.join(KOK, "cad", "cikti", vad)
+        os.makedirs(out, exist_ok=True)
+        Hmax, Hmin = max(P.H_KADEMELER), min(P.H_KADEMELER)
+        acik_3d(vad, Hmax, os.path.join(out, f"{vad}_acik_H{Hmax}.png"))
+        acik_3d(vad, Hmin, os.path.join(out, f"{vad}_acik_H{Hmin}.png"))
+        katlanmis_3d(vad, os.path.join(out, f"{vad}_katlanmis.png"))
+        gorunusler(vad, Hmax, os.path.join(out, f"{vad}_gorunusler_H{Hmax}.png"))
+        print("yazıldı:", sorted(os.listdir(out)))
