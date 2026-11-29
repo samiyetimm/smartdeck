@@ -11,8 +11,10 @@ sys.path.insert(0, os.path.join(KOK, "cad"))
 import parametreler as P
 import geometri as GEO
 
-RENK = {"dikme": "#1f4e79", "x_capraz": "#c55a11", "yatay_kol": "#2e7d32", "diyag_kol": "#7b1fa2"}
-AD = {"dikme": "Dikme", "x_capraz": "X çapraz", "yatay_kol": "Yatay kol", "diyag_kol": "Diyagonal kol"}
+RENK = {"dikme": "#1f4e79", "x_capraz": "#c55a11", "yatay_kol": "#2e7d32", "diyag_kol": "#7b1fa2",
+        "ust_baslik": "#00838f"}
+AD = {"dikme": "Dikme", "x_capraz": "X çapraz / gergi", "yatay_kol": "Yatay kol", "diyag_kol": "Bacak / diyagonal",
+      "ust_baslik": "Üst başlık"}
 
 
 def _kutu(ax, x0, x1, y0, y1, z0, z1, **kw):

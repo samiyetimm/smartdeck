@@ -153,3 +153,21 @@ TABANLAR["T-K3O"] = {**TABANLAR["T-K3"], "aciklama": "T-K3 + tapa pimli kademele
                      **{g: _ot(TABANLAR["T-K3"][g]) for g in ("dikme", "x_capraz", "yatay_kol", "diyag_kol")}}
 VARYANTLAR.update({k: TABANLAR[k] for k in ("T-K2O", "T-K3O")})
 
+# V4 tabanı: kısa uçta ön gerilmeli zincir X (yalnız çekme) + A tepe–B tepe arası diz mafsallı
+# katlanır üst başlık (sartname §11). Üst başlık kesiti elle seçildi (taranmıyor); tam analizde kontrol edilir.
+TABANLAR["T-K2G"] = {"aciklama": "Chevron + zincir gergi X + diz mafsallı üst başlık (V4 fikri)",
+                     "topoloji": "K", "kisa_uc": "x_gergi", "gergi": ZINCIR_G80_6,
+                     "ust_baslik": {"b": 30, "t": 1.5, "mafsal_kg": 0.3},
+                     "dikme": teleskop(40, 2.0, 2), "x_capraz": teleskop(30, 1.5, 1),
+                     "yatay_kol": teleskop(40, 2.0, 2), "diyag_kol": teleskop(35, 1.5, 3),
+                     "pim_kademe_d": 10.0, "pim_kol_d": 12.0}
+VARYANTLAR["T-K2G"] = TABANLAR["T-K2G"]
+
+# Çelik tel halat Ø8 (6x36, 1960 N/mm²), uç halkaları + boy ayarlı kanca/gerdirici. TÜM değerler TAHMİN.
+# MBL ≈ 45 kN, WLL = MBL/5 ≈ 9 kN; metalik kesit ≈ 26 mm², halat E ≈ 100 GPa -> E_oran 0,5.
+HALAT_8 = {"ad": "Ø8 çelik halat", "A": 26.0, "E_oran": 0.5, "WLL": 9000.0, "kg_m": 0.26,
+           "uc_kg": 0.35, "T0": 1000.0}
+TABANLAR["T-K2H"] = {**TABANLAR["T-K2G"], "aciklama": "Chevron + halat X + diz mafsallı üst başlık (V4)",
+                     "gergi": HALAT_8}
+VARYANTLAR["T-K2H"] = TABANLAR["T-K2H"]
+

@@ -118,6 +118,9 @@ def kutle(v):
         for s in tb[ad]["kesitler"]:
             m += tb[ad]["Ls"] * s["A"] * P.RHO * (1 - perf_orani(s))
         kalem[ad] = m * adet(v, ad)
+    if v.get("ust_baslik"):
+        ub = v["ust_baslik"]; s_ub = kare_boru(ub["b"], ub["t"])
+        kalem["üst başlık (diz mafsallı, y yönü)"] = (P.PALET_W - 2 * ic_mesafe(v)) * s_ub["A"] * P.RHO + ub.get("mafsal_kg", 0.3)
     kalem.update(P.EK_KUTLE_UNITE)
     return sum(kalem.values()), kalem
 
@@ -194,6 +197,11 @@ def cerceve_modeli(v, H):
             else:
                 _tel_uye(m, lab[p], lab[q], tb["x_capraz"], maf_i=True, maf_j=True,
                          ad=f"X çapraz {u}{t}", grup="x_capraz")
+        if v.get("ust_baslik"):
+            ub = v["ust_baslik"]
+            _tel_uye(m, lab[f"A{u}_H"], lab[f"B{u}_H"],
+                     {"n": 1, "Ls": 1e9, "bindirme": 0, "kesitler": [kare_boru(ub["b"], ub["t"])]},
+                     maf_i=True, maf_j=True, ad=f"Üst başlık {u}", grup="ust_baslik")
         karsi = 2 if u == 1 else 1
         Lk = uye_boylari(v, H)["yatay_kol"]
         nd = _tel_uye(m, lab[f"A{u}_H"], lab[f"B{karsi}_H"], tb["yatay_kol"], ara_s=[Lk / 2],
@@ -260,6 +268,10 @@ def katlanmis_tel(v):
     if topoloji(v) == "K":  # B bacağı B dikmesinin uzun kenar yüzüne yatar
         seg.append((np.array([bd / 2 + bdg / 2 + 2, yB, ZDA]),
                     np.array([bd / 2 + bdg / 2 + 2, yB, ZDA + Ld]), bdg, "diyag_kol"))
+    if v.get("ust_baslik"):
+        ub = v["ust_baslik"]; yarim = (P.PALET_W - 2 * ic_mesafe(v)) / 2
+        for xo in (-(bd / 2 + ub["b"] / 2 + 2), (bd / 2 + ub["b"] / 2 + 2)):
+            seg.append((np.array([xo, yB / 2, Lp]), np.array([xo, yB / 2, Lp - yarim]), ub["b"], "x_capraz"))
     pts = []
     for p1, p2, b, _ in seg:
         for p in (p1, p2):

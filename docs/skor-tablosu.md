@@ -47,6 +47,9 @@ Etikette hedef 750 kg olduğundan V2 ve V3 tüm kademelerde 750 kg yazılabilir 
 | T-K2 | + S550GD + yön sabit | **18,7** | 995 | En iyi senaryo, hâlâ 12 kg'ın %56 üstünde |
 | T-K2O | tapa pimli (oturmalı) kademe | 22,6 | 990 | Kazanç yok (deliksiz iç boru daha ağır) |
 | T-K3 | 3 kademeli dikme, S350 / S550 | 24,1 / 22,3 | 733 | Kompakt; +1,7 kg |
-| T-K3G | kısa uçta zincir gergi X | — | — | Mekanizma (üst başlık yok) → V4 fikri (sartname §11, TAHMİN −4…−7 kg) |
+| T-K3G | kısa uçta zincir gergi X, üst başlık yok | — | — | Mekanizma (kısa uçta üst başlık yok) |
+| T-K2G | V4: zincir G80 Ø6 X + diz mafsallı üst başlık 30×1,5 | 23,1 / 21,2 (S550) | 995 (21,0 L) | Zincir ağır (0,8 kg/m), kütle kazancı yok |
+| T-K2H | V4: halat Ø8 X + üst başlık (halat değerleri TAHMİN) | **21,3** | 995 (**21,0 L**) | V2'ye göre −1,1 kg ve −4,9 L. Ancak boy ayarı (H'ye göre halat boyu) için mekanizma gerekiyor |
+| T-K2H | + S550GD + yön sabit | **18,3** | 995 | En hafif bulunan çözüm |
 
-Sonuç: **12 kg, mevcut yük varsayımları (φ = 2,0, iki yönde 0,8 g, SF 2/3) ve çelik boruyla bu topolojide ulaşılamıyor.** En iyi senaryo 18,7 kg. Kalan kaldıraçlar: V4 (halat X + katlanır üst başlık), yük varsayımları ([SAMİ KARARI]), alüminyum (değerlendirilmedi).
+Sonuç: **12 kg, mevcut yük varsayımları (φ = 2,0, iki yönde 0,8 g, SF 2/3) ve çelik boruyla bu topolojide ulaşılamıyor.** En iyi senaryo 18,3 kg (V4 halat + S550GD + yön sabit). Kütlenin büyük kalemleri: dikmeler (≈ 8,8 kg, kademe pimi ezilmesi ve yanal yükteki devirme), ek parçalar (≈ 4,0 kg TAHMİN, AK1 pençesi dahil), bacaklar (≈ 4,4 kg). Kalan kaldıraçlar: yük varsayımları ([SAMİ KARARI]), dikmede pim yatağı burcu, alüminyum (değerlendirilmedi).

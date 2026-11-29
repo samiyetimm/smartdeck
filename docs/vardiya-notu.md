@@ -22,7 +22,7 @@
 ### 3. vardiya (04:21) ilk iş
 1. **kalite-denetci**: bağımsız denetim. Kontrol edilecekler: `analiz/cerceve.py` (Kg işaretleri, mafsal yayı), `analiz/yukler.py` (6 nokta dağılımı, devirme kuvvet çifti), `varyant_analiz.kusurlu_gerilme` (e0 formülü), pim kontrolü (1,5·fy·d·t ezilme), tarama mantığı, yatay kol 30×1,5 pratik alt sınırı, skor tablosu. Scriptleri yeniden çalıştırıp aynı sonucu aldığını teyit etmeli (tam_analiz ≈ 4 dk/varyant).
 2. analiz-optimizasyon: devrilme (b/h) tablosu, φ = 2,75 duyarlılık raporu (LC2s zaten CSV'lerde var), ayak kuvvetleri tablosu.
-3. Zaman kalırsa V4'ü (halat X + diz mafsallı üst başlık) modelle. Gergi desteği çözücüde hazır, `cerceve.gergi(... T0=)`. Yapılacak iş: geometriye üst başlık elemanını eklemek (A tepe–B tepe, y yönü, katlanır), `kisa_uc="x_gergi"`, `TABANLAR` girdisi, ardından `python3 analiz/tarama.py T-K2G 150 10`.
+3. V4 modellendi ve tarandı (01:35–01:43): `TABANLAR["T-K2G"]` (zincir) ve `["T-K2H"]` (halat Ø8), üst başlık `v["ust_baslik"]` (grup "ust_baslik", taranmıyor, elle 30×1,5). Halat sonucu 21,3 kg ve 21,0 L, V2'den iyi. 3. vardiya isterse `T-K2H` sonucunu V4 olarak sabitlesin (kesitler `analiz/sonuclar/tarama_T-K2H_ov150_p10.json`; yatay kol 30×1,5 kuralını uygula). Ardından `python3 analiz/tam_analiz.py V4` ve `python3 cad/ciz.py V4` çalıştırılsın. Açık soru: halat boyunun H'ye göre ayarı (kanca + boy ayar plakası?). Kalite denetçi halat değerlerini (TAHMİN) işaretlemeli.
 4. Dikkat: `tarama.py` yaklaşık 5–6 dakika sürüyor, 2 çekirdek var. `pgrep -f` ile bekleme döngüsü yazma; kendi komut satırını eşleştirip kilitleniyor.
 
 ### 4. vardiya için not
