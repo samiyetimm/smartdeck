@@ -31,6 +31,7 @@ Tipik kullanım: dolu dorseye birkaç (ör. 5) fazla paleti aynı seferde sığd
 | Uzun bekleme sonrası çalışmalı | Pim/teleskop sıkışmaması, korozyon (Sendzimir + kenar koruması), tutsak pim kaybolmaz |
 | Az sayıda set (ör. 5–10) yeter | Set fiyatı daha az kritik; tek seferde güvenilirlik ve hız daha kritik |
 | Dorsede yalnız birkaç istif çift katlı | **Üst palet her yönde komşulu olmayabilir** → form kilidi kısmi. Mühendislik yükleme kuralı önerisi (Sami kararı): çift katlı istifler dorsenin önünden başlayarak tam sıra (enine 3 palet) yüklenir, arkası üst seviyede de destek direğiyle kapatılır; ya da aparat "üst kat bir yönde komşusuz" durumu için boyutlandırılır |
+| **Sami kararı (2026-11-29):** dorselerde ≥ 6 destek direği var; personel çift katlıyı yüksek paletin yanına koyar; tek tip üründe palet yükseklikleri eşleştirilir | Form kilidi üst seviyede de yükleme pratiğiyle sağlanır → seçenek (a). Kullanım kılavuzu/etikette yükleme kuralı olarak yazılmalı |
 | Faydalı yük kaygısı azalır (5 istif × 2 ünite × 30 kg ≈ 0,3 t) | 12 kg hedefinin gerekçesi yine tek kişi taşıma ve kurulum hızı |
 
 ## Değer önerisi (Faz 4 için not)
