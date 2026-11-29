@@ -1,0 +1,119 @@
+{
+ "tolerans_zinciri": {
+  "teleskop": {
+   "dis_boru_ic_olcu_nom/min/max": [
+    56.0,
+    55.35,
+    56.65
+   ],
+   "ic_boru_dis_olcu_nom/min/max": [
+    55.0,
+    54.75,
+    55.25
+   ],
+   "cap_boslugu_nom": 1.0,
+   "cap_boslugu_min": 0.1,
+   "cap_boslugu_max": 1.9,
+   "not": "min > 0 → geçer (sıkışma yok); max = δ_max (§13.8)"
+  },
+  "pim": {
+   "pim_d": [
+    13.89,
+    14.0
+   ],
+   "delik_d": [
+    14.5,
+    14.7
+   ],
+   "cap_boslugu_min/max": [
+    0.5,
+    0.81
+   ],
+   "z_eksen_kacikligi_en_kotu": 0.4,
+   "z_gecer": true,
+   "y_kacikligi_teleskoptan_en_kotu": 1.35,
+   "y_not": "iç boru yanal serbest; pim ucu pahı (2×30°, ≥ 1,5 mm) iç boruyu merkezler — pah şartı resimde"
+  }
+ },
+ "cakisma": {
+  "H1000 iç boru × SD-DK-01": 0,
+  "H1000 iç boru × SD-AY-01": 0,
+  "H1000 iç boru × SD-PM-02": 0,
+  "H1000 pim × iç boru": 0,
+  "H1000 pim × SD-DK-01": 0,
+  "H1000 pim × SD-PM-02": 0,
+  "H1750 iç boru × SD-DK-01": 0,
+  "H1750 iç boru × SD-AY-01": 0,
+  "H1750 iç boru × SD-PM-02": 0,
+  "H1750 pim × iç boru": 0,
+  "H1750 pim × SD-DK-01": 0,
+  "H1750 pim × SD-PM-02": 0,
+  "L kılıf × dış boru": 0,
+  "kulak X-1 × dış boru": 0,
+  "kulak B-1 × dış boru": 0,
+  "taban plakası × dış boru": 0
+ },
+ "bosluk": {
+  "H1000": {
+   "bacak–yay gövdesi/halka (mm)": 250.0,
+   "X–yay gövdesi (mm)": 503.7,
+   "dış boru ağzı–iç boru tepesi (mm)": 47.0,
+   "bindirme (mm)": 950.0,
+   "iç boru alt ucu z": 3.0
+  },
+  "H1125": {
+   "bacak–yay gövdesi/halka (mm)": 206.7,
+   "X–yay gövdesi (mm)": 462.9,
+   "dış boru ağzı–iç boru tepesi (mm)": 172.0,
+   "bindirme (mm)": 825.0,
+   "iç boru alt ucu z": 128.0
+  },
+  "H1250": {
+   "bacak–yay gövdesi/halka (mm)": 170.7,
+   "X–yay gövdesi (mm)": 426.8,
+   "dış boru ağzı–iç boru tepesi (mm)": 297.0,
+   "bindirme (mm)": 700.0,
+   "iç boru alt ucu z": 253.0
+  },
+  "H1375": {
+   "bacak–yay gövdesi/halka (mm)": 140.5,
+   "X–yay gövdesi (mm)": 395.0,
+   "dış boru ağzı–iç boru tepesi (mm)": 422.0,
+   "bindirme (mm)": 575.0,
+   "iç boru alt ucu z": 378.0
+  },
+  "H1500": {
+   "bacak–yay gövdesi/halka (mm)": 114.8,
+   "X–yay gövdesi (mm)": 367.0,
+   "dış boru ağzı–iç boru tepesi (mm)": 547.0,
+   "bindirme (mm)": 450.0,
+   "iç boru alt ucu z": 503.0
+  },
+  "H1625": {
+   "bacak–yay gövdesi/halka (mm)": 92.9,
+   "X–yay gövdesi (mm)": 342.3,
+   "dış boru ağzı–iç boru tepesi (mm)": 672.0,
+   "bindirme (mm)": 325.0,
+   "iç boru alt ucu z": 628.0
+  },
+  "H1750": {
+   "bacak–yay gövdesi/halka (mm)": 74.0,
+   "X–yay gövdesi (mm)": 320.5,
+   "dış boru ağzı–iç boru tepesi (mm)": 797.0,
+   "bindirme (mm)": 200.0,
+   "iç boru alt ucu z": 753.0
+  }
+ },
+ "kutle_SD-DA-00_kg": 4.779,
+ "kutle_kalemleri": {
+  "SD-DK-01": 3.3751,
+  "SD-DA-01": 0.8799,
+  "SD-AY-01": 0.1872,
+  "SD-BK-02 X-1": 0.0475,
+  "SD-BK-02 X-2": 0.0475,
+  "SD-BK-02 B-1": 0.0475,
+  "SD-BK-02 B-2": 0.0475,
+  "SD-PM-02": 0.1362,
+  "SD-PM-02 kapak": 0.0105
+ }
+}

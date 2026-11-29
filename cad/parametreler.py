@@ -253,3 +253,60 @@ if YONTEM == "v1.2":
         "yatay_kol": _tp(30, 1.5, 2, 10), "diyag_kol": _tp(50, 2.0, 4, 10),
         "pim_kademe_d": 10.0, "pim_kol_d": 10.0,
     }
+
+
+# --- Parça geometrisi (çizim) — Kerem Yıldız KARAR 2026-11-30 00:3x (ofis mesajı; docs/arayuzler.md) ----------
+# Referans varyant V2 (dikme V2 ve V4'te aynı). Koordinat: ünite 1, A köşesi (x=0, y=0), z=0 alt palet üst tahta yüzü.
+# Numara şeması SD-<altmontaj>-<no>, kaynaklı grup = 00.
+PARCA = {
+    "SD-DA-00": "A dikmesi kaynaklı grup",
+    "SD-DB-00": "B dikmesi kaynaklı grup",
+    "SD-DK-01": "Dikme dış boru",
+    "SD-DK-02": "Dikme iç boru",
+    "SD-DA-01": "L kılıf (köşe pabucu)",
+    "SD-AY-01": "Taban plakası",
+    "SD-BK-02": "Dikme çatal kulak plakası",
+    "SD-PM-01": "Tutsak dikme pimi Ø14",
+    "SD-PM-02": "Pim kılavuz burcu",
+    "SD-PM-03": "Pim yayı",
+}
+# Dış boru SD-DK-01 (A ve B ortak): □60×60×2,0, L 950, S350GD+Z275 (Sendzimir), EN 10305-5 tolerans.
+DK1_B, DK1_T, DK1_L = 60.0, 2.0, 950.0
+DK_RO = 2.0 * DK1_T          # dış köşe radyüsü 2t (EN 10219-2 aralığı 1,6t–2,4t, DOĞRULANMADI)
+DK1_Z0 = 3.0                 # montajda alt uç z (taban plakası 0–3 üstünde)
+DK1_DELIK_D = 14.5           # kademe yuvası Ø14,5 +0,2/0, iki karşı x-yüzünde (pim ekseni x)
+DK1_DELIK_Z = 905.0          # parça: alt uçtan (üst uçtan e1 = 45); montaj z = 908
+# İç boru SD-DK-02: □55×55×2,0, L 997 (alt uç mesafesi 155); 7 delik Ø14,5 +0,2/0 üst uçtan 92 + k·125 (k=0..6) ±0,2, adım 125 ±0,1.
+DK2_B, DK2_T, DK2_L = 55.0, 2.0, 997.0   # Kerem KARAR 01:xx: 950 -> 997, H1000'de alt uç z=3 taban plakasına oturur (sert dayama)
+DK2_DELIK_UST = [92.0 + 125.0 * k for k in range(7)]   # k=0 -> H1000 (beyaz) ... k=6 -> H1750 (siyah)
+# H = iç boru üst ucu z (tepe detayı gelince düzeltilir): H = DK1_Z0 + DK1_DELIK_Z + DK2_DELIK_UST[k]
+# Teleskop: dış iç ölçü 56,0 nominal, iç dış 55,0 -> 0,5/taraf; δ_max 1,9 (şartname §13.8); dış ölçü ±0,25 (TAHMİN).
+# L kılıf SD-DA-01: L65×65×3, L 300, iç yüzleri borunun x=0 ve y=0 dış yüzlerine kaynaklı, alt ucu z=0.
+DA1_A, DA1_T, DA1_L = 65.0, 3.0, 300.0
+DA1_RI = DK_RO               # iç köşe radyüsü = boru dış radyüsü (eş merkezli oturma) — TAHMİN, EN 10162 ri ≥ t
+# Taban plakası SD-AY-01: 100(x)×80(y)×3, köşesi palet köşesinde, alt yüz z=0. Drenaj deliği Ø8 boru ekseninde (TAHMİN).
+AY1_X, AY1_Y, AY1_T = 100.0, 80.0, 3.0
+AY1_DRENAJ_D = 8.0
+# Çatal kulak SD-BK-02: 40 (çıkıntı) × 40 (z) × 4, S355MC; Ø10,5 +0,1/0; delik merkezi boru yüzünden 22, kenar 18;
+# çift plaka iç açıklık 52. A'da X kulağı +y yüzünde z=100, bacak kulağı +x yüzünde z=150 (montaj z).
+BK2_C, BK2_H, BK2_T, BK2_D, BK2_E = 40.0, 40.0, 4.0, 10.5, 22.0
+Z_KULAK_X, Z_KULAK_BACAK = 100.0, 150.0
+# Tutsak pim SD-PM-01 (Ø14 h11, C45+N) ve yay gövdesi SD-PM-02: TAHMİN ölçüler (Kerem onayı bekliyor).
+# Düzen (2026-11-30): pim ucu x=0 dış yüzüne gömme (çıkıntı 0; şartname v1.3 §14.3-7 ≤ 8 mm), yay gövdesi +x iç yüzünde
+# (uzun kenar çerçeve bandı y 0–60 içinde), halka gövde ucunda; çekme yönü +x, strok 62.
+PM1_D, PM1_L = 14.0, 160.0            # gövde x ∈ [0, 160] (takılı)
+PM1_BAS_D, PM1_BAS_L = 20.0, 5.0      # baş, x ∈ [160, 165]
+PM1_YAKA_D, PM1_YAKA_L, PM1_YAKA_X = 22.0, 6.0, 64.0   # yay dayama yakası (gövde içinde)
+PM1_STROK = 62.0
+PM2_DD, PM2_ID, PM2_L = 28.0, 23.0, 87.0   # yay gövdesi borusu, x ∈ [60, 147]
+PM2_KAPAK_T, PM2_KAPAK_ID = 3.0, 14.6      # kapak x ∈ [147, 150]
+HALKA_IC_D, HALKA_TEL_D = 30.0, 4.0
+# EUR palet (EN 13698-1; şartname §2, İKİNCİL KAYNAK / kısmen DOĞRULANMADI)
+EP_UST_T = 22.0; EP_ENINE_T = 22.0; EP_TAKOZ_H = 78.0; EP_ALT_T = 22.0
+EP_UST_GEN = [145.0, 100.0, 145.0, 100.0, 145.0]        # y boyunca, 1200 uzunluk
+EP_ENINE_GEN = 145.0                                     # 3 adet, x = 0 / orta / 1200 uçta, 800 uzunluk
+EP_TAKOZ_X, EP_TAKOZ_Y = 145.0, 100.0                    # 9 adet
+EP_ALT_GEN = [100.0, 145.0, 100.0]                       # TAHMİN (genişlik DOĞRULANMADI)
+# RAL renkleri (şartname §3.3; sRGB yaklaşık, Zeynep Çelik 2026-11-30, TAHMİN)
+RAL_HEX = ["#F1F0EA", "#F7B500", "#E25303", "#C1121C", "#2271B3", "#308446", "#0A0A0A"]
+RAL_NO = ["9016", "1023", "2004", "3020", "5015", "6024", "9005"]
