@@ -22,6 +22,17 @@ Kaynak: Sami (depoda çalışıyor, süreçleri biliyor). Karar karşılıkları
 | Toplam yükseklik dorse iç yüksekliğine sığmalı | Ar-Ge (dorse iç yüksekliği ≈ 2,7 m TAHMİN, doğrulanmalı) | H = 1,75 m'de üst palet ≈ 0,9 m'yi aşamaz (TAHMİN); tipik palet yükseklikleri Sami'den alınacak |
 | Hafif ama hacimli yük | Ar-Ge çıkarımı (66 palet × kütle dorse faydalı yükünü aşmamalı) | 750 kg üst yük gerçek kullanım dağılımıyla gözden geçirilebilir (Sami kararı) |
 
+## Konumlandırma — kriz/esneklik aracı (Sami, 2026-11-29)
+Tipik kullanım: dolu dorseye birkaç (ör. 5) fazla paleti aynı seferde sığdırmak. Ürün arada bir, acil durumda kullanılır.
+| Sonuç | Tasarıma etkisi |
+|---|---|
+| Aparat çoğu zaman depoda bekler, arada bir kullanılır | **Katlanmış kompaktlık ve istiflenebilirlik** (boş setlerin üst üste/yan yana düzgün saklanması) önemi artar |
+| Kullanıcı süreci aylarca unutabilir, eğitim olmayabilir | **Kılavuzsuz kurulum**: renk kodu, etiket, poka-yoke, yanlış takılamayan pimler kritik |
+| Uzun bekleme sonrası çalışmalı | Pim/teleskop sıkışmaması, korozyon (Sendzimir + kenar koruması), tutsak pim kaybolmaz |
+| Az sayıda set (ör. 5–10) yeter | Set fiyatı daha az kritik; tek seferde güvenilirlik ve hız daha kritik |
+| Dorsede yalnız birkaç istif çift katlı | **Üst palet her yönde komşulu olmayabilir** → form kilidi kısmi. Mühendislik yükleme kuralı önerisi (Sami kararı): çift katlı istifler dorsenin önünden başlayarak tam sıra (enine 3 palet) yüklenir, arkası üst seviyede de destek direğiyle kapatılır; ya da aparat "üst kat bir yönde komşusuz" durumu için boyutlandırılır |
+| Faydalı yük kaygısı azalır (5 istif × 2 ünite × 30 kg ≈ 0,3 t) | 12 kg hedefinin gerekçesi yine tek kişi taşıma ve kurulum hızı |
+
 ## Değer önerisi (Faz 4 için not)
 33 → 66 palet/dorse: ikinci sefer yok → yakıt, CO₂, şoför ve rampa zamanı tasarrufu. Rakamla desteklenmeli (sefer maliyeti, emisyon; kaynaklı).
 

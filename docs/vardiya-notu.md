@@ -8,6 +8,7 @@
   2. Yükleme **form kilitli**: paletler yan yana birbirini destekler, iki palet streç filmle sarılır.
   3. Son sıra dorsedeki taban–tavan **destek direkleriyle** desteklenir.
   4. **Kurulum güvenliği öncelikli**: 2. palet konurken devrilme ve alt yapının bozulması yok; **forklift kullanıcı hataları** tasarım yükü.
+  5. **Konumlandırma: kriz/esneklik aracı** (ör. 33+5 palet, arada bir kullanım). Sonuç: üst palet her yönde komşulu olmayabilir (kısmi form kilidi) → yükleme kuralı mı, aparat mı karşılayacak; seyrek kullanım → kılavuzsuz kurulum, saklama kompaktlığı.
 - Bu kararlar v1.2'nin en ağır varsayımını (serbest duran istifte 0,8 g, LC6H) kaldırıyor → kütle düşmeli; kurulum/forklift durumları yeni belirleyici olabilir.
 
 ### Bu gece (2026-11-30, 00:21) ilk iş — sırayla

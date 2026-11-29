@@ -5,6 +5,8 @@
 - [ ] bas-muhendis: Kurulum + forklift hatası yük durumları (LC-K): çatalla yatay itme/çarpma, eksantrik/eğik bırakma, düşürerek bırakma, sürtme — değerler kaynaklı ya da TAHMİN; kurulumda devrilmeme ve alt yapının bozulmaması kriterleri; poka-yoke/pençe çözümü
 - [ ] analiz-optimizasyon: V2 ve V4'ü v1.3 yük durumlarıyla yeniden boyutlandır → 12 kg'a ne kadar yaklaşılıyor (V3 düşük öncelik)
 - [ ] kalite-denetci: v1.2 yönteminin (analiz/v12.py) denetimi — v1.3 yük durumlarından bağımsız, yöntem aynen kullanılacak
+- [ ] bas-muhendis: Kısmi kullanım durumu (Sami: kriz aracı, ör. 33+5): üst palet bir/iki yönde komşusuz. İki seçenek artı/eksi ile: (a) yükleme kuralı — önden tam enine sıra + üst seviyede destek direği; (b) aparat komşusuz üst kat için boyutlandırılır (kütle farkı hesapla). Sami seçer
+- [ ] bas-muhendis/üretilebilirlik: Seyrek kullanım gereksinimleri — boş set saklama/istifleme, kılavuzsuz kurulum, uzun beklemede pim/teleskop sıkışmaması
 - [ ] Sami'ye sor: tipik palet yükseklikleri (alt/üst), dorse iç yüksekliği, üst palet ağırlık dağılımı (750 kg gerçekçi mi)
 
 ## Yapılacak — Faz 1: Temel tasarım (öncelikli)
