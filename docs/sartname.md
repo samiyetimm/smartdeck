@@ -672,17 +672,19 @@ Aparat "üst kat komşusuz" durumu için boyutlandırılmaz. Bunun yerine aşağ
 > 6. Önce iki pençeyi kilitleyin, sonra dikmeleri açın. İkinci paleti düz ve ortalı indirin; bırakmayın, itmeyin.
 
 ### 14.4 Kurulum ve forklift kullanıcı hatası yük durumları (LC-K)
-Kurulum anında komşu palet yoktur, form kilidi yardım etmez (Sami). Değerler, aksi yazılmadıkça TAHMİN; kaynak olarak raf standardı EN 15512 / EN 15635'in raf dikmesi kaza darbesi değerleri (aşağı koridor 2,5 kN, çapraz koridor 1,25 kN, döşemeden ≤ 0,4 m) yakın emsal olarak alındı — **DOĞRULANMADI** (metin okunmadı). Zeynep'in forklift hatası girdileri gelince değerler güncellenir.
+Kurulum anında komşu palet yoktur, form kilidi yardım etmez (Sami). Değerler, aksi yazılmadıkça TAHMİN; kaynak olarak raf standardı EN 15512 / EN 15635'in raf dikmesi kaza darbesi değerleri (aşağı koridor 2,5 kN, çapraz koridor 1,25 kN, döşemeden ≤ 0,4 m) yakın emsal olarak alındı — **DOĞRULANMADI** (metin okunmadı). Forklift hata girdileri: Zeynep Çelik 2026-11-30 (K1–K7, `docs/kurulum-senaryosu.md` §4, hepsi TAHMİN); aşağıdaki tablo bunlarla birleştirildi (Kerem KARAR 01:20).
 
 | LC | Hata | Tanım (statik eşdeğer) | Konum | Sınıf | Kabul |
 |---|---|---|---|---|---|
-| **LC-K1a** | Çatalla çarpma (alt) | **2,5 kN** yatay, her yönde | Herhangi bir dikme, z ≤ 400 | Olası (normal) | Boş ve yüklü ünitede S_y ≥ 2,0; devrilme yok (pençeli); pimler sökülebilir |
+| **LC-K1a** | Çatalla çarpma (alt) | **2,5 kN** yatay, her yönde (LC7a 2 kN'un yerine; Zeynep K7 2 kN önerdi, raf emsali daha büyük olduğu için 2,5 kN KARAR) | Herhangi bir dikme, z ≤ 400 | Olası (normal) | Boş ve yüklü ünitede S_y ≥ 2,0; devrilme yok (pençeli); pimler sökülebilir |
 | LC-K1b | Çatalla itme (üst) | **1,0 kN** yatay | Yatay kol ya da dikme tepesi, z = H | Olası | S_y ≥ 2,0 |
-| LC-K1c | Sert çarpma (kaza) | Forklift 3 t, 1 km/h (0,28 m/s): E = ½·m·v² = 116 J; enerji aparat + ahşap tarafından yutulur | z ≤ 400 | Kaza | Göçme yok, üst palet düşmez; kalıcı şekil değiştirme kabul, ünite servis dışı + etiket "darbe sonrası kontrol" |
+| LC-K1c | Sert çarpma (kaza) | Forklift 4–5 t, 0,3 m/s: E = ½·m·v² ≈ 180–225 J (Zeynep K7); boyutlandırılamaz, enerji aparat + ahşap tarafından yutulur | z ≤ 400 | Kaza | Göçme yok, üst palet düşmez; kalıcı şekil değiştirme kabul, ünite servis dışı + etiket "darbe sonrası kontrol" |
 | **LC-K2** | Eksantrik / eğik bırakma | Üst palet önce bir uzun kenara oturur: yükün **%100'ü tek yatay kolda**, darbe katsayısı 1,5 (LC7c) → 750·9,81·1,5 = **11,0 kN** tek kol boyunca yayılı; aynı anda **0,1 g** yatay sürtünme | Bir uzun kenar | Olası | S_y ≥ 2,0; S_b ≥ 3,0 |
+| LC-K2c | Eğik bırakma (direk öne 3°) | İlk temas tek kısa uçta: **bir ünite W'nin tamamını** taşır × 1,5 = 11,0 kN (iki dikme tepesi) + yatay W·sin 3° = 0,39 kN; yanal eğiklik ±1,5° (Zeynep K5) | Bir ünite | Olası | S_y ≥ 2,0; S_b ≥ 3,0 |
 | LC-K2b | Köşeye bırakma | Yükün %60'ı tek dikme tepesinde (TAHMİN), × 1,5 → 6,6 kN | Bir köşe | Olası | S_y ≥ 2,0, S_b ≥ 3,0 |
-| **LC-K3** | Düşürerek bırakma | Düşme yüksekliği **h_d = 30 mm** (TAHMİN). E = 750·9,81·0,03 = **221 J**. Darbe katsayısı φ_K = 1 + √(1 + 2·h_d/δ_st); δ_st (aparat + iki palet ahşabı, 750 kg altında) = 5 mm TAHMİN → φ_K = 4,6 | Merkezde ve LC6 eksantrikliğinde | Kaza | Göçme yok, S ≥ 1,0 plastik (kaza durumu); pimler sökülebilir. δ_st yapisal-analiz tarafından hesaplanır |
-| LC-K4 | Sürtme / çatalla çekme | Üst palet aparat üstünde çatalla sürüklenir: yatay **μ·N = 0,5·750·9,81 = 3,7 kN** (μ = 0,5 kuru ahşap–çelik üst sınır, TAHMİN), x ve y | z = H, kol üstü | Olası | S_y ≥ 2,0; köşe başlığı söküp atılmaz; devrilme yok |
+| **LC-K3a** | Durmadan oturtma | İniş hızı 0,45–0,55 m/s (karşı ağırlıklı forklift, TAHMİN) → h_eş = v²/2g = **15 mm**, E = 750·9,81·0,015 = 110 J. φ_K = 1 + √(1 + 2·h/δ_st); δ_st (aparat + iki palet ahşabı) = 5 mm TAHMİN → φ_K = 3,6 | Merkezde ve LC6 eksantrikliğinde | Olası | S_y ≥ 2,0 (φ_K ile), S_b ≥ 3,0. δ_st yapisal-analiz hesaplar (yalnız çelik δ_st ile φ aşırı büyür) |
+| **LC-K3b** | Tek kenar düşmesi | Eğik palet çatal ucundan kayar, bir kenar **h = 50 mm** düşer (duyarlılık 100 mm); kenar kütlesi ≈ m/2 → E ≈ 184 J (Zeynep K4) | Bir uzun ya da kısa kenar | Kaza | Göçme yok, üst palet düşmez, S ≥ 1,0 plastik; pimler sökülebilir |
+| **LC-K4** | Merkezleme ve sürtme (zarf) | Palet köşe başlığına değerek iner ya da çatal yeterince indirilmeden çekilir: yatay **μ·W = 0,5·7,36 = 3,7 kN** (μ 0,3–0,5, TAHMİN; EN 12195-1 Ek B ile doğrulanmalı), **tek köşe başlığına**, x ya da y (Zeynep K1 2,2–3,7 kN; K2 ≤ 2,9 kN → zarf 3,7 kN) | z = H + 60 (başlık üstü) | Olası | S_y ≥ 2,0; başlık ve pimi kopmaz; devrilme yok (pençeli) |
 | **LC-K5** | Kurulumda devrilme | Boş ünite, her ara konumda (pençe takılı / takılı değil), tepede **0,3 kN** yatay + üst kolda 1,0 kN düşey (LC7b) | En kötü ara konum | Olası | Pençesiz konumda M_stab/M_dev ≥ 1,5 (TAHMİN); v1.2'de ankrajsız 0,40–0,56 → sağlanmıyor. **Şart: pençe (AK1) kilitlenmeden dikme açılamaz** (mekanik sıra kilidi, poka-yoke). Pençeli konumda pençe çekme dayanımı ≥ 2 × kalkma |
 | LC-T | (koşullu) İstifin forkliftle bütün taşınması | 0,3 g yatay (fren/viraj, TAHMİN), 1,0 g düşey | z_G | Yalnız Sami R akışını seçerse | Serbest istif 0,12–0,17 g'da devrilir (devrilme-duyarlilik §1) → **bu ivmede istif devrilir**; R akışı aparatla çözülmez, taşıma prosedürü gerekir. Bkz. Sami kararı |
 
@@ -696,8 +698,9 @@ Kurulum anında komşu palet yoktur, form kilidi yardım etmez (Sami). Değerler
 
 ### 14.5 Tasarım şartları (LC-K'dan çıkan, Emre ve Zeynep'e)
 - T-14.1 Pençe–dikme sıra kilidi: pençe kilitli değilken B dikmesi açık konuma pimlenemez (LC-K5).
-- T-14.2 Köşe başlığı merkezleme pahı: içe ≥ 30 mm yakalama (eğik bırakmaya tolerans), dışa çıkıntı ≤ 10 mm (Zeynep).
+- T-14.2 Köşe başlığı: rijit yakalama **±15 mm** (x, y) ve dönme ±1,2° (dışa çıkıntı ≤ 10 mm bütçesiyle sınırlı; 13 mm/yüz komşu boşluğu); ağız (rim) 45°, R ≥ 3, palet ağız üstünde duramaz, kayarak oturur (tan 45° = 1 > μ 0,5) (Zeynep K6). Geniş yakalama (±50 mm) için yaylı katlanır kılavuz kanat alternatifi (+4 parça/ünite, TAHMİN) → [SAMİ KARARI].
 - T-14.3 Ø14 pim ekseni x, halka kısa uç dış yüzünde, gömme/katlanır, çıkıntı ≤ 8 mm (Zeynep, KARAR Kerem 2026-11-30).
+- T-14.5 Tepe kancası TK1 (Zeynep K3): forklift üst paleti kancalı haldeyken kaldırırsa kanca kuvveti forklift kapasitesine kadar çıkar → yük durumu değil, tasarım kuralı: (a) TK1 elle, forklift çekildikten sonra devreye alınır, sökümde önce açılır (etiket adımı); (b) TK1 dili yukarı çekmede **≈ 6 kN**'da (2 × v1.2 kanca kuvveti 3,09 kN, LC2u S_y ≥ 2,0'ı korur) sıyrılır/ayrılır, aparat ve alt palet çatalla kalkmaz. (b)'nin ≤ 1,5 kN seçeneği LC2u şartını sağlamadığı için RED.
 - T-14.4 Dikme alt bölgesi (z ≤ 400) çarpma bölgesidir: kulak ve pim burcu dış yüzde değil, mümkünse iç yüzde (LC-K1a).
 
 ## Kaynaklar (bu çalışmada açılıp okunanlar)
