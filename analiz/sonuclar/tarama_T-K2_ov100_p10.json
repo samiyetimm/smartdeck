@@ -1,0 +1,58 @@
+{
+ "etiket": "T-K2_ov100_p10",
+ "uygun": true,
+ "kg": 21.72,
+ "katlanmis_mm": [
+  203,
+  135,
+  970
+ ],
+ "en_uzun_mm": 970,
+ "hacim_L": 26.6,
+ "katlanma_uyum": true,
+ "lam": 5.46,
+ "sf_y_min": 2.27,
+ "pim_kademe_d": 10.0,
+ "pim_kol_d": 12,
+ "bindirme": 100.0,
+ "kesitler": {
+  "dikme": "45x2.0 n=2 pim Ø14",
+  "x_capraz": "40x1.25 n=3 pim Ø8",
+  "yatay_kol": "25x1.0 n=2 pim Ø8",
+  "diyag_kol": "45x1.25 n=3 pim Ø10"
+ },
+ "v": {
+  "aciklama": "K-kafes: diyagonal kol kendi yatay kolunun ortasına; 2 kademeli dikme; X boru",
+  "topoloji": "K",
+  "dikme": {
+   "b0": 45,
+   "t": 2.0,
+   "n": 2,
+   "bindirme": 100.0,
+   "pim_d": 14
+  },
+  "x_capraz": {
+   "b0": 40,
+   "t": 1.25,
+   "n": 3,
+   "bindirme": 100.0,
+   "pim_d": 8
+  },
+  "yatay_kol": {
+   "b0": 25,
+   "t": 1.0,
+   "n": 2,
+   "bindirme": 100.0,
+   "pim_d": 8
+  },
+  "diyag_kol": {
+   "b0": 45,
+   "t": 1.25,
+   "n": 3,
+   "bindirme": 100.0,
+   "pim_d": 10
+  },
+  "pim_kademe_d": 10.0,
+  "pim_kol_d": 12
+ }
+}

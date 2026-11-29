@@ -67,6 +67,26 @@ m.sabitle(a, range(6)); m.sabitle(c, range(6)); m.sabitle(t, (1, 3, 4, 5))
 r = m.coz({t: [0, 0, -P]})
 kaydet("Kafes çubuk kuvveti (N)", abs(r["N"][0]), P / (2 * np.sin(np.pi / 4)))
 
+# 6) Gergi (yalnız çekme) X: kare panel, üstte yatay P. Basınçtaki gergi devreden
+#    çıkar, çekme gergisi N = P/cos45 taşır (dikmeler mafsallı, üst kiriş rijit eksenel)
+from cerceve import gergi
+g = gergi("test", 50.0, 1.0, 1e5, 0.4)
+m = Model()
+a = m.dugum_ekle([0, 0, 0]); b = m.dugum_ekle([1000, 0, 0])
+c_ = m.dugum_ekle([0, 0, 1000]); d = m.dugum_ekle([1000, 0, 1000])
+m.cubuk(a, c_, s, n=1, mafsal_i=True, mafsal_j=True)
+m.cubuk(b, d, s, n=1, mafsal_i=True, mafsal_j=True)
+m.cubuk(c_, d, s, n=1, mafsal_i=True, mafsal_j=True)
+for (i, j) in ((a, d), (b, c_)):
+    m.eleman_ekle(m.mafsal(i), m.mafsal(j), g, cekme=True)
+for k in (a, b):
+    m.sabitle(k, range(6))
+for k in (c_, d):
+    m.sabitle(k, (1, 3, 4, 5))
+r = m.coz({c_: [P, 0, 0]})
+kaydet("Gergi X çekme kuvveti (N)", max(r["N"][3:]), P * np.sqrt(2))
+kaydet("Gergi X basınç elemanı (N, 0 beklenir +1)", abs(min(r["N"][3:])) + 1, 1.0)
+
 os.makedirs(os.path.join(os.path.dirname(__file__), "sonuclar"), exist_ok=True)
 yol = os.path.join(os.path.dirname(__file__), "sonuclar", "dogrulama.csv")
 with open(yol, "w") as f:

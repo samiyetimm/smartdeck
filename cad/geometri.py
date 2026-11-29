@@ -17,14 +17,53 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "cad"))
 sys.path.insert(0, os.path.join(KOK, "analiz"))
 import parametreler as P
-from cerceve import Model, kare_boru
+from cerceve import Model, kare_boru, gergi
 
 ELEMANLAR = ["dikme", "x_capraz", "yatay_kol", "diyag_kol"]
 ADET_UNITE = {"dikme": 2, "x_capraz": 2, "yatay_kol": 1, "diyag_kol": 1}
 
 
-def kesitler(tel):
-    return [kare_boru(tel["b0"] - 5 * k, tel["t"], P.PERF_D) for k in range(tel["n"])]
+def adet(v, g):
+    """K (ters V / chevron) topolojisinde her ünite A ve B dikmesinden birer bacak verir."""
+    if g == "diyag_kol" and v.get("topoloji", "V1") == "K":
+        return 2
+    return ADET_UNITE[g]
+
+
+def perf_d(v):
+    return v.get("pim_kademe_d", 10.0) + 0.5
+
+
+def kesitler(tel, pd=P.PERF_D):
+    """kademe_tip 'pim' (varsayılan): tüm kademeler 4 yüzden perfore, pim iç ve dış
+    borudan geçer. 'oturma': iç borunun kapaklı alt ucu dış borudan geçen pime oturur;
+    yalnız dış kademeler 2 yüzden delikli, en iç kademe deliksiz."""
+    if tel.get("kademe_tip", "pim") == "oturma":
+        n = tel["n"]
+        return [kare_boru(tel["b0"] - 5 * k, tel["t"], pd if k < n - 1 else 0.0, yuz=2) for k in range(n)]
+    return [kare_boru(tel["b0"] - 5 * k, tel["t"], pd) for k in range(tel["n"])]
+
+
+def zx(v):
+    """(X alt bağlantı z, X üst bağlantı tepeden mesafe, diyagonal alt bağlantı z)"""
+    return (v.get("z_x_alt", P.Z_X_ALT), v.get("dz_x_ust", P.DZ_X_UST), v.get("z_diyag_alt", P.Z_DIYAG_ALT))
+
+
+def topoloji(v):
+    """'V1': diyagonal kol karşı B dikmesinin tepesine.
+    'K' : ters V (chevron) — her uzun kenarda iki bacak (A alt ve karşı B alt) yatay kol
+          ortasında birleşir. Tek bacaklı K denendi: üçgen A ayağı etrafında dönüyor,
+          yalnız kol eğilmesiyle tutuluyor (zayıf mod) -> reddedildi."""
+    return v.get("topoloji", "V1")
+
+
+def gergili(v):
+    return v.get("kisa_uc", "x_boru") == "x_gergi"
+
+
+def gergi_kesit(v):
+    g = v["gergi"]
+    return gergi(g["ad"], g["A"], g["E_oran"], g["WLL"], g["kg_m"], g.get("T0", 0.0))
 
 
 def ic_mesafe(v):
@@ -33,11 +72,13 @@ def ic_mesafe(v):
 
 def uye_boylari(v, H):
     c = ic_mesafe(v)
+    zxa, dzx, zda = zx(v)
     return {
         "dikme": H,
-        "x_capraz": float(np.hypot(P.PALET_W - 2 * c, H - P.DZ_X_UST - P.Z_X_ALT)),
+        "x_capraz": float(np.hypot(P.PALET_W - 2 * c, H - dzx - zxa)),
         "yatay_kol": P.PALET_L - 2 * c,
-        "diyag_kol": float(np.hypot(P.PALET_L - 2 * c, H - P.Z_DIYAG_ALT)),
+        "diyag_kol": float(np.hypot((P.PALET_L - 2 * c) / (2 if topoloji(v) == "K" else 1),
+                                    H - zda)),
     }
 
 
@@ -46,17 +87,23 @@ def teleskop_bilgi(v, Hmax=max(P.H_KADEMELER)):
     Lmax = uye_boylari(v, Hmax)
     out = {}
     for ad in ELEMANLAR:
+        if ad == "x_capraz" and gergili(v):
+            out[ad] = {"Lmax": Lmax[ad], "Ls": Lmax[ad], "n": 1, "bindirme": 0, "kesitler": [gergi_kesit(v)]}
+            continue
         tel = v[ad]
         n, ov = tel["n"], tel["bindirme"]
         Ls = (Lmax[ad] + (n - 1) * ov) / n
-        out[ad] = {"Lmax": Lmax[ad], "Ls": Ls, "n": n, "bindirme": ov, "kesitler": kesitler(tel)}
+        out[ad] = {"Lmax": Lmax[ad], "Ls": Ls, "n": n, "bindirme": ov, "kesitler": kesitler(tel, tel.get("pim_d", v.get("pim_kademe_d", 10.0)) + 0.5)}
     return out
 
 
 def perf_orani(s):
-    """Perforasyonla giden kütle oranı (dört yüzde Ø d, adım p)."""
-    d, p = P.PERF_D, P.PERF_ADIM
-    return 4 * (np.pi * d * d / 4) * s["t"] / (s["A"] * p)
+    """Perforasyonla giden kütle oranı (Ø d, adım p; deliksiz kesitte 0)."""
+    if s["A_net"] >= s["A"]:
+        return 0.0
+    yuz = round((s["A"] - s["A_net"]) / (P.PERF_D * s["t"])) if s["t"] > 0 else 4
+    d, p = P.PERF_D, P.PERF_ADIM  # kütle için nominal delik
+    return min(yuz, 4) * (np.pi * d * d / 4) * s["t"] / (s["A"] * p)
 
 
 def kutle(v):
@@ -64,9 +111,13 @@ def kutle(v):
     kalem = {}
     for ad in ELEMANLAR:
         m = 0.0
+        if ad == "x_capraz" and gergili(v):
+            g = v["gergi"]
+            kalem[ad] = (g["kg_m"] * (tb[ad]["Lmax"] + 100) / 1000 + g["uc_kg"]) * adet(v, ad)
+            continue
         for s in tb[ad]["kesitler"]:
             m += tb[ad]["Ls"] * s["A"] * P.RHO * (1 - perf_orani(s))
-        kalem[ad] = m * ADET_UNITE[ad]
+        kalem[ad] = m * adet(v, ad)
     kalem.update(P.EK_KUTLE_UNITE)
     return sum(kalem.values()), kalem
 
@@ -118,7 +169,8 @@ def cerceve_modeli(v, H):
     tb = teleskop_bilgi(v)
     c = ic_mesafe(v)
     m = Model(E=P.E_MOD, Gm=P.G_MOD, k_mentese=P.K_MENTESE)
-    zx1, zx2, zd = P.Z_X_ALT, H - P.DZ_X_UST, P.Z_DIYAG_ALT
+    zxa, dzx, zd = zx(v)
+    zx1, zx2 = zxa, H - dzx
     # düğüm konumları: (ünite, dikme) -> (x, y)
     xy = {(1, "A"): (c, c), (1, "B"): (c, P.PALET_W - c),
           (2, "A"): (P.PALET_L - c, P.PALET_W - c), (2, "B"): (P.PALET_L - c, c)}
@@ -126,26 +178,38 @@ def cerceve_modeli(v, H):
     for (u, d), (x, y) in xy.items():
         alt = m.dugum_ekle([x, y, 0.0], f"{d}{u}_0")
         ust = m.dugum_ekle([x, y, H], f"{d}{u}_H")
-        ara = [zx1, zx2] + ([zd] if d == "A" else [])
+        ara = [zx1, zx2] + ([zd] if (d == "A" or topoloji(v) == "K") else [])
         nd = _tel_uye(m, alt, ust, tb["dikme"], ara_s=ara, ad=f"Dikme {d}{u}", grup="dikme")
         lab[f"{d}{u}_0"], lab[f"{d}{u}_H"] = alt, ust
         lab[f"{d}{u}_x1"], lab[f"{d}{u}_x2"] = nd[zx1], nd[zx2]
-        if d == "A":
-            lab[f"A{u}_d"] = nd[zd]
+        if zd in nd:
+            lab[f"{d}{u}_d"] = nd[zd]
         m.sabitle(alt, (0, 1, 2, 5))   # ayak: öteleme + dikme ekseninde dönme tutulu
     for u in (1, 2):
         # X çaprazlar (kısa uç düzlemi), alt uç dış kademe
-        _tel_uye(m, lab[f"A{u}_x1"], lab[f"B{u}_x2"], tb["x_capraz"], maf_i=True, maf_j=True,
-                 ad=f"X çapraz {u}a", grup="x_capraz")
-        _tel_uye(m, lab[f"B{u}_x1"], lab[f"A{u}_x2"], tb["x_capraz"], maf_i=True, maf_j=True,
-                 ad=f"X çapraz {u}b", grup="x_capraz")
+        for (p, q, t) in ((f"A{u}_x1", f"B{u}_x2", "a"), (f"B{u}_x1", f"A{u}_x2", "b")):
+            if gergili(v):
+                m.eleman_ekle(m.mafsal(lab[p]), m.mafsal(lab[q]), tb["x_capraz"]["kesitler"][0],
+                              ad=f"X gergi {u}{t}", grup="x_capraz", cekme=True)
+            else:
+                _tel_uye(m, lab[p], lab[q], tb["x_capraz"], maf_i=True, maf_j=True,
+                         ad=f"X çapraz {u}{t}", grup="x_capraz")
         karsi = 2 if u == 1 else 1
         Lk = uye_boylari(v, H)["yatay_kol"]
         nd = _tel_uye(m, lab[f"A{u}_H"], lab[f"B{karsi}_H"], tb["yatay_kol"], ara_s=[Lk / 2],
                       maf_i=True, maf_j=True, ad=f"Yatay kol {u}", grup="yatay_kol")
         lab[f"kol{u}_orta"] = nd[Lk / 2]
-        _tel_uye(m, lab[f"A{u}_d"], lab[f"B{karsi}_H"], tb["diyag_kol"], maf_i=True, maf_j=True,
-                 ad=f"Diyagonal kol {u}", grup="diyag_kol")
+    for u in (1, 2):
+        karsi = 2 if u == 1 else 1
+        if topoloji(v) == "K":
+            # A bacağı kendi kolunun ortasına, B bacağı (B, karşı ünitenin kolu tarafında) o kolun ortasına
+            _tel_uye(m, lab[f"A{u}_d"], lab[f"kol{u}_orta"], tb["diyag_kol"], maf_i=True, maf_j=True,
+                     ad=f"Diyagonal kol {u}A", grup="diyag_kol")
+            _tel_uye(m, lab[f"B{u}_d"], lab[f"kol{karsi}_orta"], tb["diyag_kol"], maf_i=True, maf_j=True,
+                     ad=f"Diyagonal kol {u}B", grup="diyag_kol")
+        else:
+            _tel_uye(m, lab[f"A{u}_d"], lab[f"B{karsi}_H"], tb["diyag_kol"], maf_i=True, maf_j=True,
+                     ad=f"Diyagonal kol {u}", grup="diyag_kol")
     return m, lab
 
 
@@ -168,24 +232,34 @@ def katlanmis_tel(v):
     bd = v["dikme"]["b0"]; bx = v["x_capraz"]["b0"]
     bk = v["yatay_kol"]["b0"]; bdg = v["diyag_kol"]["b0"]
     Lp = tb["dikme"]["Ls"]
+    ZXA, DZX, ZDA = zx(v)
     yB = bd + 10.0                       # B ekseni, A'ya kaymış (L pabucu + boşluk)
     seg = []
     seg.append((np.array([0, 0, 0.]), np.array([0, 0, Lp]), bd, "dikme"))
     seg.append((np.array([0, yB, 0.]), np.array([0, yB, Lp]), bd, "dikme"))
     # X çaprazlar: alt uç z=Z_X_ALT, üst uç kapalı dikmede (Lp - DZ)
-    span = (Lp - P.DZ_X_UST) - P.Z_X_ALT
+    span = (Lp - DZX) - ZXA
     Lx_kapali = tb["x_capraz"]["Ls"]
-    for sgn, (y1, y2) in ((-1, (0, yB)), (1, (yB, 0))):
-        xo = sgn * (bd / 2 + bx / 2 + 2)
-        dz = np.sqrt(max(Lx_kapali ** 2 - yB ** 2, 0))
-        seg.append((np.array([xo, y1, P.Z_X_ALT]), np.array([xo, y2, P.Z_X_ALT + max(dz, span)]), bx, "x_capraz"))
+    if gergili(v):
+        bx = 8.0  # zincir dikmeler arasında sarkık/toplanmış durur (zarfa 8 mm eklenir)
+        for xo in (-(bd / 2 + 6), bd / 2 + 6):
+            seg.append((np.array([xo, yB / 2, 50.0]), np.array([xo, yB / 2, 0.6 * Lp]), bx, "x_capraz"))
+        Lx_kapali = 0.0
+    else:
+        for sgn, (y1, y2) in ((-1, (0, yB)), (1, (yB, 0))):
+            xo = sgn * (bd / 2 + bx / 2 + 2)
+            dz = np.sqrt(max(Lx_kapali ** 2 - yB ** 2, 0))
+            seg.append((np.array([xo, y1, ZXA]), np.array([xo, y2, ZXA + max(dz, span)]), bx, "x_capraz"))
     # kollar A'nın +x (uzun kenar) yüzünde
     xo = bd / 2 + bx + 4 + bk / 2
     Lk = tb["yatay_kol"]["Ls"]
     seg.append((np.array([xo, 0, Lp]), np.array([xo, 0, Lp - Lk]), bk, "yatay_kol"))
     xo2 = xo + bk / 2 + bdg / 2 + 2
     Ld = tb["diyag_kol"]["Ls"]
-    seg.append((np.array([xo2, 0, P.Z_DIYAG_ALT]), np.array([xo2, 0, P.Z_DIYAG_ALT + Ld]), bdg, "diyag_kol"))
+    seg.append((np.array([xo2, 0, ZDA]), np.array([xo2, 0, ZDA + Ld]), bdg, "diyag_kol"))
+    if topoloji(v) == "K":  # B bacağı B dikmesinin uzun kenar yüzüne yatar
+        seg.append((np.array([bd / 2 + bdg / 2 + 2, yB, ZDA]),
+                    np.array([bd / 2 + bdg / 2 + 2, yB, ZDA + Ld]), bdg, "diyag_kol"))
     pts = []
     for p1, p2, b, _ in seg:
         for p in (p1, p2):
@@ -195,10 +269,9 @@ def katlanmis_tel(v):
     pts = np.vstack([pts, [[-25, -25, -3], [25, 25, 0], [-50, -40, -3], [50, yB + 40, 0]]])
     lo, hi = pts.min(0), pts.max(0)
     uyum = {
-        "X kapalı boy ≤ kapalı dikme açıklığı": Lx_kapali <= span + 1e-6 or (Lx_kapali ** 2 - yB ** 2) ** 0.5 <= span,
-        "X çapraz kapalıyken dikme dışına taşmıyor": P.Z_X_ALT + max(np.sqrt(max(Lx_kapali ** 2 - yB ** 2, 0)), span) <= Lp + 1,
+        "X çapraz en kısa hâliyle kapalı dikmelere sığıyor": np.sqrt(max(Lx_kapali ** 2 - yB ** 2, 0)) <= span + 1,
         "Yatay kol kapalı ≤ dikme kapalı": Lk <= Lp + 1,
-        "Diyagonal kol kapalı ≤ dikme kapalı": P.Z_DIYAG_ALT + Ld <= Lp + 1,
+        "Diyagonal kol kapalı ≤ dikme kapalı": ZDA + Ld <= Lp + 1,
     }
     return seg, (lo, hi), uyum
 

@@ -11,9 +11,11 @@ Birimler: mm, N, MPa.  Doğrulama: analiz/dogrulama.py
 import numpy as np
 from scipy import linalg
 
+P_FY_REF = 350.0  # gergi elemanlarının "eşdeğer gerilmesi" bu akma değerine göre ölçeklenir
+
 
 # ---------------------------------------------------------------- kesitler
-def kare_boru(b, t, perf_d=0.0):
+def kare_boru(b, t, perf_d=0.0, yuz=4):
     """Kare kutu profil (köşe radyüsü ihmal). perf_d>0 ise dört yüzde aynı
     seviyede delik varsayımıyla net kesit değerleri de döner."""
     bi = b - 2 * t
@@ -27,14 +29,23 @@ def kare_boru(b, t, perf_d=0.0):
          "kg_m": A * 7.85e-6 * 1000}
     if perf_d > 0:
         d = perf_d
-        A_net = A - 4 * d * t
+        A_net = A - yuz * d * t
         # eğilme ekseni etrafında: iki flanşta d genişliğinde delik (c-t/2 mesafede),
-        # iki gövdede d boyunda delik (eksen üstünde, ihmal edilebilir terim dahil)
-        dI = 2 * (d * t * (c - t / 2) ** 2 + d * t ** 3 / 12) + 2 * (t * d ** 3 / 12)
+        # (yuz=4 ise) iki gövdede de d boyunda delik. yuz=2: yalnız iki karşı yüz delikli,
+        # muhafazakâr olarak delikler flanşta kabul edilir.
+        dI = 2 * (d * t * (c - t / 2) ** 2 + d * t ** 3 / 12) + (2 * (t * d ** 3 / 12) if yuz == 4 else 0.0)
         s.update({"A_net": A_net, "W_net": (I - dI) / c})
     else:
         s.update({"A_net": A, "W_net": I / c})
     return s
+
+
+def gergi(ad, A_eq, E_oran, WLL, kg_m, T0=0.0):
+    """Yalnız çekme elemanı. A_eq: eşdeğer kesit, E_oran: etkin E / E_çelik
+    (zincirde < 1), WLL: çalışma yük sınırı (N), kg_m: kütle."""
+    A = A_eq * E_oran
+    return {"b": 8.0, "t": 0.0, "A": A, "Iy": 1e-3, "Iz": 1e-3, "J": 1e-3, "W": 1.0,
+            "A_net": A, "W_net": 1.0, "kg_m": kg_m, "WLL": WLL, "gergi": ad, "T0": T0}
 
 
 # ---------------------------------------------------------------- model
@@ -68,8 +79,10 @@ class Model:
         self.yay.append((ana, k))
         return k
 
-    def eleman_ekle(self, i, j, kesit, ref=None, ad="", grup=""):
-        self.eleman.append({"i": i, "j": j, "s": kesit, "ref": ref, "ad": ad, "grup": grup})
+    def eleman_ekle(self, i, j, kesit, ref=None, ad="", grup="", cekme=False):
+        """cekme=True: yalnız çekme taşıyan gergi elemanı (zincir/halat/şerit)."""
+        self.eleman.append({"i": i, "j": j, "s": kesit, "ref": ref, "ad": ad, "grup": grup,
+                            "cekme": cekme, "aktif": True})
         return len(self.eleman) - 1
 
     def cubuk(self, i, j, kesit, n=4, ad="", grup="", mafsal_i=False, mafsal_j=False, ref=None):
@@ -150,6 +163,8 @@ class Model:
         K = np.zeros((self.ndof, self.ndof))
         Kg = np.zeros((self.ndof, self.ndof)) if Nler is not None else None
         for n, e in enumerate(self.eleman):
+            if not e["aktif"]:
+                continue
             T, L = self._T(e)
             idx = self._edof(e)
             K[np.ix_(idx, idx)] += T.T @ self._k_yerel(e["s"], L) @ T
@@ -166,26 +181,58 @@ class Model:
         return np.array([d for d in range(self.ndof) if d not in self.mesnet])
 
     # ------------------------------------------------------------ çözüm
-    def coz(self, yukler):
-        """yukler: {dugum: [Fx,Fy,Fz,Mx,My,Mz]}. Sonuç dict."""
+    def coz(self, yukler, iter_maks=20):
+        """yukler: {dugum: [Fx,Fy,Fz,Mx,My,Mz]}. Sonuç dict.
+        Gergi (yalnız çekme) elemanları varsa: basınca düşen gergiler devreden
+        çıkarılıp yeniden çözülür; durum değişmeyene kadar (Model.aktif korunur,
+        burkulma aynı aktif kümeyle hesaplanır)."""
+        for e in self.eleman:
+            e["aktif"] = True
+        for _ in range(iter_maks):
+            r = self._coz1(yukler)
+            degisti = False
+            for n, e in enumerate(self.eleman):
+                if e["cekme"]:
+                    yeni = (r["N"][n] > -1e-6) if e["aktif"] else (r["uzama"][n] > 0)
+                    if yeni != e["aktif"]:
+                        e["aktif"] = yeni; degisti = True
+            if not degisti:
+                return r
+        raise RuntimeError("gergi iterasyonu yakınsamadı")
+
+    def _coz1(self, yukler):
         F = np.zeros(self.ndof)
         for d, f in yukler.items():
             f = np.asarray(f, float)
             for k in range(len(f)):
                 F[self.dof[d][k]] += f[k]
+        # gergi ön gerilmesi T0: uçları birbirine çeken öz-dengeli düğüm kuvvetleri
+        for e in self.eleman:
+            T0 = e["s"].get("T0", 0.0)
+            if e["cekme"] and e["aktif"] and T0 > 0:
+                x = self.dugum[e["j"]] - self.dugum[e["i"]]; x = x / np.linalg.norm(x)
+                for k in range(3):
+                    F[self.dof[e["i"]][k]] += T0 * x[k]
+                    F[self.dof[e["j"]][k]] -= T0 * x[k]
         K, _ = self._topla()
         fr = self._serbest()
         u = np.zeros(self.ndof)
         u[fr] = linalg.solve(K[np.ix_(fr, fr)], F[fr], assume_a="sym")
         R = K @ u - F
-        uc = []
+        uc, uz = [], []
         for e in self.eleman:
             T, L = self._T(e)
             idx = self._edof(e)
-            uc.append(self._k_yerel(e["s"], L) @ (T @ u[idx]))
+            ul = T @ u[idx]
+            uz.append(ul[6] - ul[0])
+            f = self._k_yerel(e["s"], L) @ ul
+            uc.append(f if e["aktif"] else np.zeros(12))
         uc = np.array(uc)
         N = -uc[:, 0]  # çekme pozitif
-        return {"u": u, "R": R, "uc": uc, "N": N, "K": K}
+        for n, e in enumerate(self.eleman):
+            if e["cekme"] and e["aktif"]:
+                N[n] += e["s"].get("T0", 0.0)
+        return {"u": u, "R": R, "uc": uc, "N": N, "K": K, "uzama": np.array(uz)}
 
     def burkulma(self, N, mod_sayisi=3):
         """Doğrusal burkulma: (K + λ Kg) φ = 0  ->  en küçük pozitif λ."""
@@ -193,7 +240,11 @@ class Model:
         fr = self._serbest()
         Kf, Kgf = K[np.ix_(fr, fr)], Kg[np.ix_(fr, fr)]
         # -Kg φ = (1/λ) K φ ;  K pozitif tanımlı
-        mu, vec = linalg.eigh(-Kgf, Kf)
+        try:
+            mu, vec = linalg.eigh(-Kgf, Kf)
+        except linalg.LinAlgError:
+            # K pozitif tanımlı değil -> mekanizma / kararsız: λ = 0
+            return np.array([0.0] * mod_sayisi), [np.zeros(self.ndof)] * mod_sayisi
         pos = mu > 1e-12
         lam = 1.0 / mu[pos]
         sira = np.argsort(lam)
@@ -209,6 +260,9 @@ class Model:
         out = []
         for n, e in enumerate(self.eleman):
             s, f = e["s"], sonuc["uc"][n]
+            if e["cekme"]:  # gergi: SF = 2·WLL/F  (SF ≥ 2  <=>  F ≤ WLL)
+                out.append(P_FY_REF * max(sonuc["N"][n], 0.0) / (2 * s["WLL"]))
+                continue
             sig = 0.0
             for o in (0, 6):
                 sig = max(sig, abs(f[o]) / s["A_net"] + abs(f[o + 4]) / s["W_net"]

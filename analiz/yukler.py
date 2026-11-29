@@ -63,7 +63,8 @@ def yuk_listesi(lab, c):
     L.append((f"LC2s duyarlılık {P.PHI_DIN_DUYARLILIK}g", yuk_durumu(lab, c, gz=P.PHI_DIN_DUYARLILIK)))
     for yon in ("x", "y"):
         for s in (1, -1):
-            L.append((f"LC3{yon}{'+' if s > 0 else '-'} 1g + {P.C_ILERI}g", yuk_durumu(lab, c, ah=s * P.C_ILERI, yon=yon)))
+            cc = P.C_ILERI if yon == "x" else P.C_Y_TASARIM
+            L.append((f"LC3{yon}{'+' if s > 0 else '-'} 1g + {cc}g", yuk_durumu(lab, c, ah=s * cc, yon=yon)))
     for sx in (1, -1):
         for sy in (1, -1):
             ex, ey = sx * P.E_X, sy * P.E_Y
@@ -72,8 +73,9 @@ def yuk_listesi(lab, c):
             L.append((f"LC6D eksantrik+{P.PHI_DIN}g {tag}", yuk_durumu(lab, c, gz=P.PHI_DIN, ex=ex, ey=ey)))
             for yon in ("x", "y"):
                 for s in (1, -1):
-                    L.append((f"LC6H {tag} {yon}{'+' if s > 0 else '-'}0,8g",
-                              yuk_durumu(lab, c, ex=ex, ey=ey, ah=s * P.C_ILERI, yon=yon)))
+                    cc = P.C_ILERI if yon == "x" else P.C_Y_TASARIM
+                    L.append((f"LC6H {tag} {yon}{'+' if s > 0 else '-'}{cc}g",
+                              yuk_durumu(lab, c, ex=ex, ey=ey, ah=s * cc, yon=yon)))
     for vec, t in (([P.F_FORKLIFT, 0, 0], "x"), ([0, P.F_FORKLIFT, 0], "y")):
         L.append((f"LC7a forklift 2kN {t} (A1, z=100)", yuk_durumu(lab, c, forklift=(lab["A1_x1"], vec))))
     return L

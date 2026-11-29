@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1
+# SmartDeck Teknik Şartname — v1.1
 
 | Alan | Değer |
 |---|---|
-| Sürüm | v1 (taslak, ONAYSIZ) |
+| Sürüm | v1.1 (taslak, ONAYSIZ) |
 | Tarih | 2026-11-29 |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -41,6 +41,10 @@ EUR palet verileri:
 | Güvenli çalışma yükü | 1500 kg | KAYNAK: aynı veri sayfası |
 | Yapı | 11 tahta, 9 takoz (3×3), 78 çivi | KAYNAK: aynı veri sayfası |
 | Üst tahta kalınlığı 22 mm, dış tahta genişliği 145 mm, alt tahtalar uzun kenar boyunca 3 adet | — | DOĞRULANMADI (EN 13698-1 metni okunamadı). CAD'de parametre olarak tutulmalı. |
+| Tahta ve takoz ölçüleri (v1.1 araştırması) | Üst tahtalar 1200 × 145 × 22 ve 1200 × 100 × 22; enine (ara) tahtalar 3 × 800 × 145 × 22; takozlar 9 × 145 × 100 × 78; alt tahtalar 22 mm | İKİNCİL KAYNAK: [Mecalux parça tablosu](https://www.mecalux.com/warehouse-manual/pallet/euro-pallet). Tablo üst tahta adetlerinde kendi içinde tutarsız, bu nedenle DOĞRULANMADI. Aritmetik tutarlılık: 22 (üst) + 22 (enine) + 78 (takoz) + 22 (alt) = 144 mm = toplam yükseklik. |
+| Çizimdeki ölçü işaretleri | 145 ±3, 100 ±3, 287 ±3, açıklık yüksekliği 100 (+5/−0), alt kenar pahı 17 × 45° | KAYNAK: [EPAL 1 veri sayfası (Qimarox kopyası)](https://www.qimarox.com/wp-content/uploads/2020/12/EPAL1_Produktdatenblatt_GB.pdf). Hangi ölçünün hangi parçaya ait olduğu metinden okunamadı (DOĞRULANMADI). |
+| Üst tahtalar arası boşluk | Yaklaşık 35–45 mm. 5 üst tahta (3 × 145 + 2 × 100 = 635 mm) varsayımıyla (800 − 635)/4 ≈ 41 mm | TAHMİN (türetilmiş). Tahta dizilimi DOĞRULANMADI. |
+| Takoz malzemesi | Masif ahşap ya da yonga (woodchip) takoz | KAYNAK: EPAL 1 veri sayfası ("9 blocks (woodchip or solid wood)"). **Yonga takozda vida tutması zayıftır (Bölüm 6A, AK4).** |
 
 ## 3. V1 konsepti (Ar-Ge Lideri topolojisi, 2026-11-29)
 
@@ -58,7 +62,7 @@ Sonuç: Her uzun kenarda, bir ünitenin A dikmesinden diğer ünitenin B dikmesi
 ### 3.2 Yük yolu
 Üst palet (palet + yük = 750 kg, TAHMİN: 750 kg palet dahil kabul edildi, **[SAMİ KARARI]**) → üst paletin uzun kenar alt tahtaları → iki yatay kol ve dört dikme tepesi → dikmeler (düşey), X çaprazlar (y yönü yatay), diyagonal kollar (x yönü yatay) → dikme ayakları → alt paletin köşe takozları → kamyon tabanı.
 
-Not: Alt paletin üst tahtası ayak altında ezilmeye karşı kontrol edilmelidir. Ayak taban plakası köşe takozunun üstüne denk gelmelidir (köşe takozu yaklaşık 145×100 mm, DOĞRULANMADI). HESAP-BEKLİYOR: ayak taban basıncı ve ahşabın liflere dik basınç dayanımı.
+Not: Alt paletin üst tahtası ayak altında ezilmeye karşı kontrol edilmelidir. Ayak taban plakası köşe takozunun üstüne denk gelmelidir (köşe takozu yaklaşık 145×100 mm, DOĞRULANMADI). HESAP-BEKLİYOR: ayak taban basıncı ve ahşabın liflere dik basınç dayanımı. v1.1: Ayakta kalkma ve yatay kuvvet çıktı, ankraj şart (Bölüm 6A). Uzun kenar topolojisi için Bölüm 12'ye bakınız.
 
 ### 3.3 Yükseklik kademeleri
 | Kademe | H (mm) | Renk (öneri, TAHMİN) |
@@ -211,12 +215,82 @@ Kaymama şartı μ·c_z ≥ c_x'tir.
 
 Kauçuk ped (μ = 0,6) bile ileri yönde yetmez.
 
-### 6.3 Şart: pozitif kilit (form fit)
-1. Her yatay kolun üstünde, üst paletin alt tahtalarının ya da takozlarının arasına giren **durdurucu takozlar** bulunur. Takozlar x ve y yönünde paleti hapseder. Tasarım kuvveti, her yatay yönde 0,8·m·g = 5,9 kN'dur ve tek bir durdurucu çiftine gelir (TAHMİN, muhafazakâr).
-2. Palet ile durdurucu arasındaki boşluk ≤ 10 mm olmalıdır (TAHMİN). Boşluk, frenlemede darbeye (impact) yol açar.
-3. **Kaldırmaya karşı tutma:** Üst palet aparata kayış ya da kanca ile bağlanır. Spanzet (kayış) noktaları dikme tepelerinde olmalıdır. Tasarım kuvveti: 0,3·m·g yukarı (TAHMİN, **[SAMİ KARARI]**). Alternatif: üst paletin takozunu kavrayan, kendinden kilitli tepe kancası.
-4. Durdurucular, aparat katlanınca kol profilinin içine ya da yanına yatmalıdır. Katlanmış ölçüyü büyütmemelidir (çok işlevli parça).
-5. EUR palet tahta ve takoz ölçüleri ±3 mm toleranslıdır (EPAL çizimindeki ±3 mm işaretleri; KAYNAK: EPAL veri sayfası, ancak hangi ölçüye ait olduğu net değil, DOĞRULANMADI). Durdurucu yerleşimi bu toleransı ve hasarlı paletleri tolere etmelidir.
+### 6.3 Şart: pozitif kilit (form fit) — v1.1, chevron topolojisine göre
+
+**Geometrik kısıt.** Üst paletin uzun kenar alt tahtaları (1200 × 100 × 22) yatay kolun üstüne oturur ve x boyunca **kesintisizdir**. Bu nedenle kol üstüne, tahtalar arasına giren bir durdurucu konamaz. Chevron topolojisinde (Bölüm 12) kolun ortasındaki düğüm (x = 600) bacak bağlantısıyla doludur ve üst paletin orta takozu tam bu düğümün üstüne gelir. Durdurucular bu yüzden yalnızca **dikme tepelerinde, palet izinin dışında** olabilir.
+
+| No | Şart | Değer | Etiket |
+|---|---|---|---|
+| 6.3.1 | **Köşe başlığı (corner cap):** 4 dikme tepesinin her birinde, üst paletin köşe takozunu dışarıdan x ve y yönünde saran bir L başlık. A dikmesinde bu başlık, A'nın 90° L kılıfının kol üst yüzünden yukarı uzatılmasıyla elde edilir (çok işlevli parça, ayrı parça gerekmez). B tepesinde ayrı bir L başlık kullanılır. | Başlık yüksekliği kol üst yüzünden itibaren 60 mm, takozun 78 mm'lik yüksekliği içinde kalır | TAHMİN |
+| 6.3.2 | Giriş pahı (huni): Forkliftle bırakılan paleti merkeze toplamak için başlık üst kenarı dışa açık olmalı | 30° pah, 20 mm | TAHMİN |
+| 6.3.3 | Boşluk: palet ile karşı başlıklar arasındaki toplam boşluk | x yönünde 1200 + 2 × 3 (tolerans) + 4 ≤ iç ölçü ≤ 1200 + 10. y yönünde 800 için aynı kural geçerli | TAHMİN. ±3 mm: EPAL veri sayfası işaretleri |
+| 6.3.4 | Yük paylaşımı: her yatay yönde 0,8·m·g = 5,9 kN, aynı kenardaki **2 başlığa** gelir. Başlık başına tasarım kuvveti, emniyet dahil 2 × 5,9 / 2 = 5,9 kN. Başlık ahşap takozun yan yüzüne basar. | Temas alanı ≥ 5,9 kN / f_c,90 ≈ 2400 mm² (60 × 40 mm), f_c,90,k ≈ 2,5 MPa (C24, EN 338, DOĞRULANMADI) | HESAP-BEKLİYOR |
+| 6.3.5 | Kol ortası düğümü: bacak pimi yatay (y ekseninde) olmalı ve kol üst yüzünün **altında**, kola kaynaklı ya da perçinli bir kulakta durmalıdır. Kol üstünde çıkıntı olmamalıdır, yoksa üst palet orta takoz üzerinde sallanır. | Kol üst yüzünden çıkıntı 0 mm | Tasarım şartı |
+| 6.3.6 | Katlanma: B başlığı kola menteşeli olur ve katlanınca kol ekseni doğrultusunda yatar. A başlığı zaten L kılıfın parçasıdır. | Katlanmış zarfa ek ≤ 0 mm | TAHMİN |
+
+**Kaldırmaya karşı tutma: tepe kancası (TK) konsepti**
+
+Kalkma kuvvetinin iki kaynağı vardır. Birincisi geri tepmedir (LC2u, net 0 g). İkincisi, üst paletin kendi kenarı etrafında devrilmesidir. El hesabıyla (TAHMİN, analiz doğrulayacak):
+- Üst palet tek başına, y yönünde b = 400 mm, devrilme kolu h = 144 + h_G.
+- h_G = 500 için: 0,8 × 0,644 − 0,4 = 0,115 m → 750 × 9,81 × 0,115 / 0,8 m ≈ **1,1 kN** kalkan kenarda.
+- h_G = 800 için (H = 1000, mega treyler): 0,8 × 0,944 − 0,4 = 0,355 m → **≈ 3,3 kN** kalkan kenarda.
+- Tasarım (emniyet 2 ile): kanca başına **3,3 kN** (kenarda 2 kanca, 3,3 × 2 / 2). Mevcut 0,3·m·g = 2,2 kN kabulünden büyüktür, bu nedenle kabul değiştirilmiştir. **[SAMİ KARARI]**: h_G üst sınırı etikete yazılsın mı?
+
+| Konsept | Çalışma | Artı | Eksi |
+|---|---|---|---|
+| TK1 (öneri): Yerçekimli dil, kendinden kilitli | Köşe başlığına mafsallı, ağırlık merkezi kaçık bir dil. Palet inerken dil rampa yüzeyinden itilir ve geri açılır. Palet oturunca dil, üst paletin çatal açıklığına girer (köşe takozunun yanına, en çok 30 mm derinlik) ve enine tahtanın alt yüzüne bakar. Açmak için eldivenle çekilen kol (halka iç çapı ≥ 30 mm) kullanılır. | Operatör adımı yok, poka-yoke: dil kilitliyken başlık üstünde yeşil bayrak görünür. Kütle ≈ 0,15 kg/kanca (TAHMİN) | Çatal açıklığına girdiği için forklift çatalıyla çarpışma riski vardır (30 mm derinlik, TAHMİN olarak güvenli). Buzlanmada mafsal sıkışabilir (−25 °C testi gerekir). |
+| TK2: Kayış (mevcut) | Dikme tepesindeki halkadan üst palete kayış | Ucuz, standart | Operatör unutabilir. Kayış ön gerilmesi LC8 yükünü getirir. |
+| TK3: Döner kam | Başlıkta elle 90° çevrilen kam, tahtanın üstüne basar | Basit | Elle yapılan ek bir adımdır, unutulabilir. Kam yükün altında kalabilir. |
+
+## 6A. Ayak ile alt palet arasındaki bağlantı (v1.1)
+
+### 6A.1 Tasarım kuvvetleri (V1, `analiz/sonuclar/V1_H1750.csv`)
+| Büyüklük | Analiz değeri (ayak başına) | Tasarım değeri (× 2,0) | Kritik LC |
+|---|---|---|---|
+| Kalkma (çekme) F_z,up | 8,5 kN (H = 1750); 5,6 kN (H = 1000) | **17 kN** | LC6H, eksantrik + 0,8 g yanal |
+| Yatay F_h | 2,9 kN | **5,8 kN**, her iki yönde (x ve y) | LC3x |
+| Basınç | HESAP-BEKLİYOR (CSV'den alınacak) | — | LC6D |
+
+Kontrol: Kısa uçtaki devirme momenti ≈ 750 × 9,81 × 0,8 × (1,75 + 0,144 + 0,5) ≈ 14,1 kNm'dir. Bu moment 0,8 m kolla kuvvet çiftine dönüşür: 17,6 kN, yani bir kenardaki 2 ayak için ayak başına ≈ 8,8 kN. Ölü yük düşüldüğünde çözücü sonucu (8,5 kN) ile uyumludur (el hesabı).
+
+**Uyarı (sistem düzeyi):** Ayak ankrajı kalkma kuvvetini yok etmez, yalnızca alt palete aktarır. Alt paletin bunu karşılayabilmesi için ya kendi yükünün ağırlığı ya da araçta form kapalı yükleme veya bağlama gerekir (Bölüm 5.5). Alt paletin boş olduğu durumda (25 kg) bu kuvveti yalnızca çiviler taşır. Alt paletin yükü üst tahtayı aşağı bastırıyorsa, kanca kuvveti önce bu yükü kaldırmak zorundadır ve çivi yükü azalır.
+
+### 6A.2 Alt paletin yükü ile çakışma (yeni şart)
+EUR paletlerde yük genelde kenarlara kadar dizilir. V1'deki ayak taban plakası z = 0'da, üst tahtanın üstünde durur. Bu durumda **yük köşede ayak izi kadar yer bırakmak zorundadır.** Seçenekler:
+- (a) Etiket ve kılavuz şartı: "Alt yük, her köşede 60 × 60 mm boş alan bırakmalı" (TAHMİN ölçü). Kullanıcıya yük getirir.
+- (b) Ayak üst tahtaya hiç basmaz. Düşey yük, paletin yan yüzündeki çatal açıklığından alt tahtaya ya da kamyon tabanına iner. Ayak paletin dış yüzünü saran bir "etek" olur (AK5).
+**[SAMİ KARARI]** (a) mı (b) mi? Bu karar ayak konseptini belirler. Pazar girdisi gerekir: sahada yükler köşeye kadar mı dizilir?
+
+### 6A.3 Konseptler
+Ortak ahşap kontrolleri:
+- Liflere dik basınç: f_c,90,k ≈ 2,5 MPa (C24, DOĞRULANMADI). 17 kN için gereken pençe temas alanı ≈ 6800 mm² (ör. 145 × 47 mm, tahtanın tüm genişliği).
+- Çivi çekme: Kalkma, üst tahta ve enine tahtayı takozdan ayırmaya çalışır. Takoz başına çivi sayısı ve çivi çekme dayanımı DOĞRULANMADI. TAHMİN olarak takoz başına 3–5 çivi ve çivi başına 1–2 kN, yani boş palette 3–10 kN. Bu değer **17 kN'un altındadır.** Boş ya da hafif alt palet durumunda çivi sökülmesi gerçek bir risktir. **TEST-BEKLİYOR:** kullanılmış EPAL köşesinde çekme deneyi (palet temini için Sami'ye öneri, CLAUDE.md kural 3).
+
+| Kod | Konsept | Kalkma yük yolu | Yatay kilit |
+|---|---|---|---|
+| AK1 | **Pençe (kanca):** Ayak plakası köşe takozunun üstünde durur. Mafsallı pençe paletin 800 mm'lik dış yüzünden aşağı iner, köşe takozunun hemen yanındaki çatal açıklığına girer ve enine tahtanın alt yüzüne oturur (kavrama: 22 + 22 = 44 mm, ±3). Kam kolu ile sıkılır. Pençenin ucu tahtanın iç kenarına bakar. | Pençe → enine tahta → çiviler → takoz (boş palette). Yüklü palette yük kendisi karşı ağırlıktır. | Pençenin gövdesi dış yüze dayanır (x), ucu tahtanın iç kenarına basar (x ters yön). L flanşı uzun yüze dayanır (y), pençe yan yüzü takozun yan yüzüne basar (y ters yön). |
+| AK2 | **U kelepçe + kama:** Köşeye yatay yönde sürülen U pabuç (alt çene enine tahtanın altında). Kama, elle ya da çekiçle çakılarak sıkılır. | AK1 ile aynı | U'nun gövdesi ve çene kenarları |
+| AK3 | **Dil + yaylı kilit:** Ayaktan aşağı inen dil, üst tahtalar arasındaki yaklaşık 41 mm boşluğa girer. Altta yaylı ve döner bir "T" kilit açılır. | Tek üst tahta, 382 mm açıklıkta eğilmeye çalışır, ardından çiviler. **En zayıf yük yolu.** | Dil, tahta kenarlarına basar. |
+| AK4 | **Cıvata/vida:** Ayak plakasından köşe takozuna 4 × Ø8 ahşap vidası | Vida dişi → takoz. Masif takozda güçlüdür, **yonga takozda zayıftır** (EPAL yonga takoza izin verir). | Vida kesmesi |
+| AK5 | **Etek + pençe (6A.2-b ile):** A dikmesinin L kılıfı paletin dış yüzlerinden aşağı, z ≈ −60'a kadar uzar (etek). Pençe bu eteğin alt ucundan çatal açıklığına girer. Düşey basınç ayak plakası yerine, açıklık içinde alt tahtaya oturan bir pabuçla iner. | AK1 ile aynı. Etek ek olarak takozun yan yüzüne basar. | Etek, iki dış yüzü form kapalı sarar. |
+
+### 6A.4 Değerlendirme (CLAUDE.md ölçütleri; + iyi, 0 nötr, − kötü; tüm puanlar TAHMİN)
+| Ölçüt | AK1 Pençe | AK2 U + kama | AK3 Dil + yay | AK4 Vida | AK5 Etek + pençe |
+|---|---|---|---|---|---|
+| 1. Güvenlik (17 kN kalkma, 5,8 kN yatay) | + (geniş pençe alanı; çivi riski ortak) | + (AK1 ile aynı) / − (kama titreşimde gevşer) | − (tek tahta + çivi, 17 kN taşımaz) | + masif takozda / − yonga takozda | + (en iyi yatay kilit) |
+| 2. Kompaktlık | + (pençe ayağa katlanır) | 0 (ayrı parça) | + | + | 0 (etek 60 mm ek boy) |
+| 3. Hafiflik, ünite başına ek kütle | ≈ 1,5 kg | ≈ 1,8 kg | ≈ 0,6 kg | ≈ 0,4 kg | ≈ 2,0 kg |
+| 4. Kurulum / poka-yoke | + (tek kam hareketi, kilitli konum görülür) | − (çekiç gerekir, sıkılık operatöre bağlıdır) | 0 (boşluk yerini bulmak zordur, hasarlı palette sorun çıkar) | − (alet gerekir, eldivenle yavaş, en az 4 vida × 4 ayak) | + |
+| 5. Basitlik | 0 (pençe + kam + pim: 3 parça) | + (2 parça) | − (yay + mafsal) | + | 0 |
+| 6. Üretilebilirlik | + (lazer kesim sac) | + | 0 | + | 0 (L kılıf uzar, kaynak gerekebilir) |
+| Alt yükle çakışma (6A.2) | Köşe boşluğu gerekir | Köşe boşluğu gerekir | Boşluk yükün altındadır, **erişim yoktur** | Köşe boşluğu gerekir | **Çakışma yok** |
+| Palet hasarı (havuz paleti) | Yok | Kama ezer | Az | **Vida deliği açar** (EPAL onarım kurallarına aykırı olabilir, DOĞRULANMADI) | Yok |
+| −25 °C | Kam ve pim test edilmeli | Kama buzda kayar | Yay testi gerekir | İyi | Kam test edilmeli |
+
+Pençe boyut kontrolü (el hesabı, TAHMİN): 17 kN, 20 mm moment kolu → M = 340 Nm. 6 × 60 mm sacda σ ≈ 940 MPa çıkar ve **yetmez**. 10 × 80 mm sacda σ ≈ 255 MPa < 355 MPa olur ve yeter. Ahşap alanı şartı (6800 mm²) ile birlikte pençe ≈ 145 × 50 × 8–10 mm olur, kütlesi ≈ 0,5–0,6 kg. Kam ve pimle birlikte ayak başına ≈ 0,75 kg, ünite başına (2 ayak) **≈ 1,5 kg** (TAHMİN). HESAP-BEKLİYOR: CalculiX ile pençe kökü ve kam pimi.
+
+### 6A.5 Öneri
+**AK1 (pençe + kam), alt yük köşede boşluk bırakmıyorsa AK5'e (etek) geçilebilecek şekilde tasarlansın.** Gerekçeler: hızlıdır (tek hareket), alet gerekmez, paleti delmez, kilitli konumu görsel olarak denetlenir ve yatay kilidi her iki yönde verir. AK3 güvenlik ölçütünde elenir. AK4 hız, poka-yoke ve yonga takoz nedeniyle elenir. Ek kütle ünite başına yaklaşık 1,5 kg (TAHMİN) ve 12 kg bütçesine eklenmelidir. Bu, kalkma kuvvetini azaltan topoloji arayışını (A9) değerli kılar.
 
 ## 7. Kamyon iç yüksekliği ve kalan yük yüksekliği
 
@@ -313,6 +387,56 @@ Diyagonal kol ilk modelde katlanmış boyu belirleyen elemandır. K1 alternatifi
 | A6 | EN 12195-1, EN 13698-1 ve CTU Code 2014 birincil metinlerinin edinilmesi (ücretli olabilir, satın alma için Sami'ye öneri) | Sami |
 | A7 | L kılıf içindeki kare borunun nasıl tutulacağı (L açık kesittir, boruyu sarmaz): kılavuz şerit, perçinli kapak ya da K5 | cad-tasarimci + bas-muhendis |
 | A8 | Galvaniz kalınlığının teleskop boşluğuna etkisi, M1 ve M2 karşılaştırması | uretilebilirlik |
+| A9 | Chevron (V2/S1) ve tek bacak (S2) topolojilerinde ayak kalkma ve yatay kuvvetleri, bacak burkulması | analiz-optimizasyon |
+| A10 | AK1 pençe kökü, kam pimi ve ahşap temas basıncının CalculiX ile kontrolü | analiz-optimizasyon |
+| A11 | V4: yalnız çekme çalışan halat X için çözücüye "çekme-only" iterasyonu, gereken ön gerilme, üst başlık burkulması | analiz-optimizasyon |
+| A12 | EPAL köşesinde çivi çekme deneyi (boş palet). Kullanılmış palet temini için Sami'ye öneri | Sami |
+| A13 | Alt yük köşeye kadar mı dizilir? (6A.2) Pazar girdisi | pazar-gereksinim |
+| A14 | Köşe başlığı ve tepe kancası (TK1) CAD modeli. Forklift çatalıyla çarpışma kontrolü | cad-tasarimci |
+
+## 11. Kısa uç üst başlık — V4 fikri (zincir/halat X'i mümkün kılmak için)
+
+**Sorun:** Kısa uçta (x = 0 düzlemi) A tepesi ile B tepesi arasında y yönünde bir eleman yoktur. Yalnız çekme çalışan iki çapraz (zincir ya da halat), üst başlık olmadan bir **mekanizma** oluşturur: dikme tepeleri birbirine yaklaşabilir, ön gerilme verilemez. Ön gerilmeyi taşıyacak bir basınç elemanı (üst başlık) ve bir alt başlık gerekir. Alt başlık görevini, AK1 pençeleriyle alt palete kilitli ayaklar ve alt palet üstlenir (Bölüm 6A). Alt yükle çakışma nedeniyle (6A.2) z = 0'da y yönünde bir taban rayı kullanılamaz.
+
+| Kod | Üst başlık seçeneği | Kütle (TAHMİN) | Artı | Eksi |
+|---|---|---|---|---|
+| ÜB1 (öneri) | **Diz mafsallı katlanır çubuk** (merdiven açacağı, ladder spreader tipi): A tepesi ile B tepesi arasında 2 × 400 mm, ortada diz mafsalı, ölü noktayı geçen (over-center) dayamalı kilit. Kesit 40 × 20 × 1,5 dikdörtgen boru. | 0,8 m × 1,34 kg/m + mafsal 0,25 ≈ **1,3 kg** | B, A'ya kayarken diz kendiliğinden aşağı katlanır ve dikmeye paralel yatar (katlanmış zarf büyümez, 400 < 990). Kurulumda ünite açılınca diz kendiliğinden kilitlenir (ek adım yok). | Diz kilidi, ön gerilmede basınç ölü noktadan **kilide doğru** itecek şekilde tasarlanmalıdır. Aksi halde mekanizma açılır. Burkulma, mafsal sabit kabulüyle L = 800 için P_cr ≈ 37 kN (el hesabı, zayıf eksen I ≈ 11 500 mm⁴). HESAP-BEKLİYOR. |
+| ÜB2 | Teleskopik başlık, 2 kademe, pimli | ≈ 1,2 kg | Rijit | 420 mm'lik katlanmış parça y yönünde kalır ve zarfı büyütür. Ek pim adımı gerekir. |
+| ÜB3 | Üst paletin kendisi başlık olarak (K2) | 0 kg | Parça yok | Ön gerilme, palet yerleşmeden verilemez. Köşe başlığı boşluğu (≤ 10 mm, 6.3.3) gerginliği boşaltır. Kurulum sırasında ünite stabil değildir (LC7b). **Elenir.** |
+| ÜB4 | Kısa uç yatay taşıyıcı kol: y yönünde, üst paletin 3 alt tahtasının altından geçen, eğilmeye çalışan kol | ≈ 2,0 kg | Çok işlevli: üst paletin orta alt tahtasını da taşır, uzun kenar kollarının yükünü azaltır | Eğilme nedeniyle kesit büyür. Katlanma ÜB1 ile aynı diz mafsalı ister. |
+
+Çapraz eleman seçenekleri (her kısa uçta 2 adet, L ≈ √(800² + 1750²) ≈ 1924 mm):
+| Eleman | Kütle, 2 adet + 2 gergi (TAHMİN) | Not |
+|---|---|---|
+| Çelik halat Ø6 (yaklaşık 0,13 kg/m), gergi (turnbuckle) ya da kamlı gergi | ≈ 0,9 kg | Önerilen. Minimum kopma kuvveti ≈ 20 kN (TAHMİN, katalogdan doğrulanacak). |
+| Zincir 6 mm (yaklaşık 0,8 kg/m) | ≈ 3,5 kg | Ağır. Titreşimde çarpar ve ses yapar. |
+| Polyester kayış | ≈ 0,4 kg | Uzama (creep) ön gerilmeyi düşürür. −25 °C'de kilidin işlevi test edilmelidir. |
+
+Kuvvet tahmini (el hesabı, TAHMİN): Kısa uç başına yanal kuvvet ≈ 0,8 × 750 × 9,81 / 2 ≈ 2,9 kN. Çapraz açısı cos θ = 800/1924 = 0,42, dolayısıyla çapraz kuvveti ≈ 7,1 kN, emniyetle 14 kN. İki çaprazın da gergin kalması için ön gerilme T₀ ≥ F/2 ≈ 3,5 kN gerekir (TAHMİN kuralı). Ön gerilme, başlığa ≈ 2 × 3,5 × 0,42 ≈ 2,9 kN basınç verir. HESAP-BEKLİYOR (A11).
+
+**V4 kütle dengesi (Bölüm 4 tabanına göre, TAHMİN):** X boruları (5,76 m × 1,58 kg/m ≈ 9,1 kg) çıkarılır, ÜB1 (1,3 kg) ve halat X (0,9 kg) eklenir. **Net ≈ −6,9 kg/ünite.** Zincirle net ≈ −4,3 kg. V4, 12 kg hedefine ulaşmak için şu ana kadarki en büyük kazançtır ve skor tablosuna aday olarak girmelidir (puanlama A11'den sonra).
+
+## 12. Chevron topolojisi ve kol sayısı — [SAMİ KARARI]
+
+**Analiz bulgusu (2026-11-29, numpy çerçeve çözücü):** Uzun kenarda ters V (chevron) kullanılırsa yatay kolun orta açıklık eğilmesi ortadan kalkar ve yatay kolda SF 0,87'den 22'ye çıkar. Önerilen düzende her ünite A ve B dikmesinin altından (z = 150) birer bacak çıkarır. Bacaklar yatay kolun ortasında (x = 600) birleşir. Bu durumda **ünite başına kol sayısı 2'den 3'e çıkar** (1 yatay + 2 bacak).
+
+Sami'nin konsepti (CLAUDE.md): "Ünite başına 2 kol (1 diyagonal + 1 yere paralel), toplam 4 kol."
+
+| Seçenek | Ünite başına kol | Tanım | Kol eğilmesi | Bacak boyu (H = 1750) / katlanmış kademe | Kol borusu, V1'e göre Δ kütle (TAHMİN) | Ek pim / kurulum adımı | Konsepte etkisi |
+|---|---|---|---|---|---|---|---|
+| S0 (V1) | 2 | 1 yatay + 1 diyagonal (A alt → karşı B tepe) | **Baskın, SF 0,87** | 2040 mm / 3 kademe | 0 | 0 | Konsept korunur, ama **RED** |
+| S1 (chevron, analiz önerisi) | 3 | 1 yatay + 2 bacak (A alt ve B alt → kendi kenarındaki kol ortası) | Yok (SF 22) | 1709 mm / 2 kademe (930 mm ≤ 1000) | +0,84 m ≈ **+1,3 kg** | Ünite başına +1 bacak, +2 pim (≈ +2 adım) | "2 kol" sayısı değişir. Simetri ve özdeş ünite korunur. |
+| S2 (yarım chevron) — **RED (A9, 2026-11-29)** | 2 | 1 yatay + 1 bacak (A alt → kol ortası), her uzun kenarda tek bacak | **Azalmaz**, LC1 kol SF'si V1 ile aynı | 1709 mm / 2 kademe | −1,6 kg (anlamsız, RED) | 0 | Mekanizma riski var, aşağıya bakınız |
+| S3 | 2 | 1 yatay (dikdörtgen 50 × 30 dik yönlü) + 1 diyagonal, orta destek yok | Azalır, kalkmaz | 2040 / 3 | Yatay kol ağırlaşır (HESAP-BEKLİYOR) | 0 | Konsept korunur, kütle artar |
+
+**A9 sonucu, S2 RED** (analiz-optimizasyon, `analiz/cerceve.py`, T-K2 tek bacak denemesi, 2026-11-29 00:45): A dikmesi, kolun A yarısı ve bacak rijit bir üçgen oluşturur. Ancak bu üçgen yalnız mafsallı A ayağına ve kolun ikinci yarısı üzerinden karşı B tepesine bağlıdır. B tepesinin x yönünde başka tutucusu olmadığından üçgen A ayağı etrafında dönebilir ve bu modu yalnız kolun ikinci yarısının eğilme rijitliği tutar. Kol ortasına 1 kN düşey yük verildiğinde bacak eksenel kuvveti ≈ 0 çıkar ve kol ortası x yönünde 7,5 mm kayar. LC1'de yatay kol SF'si V1 ile aynıdır. Sistem burkulma katsayısı λ = 1,69'dur (< 3,0). Sonuç: S2 ne kolu rahatlatır ne de x rijitliği verir. S1'de ise (iki bacak) kol SF'si 0,87'den 22,7'ye çıkar. S1'de λ X çaprazla sınırlıdır (tarama sürüyor).
+
+**[SAMİ KARARI] K-12:** Uzun kenar kol topolojisi hangisi olsun?
+- **S1**: Analiz önerisi. En yüksek emniyet, +1 parça/ünite, "2 kol" yerine "3 kol".
+- ~~S2~~: A9 ile RED (yukarıya bakınız).
+- **S3**: V1 topolojisi korunur, yatay kol daha ağır kesitle yapılır. "2 kol" konsepti değişmez, kütle artar (HESAP-BEKLİYOR).
+
+Baş Mühendis önerisi (A9 sonrası): **S1 (3 kol/ünite) tek geçerli chevron seçeneğidir. S3, V1 topolojisinin daha ağır kesitle yapılmış halidir.** Sami'ye sunulan karar S1 ile S3 arasındadır: "2 kol" konseptinden vazgeçip ünite başına +1 bacak ve ≈ +1,3 kg eklemek mi, yoksa konsepti koruyup kol kesitini (ve kütleyi) büyütmek mi. Her iki seçenekte de kol ortası düğümü üst yüzde çıkıntısız olmalıdır (6.3.5). Bölüm 11 notu analizle teyit edildi: halat ya da zincir X için üst başlık şarttır.
 
 ## Kaynaklar (bu çalışmada açılıp okunanlar)
 1. Health and Safety Authority (IE) / Avrupa Komisyonu, *European Best Practice Guidelines on Cargo Securing for Road Transport*, 2014. EN 12195-1 ivmeleri (s. 12, 16–17) ve Ek 3 sürtünme tablosu (s. 89). https://www.HSA.ie/eng/Vehicles_at_Work/Load_Securing/Guidance_and_Publications/2014_European_Best_Practice.pdf
@@ -327,8 +451,12 @@ Diyagonal kol ilk modelde katlanmış boyu belirleyen elemandır. K1 alternatifi
 10. Salzgitter Flachstahl, StronSal kaplı yapı çelikleri (EN 10346). https://salzgitter-flachstahl.de/en/products/stronsal-galvanized-products/steel-grades/stronsalsupsup-coated-structural-steels.html
 11. Tata Steel Nederland, S355J2H (EN 10219). https://products.tatasteelnederland.com/product-ranges/tubes/structural-tubes/s355j2h
 12. BSI Knowledge, EN 12195-1:2010 katalog sayfası (yalnızca künye). https://knowledge.bsigroup.com/products/load-restraining-on-road-vehicles-safety-calculation-of-securing-forces/standard
+13. Mecalux, Euro pallets EPAL (parça ölçü tablosu, ikincil kaynak). https://www.mecalux.com/warehouse-manual/pallet/euro-pallet
+14. EPAL 1 ürün veri sayfası (Qimarox kopyası). https://www.qimarox.com/wp-content/uploads/2020/12/EPAL1_Produktdatenblatt_GB.pdf
+15. Wikipedia, EUR-pallet (yalnızca genel ölçüler ve en az 78 çivi; parça ölçüsü vermiyor). https://en.wikipedia.org/wiki/EUR-pallet
 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
+| v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |

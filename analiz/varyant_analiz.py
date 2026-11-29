@@ -4,6 +4,7 @@ Kullanım: python3 analiz/varyant_analiz.py V1 [H ...]
 
 Kontroller (her LC):
  - Akma: σ = |N|/A_net + |My|/W_net + |Mz|/W_net (perfore net kesit, muhafazakâr toplam)
+   + teleskop boşluğu başlangıç kusuru 2. mertebe ek gerilmesi (kusurlu_gerilme)
    SF_y = fy / σ_max          (hedef ≥ 2,0)
  - Burkulma: doğrusal özdeğer λ (tüm sistem, Kg)   SF_b = λ   (hedef ≥ 3,0)
  - Kademe pimleri (Ø pim_kademe_d) çift kesme + ezilme (EN 1993-1-8 tip 1,5·fy·d·t)
@@ -30,6 +31,32 @@ def pim_kontrol(F, d, t):
     return kesme / F, ezilme / F
 
 
+def kusurlu_gerilme(v, m, r, sig, H):
+    """Teleskop boşluğu + üretim eğriliği başlangıç kusurunun 2. mertebe eğilme
+    gerilmesini basınçtaki teleskopik elemanların tüm alt elemanlarına ekler
+    (muhafazakâr). e0 = (δ/bindirme)·L/4 + L/1000, δ = 5 − 2t (kademe çap boşluğu),
+    σ_ek = N·e0 / (1 − N/Ncr) / W_net(en ince kademe), Ncr = π²EI/L² (mafsallı)."""
+    tb = GEO.teleskop_bilgi(v)
+    Lg = GEO.uye_boylari(v, H)
+    adl = np.array([e["ad"] for e in m.eleman])
+    gr = np.array([e["grup"] for e in m.eleman])
+    out = sig.copy()
+    for g in GEO.ELEMANLAR:
+        if g == "x_capraz" and GEO.gergili(v):
+            continue
+        tel = v[g]; smin = tb[g]["kesitler"][-1]
+        theta = (5.0 - 2 * tel["t"]) / tel["bindirme"] if tel["n"] > 1 else 0.0
+        L = Lg[g]
+        e0 = theta * L / 4 + L / 1000.0
+        Ncr = np.pi ** 2 * P.E_MOD * smin["Iy"] / L ** 2
+        for uye in set(adl[gr == g]):
+            mm = adl == uye
+            Nc = max(-r["N"][mm].min(), 0.0)
+            ek = 1e9 if Nc >= Ncr else Nc * e0 / (1 - Nc / Ncr) / smin["W_net"]
+            out[mm] = out[mm] + ek
+    return out
+
+
 def analiz(vad, H, burkulma=True, yazdir=True):
     v = P.VARYANTLAR[vad]
     m, lab = GEO.cerceve_modeli(v, H)
@@ -40,7 +67,7 @@ def analiz(vad, H, burkulma=True, yazdir=True):
     satirlar = []
     for ad, F in yuk_listesi(lab, c):
         r = m.coz(F)
-        sig = m.gerilme(r)
+        sig = kusurlu_gerilme(v, m, r, m.gerilme(r), H)
         k = int(np.argmax(sig))
         sf_y = P.FY_BORU / sig[k]
         lam = m.burkulma(r["N"], 1)[0][0] if burkulma else np.nan
@@ -50,14 +77,15 @@ def analiz(vad, H, burkulma=True, yazdir=True):
         pim_k = []
         for g in GEO.ELEMANLAR:
             Nmax = np.abs(r["N"][gruplar == g]).max()
-            pim_k.append(min(pim_kontrol(Nmax, v["pim_kademe_d"], v[g]["t"])))
+            pim_k.append(min(pim_kontrol(Nmax, v[g].get("pim_d", v["pim_kademe_d"]), v[g]["t"])) if v[g].get("n", 1) > 1 else 9e9)
         # uç pimleri: mafsallı elemanların uç bileşke kuvveti
         Fuc = 0.0; t_uc = 9e9
         for n, e in enumerate(m.eleman):
             if e["grup"] in ("x_capraz", "yatay_kol", "diyag_kol"):
                 f = r["uc"][n]
                 Fuc = max(Fuc, np.linalg.norm(f[0:3]), np.linalg.norm(f[6:9]))
-                t_uc = min(t_uc, v[e["grup"]]["t"])
+                if not e["cekme"]:
+                    t_uc = min(t_uc, v[e["grup"]]["t"])
         sf_pim_uc = min(pim_kontrol(Fuc, v["pim_kol_d"], t_uc))
         Rz = [r["R"][m.dof[a][2]] for a in ayaklar]
         Rh = [np.hypot(r["R"][m.dof[a][0]], r["R"][m.dof[a][1]]) for a in ayaklar]
