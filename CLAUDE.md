@@ -3,7 +3,7 @@
 ## Aşama: AR-GE
 Şu an Ar-Ge aşamasındayız. Asıl hedef, ürünü **en optimal, en kompakt ve güvenli** hale getirmek.
 Satış ve pazarlama sonraki aşamanın işi. Ama pazarın gerçekten neye ihtiyaç duyduğu tasarımı şimdiden yönlendirir.
-- İş yükü dağılımı: yaklaşık %80 tasarım, analiz ve optimizasyon; %20 pazar gereksinimleri ve fikir alışverişi.
+- İş yükü dağılımı (Sami, 2026-11-29): **ağırlık ürünün gerçek bir mühendis gibi çizilmesinde.** Yaklaşık %60 tasarım ve çizim (mekanizma, 3D model, teknik resim), %25 analiz ve malzeme, %15 imalat, kalite ve pazar.
 - Pazar çalışması satış amaçlı değil, **tasarım girdisi** amaçlıdır: "Dünyada nerede, hangi koşulda kullanılır ve bu hangi model varyantını gerektirir?"
 
 ## Ürün
@@ -30,28 +30,35 @@ Her tasarım varyantı `docs/skor-tablosu.md` dosyasına bu ölçütlerle puanla
 - Hızlı optimizasyon: **PyNite** ile çerçeve/çubuk modeli, parametre taramaları için.
 - Doğrulama: **Gmsh + CalculiX** ile katı model FEA, pim delikleri ve kilit bölgeleri gibi kritik detaylar için.
 - Teknik resim: STEP → **FreeCAD TechDraw**.
+- Bu araçlar kurulamazsa yedek yol: numpy ile katı ağ → ASCII STL, matplotlib ile ölçülü A3 PDF teknik resim (bkz. `.claude/agents/mekanik-tasarim.md`). STEP yoksa raporda açıkça yazılır.
 - Görev panosu: GitHub Issues ya da `docs/gorevler.md`.
 
 ## Şirket yapısı
+Baş Mühendis ürünün çiziminin teknik sahibidir; diğer mühendisler ona çalışır.
 | Rol | Dosya | Ağırlık |
 |---|---|---|
 | Ar-Ge Lideri (proje yöneticisi) | arge-lideri | Her çalışma |
-| Baş Mühendis | bas-muhendis | Yüksek |
-| CAD Tasarımcı | cad-tasarimci | Yüksek |
-| Analiz & Optimizasyon | analiz-optimizasyon | Yüksek |
-| Üretilebilirlik | uretilebilirlik | Orta |
-| Pazar Gereksinim Analisti | pazar-gereksinim | Haftada 1 |
-| Kalite Denetçi | kalite-denetci | Her teslimde |
+| Baş Mühendis (tasarım sorumlusu) | bas-muhendis | Her gece |
+| Mekanik Tasarım Mühendisi (lokomotif: 3D model, mekanizma, teknik resim) | mekanik-tasarim | Her gece |
+| Yapısal Analiz ve Simülasyon Mühendisi (FEA) | yapisal-analiz | Her gece |
+| Malzeme ve Metalurji Mühendisi | malzeme-metalurji | 2–3 gecede bir / ihtiyaçta |
+| Endüstriyel Ürün Tasarımcısı (kurulum, ergonomi, istiflenebilirlik) | endustriyel-tasarim | 2–3 gecede bir / ihtiyaçta |
+| İmalat ve Üretim Mühendisi (DFM, BOM) | imalat-uretim | 2–3 gecede bir / ihtiyaçta |
+| Kalite, Test ve Sertifikasyon Mühendisi | kalite-test | Her teslimde (denetim); test planı ve standartlar ayda bir |
+| Pazar Gereksinim Analisti | pazar-gereksinim | Ayda bir / Sami istediğinde |
+
+Kullanım hakkı sınırlı: bir gecede aynı anda en fazla 2–3 alt ajan.
 
 ## Ortak hafıza (herkes buradan okur ve buraya yazar)
 - `docs/sartname.md`: güncel teknik şartname (yalnızca Baş Mühendis değiştirir)
+- `docs/arayuzler.md`: parça ağacı ve parçalar arası bağlantı/tolerans tablosu (Baş Mühendis)
 - `docs/kararlar.md`: tarihli karar kaydı
 - `docs/skor-tablosu.md`: tüm tasarım varyantlarının puanları
 - `docs/pazar-gereksinimleri.md`: kullanım alanları ve onlardan çıkan tasarım gereksinimleri
 - `docs/fikirler.md`: satış ve pazarlama için Sami ile fikir alışverişi notları
 - `docs/gorevler.md`: görev listesi
 - `docs/rapor-YYYY-AA-GG.md`: günlük rapor
-- `cad/`: build123d scriptleri, `cad/cikti/`: STEP, STL ve görüntüler
+- `cad/`: model scriptleri (`cad/parcalar/`, `cad/montaj.py`), `cad/cikti/<varyant>/`: STEP, STL, görüntüler, `resim/` teknik resimler (PDF)
 - `analiz/`: hesap scriptleri, `analiz/sonuclar/`: sonuç tabloları
 
 ## Kurallar

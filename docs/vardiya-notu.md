@@ -11,10 +11,13 @@
   5. **Konumlandırma: kriz/esneklik aracı** (ör. 33+5 palet, arada bir kullanım). Sonuç: üst palet her yönde komşulu olmayabilir (kısmi form kilidi) → **Sami: yükleme pratiği karşılar** (dorsede ≥ 6 destek direği; çift katlı yüksek paletin yanına; palet yükseklikleri eşleştirilir) — aparat komşusuz üst kat için boyutlandırılmaz; seyrek kullanım → kılavuzsuz kurulum, saklama kompaktlığı.
 - Bu kararlar v1.2'nin en ağır varsayımını (serbest duran istifte 0,8 g, LC6H) kaldırıyor → kütle düşmeli; kurulum/forklift durumları yeni belirleyici olabilir.
 
+- **Ekip yeniden kuruldu (Sami):** tasarım/çizim ağırlıklı; yeni roller `.claude/agents/` altında (mekanik-tasarim, yapisal-analiz, malzeme-metalurji, endustriyel-tasarim, imalat-uretim, kalite-test). Görevler: `docs/gorevler.md` "TASARIM ODAĞI". CAD araçları bu ortamda yok (build123d/Gmsh/FreeCAD); kurulum bir kez denenir, olmazsa yedek yol (STL + PDF teknik resim).
+
 ### Bu gece (2026-11-30, 00:21) ilk iş — sırayla
 1. bas-muhendis: Şartname v1.3 (form kilitli yük durumları + kurulum/forklift hata yük durumları), `docs/gorevler.md` "BU GECE" bölümü.
-2. analiz-optimizasyon: V2 ve V4'ü v1.3 ile yeniden boyutlandır; hedef: 12 kg'a ne kadar yaklaşılıyor.
-3. kalite-denetci: v1.2 yöntem denetimi (paralel yapılabilir).
+2. yapisal-analiz: V2 ve V4'ü v1.3 ile yeniden boyutlandır; hedef: 12 kg'a ne kadar yaklaşılıyor.
+3. kalite-test: v1.2 yöntem denetimi (paralel yapılabilir).
+3b. mekanik-tasarim (bas-muhendis yönetiminde): parça ağacı + ilk parçaların (dikme, ayak/pençe) katı modeli ve ölçülü teknik resmi — v1.3 yükleri netleşmeden de geometri başlayabilir (paralel).
 4. Rapor: sabah özetinde "form kilitli yüklemeyle yeni kütle" ana başlık olsun; Sami'ye palet yükseklikleri sorusu.
 
 ---
@@ -38,9 +41,9 @@
 Doğru yöntemle kütle 12 kg hedefinin 2,4–3,4 katı. Belirleyici eleman artık dikme (LC6H x, H1750, kusurlu burkulma α ≥ 3). V4 en hafif ama burkulmada payı yok (3,001) ve tepe ötelemesi büyük (halat elastik).
 
 ### 3. vardiya (04:21) ilk iş
-1. **kalite-denetci: v1.2 yeniden denetimi.** Kontrol: `analiz/v12.py` (kapalı form α, e_k eklem konumları, Ncr eleman bazında, dikme Ncr = λ_cr,sis·N), pim P1–P10 (P5 sağlanmazsa P3'e geçiş kararı), sway kuvveti H_φ = φ·ΣV/4 iki yönde aynı anda, servis zarfı, etiket bisection, tarama kurulumu (H1750 + azaltılmış LC — tüm H'de tam_analiz ile doğrulandığı iddia ediliyor), kütle modeli (gerçek delikler). Analiz ajanının "Yöntem kararları" listesi `analiz/sonuclar/v12_ozet.md` içinde.
+1. **kalite-test: v1.2 yeniden denetimi.** Kontrol: `analiz/v12.py` (kapalı form α, e_k eklem konumları, Ncr eleman bazında, dikme Ncr = λ_cr,sis·N), pim P1–P10 (P5 sağlanmazsa P3'e geçiş kararı), sway kuvveti H_φ = φ·ΣV/4 iki yönde aynı anda, servis zarfı, etiket bisection, tarama kurulumu (H1750 + azaltılmış LC — tüm H'de tam_analiz ile doğrulandığı iddia ediliyor), kütle modeli (gerçek delikler). Analiz ajanının "Yöntem kararları" listesi `analiz/sonuclar/v12_ozet.md` içinde.
 2. bas-muhendis: LC7b devrilme için kurulum sırası / ankraj çözümü (ör. "önce AK1 pençesi", ya da kurulumda geçici ayak), 1 kN / 0,3 kN değerlerinin gerekçesi. V2'de bacak alt bağlantısı 75 mm önerisi (−1,2 kg) geometri kararı.
-3. analiz-optimizasyon: `devrilme.py`, `halat_ayar.py`, `pim_burcu.py` yeni kesitlerle yeniden koşulsun; S550GD senaryosu v1.2 ile (kütle kaldıracı); alüminyum ön değerlendirmesi isteğe bağlı.
+3. yapisal-analiz: `devrilme.py`, `halat_ayar.py`, `pim_burcu.py` yeni kesitlerle yeniden koşulsun; S550GD senaryosu v1.2 ile (kütle kaldıracı); alüminyum ön değerlendirmesi isteğe bağlı.
 4. Skor tablosuna 6 ölçütün tamamı (kurulum, basitlik — üretilebilirlik raporundaki gerçek parça/kaynak sayıları) işlenmeli.
 
 ### 4. vardiya (06:21) için not
