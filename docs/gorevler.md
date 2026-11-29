@@ -3,7 +3,7 @@
 ## 2026-11-30 GECESİ — Sami talimatı: ofiste yalnız Kerem, Emre, Zeynep (aynı anda). Can, Ayşe, Elif, Burak çalışmaz; Deniz yalnız gerekirse 2. aşamada kısa kontrol. Ayrıntı: `docs/vardiya-notu.md`.
 
 ## TASARIM ODAĞI (Sami, 2026-11-29): ürün gerçek bir mühendis gibi çizilecek
-- [ ] bas-muhendis: Parça ağacı + parça numaraları + arayüz tablosu (`docs/arayuzler.md`) — önde giden varyant (V2/V4) için
+- [x] 2026-11-30 bas-muhendis: Parça ağacı + parça numaraları + arayüz tablosu (`docs/arayuzler.md` a1.2, referans V2)
 - [ ] mekanik-tasarim: build123d kurulumu bir kez dene; yoksa yedek yol. Önce dikme (A, L profil + B) ve ayak/pençe parçaları: katı model (STL/STEP) + ölçülü A3 teknik resim (PDF); sonra kol/X, pim/mandal, montaj; açık-yüksek, açık-alçak, katlanmış ve kurulum ara pozisyonu
 - [ ] endustriyel-tasarim: kurulum senaryosu (adım/süre/el sayısı), sıkışma noktaları, etiket/piktogram taslağı, boş set istifleme
 - [ ] malzeme-metalurji: S350GD / S550GD / 6082-T6 alüminyum karşılaştırması (burkulmada E/ρ), korozyon sistemi (soğuk depo), yorulma
@@ -11,13 +11,17 @@
 - [ ] kalite-test: standart uygulanabilirlik analizi (`docs/standartlar.md`) + prototip test planı (`docs/test-plani.md`)
 
 ## BU GECE (2026-11-30 00:21) — Sami'nin 2026-11-29 kararları (docs/kararlar.md, docs/pazar-gereksinimleri.md)
-- [ ] bas-muhendis: Şartname v1.3 — yük durumlarını form kilitli yüklemeye göre yeniden tanımla (yatay ivme komşu paletler/duvar üzerinden; aparatın payı ne kadar — kaynaklı). Son sıra = destek direği. Streç film yapısal kabul edilmez
-- [ ] bas-muhendis: Kurulum + forklift hatası yük durumları (LC-K): çatalla yatay itme/çarpma, eksantrik/eğik bırakma, düşürerek bırakma, sürtme — değerler kaynaklı ya da TAHMİN; kurulumda devrilmeme ve alt yapının bozulmaması kriterleri; poka-yoke/pençe çözümü
+- [x] 2026-11-30 bas-muhendis: Şartname v1.3 (§14.1–14.2) — yük durumlarını form kilitli yüklemeye göre yeniden tanımla (yatay ivme komşu paletler/duvar üzerinden; aparatın payı ne kadar — kaynaklı). Son sıra = destek direği. Streç film yapısal kabul edilmez
+- [x] 2026-11-30 bas-muhendis: Kurulum + forklift hatası yük durumları (LC-K, şartname §14.4–14.5; değerler TAHMİN): çatalla yatay itme/çarpma, eksantrik/eğik bırakma, düşürerek bırakma, sürtme — değerler kaynaklı ya da TAHMİN; kurulumda devrilmeme ve alt yapının bozulmaması kriterleri; poka-yoke/pençe çözümü
 - [ ] yapisal-analiz: V2 ve V4'ü v1.3 yük durumlarıyla yeniden boyutlandır → 12 kg'a ne kadar yaklaşılıyor (V3 düşük öncelik)
 - [ ] kalite-test: v1.2 yönteminin (analiz/v12.py) denetimi — v1.3 yük durumlarından bağımsız, yöntem aynen kullanılacak
-- [ ] bas-muhendis: Kısmi kullanım — Sami (a)'yı seçti: form kilidi yükleme pratiğiyle (≥ 6 destek direği, yüksek palet yanına, yükseklik eşleştirme). Şartnameye kullanım koşulu + etiket metni olarak yaz; yalnız EN 12195-1'in izin verdiği küçük boşluklar için kontrol (kaynaklı)
+- [x] 2026-11-30 bas-muhendis (§14.3; EN 12195-1 boşluk sınırı DOĞRULANMADI): Kısmi kullanım — Sami (a)'yı seçti: form kilidi yükleme pratiğiyle (≥ 6 destek direği, yüksek palet yanına, yükseklik eşleştirme). Şartnameye kullanım koşulu + etiket metni olarak yaz; yalnız EN 12195-1'in izin verdiği küçük boşluklar için kontrol (kaynaklı)
 - [ ] endustriyel-tasarim/imalat-uretim: Seyrek kullanım gereksinimleri — boş set saklama/istifleme, kılavuzsuz kurulum, uzun beklemede pim/teleskop sıkışmaması
 - [ ] Sami'ye sor: tipik palet yükseklikleri (alt/üst), dorse iç yüksekliği, üst palet ağırlık dağılımı (750 kg gerçekçi mi)
+
+- [x] 2026-11-30 bas-muhendis: Konsept alternatifleri K0–K4 + melez (`docs/konsept-alternatifleri.md`) — Sami kararı bekliyor
+- [ ] yapisal-analiz: v1.3 LC-F1/F2/F3 ve LC-K ile V2 (ve V4) yeniden boyutlandırma; δ_st (LC-K3a); K4/K4' kaba analiz
+- [ ] mekanik-tasarim: SD-DK-03 köşe başlığı (Zeynep §4.2 geometri), pençe SD-AY-02, pençe–dikme sıra kilidi (T-14.1)
 
 ## Yapılacak — Faz 1: Temel tasarım (öncelikli)
 - [ ] kalite-test: v1.2 yeniden denetimi (analiz/v12.py, P1–P10, etiket bisection, V2–V4) — ÖNCELİK 1
