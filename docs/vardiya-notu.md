@@ -17,7 +17,7 @@
 7. BOM ve kaba maliyet: `analiz/bom.py` (TAHMİN fiyatlar): 181 / 204 / 230 €/set.
 
 ### Ana bulgu
-12 kg, mevcut varsayımlarla (φ = 2,0, iki yönde 0,8 g, SF 2/3, çelik) ulaşılamıyor. En iyi senaryo 18,7 kg (S550GD + palet yönü etiketle sabit). Kütleyi belirleyenler: kısa uç X çaprazları (yanal 0,8 g'de burkulma ve kusur), dikme kademe pimi ezilmesi (Ø14 pim, büyük delik), iki bacak.
+12 kg, mevcut varsayımlarla (φ = 2,0, iki yönde 0,8 g, SF 2/3, çelik) ulaşılamıyor. En iyi senaryo 18,3 kg (V4 halat X + S550GD + palet yönü etiketle sabit). Kütleyi belirleyenler: kısa uç X çaprazları (yanal 0,8 g'de burkulma ve kusur), dikme kademe pimi ezilmesi (Ø14 pim, büyük delik), iki bacak.
 
 ### 3. vardiya (04:21) ilk iş
 1. **kalite-denetci**: bağımsız denetim. Kontrol edilecekler: `analiz/cerceve.py` (Kg işaretleri, mafsal yayı), `analiz/yukler.py` (6 nokta dağılımı, devirme kuvvet çifti), `varyant_analiz.kusurlu_gerilme` (e0 formülü), pim kontrolü (1,5·fy·d·t ezilme), tarama mantığı, yatay kol 30×1,5 pratik alt sınırı, skor tablosu. Scriptleri yeniden çalıştırıp aynı sonucu aldığını teyit etmeli (tam_analiz ≈ 4 dk/varyant).
