@@ -12,7 +12,7 @@
 - Sonuç: aparat **her durumda rampada (açık zeminde)** alt palete kurulur. İki akış var. Seçim Sami'nin, karar maddesini Kerem yazıyor (K-13.6 yeniden açıldı).
   - **R:** rampada bütün istif kurulur ve sarılır, istif forkliftle bütün olarak dorseye taşınır. Sami'nin "iki palet + aparat birlikte sarılır" tarifine uyar. Ancak serbest istif yanal 0,12–0,17 g'da devriliyor (`docs/devrilme-duyarlilik.md`). Bu nedenle Kerem'in LC-T durumu (0,3 g, TAHMİN) ve taşıma kuralı gerekir.
   - **D:** alt palet ve üzerindeki boş aparat dorseye taşınır, üst palet dorsede konur. Streç film yoktur. Forklift hatası riski en yüksek akış budur: kaldırma ≈ 1,9 m, dar alan, uzak köşe başlıkları görünmez.
-- **Sert yerleşim kısıtı (13 mm/yüz):** kullanım konumunda hiçbir parça palet ayak izinden 10 mm'den fazla taşmamalı. Bu kısıt pim başını (Emre'nin modelinde ≈ 30 mm), L kılıfı (3 mm) ve köşe başlığının huni pahını etkiler (§4).
+- **Sert yerleşim kısıtı (13 mm/yüz):** kullanım konumunda hiçbir parça palet ayak izinden 10 mm'den fazla taşmamalı. Bu kısıt pim başını, L kılıfı (3 mm) ve köşe başlığının huni pahını etkiler (§4). Emre'nin yeni düzeninde pim başı x = 0 dış yüzünde gömme (çıkıntı 5 mm), halka +x tarafında: kısıt sağlanıyor.
 
 ## 2. Ön koşullar ve sabit poka-yoke'ler
 | Konu | Çözüm | Gerekçe |
@@ -33,7 +33,7 @@ Süre (s) TAHMİN. "El" = aynı anda gereken el sayısı. Bütün adımlar 1 ki�
 | 3 | Ayaklar kısa uç köşelerine konur, A sağda, L kılıf köşeyi sarar | 10 | 2 | 1 | ✓ | Ters yön (A solda) | L kılıf yanlış köşede oturmaz; "A ▶ sağ" etiketi |
 | 4 | **Önce** iki AK1 pençesi kapatılır (pençe çatal açıklığına, kam kolu aşağı) | 15 | 1 | 1 | ✓ | Pençe unutulur ve ankrajsız ünite devrilir (LC7b RED) | Sıra kuralı: pençe kapanmadan B kilidi açılmaz (B'nin kayma kilidi kam kolunun altında kalır, TAHMİN; Emre/Kerem). Kam kapalıyken yeşil bant görünür |
 | 5 | B dikmesi y yönünde açılır (A'dan uzağa, 800'e). X makası açılır, açık konum kilidi klik sesiyle oturur | 10 | 2 | 1 | ✓ | Yarım açık kalır | Kilit oturmazsa kırmızı bant görünür. Tutamak B'nin dış yüzünde |
-| 6 | Yükseklik: A ve B'de Ø14 pim çekilir, iç boru köşe başlığından tutularak kaldırılır, pim bırakılır ve yay pimi deliğe yakalar | 25 | 2 | 1 | ✓ | İki dikme farklı kademede; el başlığın altında sıkışır | Renk + numara; pim çekili kalmaz, bırakınca en fazla 125 mm'de yakalar; tutma yeri yalnız başlık üstü (§5 S2) |
+| 6 | Yükseklik: A ve B'de Ø14 pim halkası (+x tarafı, uzun kenardan x ≈ 160–200) bir elle çekilir; öbür el iç boruyu köşe başlığının ÜST yüzünden kaldırır; halka bırakılır, yay pimi deliğe yakalar | 25 | 2 | 1 | ✓ | İki dikme farklı kademede; el başlığın altında sıkışır | Renk + numara; pim çekili kalmaz, bırakınca en fazla 125 mm'de yakalar; tutma yeri yalnız başlık üstü (§5 S2) |
 | 7 | X boy pimleri ×2, dikme rengine göre | 16 | 2 | 1 | ✓ | Yanlış renk | X'te yalnız 7 renkli delik var. Yanlış delikte X ya kısa ya uzun kalır ve pim girmez (geometrik) |
 | 8–13 | Ünite 2 için 2–7 tekrarlanır | 106 | | | | | |
 | 14 | y = 0 uzun kenarı: yatay kol açılır, karşı B'ye pimlenir; 2 bacak boy pimi + kol orta pimi | 47 | 2 | 1 | ✓ | Kol eğik takılır (dikmeler farklı kademede) | Kol uç kulağında düz oturma yüzü olsun: kol yataydan 2°'den fazla saparsa pim deliği hizalanmasın (öneri, TAHMİN; Emre/Kerem) |
@@ -45,13 +45,13 @@ Süre (s) TAHMİN. "El" = aynı anda gereken el sayısı. Bütün adımlar 1 ki�
 | # | R: rampada sar ve bütün taşı | Süre | # | D: dorsede üst palet | Süre |
 |---|---|---|---|---|---|
 | R17 | Forklift üst paleti getirir, hedef işaretine hizalar, **2 aşamada** indirir (başlıkların 50 mm üstünde durur, hizayı görür, indirir), çatalı indirip çeker. **Kimse 1 m içinde değil.** | 45 | D17 | Alt palet + boş aparat (≈ 68 kg aparat, 1,75 m) dorseye taşınır, sıraya oturtulur | 60 |
-| R18 | TK1 dilleri: 4 yeşil bayrak, ≥ 1 m mesafeden göz kontrolü | 10 | D18 | Üst palet dorsede ≈ 1,9 m'ye kaldırılır, yakın başlıklardaki işaretlere hizalanır, 2 aşamada indirilir, çatal çekilir. Uzak başlıklar görünmez, komşu palet kılavuz olur | 60 |
-| R19 | Streç film: iki palet + aparat, elle, istif ≈ 2,5 m (üst bölge için teleskop sarma aparatı ya da platform gerekir, TAHMİN) | 180 | D19 | TK1 bayrakları: yalnız arka yüzden ve forklift koltuğundan görünür olanlar kontrol edilir | 10 |
+| R18 | TK1 dilleri **elle** devreye alınır (Kerem T-14.5a), yalnız forklift tamamen çekildikten sonra: 4 dil × 5 s, 1 el, yükseklik ≈ 1,9 m → dil kolu 1,2 m'ye sarkan çekme ipiyle kumanda (öneri); sonra 4 yeşil bayrak | 25 | D18 | Üst palet dorsede ≈ 1,9 m'ye kaldırılır, yakın başlıklardaki işaretlere hizalanır, 2 aşamada indirilir, çatal çekilir. Uzak başlıklar görünmez, komşu palet kılavuz olur | 60 |
+| R19 | Streç film: iki palet + aparat, elle, istif ≈ 2,5 m (üst bölge için teleskop sarma aparatı ya da platform gerekir, TAHMİN) | 180 | D19 | TK1 elle devreye: dorsede yalnız kapı tarafındaki 2 dile erişilir, **uzak 2 dile erişim YOK** (AÇIK SORUN: D akışında TK1 kendiliğinden kilitlenmeli ya da D'de üst palet tutması yalnız köşe başlığına bırakılmalı; Kerem) | 15 |
 | R20 | İstif bütün olarak dorseye: direk geriye yatık, düşük hız ve LC-T şartlarıyla (Kerem) | 90 | – | Streç film yok (yerinde sarılamaz) | – |
-| | **R toplamı (R20 hariç):** 356 + 235 = **591 s ≈ 9,9 dk**, **19 adım** (R20 ile 20) | | | **D toplamı:** 356 + 130 = **486 s ≈ 8,1 dk**, **19 adım** | |
-| | Elle yapılan iş: 546 s, forklift: 45 s (+90 s taşıma) | | | Elle yapılan iş: 366 s, forklift: 120 s | |
+| | **R toplamı (R20 hariç):** 356 + 250 = **606 s ≈ 10,1 dk**, **19 adım** (R20 ile 20) | | | **D toplamı:** 356 + 135 = **491 s ≈ 8,2 dk**, **19 adım** | |
+| | Elle yapılan iş: 561 s, forklift: 45 s (+90 s taşıma) | | | Elle yapılan iş: 371 s, forklift: 120 s | |
 
-**Skor tablosu "Kurulum" ölçütü için (V2, set başına, TAHMİN):** 19 adım, 27 el işlemi, 1 kişi + forklift (taşıma için teker ya da 2. kişi), D akışında 8,1 dk, R akışında 9,9 dk (R'nin bunun 3 dk'sı streç film). Hedef: 12 kg üniteyle ve otomatik kilitlerle (B açma kilidi + X boyu tek hareket) ≤ 15 adım ve ≤ 5 dk.
+**Skor tablosu "Kurulum" ölçütü için (V2, set başına, TAHMİN):** 19 adım, 31 el işlemi (27 + 4 TK1), 1 kişi + forklift (taşıma için teker ya da 2. kişi), D akışında 8,2 dk, R akışında 10,1 dk (R'nin bunun 3 dk'sı streç film). Hedef: 12 kg üniteyle ve otomatik kilitlerle (B açma kilidi + X boyu tek hareket) ≤ 15 adım ve ≤ 5 dk.
 
 ### 3.3 V4 farkı
 X teleskop boy pimleri (adım 7) yerine renkli halat stopu anahtar deliğine takılır, ardından diz kilidi kapatılır (`docs/v4-halat-ayar.md` S1). Ünite başına +5 s. Adım sayısı aynı kalır, pim sayısı 21'den 16'ya iner. Ünite 29,2 kg ve hâlâ 25 kg'ın üstünde.
@@ -71,12 +71,12 @@ Sonuç: rijit başlık tek başına operatör hatasını **karşılamaz** (±15 
 - **Opsiyon G2 (Sami'ye alternatif):** yaylı katlanır kılavuz kanat. Kanat 45° dışa açık durur ve ±50 mm yakalar; komşu palet geldiğinde düşeye itilir. Ünite başına +4 parça ve ≈ +0,4 kg (TAHMİN). Artısı: geniş yakalama. Eksisi: parça, buzlanma, darbe hasarı.
 - **Hedef işaretleri:** (a) 4 başlığın dış yüzünün üst 50 mm'si sarı-siyah retroreflektif bant (EN ISO 7010 değil, ISO 3864 uyarı şeridi tarzında, TAHMİN), (b) kısa uç üst bağlantısının ortasında (y = 400) yukarı bakan ▲ merkez oku. Operatör üst paletin orta takozunu bu oka hizalar. (c) Uzun kenar yatay kolunun ortasında (x = 600) aynı ok.
 - **Çatalla itme/sürtme:** başlıklar tek köşede 3,7 kN'a kadar merkezleme ve 2,9 kN'a kadar sürtme kuvveti alacak şekilde boyutlandırılır (Kerem LC-K1/K2). Dikmelerde forklifte bakan yüzde çıkıntı olmaz: pim halkası katlanır, baş çıkıntısı ≤ 8 mm.
-- **Çatal kaldırırken kanca:** TK1 dili yukarı çekmede ≤ 1,5 kN'da sıyrılmalı ya da yalnız palet tam oturunca devreye girmeli (Kerem kararı). Sökümde dil açma ipi 1,2 m yüksekliğe sarkar ve forklift gelmeden önce çekilir.
+- **Çatal kaldırırken kanca (Kerem T-14.5):** TK1 elle ve forklift çekildikten sonra devreye alınır; dil yukarı çekmede ≈ 6 kN'da sıyrılır (≤ 1,5 kN seçeneği LC2u'yu sağlamadığı için RED). Sökümde dil açma ipi 1,2 m yüksekliğe sarkar ve forklift gelmeden önce çekilir.
 - **Kural etiketi (forklift tarafı):** "Başlıkların 5 cm üstünde DUR → hizala → indir", "İnerken 1 m içinde kimse yok", "Çatalı tamamen indir, sonra çek".
 
 ## 5. Sıkışma noktaları
 Ayrıntılı liste: `docs/sikisma-noktalari.md`. Minimum boşluklar EN ISO 13854:2019 Tablo 1'den: parmak 25, el 100, ayak 120, gövde 500 mm. En kritik üç nokta:
-1. **S1:** üst palet inerken başlık ya da kol ile palet arasında el veya gövde (750 kg). Önlem: inişten sonra el işi yok (TK1 otomatik), 1 m kuralı, kontrol uzaktan.
+1. **S1:** üst palet inerken başlık ya da kol ile palet arasında el veya gövde (750 kg). Önlem: iniş sırasında 1 m kuralı; TK1 yalnız forklift çekildikten sonra elle devreye alınır (palet oturmuş, hareketli yük yok); kol 1,2 m'deki ipten kumanda edilir.
 2. **S2:** Ø14 pim çekilince iç boru düşer; el köşe başlığı ile dış boru ağzı arasında kalır (H1000'de < 47 mm: parmak için yeterli, el için 100 mm sağlanmıyor).
 3. **S3:** katlamada B'nin A'ya kapanması ve X makas düğümü.
 
@@ -89,7 +89,7 @@ Ayrıntılı liste: `docs/sikisma-noktalari.md`. Minimum boşluklar EN ISO 13854
 | 4 | Forklift üst paleti alır | 40 | – | 1 m kuralı |
 | 5 | Kollar ve bacaklar çözülür, kollar katlanır ×2 kenar | 80 | 2 | |
 | 6 | X boy pimleri ×4 | 32 | 2 | |
-| 7 | Dikmeler indirilir ×4: pim çekilir, başlıktan tutularak kontrollü indirilir | 32 | 2 | S2 riski en yüksek bu adımda (iç boru düşmesi) |
+| 7 | Dikmeler indirilir ×4: pim halkası çekilir, iç boru başlığın üst yüzünden tutularak kontrollü indirilir | 32 | 2 | S2 riski en yüksek bu adımda (iç boru düşmesi) |
 | 8 | B, A'ya kapatılır ×2 | 20 | 2 | Tutamak B'nin dış yüzünde (S3) |
 | 9 | Pençeler açılır ×4 | 16 | 1 | **En son**: ankraj en son çözülür |
 | 10 | Üniteler taşınır ×2 | 60 | 2 | Teker |
