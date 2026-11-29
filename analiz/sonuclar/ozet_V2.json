@@ -1,0 +1,108 @@
+{
+ "varyant": "V2",
+ "aciklama": "Ters V (chevron) uzun kenar, 2 kademeli dikme, 3 kademeli X ve bacak. Katlanmış ≈ 1000 mm (seçenek A)",
+ "H1750": {
+  "SF_akma": [
+   2.2318399830302296,
+   "LC6H ex+ey- y-0.8g",
+   "X çapraz 2b"
+  ],
+  "SF_burkulma": [
+   3.366852025466012,
+   "LC6H ex+ey- y+0.8g",
+   "X çapraz 2a"
+  ],
+  "SF_pim_kademe": [
+   2.318482689290835,
+   "LC6H ex+ey+ y+0.8g",
+   "X çapraz 2a"
+  ],
+  "SF_pim_uc": [
+   2.803374589238391,
+   "LC6H ex-ey- x-0.8g",
+   "Diyagonal kol 1A"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 1898.973786144983
+ },
+ "H1000": {
+  "SF_akma": [
+   2.7977898744856264,
+   "LC6H ex-ey- x-0.8g",
+   "Dikme A1"
+  ],
+  "SF_burkulma": [
+   15.606164474050763,
+   "LC6H ex+ey- y+0.8g",
+   "Dikme A2"
+  ],
+  "SF_pim_kademe": [
+   3.0131602983223345,
+   "LC6H ex-ey- y-0.8g",
+   "Dikme A1"
+  ],
+  "SF_pim_uc": [
+   3.8648250171522855,
+   "LC6H ex-ey- x-0.8g",
+   "Dikme A1"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 1946.651651431838
+ },
+ "min_SF_akma": 2.2318399830302296,
+ "min_SF_burkulma": 3.366852025466012,
+ "min_SF_pim": 2.318482689290835,
+ "katlanmis_mm": [
+  193,
+  135,
+  995
+ ],
+ "en_uzun_mm": 995,
+ "hacim_L": 25.9,
+ "katlanma_uyum": {
+  "X çapraz en kısa hâliyle kapalı dikmelere sığıyor": true,
+  "Yatay kol kapalı ≤ dikme kapalı": true,
+  "Diyagonal kol kapalı ≤ dikme kapalı": true
+ },
+ "kg_geometri": 23.24,
+ "bom": {
+  "kg": 23.69,
+  "eur_unite": 102.18,
+  "eur_set": 204.36,
+  "pim": 21,
+  "parca": 44,
+  "boru_cesidi": 8,
+  "kaynak": 20
+ },
+ "izinli_yuk": [
+  [
+   1000,
+   1049
+  ],
+  [
+   1125,
+   1043
+  ],
+  [
+   1250,
+   1027
+  ],
+  [
+   1375,
+   983
+  ],
+  [
+   1500,
+   942
+  ],
+  [
+   1625,
+   904
+  ],
+  [
+   1750,
+   837
+  ]
+ ],
+ "onay": true
+}

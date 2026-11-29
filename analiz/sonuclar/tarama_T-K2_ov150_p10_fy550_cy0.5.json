@@ -1,0 +1,58 @@
+{
+ "etiket": "T-K2_ov150_p10_fy550_cy0.5",
+ "uygun": true,
+ "kg": 18.7,
+ "katlanmis_mm": [
+  188,
+  135,
+  995
+ ],
+ "en_uzun_mm": 995,
+ "hacim_L": 25.3,
+ "katlanma_uyum": true,
+ "lam": 4.01,
+ "sf_y_min": 2.47,
+ "pim_kademe_d": 10.0,
+ "pim_kol_d": 8,
+ "bindirme": 150.0,
+ "kesitler": {
+  "dikme": "45x1.25 n=2 pim Ø10",
+  "x_capraz": "35x1.0 n=3 pim Ø8",
+  "yatay_kol": "25x1.0 n=2 pim Ø8",
+  "diyag_kol": "40x1.25 n=3 pim Ø8"
+ },
+ "v": {
+  "aciklama": "K-kafes: diyagonal kol kendi yatay kolunun ortasına; 2 kademeli dikme; X boru",
+  "topoloji": "K",
+  "dikme": {
+   "b0": 45,
+   "t": 1.25,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 10
+  },
+  "x_capraz": {
+   "b0": 35,
+   "t": 1.0,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 8
+  },
+  "yatay_kol": {
+   "b0": 25,
+   "t": 1.0,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 8
+  },
+  "diyag_kol": {
+   "b0": 40,
+   "t": 1.25,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 8
+  },
+  "pim_kademe_d": 10.0,
+  "pim_kol_d": 8
+ }
+}

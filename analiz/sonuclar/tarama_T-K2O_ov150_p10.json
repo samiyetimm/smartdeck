@@ -1,0 +1,62 @@
+{
+ "etiket": "T-K2O_ov150_p10",
+ "uygun": true,
+ "kg": 22.58,
+ "katlanmis_mm": [
+  183,
+  130,
+  990
+ ],
+ "en_uzun_mm": 990,
+ "hacim_L": 23.6,
+ "katlanma_uyum": true,
+ "lam": 3.38,
+ "sf_y_min": 2.14,
+ "pim_kademe_d": 10.0,
+ "pim_kol_d": 12,
+ "bindirme": 150.0,
+ "kesitler": {
+  "dikme": "40x2.0 n=2 pim Ø14",
+  "x_capraz": "35x1.25 n=3 pim Ø8",
+  "yatay_kol": "25x1.0 n=2 pim Ø8",
+  "diyag_kol": "40x1.25 n=3 pim Ø10"
+ },
+ "v": {
+  "aciklama": "T-K2 + tapa pimli kademeler",
+  "topoloji": "K",
+  "dikme": {
+   "b0": 40,
+   "t": 2.0,
+   "n": 2,
+   "bindirme": 150.0,
+   "kademe_tip": "oturma",
+   "pim_d": 14
+  },
+  "x_capraz": {
+   "b0": 35,
+   "t": 1.25,
+   "n": 3,
+   "bindirme": 150.0,
+   "kademe_tip": "oturma",
+   "pim_d": 8
+  },
+  "yatay_kol": {
+   "b0": 25,
+   "t": 1.0,
+   "n": 2,
+   "bindirme": 150.0,
+   "kademe_tip": "oturma",
+   "pim_d": 8
+  },
+  "diyag_kol": {
+   "b0": 40,
+   "t": 1.25,
+   "n": 3,
+   "bindirme": 150.0,
+   "kademe_tip": "oturma",
+   "pim_d": 10
+  },
+  "pim_kademe_d": 10.0,
+  "pim_kol_d": 12
+ }
+}

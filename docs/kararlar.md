@@ -11,3 +11,7 @@
 | 2026-11-29 | V1 topolojisi: iki ünite 180° döndürülmüş özdeş; her uzun kenarda bir ünitenin A dikmesinden karşı ünitenin B dikmesine 1 yatay + 1 diyagonal kol | Özdeş üniteler, her uzun kenar çaprazlı | — | Ar-Ge Lideri (öneri) |
 | 2026-11-29 | CAD ve FEA araçları yerine numpy tel kafes geometri + numpy 3D çerçeve çözücü (doğrulandı, hata < %0,01) | build123d/PyNite kurulamadı (ağ kapalı), build123d-mcp bağlanamadı | — | Ar-Ge Lideri |
 | 2026-11-29 | V1 RED (baz): SF_akma 0,87, SF_burkulma 2,12, 19,3 kg | analiz/sonuclar/V1_H1750.csv | — | Analiz (Kalite denetimi 3. vardiyada) |
+| 2026-11-29 | V1 topolojisi (tek diyagonal karşı dikme tepesine) elendi | Kesit taramasında uygun çözüm yok: yatay kol orta açıklık eğilmesi (analiz/sonuclar/tarama_T-V1_ov150_p10.json) | — | Analiz (denetim bekliyor) |
+| 2026-11-29 | Tek bacaklı K (yarım chevron, S2) elendi | Üçgen A ayağı etrafında dönüyor, bacak kuvvet almıyor, λ = 1,69 | — | Analiz |
+| 2026-11-29 | Uzun kenarda ters V (chevron) önerildi: ünite başına 1 yatay kol + 2 bacak | Kol SF 0,87 → 22; ancak Sami'nin "ünite başına 2 kol" konseptini değiştiriyor | V1, S2 | Ar-Ge Lideri (öneri, **Sami kararı**) |
+| 2026-11-29 | V2 (2 kademeli dikme, ≈ 995 mm) ve V3 (3 kademeli, ≈ 733 mm) analizden geçti; 12 kg'ı ikisi de sağlamıyor (23,7 / 25,7 kg) | analiz/sonuclar/ozet_V2.json, ozet_V3.json | T-K2O (tapa pimli, kazanç yok) | Analiz (denetim 3. vardiyada) |

@@ -1,25 +1,52 @@
 # Tasarım Varyantları Skor Tablosu
 
 Ölçütler CLAUDE.md'deki öncelik sırasındadır. Ölçülmeyen değerler "TAHMİN" diye işaretlenir.
-Emniyet katsayıları `analiz/varyant_analiz.py` çıktısıdır (numpy çerçeve çözücü, doğrulama: `analiz/sonuclar/dogrulama.csv`).
-Tasarım yük durumları: LC1–LC7a, φ = 2,0 (sartname §5.4). LC2s (φ = 2,75) yalnız duyarlılık.
-Katlanmış ölçüler tel kafes zarfından hesaplanır (`cad/geometri.py`). Gerçek katı modelde birkaç mm farklı olabilir.
+- Emniyet katsayıları `analiz/tam_analiz.py` çıktısıdır (numpy çerçeve çözücü, doğrulama 8/8: `analiz/sonuclar/dogrulama.csv`).
+- Akma: perfore net kesit + teleskop boşluğu başlangıç kusuru (2. mertebe), tüm LC'ler, H = 1750 ve 1000. Burkulma: doğrusal sistem burkulması.
+- Tasarım yükleri LC1–LC7a, φ = 2,0, ileri/yanal 0,8 g her iki yatay yönde (sartname §5.4).
+- Katlanmış ölçü: tel kafes zarfı (`cad/geometri.py`). Kütle ve maliyet: `analiz/bom.py` (birim fiyatlar TAHMİN; ek parçalar TAHMİN).
+- **Kalite denetiminden henüz geçmedi** (3. vardiya). "Onaylı" değil.
 
 | Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
 |---|---|---|---|---|---|---|---|---|---|
-| V1 (2026-11-29, şartname v1 başlangıç kesitleri) | **0,87** (LC6H eksantrik + 0,8 g yanal, yatay kol 35'lik kademe, eğilme) | **2,12** (H = 1750, 0,8 g yanal: X çapraz; 0,8 g ileri: diyagonal kol, 2,13) | 23,6 | 990 | **19,3** (borular 16,9 + ek parçalar 2,5 TAHMİN) | ~14 (TAHMİN) | ~35 (TAHMİN: 15 boru + 12 pim + 8 diğer) | — | **RED**: SF_y < 2, SF_b < 3, 12 kg aşılıyor. Referans/baz varyant. |
+| V1 — V1 topolojisi, şartname v1 kesitleri | **0,44** (X çapraz, LC6H) | **2,12** | 23,6 | 990 | 21,1 | ~17 pim (TAHMİN) | 37 | 181 €/set (TAHMİN) | **RED** |
+| V2 — chevron, 2 kademeli dikme (seçenek A) | 2,23 (X çapraz, LC6H y) | 3,37 | 25,9 | 995 | **23,7** | 21 pim (TAHMİN) | 44 | 204 €/set (TAHMİN) | Analiz: uygun. 12 kg: **sağlamıyor**. Denetim bekliyor. |
+| V3 — chevron, 3 kademeli dikme (seçenek B) | 2,07 (X çapraz, LC6H y) | 3,89 | **20,6** | **733** | 25,7 | 27 pim (TAHMİN) | 56 | 230 €/set (TAHMİN) | Analiz: uygun. 12 kg: **sağlamıyor**. Bacak kapalıyken dikmeden 5 mm taşıyor. Denetim bekliyor. |
 
-## V1 ayrıntı (H = 1750 / H = 1000)
-| Kontrol | H = 1750 | H = 1000 | Hedef | Kritik LC |
+## Kesitler (□ b×t mm, S350GD; kademeler 5 mm küçülerek iç içe; bindirme 150 mm)
+| Varyant | Dikme | X çapraz | Yatay kol | Bacak / diyagonal | Kademe pimi | Uç pimi |
+|---|---|---|---|---|---|---|
+| V1 | 40×2,0 / 2 kademe | 30×1,5 / 3 | 40×2,0 / 2 | 35×1,5 / 3 (1 adet) | Ø10 | Ø12 |
+| V2 | 45×2,0 / 2 | 35×1,25 / 3 | 30×1,5 / 2 (*) | 40×1,25 / 3 (2 bacak) | dikme Ø14, X ve kol Ø8, bacak Ø10 | Ø12 |
+| V3 | 45×2,0 / 3 | 40×1,25 / 4 | 30×1,5 / 2 (*) | 45×1,25 / 4 (2 bacak) | dikme Ø14, X ve kol Ø8, bacak Ø10 | Ø12 |
+
+(*) Tarama 25×1,0 buldu. Kolun üstüne forkliftle palet konduğu için ezilme ve darbeye karşı pratik alt sınır 30×1,5 alındı (TAHMİN).
+
+## Yükseklik kademesine göre izinli üst yük (kg; φ = 2,0 ve 0,8 g dahil; LC'lerin en kötüsü)
+| H (mm) | 1000 | 1125 | 1250 | 1375 | 1500 | 1625 | 1750 |
+|---|---|---|---|---|---|---|---|
+| Renk | beyaz | sarı | turuncu | kırmızı | mavi | yeşil | siyah |
+| V1 | 325 | 325 | 325 | 325 | 325 | 325 | 164 |
+| V2 | 1049 | 1043 | 1027 | 983 | 942 | 904 | **837** |
+| V3 | 1017 | 1004 | 986 | 963 | 936 | 904 | **777** |
+Etikette hedef 750 kg olduğundan V2 ve V3 tüm kademelerde 750 kg yazılabilir (kademe farkı küçük).
+
+## Ortak bulgular (V2, V3)
+- Ayak kalkma kuvveti −8,55 kN (LC6H): ayak, alt palete AK1 pençesiyle ankrajlanmalı (sartname §6A). Ayak yatay kuvveti ≤ 1,95 kN.
+- Tepe yatay ötelemesi ≤ 1,8 mm (yarı rijit pim boşlukları dahil değil; gerçek değer daha büyük olur, TAHMİN).
+- Belirleyici durum: yanal 0,8 g + eksantrik yük (LC6H y). Kısa uç X çaprazları (burkulma + kusur) ve dikme kademe pimi ezilmesi (Ø14) kütleyi belirliyor.
+
+## Tarama (2. vardiya, `analiz/sonuclar/tarama_*.json`) — 12 kg'a ne kadar yaklaşılabiliyor?
+Ünite kütleleri AK1 pençesi (+1,5 kg TAHMİN) dahil; geometri kütlesi.
+| Taban | Senaryo | kg | Katlanmış (mm) | Not |
 |---|---|---|---|---|
-| SF akma (min) | 0,87 | 0,87 | ≥ 2,0 | LC6H, yatay kol orta açıklık (35×35×2 kademe, perfore net kesit) |
-| SF akma, LC1 statik | 2,34 | 2,34 | ≥ 2,0 | Yatay kol |
-| SF akma, LC2 (2,0 g) | 1,17 | 1,17 | ≥ 2,0 | Yatay kol |
-| SF burkulma (min) | 2,12 | 6,16 | ≥ 3,0 | LC3y / LC6H: X çapraz basınçta; LC3x: diyagonal kol |
-| Kademe pimi Ø10 (kesme/ezilme) | 1,67 | 2,16 | ≥ 2,0 | LC6H, yatay kolda ezilme (t = 2) |
-| Uç pimi Ø12 | 3,45 | 4,40 | ≥ 2,0 | — |
-| Ayak kalkma kuvveti (min Rz) | −8,5 kN | −5,6 kN | Rz ≥ 0 ya da ankraj | LC6H y yönü: **ayak alt palete ankrajlanmalı** |
-| Ayak yatay kuvveti (max) | 2,9 kN | 2,9 kN | — | LC3x: ayak alt palete yatayda da kilitlenmeli |
-| Tepe yatay ötelemesi | 3,7 mm | 1,8 mm | — | LC6H x |
+| T-V1 | V1 topolojisi, kesit optimizasyonu | 24,7+ | 1000 | **Uygun çözüm yok** (yatay kol en büyük adayda bile yetmiyor) → V1 topolojisi elendi |
+| T-K2 | chevron, S350, bindirme 100/150/200 | 23,2 / 22,4 / 24,6 | 970 / 995 / 1020 | Bindirme 150 en hafif |
+| T-K2 | + S550GD (EN 10346) | 20,3 | 995 | −2,1 kg; dikme 45×1,5, pim Ø12 |
+| T-K2 | + palet yönü etiketle sabit (y'de 0,5 g) | 20,4 | 1000 | −2,0 kg |
+| T-K2 | + S550GD + yön sabit | **18,7** | 995 | En iyi senaryo, hâlâ 12 kg'ın %56 üstünde |
+| T-K2O | tapa pimli (oturmalı) kademe | 22,6 | 990 | Kazanç yok (deliksiz iç boru daha ağır) |
+| T-K3 | 3 kademeli dikme, S350 / S550 | 24,1 / 22,3 | 733 | Kompakt; +1,7 kg |
+| T-K3G | kısa uçta zincir gergi X | — | — | Mekanizma (üst başlık yok) → V4 fikri (sartname §11, TAHMİN −4…−7 kg) |
 
-Sonuç dosyaları: `analiz/sonuclar/V1_H1750.csv`, `analiz/sonuclar/V1_H1000.csv`. Görseller: `cad/cikti/V1/`.
+Sonuç: **12 kg, mevcut yük varsayımları (φ = 2,0, iki yönde 0,8 g, SF 2/3) ve çelik boruyla bu topolojide ulaşılamıyor.** En iyi senaryo 18,7 kg. Kalan kaldıraçlar: V4 (halat X + katlanır üst başlık), yük varsayımları ([SAMİ KARARI]), alüminyum (değerlendirilmedi).

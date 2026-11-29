@@ -1,0 +1,108 @@
+{
+ "varyant": "V1",
+ "aciklama": "Şartname v1 başlangıç kesitleri: 2 kademeli dikme ve yatay kol, 3 kademeli X çapraz ve diyagonal kol. Tüm çubuklar boru (basınç alır).",
+ "H1750": {
+  "SF_akma": [
+   0.43602527780070527,
+   "LC6H ex+ey- y+0.8g",
+   "X çapraz 2a"
+  ],
+  "SF_burkulma": [
+   2.123929796071927,
+   "LC6H ex+ey- y+0.8g",
+   "X çapraz 2a"
+  ],
+  "SF_pim_kademe": [
+   1.665362528219406,
+   "LC6H ex-ey- y-0.8g",
+   "X çapraz 1a"
+  ],
+  "SF_pim_uc": [
+   3.446412892000828,
+   "LC6H ex-ey+ x+0.8g",
+   "Diyagonal kol 2"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 2942.9987852345434
+ },
+ "H1000": {
+  "SF_akma": [
+   0.8655778977290427,
+   "LC6H ex+ey- y-0.8g",
+   "Yatay kol 1"
+  ],
+  "SF_burkulma": [
+   6.16307101914052,
+   "LC6H ex+ey- x-0.8g",
+   "Yatay kol 1"
+  ],
+  "SF_pim_kademe": [
+   2.163701369072025,
+   "LC6H ex+ey+ y+0.8g",
+   "Yatay kol 2"
+  ],
+  "SF_pim_uc": [
+   4.4031458392633755,
+   "LC6H ex+ey- x-0.8g",
+   "Yatay kol 1"
+  ],
+  "uplift": true,
+  "R_yatay_max_N": 2943.0046871342292
+ },
+ "min_SF_akma": 0.43602527780070527,
+ "min_SF_burkulma": 2.123929796071927,
+ "min_SF_pim": 1.665362528219406,
+ "katlanmis_mm": [
+  183,
+  130,
+  990
+ ],
+ "en_uzun_mm": 990,
+ "hacim_L": 23.6,
+ "katlanma_uyum": {
+  "X çapraz en kısa hâliyle kapalı dikmelere sığıyor": true,
+  "Yatay kol kapalı ≤ dikme kapalı": true,
+  "Diyagonal kol kapalı ≤ dikme kapalı": true
+ },
+ "kg_geometri": 20.84,
+ "bom": {
+  "kg": 21.09,
+  "eur_unite": 90.3,
+  "eur_set": 180.6,
+  "pim": 17,
+  "parca": 37,
+  "boru_cesidi": 6,
+  "kaynak": 18
+ },
+ "izinli_yuk": [
+  [
+   1000,
+   325
+  ],
+  [
+   1125,
+   325
+  ],
+  [
+   1250,
+   325
+  ],
+  [
+   1375,
+   325
+  ],
+  [
+   1500,
+   325
+  ],
+  [
+   1625,
+   325
+  ],
+  [
+   1750,
+   164
+  ]
+ ],
+ "onay": false
+}
