@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a1.1 (2026-11-30 00:55), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a1.2 (2026-11-30 01:40), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.2 kesitleri)** — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -45,7 +45,7 @@ SD-00 SmartDeck seti (2 × SD-U-00)
    │  ├─ SD-DK-01 Dikme dış boru ×1
    │  ├─ SD-AY-01 Taban plakası ×1
    │  └─ SD-BK-02 Dikme çatal kulak plakası ×4 (X kulağı −y yüzü, bacak kulağı +x yüzü)
-   ├─ SD-DK-02 Dikme iç boru □55×55×2,0, L 950, 7 kademe deliği ×2
+   ├─ SD-DK-02 Dikme iç boru □55×55×2,0, L 997, 7 kademe deliği ×2
    ├─ SD-DK-03 Köşe başlığı + tepe kancası (iç boru tepesi, §6.3.1) ×2 — bu gece kapsam dışı
    ├─ SD-AY-00 Pençe grubu (AK1) ×2
    │  ├─ SD-AY-02 Pençe 145×50×8, S355MC (TAHMİN) ×1
@@ -67,7 +67,7 @@ Malzeme (tüm borular ve sac): S350GD+Z275 (EN 10346), Sendzimir; boru tolerans�
 | Parça | Kesit | Boy | Köşe radyüsü | Delikler | Not |
 |---|---|---|---|---|---|
 | SD-DK-01 dış boru | □60×60×2,0 | 950 | r_dış = 2t = 4,0 (EN 10219-2: 1,6t–2,4t, DOĞRULANMADI); r_iç = 2,0 | 1 kademe yuvası: Ø14,5 (+0,2/0), merkez boru alt ucundan 905 (üst uçtan e1 = 45; montajda z = 908), iki karşı **x yüzünde** (pim ekseni x, tutamak x = 0 dış yüzünde; Zeynep teyidi bekleniyor) | Alt ucu taban plakasıyla kapalı. Burç SD-PM-02 yuvaya kaynaklı |
-| SD-DK-02 iç boru | □55×55×2,0 | 950 | r_dış = 4,0 | 7 × Ø14,5 (+0,2/0), üst uçtan 92 / 217 / 342 / 467 / 592 / 717 / 842; adım 125 ±0,1; her delik üst uçtan ±0,2 (birikimsiz) | Alt uç mesafesi 108 ≥ 45 (§13.3). Delik ↔ H: 92 → H1000 … 842 → H1750 (H = iç boru üst ucu z, tepe detayı gelince düzeltilir). Her deliğin yanında kademe no (1–7) lazer + renk bandı (şartname 3.3) |
+| SD-DK-02 iç boru | □55×55×2,0 | **997** (H1000'de alt ucu taban plakasına oturur: sert dayama, sıkışma açıklığı ≥ 47 mm) | r_dış = 4,0 | 7 × Ø14,5 (+0,2/0), üst uçtan 92 / 217 / 342 / 467 / 592 / 717 / 842; adım 125 ±0,1; her delik üst uçtan ±0,2 (birikimsiz) | Alt uç mesafesi 155 ≥ 45 (§13.3). Delik ↔ H: 92 → H1000 … 842 → H1750 (H = iç boru üst ucu z, tepe detayı gelince düzeltilir). Her deliğin yanında kademe no (1–7) lazer + renk bandı (şartname 3.3) |
 | SD-DA-01 L kılıf | L65×65×3 (soğuk büküm, r_iç = t, TAHMİN) | 300 | — | — | İç yüzleri dış borunun x = 0 ve y = 0 dış yüzlerine kaynaklı (iki dikey dikiş, a = 3, TAHMİN); alt uç z = 0. AK5 eteği (z = −60) Sami 6A.2 kararına kadar yok |
 | SD-AY-01 taban plakası | 100 (x) × 80 (y) × 3 | — | köşeler R5 | — | Plaka köşesi palet köşesinde (x = 0, y = 0), alt yüz z = 0, üst yüz z = 3 (dış boru alt ucu z = 3); köşe takozu üstünde. Boruya çevre dikişi |
 | SD-BK-02 çatal kulak | 40 (çıkıntı) × 40 (z) × 4, S355MC + Zn rötuş | — | — | Ø10,5 (+0,1/0), merkez boru yüzünden 22, kenar 18; çift plaka iç açıklık 52 (□50 uç, 1 mm/taraf) | Emre önerisi, Kerem KARAR 00:55; SF kontrolü yapisal-analiz (denetim bekliyor) |
@@ -80,7 +80,7 @@ Montaj konumu: dikme ekseni köşeden (30, 30) içeride; boru dış yüzleri pal
 |---|---|---|---|---|---|---|
 | I-01 | SD-DK-01 (iç ölçü 56,0) | SD-DK-02 (dış 55,0) | Teleskop kayar geçme | 0,5 mm/taraf | Dış ölçü ±0,25, t ±%10 (EN 10305-5, TAHMİN) → δ_max = 1,9 mm (çap); en kötü sıkışma +0,1 mm → özel tolerans ±0,15 siparişi (uretilebilirlik §3.2) | Şartname 13.8 |
 | I-02 | SD-DK-01/02 | SD-PM-01 | Ø14 pim, 4 duvar, çift kesme | Delik Ø14,5, pim Ø14 | Delik +0,2/0; pim h11 (0/−0,11); delik konumu ±0,2 | Şartname 13.3, P1–P10 |
-| I-03 | SD-DK-01 | SD-PM-02 burç | Kaynak (yuva çevresi) | Burç iç Ø14,2 (TAHMİN) | Burç ekseni ↔ delik eş eksen 0,2 | Tutsak pim, 13.4 |
+| I-03 | SD-DK-01 (+x yüzü) | SD-PM-02 yay gövdesi Ø28×2,5 L87 | Kaynak (yuva çevresi) | Kapak deliği Ø14,6; strok 62 | Burç ekseni ↔ delik eş eksen 0,2 | Tutsak pim, 13.4 |
 | I-04 | SD-DK-01 | SD-DA-01 | Köşe dikişi ×2 | a = 3 (TAHMİN) | Dikmeye diklik 0,5/300 | −25 °C tokluk sorusu açık (13.7-3) |
 | I-05 | SD-DK-01 | SD-AY-01 | Çevre dikişi | a = 2 (TAHMİN) | Plaka düzlemsellik 0,5; boru eksenine diklik 0,3 | — |
 | I-06 | SD-AY-01 | Alt palet köşe takozu | Temas (basınç) + AK1 pençe | Plaka takoz üstünde | Takoz 145×100 (DOĞRULANMADI) | Şartname 6A |
@@ -93,5 +93,6 @@ Montaj konumu: dikme ekseni köşeden (30, 30) içeride; boru dış yüzleri pal
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a1.2 | 2026-11-30 | İç boru 950 → 997 (H1000 sert dayama, Zeynep sıkışma bulgusu / Emre önerisi). Pim düzeni (Emre, KARAR 01:40): Ø14 pim ucu x = 0 yüzünde gömme (çıkıntı 0), yay gövdesi SD-PM-02 Ø28×2,5 L87 +x yüzünde y = 30, x 60–150, halka x ≈ 160–200, strok 62; operatör uzun kenardan çeker. Dış yüz çıkıntı bütçesi ≤ 8 mm (şartname §14.3-7). |
 | a1.1 | 2026-11-30 | z referansı (taban plakası 0–3, boru alt ucu z = 3, yuva z = 908), iç boru delikleri 92 + k·125, SD-BK-02 kulak eklendi (Emre önerisi). |
 | a1.0 | 2026-11-30 | İlk sürüm: referans varyant V2, parça ağacı, SD numaraları, dikme/ayak ölçüleri, arayüz tablosu I-01…I-11. Emre Kaya'ya KARAR mesajıyla bildirildi (00:35). |
