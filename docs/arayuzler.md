@@ -82,8 +82,8 @@ Montaj konumu: dikme ekseni köşeden (30, 30) içeride; boru dış yüzleri pal
 | I-01 | SD-DK-01 (iç ölçü 56,0) | SD-DK-02 (dış 55,0) | Teleskop kayar geçme | 0,5 mm/taraf | Dış ölçü ±0,25, t ±%10 (EN 10305-5, TAHMİN) → δ_max = 1,9 mm (çap); en kötü sıkışma +0,1 mm → özel tolerans ±0,15 siparişi (uretilebilirlik §3.2) | Şartname 13.8 |
 | I-02 | SD-DK-01/02 | SD-PM-01 | Ø14 pim, 4 duvar, çift kesme | Delik Ø14,5, pim Ø14 | Delik +0,2/0; pim h11 (0/−0,11); delik konumu ±0,2 | Şartname 13.3, P1–P10 |
 | I-03 | SD-DK-01 (+x yüzü) | SD-PM-02 yay gövdesi Ø28×2,5 L87 | Kaynak (yuva çevresi) | Kapak deliği Ø14,6; strok 62 | Burç ekseni ↔ delik eş eksen 0,2 | Tutsak pim, 13.4 |
-| I-04 | SD-DK-01 | SD-DA-01 | Köşe dikişi ×2 | a = 3 (TAHMİN) | Dikmeye diklik 0,5/300 | −25 °C tokluk sorusu açık (13.7-3) |
-| I-05 | SD-DK-01 | SD-AY-01 | Çevre dikişi | a = 2 (TAHMİN) | Plaka düzlemsellik 0,5; boru eksenine diklik 0,3 | — |
+| I-04 | SD-DK-01 | SD-DA-01 | Köşe dikişi ×2 | a = 1,5 (≈ 0,7·t boru; a1.4, Emre/Deniz) | Dikmeye diklik 0,5/300 | −25 °C tokluk sorusu açık (13.7-3) |
+| I-05 | SD-DK-01 | SD-AY-01 | Çevre dikişi | a = 1,5 (a1.4) | Plaka düzlemsellik 0,5; boru eksenine diklik 0,3 | — |
 | I-06 | SD-AY-01 | Alt palet köşe takozu | Temas (basınç) + AK1 pençe | Plaka takoz üstünde | Takoz 145×100 (DOĞRULANMADI) | Şartname 6A |
 | I-07 | SD-AY-02 pençe | Alt palet enine tahtası | Kanca, kam sıkma | Kavrama 44 mm | ±3 (palet) | Şartname 6A.3 AK1 |
 | I-08 | SD-DK-02 tepe | SD-DK-03 köşe başlığı | Ø10 tutsak pim | — | — | Bu gece kapsam dışı |
@@ -131,7 +131,7 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
-| a1.4 | 2026-12-01 | X kol düzlemleri (B-8, R-8 = 113 mm), C-9, P-3 18,1 kN; bacak kulağı z = 150 kalır. G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
+| a1.4 | 2026-12-01 | Kaynak dikişleri I-04/I-05 a = 1,5 (t = 2,0 boru, inceleme D-2). X kol düzlemleri (B-8, R-8 = 113 mm), C-9, P-3 18,1 kN; bacak kulağı z = 150 kalır. G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
 | a1.3 | 2026-12-01 | §5: SD-DB-00 B dikmesi arayüzü B-1…B-9 (ray yok, kapalı aralık ≥ 25, L kılıf yok, kulaklar +x, T-14.1 yeniden tanım önerisi); SD-DK-03 başlık zarfı C-1…C-8 (H_gerçek = H + 3); pençe zarfı P-1…P-4; yeni açık B-8 (X kol düzlemleri / alt yük kısa uç). Emre'ye KARAR mesajı 00:45. |
 | a1.2 | 2026-11-30 | İç boru 950 → 997 (H1000 sert dayama, Zeynep sıkışma bulgusu / Emre önerisi). Pim düzeni (Emre, KARAR 01:40): Ø14 pim ucu x = 0 yüzünde gömme (çıkıntı 0), yay gövdesi SD-PM-02 Ø28×2,5 L87 +x yüzünde y = 30, x 60–150, halka x ≈ 160–200, strok 62; operatör uzun kenardan çeker. Dış yüz çıkıntı bütçesi ≤ 8 mm (şartname §14.3-7). |
 | a1.1 | 2026-11-30 | z referansı (taban plakası 0–3, boru alt ucu z = 3, yuva z = 908), iç boru delikleri 92 + k·125, SD-BK-02 kulak eklendi (Emre önerisi). |
