@@ -481,6 +481,8 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
                "olcek": "2:1", "durum": "TASLAK (denetim bkl.)"}
     notlar(S, 25, 58, nts, h=2.3)
     ant.update({"sayfa": f"{sayfa_no}/{toplam}", "tip": "Parça resmi"})
+    if no in ("SD-DA-01", "SD-BK-02"):
+        ant["kontrol"] = "K. Yıldız"      # Kerem kalite kapısı 2026-12-01 (R-1/2/3, R-6/7 kapandı)
     S.antet(ant)
     S.kaydet(pdf, os.path.join(RESIM, f"{no}.png"))
 
