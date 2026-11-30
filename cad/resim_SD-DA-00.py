@@ -326,7 +326,7 @@ def sayfa_DA00(pdf, sayfa_no, toplam):
         S.cizgi([p, q], "ince"); S.ok(p, p - q)
         S.cizgi([q, q + [30, 0]], "ince")
         S.cizgi([[q[0] + 6, q[1]], [q[0] + 10, q[1]], [q[0] + 6, q[1] + 4]], "ince", kapali=True)
-        S.yazi((q[0] + 1, q[1] + 0.8), "a3", 2.6); S.yazi((q[0] + 11, q[1] + 0.8), s, 2.4)
+        S.yazi((q[0] + 1, q[1] + 0.8), "a2", 2.6); S.yazi((q[0] + 11, q[1] + 0.8), s, 2.4)
     kaynak(T4(b + 10, P.Z_KULAK_BACAK - 20), T4(b + 90, 60), "2 taraf, 4 kulak")
     kaynak(T4(P.DA1_A - ta + 5, P.AY1_T), T4(b + 90, -26), "boru–plaka, çevre")
     kaynak(T4(-ta, 200), T4(-40, 272), "L–boru, 2×300")
@@ -353,12 +353,12 @@ def sayfa_DA00(pdf, sayfa_no, toplam):
     S.tablo(240, 284, [("No", 8), ("Parça no", 19), ("Ad", 54), ("Ad.", 8), ("Malzeme", 45), ("kg/ad", 14)],
             [["1", "SD-DK-01", "Dikme dış boru □60×2 L950", "1", "S350GD+Z275", f(round(kutle('SD-DK-01'), 3))],
              ["2", "SD-DA-01", "L kılıf L65×65×3 L300", "1", "S350GD+Z275", f(round(kutle('SD-DA-01'), 3))],
-             ["3", "SD-AY-01", "Taban plakası 100×80×3", "1", "S350GD+Z275", f(round(kutle('SD-AY-01'), 3))],
+             ["3", "SD-AY-01", "Taban plakası 100×80×3 rev B", "1", "S350GD+Z275", f(round(kutle('SD-AY-01'), 3))],
              ["4", "SD-BK-02", "Çatal kulak plakası 40×40×4", "4", "S355MC", f(round(kutle('SD-BK-02'), 3))],
              ["5", "SD-PM-02", "Pim yay gövdesi Ø28 + kapak", "1", "E235+Zn (TAHMİN)", f(round(kutle('SD-PM-02'), 3))]],
             baslik=f"Parça listesi — SD-DA-00 toplam {kgs('SD-DA-00')} (modelden)", h=2.5, sh=5.2)
     notlar(S, 25, 58, [
-        "1. Kaynak MAG, EN ISO 5817 C, köşe a3 (ISO 2553 basitleştirilmiş). Kaynak sonrası Zn-zengin boya rötuşu.",
+        "1. Kaynak MAG, EN ISO 5817 C, köşe a2 (boru eti 2,0: a ≤ 0,7·t; rev A1, 2026-12-01). Zn-zengin boya rötuşu.",
         "2. Montaj z referansı: taban plakası alt yüzü = alt palet üst tahta yüzü (z = 0). Dış boru alt ucu z = 3.",
         "3. Kademe yuvası z = 908 ±0,5; yay gövdesi delik ekseniyle eş eksen (Ø0,3). Pim SD-PM-01, yay SD-PM-03 ayrı.",
         "4. Dış yüz çıkıntısı (x = 0, y = 0): L kılıf 3, pim 0 ≤ 8 mm (şartname v1.3 §14.3-7).",
@@ -378,9 +378,10 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         a, t, Lk, ri = P.DA1_A, P.DA1_T, P.DA1_L, P.DA1_RI; ro = ri + t
         T = donustur((70, 75), 1 / 2)      # ön görünüş (−y'den): u = x, v = z
         rect(S, T, 0, 0, a, Lk); S.cizgi([T(ro, 0), T(ro, Lk)], "ince"); S.cizgi([T(t, 0), T(t, Lk)], "gizli")
-        S.olcu(T(0, 0), T(0, Lk), 10, "300 ±0,5", yon="dusey"); S.olcu(T(0, 0), T(a, 0), -8, "65 ±0,5", yon="yatay")
+        S.olcu(T(0, 0), T(0, Lk), 22, "300 ±0,5", yon="dusey"); S.olcu(T(0, 0), T(a, 0), -8, "65 ±0,5", yon="yatay")
         S.gorunus_adi((T(a / 2, 0)[0], T(0, Lk)[1] + 6), "Ön görünüş 1:2")
-        T2 = donustur((150, 75), 1 / 2, ayna_x=True)  # sol görünüş
+        S.kesit_izi(T(-10, 150), T(a + 10, 150), "E", (0, -1))
+        T2 = donustur((185, 75), 1 / 2, ayna_x=True)  # sol görünüş
         rect(S, T2, 0, 0, a, Lk); S.cizgi([T2(ro, 0), T2(ro, Lk)], "ince")
         S.gorunus_adi((T2(a / 2, 0)[0], T2(0, Lk)[1] + 6), "Sol görünüş 1:2")
         # kesit (üstten) 5:1 değil 2:1
@@ -393,10 +394,10 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         S.olcu(T3(0, 0), T3(a, 0), -10, "65 ±0,5", yon="yatay"); S.olcu(T3(0, 0), T3(0, a), 10, "65 ±0,5", yon="dusey")
         S.olcu(T3(a, 0), T3(a, t), -8, "3", yon="dusey")
         S.kilavuz(T3(ro + ri * 0.707 - ro * 0 + 0, 0) * 0 + np.array(T3(ro - ri * 0.707, ro - ri * 0.707)),
-                  np.array(T3(ro, ro)) + [18, 22], "ri 4 (= SD-DK-01 dış R4, eş merkez)")
+                  np.array(T3(ro, ro)) + [18, 22], "ri 4 / R_dış 7 (SD-DK-01 R4 ile eş merkez)")
         S.gorunus_adi((T3(a / 2, 0)[0], T3(0, a)[1] + 8), "Kesit E–E (yatay kesit) 2:1")
         nts = ["1. S350GD+Z275 saçtan abkant büküm (Kerem KARAR B-4); ri 4 boru köşesine oturur (TAHMİN, Kerem teyidi).",
-               "2. İç yüzler SD-DK-01 dış yüzlerine a3 köşe kaynağı (SD-DA-00). Alt uç taban plakası kenarına kaynaklı.",
+               "2. İç yüzler SD-DK-01 dış yüzlerine a2 köşe kaynağı (SD-DA-00). Alt uç taban plakası kenarına kaynaklı.",
                "3. BOM'daki 50×50×3 değil 65×65×3 (Kerem KARAR 2026-11-30); kütle farkı +%26 (0,70 → model).",
                "4. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU]
         ant = {"no": "SD-DA-01", "ad": "L kılıf (köşe pabucu)", "ek": "L65×65×3 – L300 · yalnız A dikmesi",
@@ -438,7 +439,7 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         S.olcu(T(0, h), T(c, h), 8, "40 ±0,3", yon="yatay"); S.olcu(T(0, 0), T(0, h), 10, "40 ±0,3", yon="dusey")
         S.olcu(T(0, 0), T(e, 0), -8, "22 ±0,2", yon="yatay"); S.olcu(T(c, 0), T(c, h / 2), -8, "20 ±0,2", yon="dusey")
         S.cap(T(e, h / 2), d, "Ø10,5 +0,1/0", aci=40, uzun=20)
-        S.yazi(T(-1, -12), "kaynak kenarı (boruya)", 2.5)
+        S.kilavuz(T(0, h * 0.25), T(0, h * 0.25) + np.array([8, -42]), "kaynak kenarı (boruya), 2 yüz a2 × 40", h=2.5)
         S.gorunus_adi((T(c / 2, 0)[0], T(0, h)[1] + 18), "Ön görünüş 2:1")
         T2 = donustur((200, 160), 2, ayna_x=True)
         rect(S, T2, 0, 0, t, h); S.cizgi([T2(0, h / 2 - d / 2), T2(t, h / 2 - d / 2)], "gizli")
@@ -448,7 +449,8 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         T3 = donustur((90, 105), 2)
         rect(S, T3, 0, 0, c, t); S.cizgi([T3(e - d / 2, 0), T3(e - d / 2, t)], "gizli"); S.cizgi([T3(e + d / 2, 0), T3(e + d / 2, t)], "gizli")
         S.gorunus_adi((T3(c / 2, 0)[0], T3(0, 0)[1] - 10), "Üst görünüş 2:1")
-        nts = ["1. Çift plaka (çatal), SD-DA-00'da 4 adet: X kulağı +y yüzünde z = 100, bacak kulağı +x yüzünde z = 150.",
+        nts = ["1. Çift plaka (çatal), grup başına 4: X kulağı A'da +y, B'de −y yüzünde z = 100 (G-4 (a), Kerem 2026-12-01);",
+               "   bacak kulağı +x yüzünde z = 150 (A ve B).",
                "2. Plakalar arası iç açıklık 52 (□50 uç için 1 mm/taraf; ≤ 4 mm parmak sıkışma kuralı, Z. Çelik).",
                "3. Delik konumu boru yüzünden 22, kenar mesafesi 18 (e1 ≥ 1,2·d0 = 12,6). SF kontrolü: Deniz Arslan — bekliyor.",
                "4. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU]
@@ -472,7 +474,7 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         S.eksen(Tg(-18, 0), Tg(18, 0)); S.eksen(Tg(0, -18), Tg(0, 18))
         S.gorunus_adi((Tg(0, 0)[0], Tg(0, 14)[1] + 10), "Sol görünüş 2:1")
         nts = ["1. TAHMİN parça: yay SD-PM-03 ve pim SD-PM-01 ölçüleri Kerem onayı ve yay hesabı bekliyor (strok 62).",
-               "2. Boru ucu SD-DK-01 +x yüzüne, delik ekseniyle eş eksen (Ø0,3) çevresel a3 kaynak; kapak kaynaklı/preslenmiş.",
+               "2. Boru ucu SD-DK-01 +x yüzüne, delik ekseniyle eş eksen (Ø0,3) çevresel a2 kaynak; kapak kaynaklı/preslenmiş.",
                "3. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU]
         ant = {"no": "SD-PM-02", "ad": "Pim yay gövdesi", "ek": "Ø28×2,5 – L87 + kapak 3 · TAHMİN (taslak)",
                "malzeme": "E235 boru (EN 10305-3) TAHMİN", "yuzey": "elektro Zn", "kutle": kgs("SD-PM-02"),
@@ -491,7 +493,13 @@ if __name__ == "__main__":
         sayfa_DA00(pdf, 1, N)
         sayfa_DK01(pdf, 2, N)
         sayfa_DK02(pdf, 3, N)
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("resim_SD_DB_00", os.path.join(CAD, "resim_SD-DB-00.py"))
+        DBR = _iu.module_from_spec(_sp); _sp.loader.exec_module(DBR)
         for i, no in enumerate(("SD-DA-01", "SD-AY-01", "SD-BK-02", "SD-PM-02")):
-            sayfa_kucuk(pdf, 4 + i, N, no)
+            if no == "SD-AY-01":
+                DBR.sayfa_AY01(pdf, 4 + i, N)      # rev B (A ve B ortak; inceleme R-4, R-5)
+            else:
+                sayfa_kucuk(pdf, 4 + i, N, no)
         d = pdf.infodict(); d["Title"] = "SD-DA-00 A dikmesi teknik resim seti rev A"; d["Author"] = "E. Kaya (SmartDeck)"
     print(yol, {k: round(v, 3) for k, v in KG.items()})
