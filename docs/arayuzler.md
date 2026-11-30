@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a1.3 (2026-12-01 00:50), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a1.4 (2026-12-01 01:15), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.2 kesitleri)** — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -45,7 +45,7 @@ SD-00 SmartDeck seti (2 × SD-U-00)
    │  ├─ SD-DK-01 Dikme dış boru ×1
    │  ├─ SD-AY-01 Taban plakası ×1
    │  ├─ SD-PM-02 Kılavuz burç/yay gövdesi ×1
-   │  └─ SD-BK-02 Dikme çatal kulak plakası ×4 (X alt kulağı +x yüzü z = 100 [G-4(c), geçici], bacak kulağı +x yüzü z = 150)
+   │  └─ SD-BK-02 Dikme çatal kulak plakası ×4 (X alt kulağı −y yüzü z = 100 [G-4 (a), a1.4], bacak kulağı +x yüzü z = 150)
    ├─ SD-DK-02 Dikme iç boru □55×55×2,0, L 997, 7 kademe deliği ×2
    ├─ SD-DK-03 Köşe başlığı (iç boru tepesi; A ve B için ayna çifti SD-DK-03A/03B, TAHMİN; a1.3 §5.2) ×2; tepe kancası TK1 ayrı alt parça (sonra)
    ├─ SD-AY-00 Pençe grubu (AK1) ×2
@@ -98,12 +98,12 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 | No | Konu | Değer | Gerekçe / not |
 |---|---|---|---|
 | B-1 | Kayma mekanizması | **Ray/kızak YOK.** B serbest; taban plakası SD-AY-01 alt paletin üst tahtaları üstünde y boyunca kayar. Açık konumu X makasının Ø10 tutsak pimleri belirler (B ekseni (30, 770) ünite 1'de) | Parça ve kütle 0; z = 0'da y rayı alt yükle çakışır (§11, 6A.2) |
-| B-2 | Kayma yüzeyi | SD-AY-01 alt yüzünün y'ye dik iki kenarına 2 × 45° pah ya da R3 | Üst tahta aralıkları ≈ 41 mm (TAHMİN, şartname §2); plaka 80 mm > 41 köprüler, kenar takılmamalı |
-| B-3 | Kapalı (katlı) konum A–B yüz arası | **≥ 25 mm** (ya da kulak çıkıntısı + 5, hangisi büyükse) | EN ISO 13854:2019 Tablo 1 parmak 25 mm (Zeynep, `docs/sikisma-noktalari.md`): kapanırken el B'yi iter. 10 mm (önceki varsayım) sıkışma bölgesi → RED. Hacim etkisi ≈ +%11 (133 → 148 mm y, TAHMİN) |
+| B-2 | Kayma yüzeyi | SD-AY-01 alt yüzünün y'ye dik iki kenarına **1,5 × 45° pah** (a1.4; A ve B ortak parça) | Üst tahta aralıkları ≈ 41 mm (TAHMİN, şartname §2); plaka 80 mm > 41 köprüler, kenar takılmamalı |
+| B-3 | Kapalı (katlı) konum A–B yüz arası | **105 mm** (a1.4: X kulak çıkıntısı 40 + 40 + parmak 25) | EN ISO 13854:2019 Tablo 1 parmak 25 mm (Zeynep, `docs/sikisma-noktalari.md`): kapanırken el B'yi iter. 10 mm (önceki varsayım) sıkışma bölgesi → RED. Hacim etkisi ≈ +%11 (133 → 148 mm y, TAHMİN) |
 | B-4 | L kılıf | B'de YOK | B köşeye kayarak gelir; L kılıf kaymayı engeller. Yanal tutma pençe + X ile |
 | B-5 | Ortak parçalar | SD-DK-01, SD-DK-02, SD-AY-01, SD-PM-01/02 A ile aynı. Plaka x 0–100, y 720–800 | Parça çeşidi (ölçüt 5) |
 | B-6 | Ø14 pim düzeni | A ile aynı: uç x = 0 yüzünde gömme, yay gövdesi +x yüzünde (y = 770), halka x ≈ 160–200 | T-14.3, dış yüz bütçesi ≤ 8 mm |
-| B-7 | Kulaklar | X alt kulağı +x yüzü z = 100 (**G-4 (c), geçici**), bacak kulağı +x yüzü z = 150. Kol/kulak çakışma kontrolü (H1000…H1750 + katlı) ≥ 5 mm sağlanmazsa bacak z = 160 (Emre → Deniz bildirir) | v1.2 analiz bazı z 100/150; G-4(c) eksantrikliği (x ≈ +52) yapisal-analiz v1.3'te |
+| B-7 | Kulaklar | **a1.4: G-4 (c) RED → (a).** X alt kulağı y yüzünde (A +y, B −y), z = 100; bacak kulağı +x yüzü z = 150 | (c) Emre geometrisiyle çakışıyor: X kolları x 105–155 / 157–207 gerekir, bacak kulağıyla 1 mm (H1750), üst uçta Ø14 yay gövdesine girer, yeni stand-off parça gerekir. (a)'da dikme zarfı 168 × 228 × 1000 = 38,3 L (Emre modeli, çakışma 0) |
 | B-8 | X'in iki kolunun düzlemleri | Açık: makasın iki kolu kesişmek için iki ayrı x düzleminde olmalı (geometri.py ±57). Şart: hiçbir X parçası x < 0'a çıkmaz (dış yüz ≤ 8 mm); x > 60'ta kalan her mm, alt yükün kısa uçta geri çekilmesi demektir → **yeni risk R-8** (entegrasyon) | Emre x_min/x_max raporlar |
 | B-9 | Sıra kilidi T-14.1 | Bu gece B grubunda delik/yuva YOK (rezerv: taban plakası + dış boru z 0–150 bölgesi, −x yüzü hariç). **T-14.1 yeniden tanım (öneri, şartname v1.4'e):** "Pençe kilitli değilken iç boru H1000 konumundan kaldırılamaz (Ø14 pim hiçbir kademeye giremez)." Eski tanım ("B açık konuma pimlenemez") uygulanamaz: pençe ancak B köşeye geldikten sonra kilitlenebilir; tehlikeli durum yükseltilmiş ve pençesiz ünitedir (LC-K5) | Mekanizma: Emre + Zeynep, sonraki gece |
 
@@ -130,6 +130,7 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a1.4 | 2026-12-01 | G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
 | a1.3 | 2026-12-01 | §5: SD-DB-00 B dikmesi arayüzü B-1…B-9 (ray yok, kapalı aralık ≥ 25, L kılıf yok, kulaklar +x, T-14.1 yeniden tanım önerisi); SD-DK-03 başlık zarfı C-1…C-8 (H_gerçek = H + 3); pençe zarfı P-1…P-4; yeni açık B-8 (X kol düzlemleri / alt yük kısa uç). Emre'ye KARAR mesajı 00:45. |
 | a1.2 | 2026-11-30 | İç boru 950 → 997 (H1000 sert dayama, Zeynep sıkışma bulgusu / Emre önerisi). Pim düzeni (Emre, KARAR 01:40): Ø14 pim ucu x = 0 yüzünde gömme (çıkıntı 0), yay gövdesi SD-PM-02 Ø28×2,5 L87 +x yüzünde y = 30, x 60–150, halka x ≈ 160–200, strok 62; operatör uzun kenardan çeker. Dış yüz çıkıntı bütçesi ≤ 8 mm (şartname §14.3-7). |
 | a1.1 | 2026-11-30 | z referansı (taban plakası 0–3, boru alt ucu z = 3, yuva z = 908), iç boru delikleri 92 + k·125, SD-BK-02 kulak eklendi (Emre önerisi). |
