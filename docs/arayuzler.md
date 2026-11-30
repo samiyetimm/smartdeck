@@ -104,7 +104,7 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 | B-5 | Ortak parçalar | SD-DK-01, SD-DK-02, SD-AY-01, SD-PM-01/02 A ile aynı. Plaka x 0–100, y 720–800 | Parça çeşidi (ölçüt 5) |
 | B-6 | Ø14 pim düzeni | A ile aynı: uç x = 0 yüzünde gömme, yay gövdesi +x yüzünde (y = 770), halka x ≈ 160–200 | T-14.3, dış yüz bütçesi ≤ 8 mm |
 | B-7 | Kulaklar | **a1.4: G-4 (c) RED → (a).** X alt kulağı y yüzünde (A +y, B −y), z = 100; bacak kulağı +x yüzü z = 150 | (c) Emre geometrisiyle çakışıyor: X kolları x 105–155 / 157–207 gerekir, bacak kulağıyla 1 mm (H1750), üst uçta Ø14 yay gövdesine girer, yeni stand-off parça gerekir. (a)'da dikme zarfı 168 × 228 × 1000 = 38,3 L (Emre modeli, çakışma 0) |
-| B-8 | X'in iki kolunun düzlemleri | Açık: makasın iki kolu kesişmek için iki ayrı x düzleminde olmalı (geometri.py ±57). Şart: hiçbir X parçası x < 0'a çıkmaz (dış yüz ≤ 8 mm); x > 60'ta kalan her mm, alt yükün kısa uçta geri çekilmesi demektir → **yeni risk R-8** (entegrasyon) | Emre x_min/x_max raporlar |
+| B-8 | X'in iki kolunun düzlemleri | **a1.4 (Emre, ±2 mm):** kol-1 (A alt → B üst) x 5–55 (dikme ekseninde, kaçıklık 0); kol-2 (B alt → A üst) x 57–107 (+2 pul → 108), uçlarında 52 mm krank (SD-BK-01 varyantı). → **R-8: alt yük kısa uçta palet ucundan ≥ 113 mm geri durmalı** (y 60–740 boyunca). Önceki not: makasın iki kolu kesişmek için iki ayrı x düzleminde olmalı (geometri.py ±57). Şart: hiçbir X parçası x < 0'a çıkmaz (dış yüz ≤ 8 mm); x > 60'ta kalan her mm, alt yükün kısa uçta geri çekilmesi demektir → **yeni risk R-8** (entegrasyon) | Emre x_min/x_max raporlar |
 | B-9 | Sıra kilidi T-14.1 | Bu gece B grubunda delik/yuva YOK (rezerv: taban plakası + dış boru z 0–150 bölgesi, −x yüzü hariç). **T-14.1 yeniden tanım (öneri, şartname v1.4'e):** "Pençe kilitli değilken iç boru H1000 konumundan kaldırılamaz (Ø14 pim hiçbir kademeye giremez)." Eski tanım ("B açık konuma pimlenemez") uygulanamaz: pençe ancak B köşeye geldikten sonra kilitlenebilir; tehlikeli durum yükseltilmiş ve pençesiz ünitedir (LC-K5) | Mekanizma: Emre + Zeynep, sonraki gece |
 
 ### 5.2 SD-DK-03 köşe başlığı — zarf kısıtları (KARAR; geometri Emre önerir, iki seçenekle)
@@ -117,6 +117,7 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 | C-5 | H1000'de alt sınır | Başlığın en alt noktası: iç boru üstünde kalırsa z ≥ 958 (dış boru tepesi 953 + 5); dış boruyu saran kovan (ör. □70×3) ise z ≥ 930 (yay gövdesi Ø28 z 894–922 + 8) | SD-DK-01/SD-PM-02 çizimleri |
 | C-6 | Kulaklar | Yatay kol kulağı (tepe, +x yüzü) ve X üst kulağı (tepe − 60, v1.2 bazı) bu zarfa sığmalı ya da yeri değişmeli → Emre iki seçenek; değişen z yapisal-analiz'e | v1.2 analiz bazı |
 | C-7 | Yük | LC-K4 3,7 kN tek başlık, z = H + 60; LC2u kalkma (TK1 ayrı) | §14.4 |
+| C-9 | X kol-2 tepe ucu | A tepesinde kol-2 ucu y ≥ 57 (B'de kol-1 ucu y ≤ 743): H1000'de y = 30'a gelirse Ø14 yay gövdesine (x 60–150, y 14–46, z 894–922) ≈ 20 mm girer (Emre) | a1.4 |
 | C-8 | Bağlantı | Ø10 tutsak pim (SD-PM-10) iç boruya; başlık takılmadan kullanım mümkün olmamalı (poka-yoke, TAHMİN) | I-08 |
 
 ### 5.3 SD-AY-00 pençe — zarf kısıtları (bu gece modellenmez)
@@ -124,13 +125,13 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 |---|---|---|
 | P-1 | Kavrama yeri | Köşe takozunun yanındaki çatal açıklığı (A için x = 0 yüzünde y ≈ 145–372 ya da y = 0 yüzünde x ≈ 145–527; DOĞRULANMADI). Pençe dikme ekseninden ≥ 115 mm uzakta → taban plakasından kol gerekir; SD-AY-01 ortak kalacaksa pençe ayrı braket (TAHMİN) |
 | P-2 | Dış yüz | Pençe gövdesi palet dış yüzünden aşağı iniyorsa kalınlık + mafsal ≤ 8 mm çıkıntı bütçesine sığmalı; sığmazsa pençe açıklığa yatay girer (AK2 benzeri) |
-| P-3 | Kapasite | Pençe çekme dayanımı ≥ 2 × LC-K5 kalkma; 6A.4 el hesabı 17 kN, 145 × 50 × 8–10 (TAHMİN) |
+| P-3 | Kapasite | Pençe çekme dayanımı **≥ 18,1 kN** (= 2 × 9,05 kN ayak kalkması, LC-K4 boş ünite, Deniz v1.3 ilk bulgu); 6A.4'teki 17 kN yetmez → kalınlık 10 mm (TAHMİN) |
 | P-4 | Sıra kilidi | T-14.1 (yeni tanım, §5.1 B-9) |
 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
-| a1.4 | 2026-12-01 | G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
+| a1.4 | 2026-12-01 | X kol düzlemleri (B-8, R-8 = 113 mm), C-9, P-3 18,1 kN; bacak kulağı z = 150 kalır. G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
 | a1.3 | 2026-12-01 | §5: SD-DB-00 B dikmesi arayüzü B-1…B-9 (ray yok, kapalı aralık ≥ 25, L kılıf yok, kulaklar +x, T-14.1 yeniden tanım önerisi); SD-DK-03 başlık zarfı C-1…C-8 (H_gerçek = H + 3); pençe zarfı P-1…P-4; yeni açık B-8 (X kol düzlemleri / alt yük kısa uç). Emre'ye KARAR mesajı 00:45. |
 | a1.2 | 2026-11-30 | İç boru 950 → 997 (H1000 sert dayama, Zeynep sıkışma bulgusu / Emre önerisi). Pim düzeni (Emre, KARAR 01:40): Ø14 pim ucu x = 0 yüzünde gömme (çıkıntı 0), yay gövdesi SD-PM-02 Ø28×2,5 L87 +x yüzünde y = 30, x 60–150, halka x ≈ 160–200, strok 62; operatör uzun kenardan çeker. Dış yüz çıkıntı bütçesi ≤ 8 mm (şartname §14.3-7). |
 | a1.1 | 2026-11-30 | z referansı (taban plakası 0–3, boru alt ucu z = 3, yuva z = 908), iç boru delikleri 92 + k·125, SD-BK-02 kulak eklendi (Emre önerisi). |
