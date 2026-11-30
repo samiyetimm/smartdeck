@@ -15,7 +15,7 @@ from _ortak import yukle, RESIM
 
 DB = yukle("SD-DB-00"); AY1 = yukle("SD-AY-01")
 TARIH = "2026-12-01"
-KONTROL = os.environ.get("KONTROL", "")          # Kerem kalite kapısı onayından sonra "K. Yıldız"
+KONTROL = os.environ.get("KONTROL", "K. Yıldız")   # Kerem kalite kapısı 2026-12-01 (D-1, D-2 sonrası)          # Kerem kalite kapısı onayından sonra "K. Yıldız"
 STEP_NOTU = "STEP YOK: build123d/OCP kurulamadı; model numpy katı ağ (STL), resim matplotlib."
 M = DB.kutleler()
 KG = {"SD-DK-01": M["SD-DK-01"], "SD-AY-01": M["SD-AY-01"], "SD-BK-02": M["SD-BK-02 X-1"],
@@ -41,8 +41,8 @@ def kaynak(S, p, q, a, s):
     p = np.asarray(p, float); q = np.asarray(q, float)
     S.cizgi([p, q], "ince"); S.ok(p, p - q)
     S.cizgi([q, q + [34, 0]], "ince")
-    S.cizgi([[q[0] + 7, q[1]], [q[0] + 11, q[1]], [q[0] + 7, q[1] + 4]], "ince", kapali=True)
-    S.yazi((q[0] + 1, q[1] + 0.8), a, 2.6); S.yazi((q[0] + 12, q[1] + 0.8), s, 2.3)
+    S.cizgi([[q[0] + 9, q[1]], [q[0] + 13, q[1]], [q[0] + 9, q[1] + 4]], "ince", kapali=True)
+    S.yazi((q[0] + 0.5, q[1] + 0.8), a, 2.6); S.yazi((q[0] + 14, q[1] + 0.8), s, 2.3)
 
 
 # =====================================================================================================
@@ -93,10 +93,10 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     S.olcu(T(b, zm(zp) + 14), T(b + P.PM2_L + P.PM2_KAPAK_T, zm(zp) + 14), 5, "90", yon="yatay")
     S.yazi((T(-30, 0)[0], T(0, zm(z0 + L))[1] + 12), "Ön görünüş 1:5 (kırık, −y'den)", 3.5, kalin=True)
     S.kesit_izi(T(-8, zx), T(b + 8, zx), "B", (0, -1))
-    S.daire(T(P.AY1_X, 1.5), 4, "ince"); S.yazi(T(P.AY1_X, 1.5) + np.array([3, -8]), "H", 5, kalin=True)
+    S.daire(T(40, 1.5), 4, "ince"); S.yazi(T(40, 1.5) + np.array([-17, 0]), "H", 5, kalin=True)
     S.balon(T(b / 2, 260), T(b / 2, 260) + np.array([26, 6]), 1)
     S.balon(T(80, 1.5), T(80, 1.5) + np.array([34, -6]), 2)
-    S.balon(T(2, zx + 12), T(2, zx) + np.array([-36, 18]), 3)
+    S.balon(T(2, zx + 16), T(2, zx) + np.array([-30, 42]), 3)
     S.balon(T(b + 30, zb + 12), T(b + 30, zb) + np.array([20, 14]), 3)
     S.balon(T(110, zm(zp) - 10), T(110, zm(zp)) + np.array([16, -14]), 4)
 
@@ -166,7 +166,7 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     S.olcu(T4(b, -b), T4(b, -b - P.BK2_C), -20, "40", yon="dusey")
     S.olcu(T4(0, 0), T4(b, 0), 6, "60 ±0,25", yon="yatay")
     S.kilavuz(T4(b - 1, -b / 2), T4(b + 10, -b / 2 + 8), "0,5 boşluk/taraf (nom.)", h=2.4)
-    kaynak(S, T4(0, -b - 6), T4(-48, -b - 50), "a2", "2 yan × 40, 4 kulak")
+    kaynak(S, T4(0, -b - 6), T4(-48, -b - 50), "a1,5", "2 yan × 40 (4 kulak)")
     S.yazi((T4(b / 2, 0)[0], T4(0, 0)[1] + 17), "Kesit B–B 1:1 (z = 100)", 3.5, ha="center", kalin=True)
     S.yazi((T4(-30, 0)[0], T4(0, -b - P.BK2_C)[1] - 18), "iç boru SD-DK-02 H1000 konumunda gösterildi (ters tarama)", 2.2)
 
@@ -199,8 +199,8 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
              ["D1", "2", "8", "30", "770", "0", "z"]],
             baslik="Delik tablosu (montaj koordinatı, mm)", h=2.4, sh=5.0)
     notlar(S, 25, 60, [
-        "1. Kaynak MAG, EN ISO 5817 C; köşe dikişleri a2 (boru eti 2,0 sınırlar: a ≤ 0,7·t). ISO 2553 basit.",
-        "   Kaynak sonrası Zn-zengin boya rötuşu. SD-PM-02 çevre dikişi a2, delikle eş eksen Ø0,3.",
+        "1. Kaynak MAG, EN ISO 5817 C; köşe dikişleri a1,5 (boru eti 2,0: a ≈ 0,7·t). ISO 2553 basit.",
+        "   Kaynak sonrası Zn-zengin boya rötuşu. SD-PM-02 çevre dikişi a1,5, delikle eş eksen Ø0,3.",
         "2. z = 0: taban plakası alt yüzü = alt palet üst tahta yüzü. Dış yüzler x = 0, y = 800 palet yüzlerinde;",
         "   çıkıntı 0 (≤ 8, şartname §14.3-7). L kılıf ve ray/kızak YOK (Kerem KARAR 2026-12-01).",
         "3. Katlanırken B y boyunca A'ya kayar; kapalıda A–B dış yüz arası 105 (= 40 + 40 + 25, EN ISO 13854).",

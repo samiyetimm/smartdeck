@@ -324,9 +324,9 @@ def sayfa_DA00(pdf, sayfa_no, toplam):
     def kaynak(p, q, s):
         p = np.asarray(p, float); q = np.asarray(q, float)
         S.cizgi([p, q], "ince"); S.ok(p, p - q)
-        S.cizgi([q, q + [30, 0]], "ince")
-        S.cizgi([[q[0] + 6, q[1]], [q[0] + 10, q[1]], [q[0] + 6, q[1] + 4]], "ince", kapali=True)
-        S.yazi((q[0] + 1, q[1] + 0.8), "a2", 2.6); S.yazi((q[0] + 11, q[1] + 0.8), s, 2.4)
+        S.cizgi([q, q + [34, 0]], "ince")
+        S.cizgi([[q[0] + 9, q[1]], [q[0] + 13, q[1]], [q[0] + 9, q[1] + 4]], "ince", kapali=True)
+        S.yazi((q[0] + 0.5, q[1] + 0.8), "a1,5", 2.6); S.yazi((q[0] + 14, q[1] + 0.8), s, 2.4)
     kaynak(T4(b + 10, P.Z_KULAK_BACAK - 20), T4(b + 90, 60), "2 taraf, 4 kulak")
     kaynak(T4(P.DA1_A - ta + 5, P.AY1_T), T4(b + 90, -26), "boru–plaka, çevre")
     kaynak(T4(-ta, 200), T4(-40, 272), "L–boru, 2×300")
@@ -358,7 +358,7 @@ def sayfa_DA00(pdf, sayfa_no, toplam):
              ["5", "SD-PM-02", "Pim yay gövdesi Ø28 + kapak", "1", "E235+Zn (TAHMİN)", f(round(kutle('SD-PM-02'), 3))]],
             baslik=f"Parça listesi — SD-DA-00 toplam {kgs('SD-DA-00')} (modelden)", h=2.5, sh=5.2)
     notlar(S, 25, 58, [
-        "1. Kaynak MAG, EN ISO 5817 C, köşe a2 (boru eti 2,0: a ≤ 0,7·t; rev A1, 2026-12-01). Zn-zengin boya rötuşu.",
+        "1. Kaynak MAG, EN ISO 5817 C, köşe a1,5 (boru eti 2,0: a ≈ 0,7·t; 2026-12-01). Zn-zengin boya rötuşu.",
         "2. Montaj z referansı: taban plakası alt yüzü = alt palet üst tahta yüzü (z = 0). Dış boru alt ucu z = 3.",
         "3. Kademe yuvası z = 908 ±0,5; yay gövdesi delik ekseniyle eş eksen (Ø0,3). Pim SD-PM-01, yay SD-PM-03 ayrı.",
         "4. Dış yüz çıkıntısı (x = 0, y = 0): L kılıf 3, pim 0 ≤ 8 mm (şartname v1.3 §14.3-7).",
@@ -397,7 +397,7 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
                   np.array(T3(ro, ro)) + [18, 22], "ri 4 / R_dış 7 (SD-DK-01 R4 ile eş merkez)")
         S.gorunus_adi((T3(a / 2, 0)[0], T3(0, a)[1] + 8), "Kesit E–E (yatay kesit) 2:1")
         nts = ["1. S350GD+Z275 saçtan abkant büküm (Kerem KARAR B-4); ri 4 boru köşesine oturur (TAHMİN, Kerem teyidi).",
-               "2. İç yüzler SD-DK-01 dış yüzlerine a2 köşe kaynağı (SD-DA-00). Alt uç taban plakası kenarına kaynaklı.",
+               "2. İç yüzler SD-DK-01 dış yüzlerine a1,5 köşe kaynağı (SD-DA-00). Alt uç taban plakası kenarına kaynaklı.",
                "3. BOM'daki 50×50×3 değil 65×65×3 (Kerem KARAR 2026-11-30); kütle farkı +%26 (0,70 → model).",
                "4. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU]
         ant = {"no": "SD-DA-01", "ad": "L kılıf (köşe pabucu)", "ek": "L65×65×3 – L300 · yalnız A dikmesi",
@@ -439,7 +439,7 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         S.olcu(T(0, h), T(c, h), 8, "40 ±0,3", yon="yatay"); S.olcu(T(0, 0), T(0, h), 10, "40 ±0,3", yon="dusey")
         S.olcu(T(0, 0), T(e, 0), -8, "22 ±0,2", yon="yatay"); S.olcu(T(c, 0), T(c, h / 2), -8, "20 ±0,2", yon="dusey")
         S.cap(T(e, h / 2), d, "Ø10,5 +0,1/0", aci=40, uzun=20)
-        S.kilavuz(T(0, h * 0.25), T(0, h * 0.25) + np.array([8, -42]), "kaynak kenarı (boruya), 2 yüz a2 × 40", h=2.5)
+        S.kilavuz(T(0, h * 0.25), T(0, h * 0.25) + np.array([8, -42]), "kaynak kenarı (boruya), 2 yüz a1,5 × 40", h=2.5)
         S.gorunus_adi((T(c / 2, 0)[0], T(0, h)[1] + 18), "Ön görünüş 2:1")
         T2 = donustur((200, 160), 2, ayna_x=True)
         rect(S, T2, 0, 0, t, h); S.cizgi([T2(0, h / 2 - d / 2), T2(t, h / 2 - d / 2)], "gizli")
@@ -474,7 +474,7 @@ def sayfa_kucuk(pdf, sayfa_no, toplam, no):
         S.eksen(Tg(-18, 0), Tg(18, 0)); S.eksen(Tg(0, -18), Tg(0, 18))
         S.gorunus_adi((Tg(0, 0)[0], Tg(0, 14)[1] + 10), "Sol görünüş 2:1")
         nts = ["1. TAHMİN parça: yay SD-PM-03 ve pim SD-PM-01 ölçüleri Kerem onayı ve yay hesabı bekliyor (strok 62).",
-               "2. Boru ucu SD-DK-01 +x yüzüne, delik ekseniyle eş eksen (Ø0,3) çevresel a2 kaynak; kapak kaynaklı/preslenmiş.",
+               "2. Boru ucu SD-DK-01 +x yüzüne, delik ekseniyle eş eksen (Ø0,3) çevresel a1,5 kaynak; kapak kaynaklı/preslenmiş.",
                "3. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU]
         ant = {"no": "SD-PM-02", "ad": "Pim yay gövdesi", "ek": "Ø28×2,5 – L87 + kapak 3 · TAHMİN (taslak)",
                "malzeme": "E235 boru (EN 10305-3) TAHMİN", "yuzey": "elektro Zn", "kutle": kgs("SD-PM-02"),
