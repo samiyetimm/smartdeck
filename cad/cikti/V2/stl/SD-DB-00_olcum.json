@@ -1,0 +1,30 @@
+{
+ "parca": "SD-DB-00",
+ "hacim_mm3": 496716.0,
+ "kutle_kg": 3.8992,
+ "sinir_kutusu_mm": [
+  150.0,
+  100.0,
+  953.0
+ ],
+ "min": [
+  0.0,
+  700.0,
+  0.0
+ ],
+ "ucgen": 13760,
+ "su_gecirmez": true,
+ "bom_kg": 3.845,
+ "fark_yuzde": 1.4,
+ "kalemler_kg": {
+  "SD-DK-01": 3.3751,
+  "SD-AY-01": 0.1872,
+  "SD-BK-02 X-1": 0.0475,
+  "SD-BK-02 X-2": 0.0475,
+  "SD-BK-02 B-1": 0.0475,
+  "SD-BK-02 B-2": 0.0475,
+  "SD-PM-02": 0.1362,
+  "SD-PM-02 kapak": 0.0105
+ },
+ "toplam_kalem_kg": 3.8992
+}

@@ -1,0 +1,185 @@
+{
+ "cakisma_acik": {
+  "H1000 iç boru × SD-DK-01": 0,
+  "H1000 iç boru × SD-AY-01": 0,
+  "H1000 iç boru × SD-PM-02": 0,
+  "H1000 iç boru × SD-BK-02 X-1": 0,
+  "H1000 iç boru × SD-BK-02 B-1": 0,
+  "H1000 pim × iç boru": 0,
+  "H1000 pim × SD-DK-01": 0,
+  "H1000 pim × SD-PM-02": 0,
+  "H1125 iç boru × SD-DK-01": 0,
+  "H1125 iç boru × SD-AY-01": 0,
+  "H1125 iç boru × SD-PM-02": 0,
+  "H1125 iç boru × SD-BK-02 X-1": 0,
+  "H1125 iç boru × SD-BK-02 B-1": 0,
+  "H1125 pim × iç boru": 0,
+  "H1125 pim × SD-DK-01": 0,
+  "H1125 pim × SD-PM-02": 0,
+  "H1250 iç boru × SD-DK-01": 0,
+  "H1250 iç boru × SD-AY-01": 0,
+  "H1250 iç boru × SD-PM-02": 0,
+  "H1250 iç boru × SD-BK-02 X-1": 0,
+  "H1250 iç boru × SD-BK-02 B-1": 0,
+  "H1250 pim × iç boru": 0,
+  "H1250 pim × SD-DK-01": 0,
+  "H1250 pim × SD-PM-02": 0,
+  "H1375 iç boru × SD-DK-01": 0,
+  "H1375 iç boru × SD-AY-01": 0,
+  "H1375 iç boru × SD-PM-02": 0,
+  "H1375 iç boru × SD-BK-02 X-1": 0,
+  "H1375 iç boru × SD-BK-02 B-1": 0,
+  "H1375 pim × iç boru": 0,
+  "H1375 pim × SD-DK-01": 0,
+  "H1375 pim × SD-PM-02": 0,
+  "H1500 iç boru × SD-DK-01": 0,
+  "H1500 iç boru × SD-AY-01": 0,
+  "H1500 iç boru × SD-PM-02": 0,
+  "H1500 iç boru × SD-BK-02 X-1": 0,
+  "H1500 iç boru × SD-BK-02 B-1": 0,
+  "H1500 pim × iç boru": 0,
+  "H1500 pim × SD-DK-01": 0,
+  "H1500 pim × SD-PM-02": 0,
+  "H1625 iç boru × SD-DK-01": 0,
+  "H1625 iç boru × SD-AY-01": 0,
+  "H1625 iç boru × SD-PM-02": 0,
+  "H1625 iç boru × SD-BK-02 X-1": 0,
+  "H1625 iç boru × SD-BK-02 B-1": 0,
+  "H1625 pim × iç boru": 0,
+  "H1625 pim × SD-DK-01": 0,
+  "H1625 pim × SD-PM-02": 0,
+  "H1750 iç boru × SD-DK-01": 0,
+  "H1750 iç boru × SD-AY-01": 0,
+  "H1750 iç boru × SD-PM-02": 0,
+  "H1750 iç boru × SD-BK-02 X-1": 0,
+  "H1750 iç boru × SD-BK-02 B-1": 0,
+  "H1750 pim × iç boru": 0,
+  "H1750 pim × SD-DK-01": 0,
+  "H1750 pim × SD-PM-02": 0,
+  "SD-BK-02 X-1 × dış boru": 0,
+  "SD-BK-02 X-2 × dış boru": 0,
+  "SD-BK-02 B-1 × dış boru": 0,
+  "SD-BK-02 B-2 × dış boru": 0,
+  "SD-AY-01 × dış boru": 0,
+  "SD-PM-02 × dış boru": 0
+ },
+ "katli_A_B": {
+  "yB 130": {
+   "A–B dış boru yüz arası (mm)": 10.0,
+   "çakışma örnek": 6645,
+   "çakışan çiftler": {
+    "SD-DK-01 × SD-BK-02": 379,
+    "SD-AY-01 × SD-AY-01": 790,
+    "SD-BK-02 × SD-DK-01": 386,
+    "SD-BK-02 × SD-BK-02": 800,
+    "SD-BK-02 × SD-DK-02": 690,
+    "SD-DK-02 × SD-BK-02": 674
+   },
+   "kulak uçları arası (mm)": -70.0,
+   "zarf x×y×z (mm)": [
+    202.0,
+    133.0,
+    1000.0
+   ],
+   "hacim (L)": 26.9
+  },
+  "yB 160": {
+   "A–B dış boru yüz arası (mm)": 40.0,
+   "çakışma örnek": 1452,
+   "çakışan çiftler": {
+    "SD-BK-02 × SD-BK-02": 726
+   },
+   "kulak uçları arası (mm)": -40.0,
+   "zarf x×y×z (mm)": [
+    202.0,
+    163.0,
+    1000.0
+   ],
+   "hacim (L)": 32.9
+  },
+  "yB 200": {
+   "A–B dış boru yüz arası (mm)": 80.0,
+   "çakışma örnek": 0,
+   "çakışan çiftler": {},
+   "kulak uçları arası (mm)": 0.0,
+   "zarf x×y×z (mm)": [
+    202.0,
+    203.0,
+    1000.0
+   ],
+   "hacim (L)": 41.0
+  },
+  "yB 210": {
+   "A–B dış boru yüz arası (mm)": 90.0,
+   "çakışma örnek": 0,
+   "çakışan çiftler": {},
+   "kulak uçları arası (mm)": 10.0,
+   "zarf x×y×z (mm)": [
+    202.0,
+    213.0,
+    1000.0
+   ],
+   "hacim (L)": 43.0
+  },
+  "yB 225": {
+   "A–B dış boru yüz arası (mm)": 105.0,
+   "çakışma örnek": 0,
+   "çakışan çiftler": {},
+   "kulak uçları arası (mm)": 25.0,
+   "zarf x×y×z (mm)": [
+    202.0,
+    228.0,
+    1000.0
+   ],
+   "hacim (L)": 46.1
+  }
+ },
+ "kutle": {
+  "kalemler_kg": {
+   "SD-DK-01": 3.3751,
+   "SD-AY-01": 0.1855,
+   "SD-BK-02 X-1": 0.0475,
+   "SD-BK-02 X-2": 0.0475,
+   "SD-BK-02 B-1": 0.0475,
+   "SD-BK-02 B-2": 0.0475,
+   "SD-PM-02": 0.1362,
+   "SD-PM-02 kapak": 0.0105
+  },
+  "SD-DB-00_kg": 3.897,
+  "SD-DA-00_kg (karşılaştırma)": 4.777,
+  "fark_A−B_kg (L kılıf)": 0.88,
+  "BOM_B_kg": 3.845,
+  "BOM_not": "BOM (analiz/sonuclar/bom_V2.csv): dış boru 3,455 + plaka 0,19 + kulak payı 0,20 (TAHMİN; BOM 'braket/kulak' 0,50 kg ünite toplamı ayrıntısız); yay gövdesi BOM'da yok",
+  "fark_yuzde": 1.4
+ },
+ "tolerans_zinciri": {
+  "teleskop_cap_boslugu_nom/min/max": [
+   1.0,
+   0.1,
+   1.9
+  ],
+  "pim_delik_cap_boslugu_min/max": [
+   0.5,
+   0.81
+  ],
+  "not": "SD-DK-01/02, SD-PM-01 A ile ortak → A zinciri (cakisma_ve_tolerans.json) aynen geçerli",
+  "B'ye özgü": "kulak konumu ±0,5 (z) — X çapraz boyu ayarlanabilir teleskop, I-09 ile toplanır; A–B eksen arası 740 ±2 palet toleransı (TAHMİN)"
+ },
+ "acik_konum": {
+  "B grubu sınır kutusu min": [
+   0.0,
+   700.0,
+   0.0
+  ],
+  "max": [
+   150.0,
+   800.0,
+   953.0
+  ],
+  "x = 0 ve y = 800 dış yüz çıkıntısı (mm)": [
+   -0.0,
+   0.0
+  ],
+  "taban plakası palet köşe takozu üstünde": true
+ }
+}
