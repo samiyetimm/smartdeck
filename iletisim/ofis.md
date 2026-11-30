@@ -11,7 +11,7 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste: Kerem Yıldız (bas-muhendis), Emre Kaya (mekanik-tasarim), Zeynep Çelik (endustriyel-tasarim) — aynı anda başlatıldı. Can, Ayşe, Elif, Burak çalışmıyor; Deniz yalnız gerekirse 2. aşamada.
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (ListAgents'a bak) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (ListAgents'a bak) | çalışıyor |
-| endustriyel-tasarim | Zeynep Çelik | (ListAgents'a bak) | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti |
+| bas-muhendis | Kerem Yıldız | aa72ed00035afd607 | bitti (entegrasyon yazıldı) |
+| mekanik-tasarim | Emre Kaya | ae1fb1450128606b1 | bitti |
+| endustriyel-tasarim | Zeynep Çelik | a8ba8c2105620ca8e | bitti |

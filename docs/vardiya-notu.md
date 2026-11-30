@@ -1,5 +1,20 @@
 # Vardiya Notu
 
+## 2026-11-30 00:21 vardiyası — yapıldı
+- Ofis: Kerem, Emre, Zeynep aynı anda çalıştı (kimlikler `iletisim/ofis.md`). Deniz tasarruf için çağrılmadı.
+- Çizim standardı ilk kez uygulandı: SD-DA-00, SD-DK-01, SD-DK-02 **çizim** (Kerem kontrol etti, denetim bekliyor, STEP yok). `cad/parcalar/*.py`, `cad/cikti/V2/`.
+- Şartname v1.3 §14, arayüzler a1.2, konsept alternatifleri K1–K4/K4', kurulum senaryosu, sıkışma noktaları, etiket taslağı, entegrasyon raporu.
+- Araç: build123d-mcp CONNECTION_CLOSED, ağ kapalı → yedek yol (numpy katı ağ + matplotlib). Tekrar deneme.
+
+### Sonraki gece ilk iş
+1. Sami'nin 3 kararını oku (`docs/kararlar.md`; rapor-2026-11-30 SABAH ÖZETİ).
+2. Deniz (yapisal-analiz): v1.3 §14 ile V2 (ve V4) yeniden boyutlandırma; X alt kulağı +x yüzü geçici kararının kontrolü; SD-BK-02/SD-PM-02 kontrolü.
+3. Emre: SD-DB-00 B dikmesi, SD-DK-03 köşe başlığı, SD-AY-02 pençe + sıra kilidi (LC7b çözümü), katlanmış poz (X kulak çakışması), SD-DA-01/SD-AY-01/SD-BK-02 resimlerini Kerem'e inceletmek.
+4. Ayşe: v1.2 yöntem denetimi + SD-DA-00 çizim seti denetimi (bekliyor).
+5. Skor tablosu: katlanmış hacim 46,1 L (CAD, taslak) ve kurulum 19 adım/≈8–10 dk işlenmeli.
+
+---
+
 ## 2026-11-29 gündüz — Sami ile görüşme (09:00–10:00) ve yeni çalışma düzeni
 - 04:21 ve 06:21 vardiyaları **kullanım sınırı** nedeniyle çalışmadı. Zamanlama değişti: artık her gece **00:21 çalışma vardiyası** (rapor dosyasını kendisi yazar) + **06:21 rapor vardiyası** (analiz yok, yalnız gönderim). Tutumlu çalış: en fazla 2 paralel alt ajan, sık commit.
 - Sabah raporu sonradan yazıldı: `docs/rapor-2026-11-29.md`.
