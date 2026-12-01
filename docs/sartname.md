@@ -725,18 +725,26 @@ Kaynak: `analiz/sonuclar/v13_ozet.md` (Deniz, v1.3), `docs/arayuzler.md` a1.6–
 - Mekanizma: Emre + Zeynep (açık). Bölge: taban plakası + dış boru z 0–190 (manşon) ve yuva z 908 bağlantısı; −x dış yüz çıkıntı bütçesi ≤ 8 mm.
 
 ### 15.3 T-14.6 Oturtma / düşürme testi (prototip; onay şartı)
-Amaç: LC-K3a tasarım bazı φ_K = 3,65'i (δ_eş 5 mm) ve LC-K3b kaza davranışını doğrulamak. Test planı kalite-test'e (Ayşe) aittir; aşağıdakiler asgari şarttır (değerler TAHMİN, Ayşe önerisiyle güncellenir).
+Amaç: LC-K3a tasarım bazı φ_K = 3,65 (δ_eş 5 mm; hesapla rijit çelik + ahşap φ_K ≈ 10,5, fiziksel değil) ve LC-K3b kaza davranışını doğrulamak. Plan kalite-test'in (Ayşe Koç, `docs/denetim-2026-12-02.md` bulgu 1); değerler TAHMİN.
 | Test | Düzen | Ölçüt |
 |---|---|---|
-| 1. Oturtma (K3a) | 750 kg gerçek yüklü EUR palet, 2 ünite H1750 ve H1000 üstüne forkliftle 0,5 m/s inişle, merkezde ve LC6 eksantrikliğinde; ≥ 5 tekrar/konum | Dikme tepesinde ve kol ortasında dinamik şekil değiştirme ölçer: ölçülen φ ≤ 3,65; kalıcı ötelenme ≤ H/500; pim sökülebilir |
-| 2. Serbest düşürme kalibrasyonu | Aynı yük h = 15 mm serbest düşürme (vinç + hızlı açılan kanca), ≥ 3 tekrar | φ_ölçülen raporlanır; > 3,65 ise elastomer ped (Deniz seçenek B) eklenip test tekrarlanır |
-| 3. Kenar düşmesi (K3b, kaza) | Bir uzun kenar h = 50 mm düşer (diğer kenar desteklide), 1 tekrar | Göçme yok, üst palet düşmez; hasar kabul (servis dışı) |
-| 4. Sıra kilidi (T-14.1) | Pençe açıkken iç boruyu kaldırma ve pimleme denemesi, eldivenli 5 kişi × 3 deneme, −25 °C koşullandırılmış numune dahil | 0 başarı (pim hiçbir kademeye girmez) |
-- Testler yapılmadan LC-K3a "onaylı" sayılmaz; etiket "son 50 mm'de yavaş indir" kalır.
-- Test satın alma/dış laboratuvar Sami kararıdır (CLAUDE.md kural 3).
+| 1. Serbest düşürme | 2 H (1000 / 1750) × 2 yük (rijit blok 750 kg + tipik koli yükü 750 kg) × düşüş 5 / 10 / 15 mm × 3 tekrar; ayrıca e_x = 200 mm eksantrik 3 tekrar | φ_ölçülen (ort + 2σ) ≤ 3,65 |
+| 2. Forklift oturtma | Gerçek forklift, 10 tekrar, iniş hızı videoyla ölçülür (hedef 0,45–0,55 m/s) | Aynı ölçüt; v ile φ ilişkisi raporlanır |
+| 3. Kenar düşmesi (K3b, kaza) | Ayrı numune, bir uzun kenar h = 50 mm | Göçme yok, üst palet düşmez; hasar kabul (servis dışı) |
+| 4. Sıra kilidi (T-14.1) | Pençe açıkken iç boruyu kaldırma/pimleme: eldivenli 5 kişi × 3 deneme, −25 °C koşullandırılmış numune dahil | 0 başarı |
+| 5. Teleskop kayma | Yeni ve 3 kez test edilmiş numunede H1000 ↔ H1750 elle kaydırma, −25 °C dahil | Sıkışma yok; itme kuvveti ≤ 200 N (TAHMİN) |
+| 6. Kulak (manşon) | SD-BK-03/05 1:1 çekme-basma, □70×2 boru + 3 mm manşon | Göçme ≥ 2 × 9,75 kN (X), ≥ 2 × 6,96 kN (bacak). Gerekçe: EN 1993-1-8 Tablo 7.13 b0/t0 = 35 ve kesit sınıfı 3 → formül geçerlilik sınırında (Ayşe bulgu 4) |
+- Ölçüm: 4 ayakta yük hücresi, dikmede şekil değiştirme ölçer, ivmeölçer. Ortak kabul: kalıcı ötelenme ≤ H/500, dikme pimi ≤ 200 N ile sökülür (TAHMİN), çatlak yok. φ aşılırsa elastomer pedle (Deniz seçenek B) tekrar, −25 °C dahil.
+- Testler yapılmadan LC-K3a ve manşonlu kulak "onaylı" sayılmaz; etiket "son 50 mm'de yavaş indir" kalır. Test/satın alma Sami kararıdır (CLAUDE.md kural 3).
+
+### 15.5 v1.3 metin düzeltmeleri (Ayşe denetimi bulgu 2, 5)
+1. LC-K3a eşdeğer düşüş yüksekliği **h_eş = 15 mm**'dir; v1.3 değişiklik geçmişindeki "30 mm düşürme" hatalıdır.
+2. LC-K4 kabulüne eklenir: "dikme pimi sökülebilir kalır" (P8 servis zarfı, a1.7 Ø16).
+3. LC-F2 ve LC-F3 kabulü: S_y ≥ 2,0 **ve S_b ≥ 3,0** (analiz kodu zaten uyguluyor).
+4. LC-K4 3,7 kN = μ·W yalnız paletin başlıkta kaydığı durum için üst sınırdır; forkliftin aparatı doğrudan itmesi (çatal sürüş kuvveti) μ·W ile sınırlı değildir. Bu durum LC-K1a/K1c (çarpma/kaza) ile kapsanır. Şart: μ saha ölçümü (Zeynep/Ayşe) ve başlıkta kontrollü sıyrılma seçeneği (Emre, sonraki gece) değerlendirilir.
 
 ### 15.4 R-8 — Alt yük kısa uç geri çekilmesi (kullanım kısıtı)
-X çaprazının iki kolu kesişmek için iki x düzleminde durur (kol-1 x 10–60, kol-2 x 62–112, kaçık çatal x_max ≈ 117). Bu nedenle **alt paletin yükü iki kısa uçta palet ucundan ≥ 120 mm geride olmalıdır** (y 60–740 bandında; köşelerde dikme ve yay gövdesi bölgesi x ≤ 202 ayrıca boştur).
+X çaprazının iki kolu kesişmek için iki x düzleminde durur (kol-1 x 10–60, kol-2 x 62–112, kaçık çatal x_max ≈ 117). Bu nedenle **alt paletin yükü iki kısa uçta palet ucundan ≥ 120 mm geride olmalıdır** (y 60–740 bandında). **Köşe istisnası:** y ≤ 60 ve y ≥ 740 bantlarında dikme, yay gövdesi (Ø32) ve pim halkası için **x ≤ 210** boş kalır (Ayşe bulgu 11; Emre x_max'ı raporlar).
 - Kullanım koşulu §14.3-8 ve etiket maddesi: "Alt paletin yükü kısa uçlarda en az 12 cm içeride olmalı."
 - Kapsam etkisi: kısa uca kadar dizilmiş alt yüklerde ürün kullanılamaz → [SAMİ KARARI 3] (konsept: K0 sürer mi, K4 tablalı alternatif paralel mi).
 - Tasarım şartı: hiçbir X/kol parçası katlı ya da açık konumda x > 117'ye çıkamaz; Emre modelden x_max raporlar.
@@ -764,5 +772,5 @@ X çaprazının iki kolu kesişmek için iki x düzleminde durur (kol-1 x 10–6
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
 | v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |
 | v1.2 | 2026-11-29 | Kalite denetimi (B1–B10, Y3, Y5, T1, C2) ve üretilebilirlik raporu işlendi. Yeni Bölüm 13 (Analiz yöntemi, bağlayıcı): birincil yöntem 2. mertebe + L/200 + n−1 teleskop kırığı (δ_max ile); S_b ≥ 3,0 kusurlu 2. mertebe yük çarpanı olarak tanımlandı ([SAMİ KARARI] K-13.2); dikmede yalnız 125 mm kademe delikleri, e1 ≥ 45 mm, 31,25 mm adım RED (p1 < 2,2·d0); pim kontrolleri P1–P10 (EN 1993-1-8 Tablo 3.4, 3.9, 3.10); pimler S6 (Ø10 + Ø14) ve tutsak pim poka-yoke; h_G(H) koda; LC2u, LC7b, LC8 (parametrik) bu turda; taşımada form kilidi ya da doğrudan bağlama, top-over yasak ([SAMİ KARARI] K-13.6); etiket bisection ile en çok 750 kg; S350GD+Z275 Sendzimir, sıcak daldırma yasak; S550 senaryoları geçersiz. Bölüm 1 ve 3.6 buna göre güncellendi. |
-| v1.4 | 2026-12-02 | Bölüm 15: dikme □70/□65×2,0 bazı; dikme pimi Ø16 (P8); kulaklar 3 mm manşonda, krank yasak; T-14.1 yeni tanım (pençe kilitsizken iç boru H1000'den kalkamaz); T-14.6 oturtma/düşürme testi (4 test, φ_K ≤ 3,65); R-8 alt yük kısa uçta ≥ 120 mm geri (§14.3-8). Kerem Yıldız. |
+| v1.4 | 2026-12-02 | Bölüm 15: dikme □70/□65×2,0 bazı; dikme pimi Ø16 (P8); kulaklar 3 mm manşonda, krank yasak; T-14.1 yeni tanım (pençe kilitsizken iç boru H1000'den kalkamaz); T-14.6 oturtma/düşürme testi (4 test, φ_K ≤ 3,65); R-8 alt yük kısa uçta ≥ 120 mm geri (§14.3-8), köşelerde ≥ 210; T-14.6 Ayşe planı (6 test); §15.5 v1.3 metin düzeltmeleri. Kerem Yıldız. |
 | v1.3 | 2026-11-30 | Bölüm 14: LC3/LC4/LC5/LC6H kaldırıldı; LC-F1 (form kilidi, aparat payı 0,25 g TAHMİN), LC-F2 (≤ 13 mm boşluk kapanması), LC-F3 (destek direği teması 1,84 kN); streç film yapısal değil; kullanım koşulu ve etiket metni (≥ 6 direk, eşit/yüksek palet yanı, yükseklik eşleştirme); LC-K1a–K5 kurulum ve forklift hataları (2,5 kN çarpma, 11 kN eğik bırakma, 30 mm düşürme, 3,7 kN sürtme, kurulum devrilmesi), LC-T koşullu; "olası/kaza" sınıfı [SAMİ KARARI]; tasarım şartları T-14.1–T-14.4. Kerem Yıldız. |
