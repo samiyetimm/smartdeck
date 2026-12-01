@@ -1,0 +1,216 @@
+{
+ "tolerans_zinciri": {
+  "teleskop EN 10219-2": {
+   "kaynak": "EN 10219-2 Tablo 3: b ±%1 (≥ ±0,5), t ±%10 (t ≤ 5)",
+   "dis_boru_ic_olcu_nom/min/max": [
+    66.0,
+    64.9,
+    67.1
+   ],
+   "ic_boru_dis_olcu_nom/min/max": [
+    65.0,
+    64.35,
+    65.65
+   ],
+   "cap_boslugu_nom": 1.0,
+   "cap_boslugu_min": -0.75,
+   "cap_boslugu_max": 2.75,
+   "Z275_kaplama_mm_yuz": 0.019,
+   "cap_boslugu_min_kaplamali": -0.83,
+   "dogrusallik_mm (dış / iç)": [
+    1.43,
+    1.5
+   ],
+   "bindirme_mm": {
+    "H1000": 950.0,
+    "H1750": 200.0
+   },
+   "bindirmede_ok_mm (e·(Lb/L)², iki boru toplam)": {
+    "H1000": 2.78,
+    "H1750": 0.12
+   },
+   "gecer": false,
+   "not": "min > 0 (sıkışma yok) ve max ≤ δ_max 1,9 (şartname §13.8) gerekir → GEÇMEZ"
+  },
+  "teleskop EN 10305-5": {
+   "kaynak": "EN 10305-5 (TAHMİN ±0,25; t ±%10) — tedarikçi teyidi gerekli",
+   "dis_boru_ic_olcu_nom/min/max": [
+    66.0,
+    65.35,
+    66.65
+   ],
+   "ic_boru_dis_olcu_nom/min/max": [
+    65.0,
+    64.75,
+    65.25
+   ],
+   "cap_boslugu_nom": 1.0,
+   "cap_boslugu_min": 0.1,
+   "cap_boslugu_max": 1.9,
+   "Z275_kaplama_mm_yuz": 0.019,
+   "cap_boslugu_min_kaplamali": 0.02,
+   "dogrusallik_mm (dış / iç)": [
+    0.48,
+    0.5
+   ],
+   "bindirme_mm": {
+    "H1000": 950.0,
+    "H1750": 200.0
+   },
+   "bindirmede_ok_mm (e·(Lb/L)², iki boru toplam)": {
+    "H1000": 0.93,
+    "H1750": 0.04
+   },
+   "gecer": true,
+   "not": "min > 0 (sıkışma yok) ve max ≤ δ_max 1,9 (şartname §13.8) gerekir"
+  },
+  "pim Ø16 h11 / delik Ø16,5 +0,2/0": {
+   "cap_boslugu_min/max": [
+    0.5,
+    0.81
+   ],
+   "z_eksen_kacikligi_en_kotu (2 × ±0,2)": 0.4,
+   "z_gecer": true,
+   "kenar_mesafesi_e1": [
+    45.0,
+    ">= 1,2·d0 =",
+    19.8
+   ]
+  },
+  "kulak": {
+   "pim ekseni z": "50 ±0,5 (X) / 150 ±0,5 (bacak)",
+   "çatal iç açıklık": "52 +0,5/0 (kol □50: 1/taraf)",
+   "delik boru yüzünden": "22 ±0,3 (manşon 3 + 19)"
+  }
+ },
+ "cakisma": {
+  "SD-DA-00 kaynaklı parçalar (çift)": {
+   "SD-DK-01 × SD-DA-01": 0,
+   "SD-DK-01 × SD-BK-03-1": 0,
+   "SD-DA-01 × SD-AY-01": 0,
+   "SD-DA-01 × SD-BK-03-1": 0,
+   "SD-BK-03-1 × SD-BK-03-2 X#1": 0,
+   "SD-BK-03-1 × SD-BK-03-2 X#2": 0
+  },
+  "SD-DB-00 kaynaklı parçalar (çift)": {
+   "SD-DK-01 × SD-BK-04": 0,
+   "SD-DK-01 × SD-BK-03-1": 0,
+   "SD-BK-04 × SD-BK-03-1": 0
+  },
+  "H1000 A iç boru × SD-DK-01": 0,
+  "H1000 A iç boru × SD-AY-01": 0,
+  "H1000 A iç boru × SD-PM-02": 0,
+  "H1000 A iç boru × SD-BK-03-1": 0,
+  "H1000 A pim × iç boru": 0,
+  "H1000 A pim × SD-DK-01": 0,
+  "H1000 A pim × SD-PM-02": 0,
+  "H1000 A pim × SD-PM-02 kapak": 0,
+  "H1000 A yay SD-PM-03 × pim": 0,
+  "H1000 A yay SD-PM-03 × SD-PM-02": 0,
+  "H1000 A yay SD-PM-03 × SD-PM-02 kapak": 0,
+  "H1000 B iç boru × SD-DK-01": 0,
+  "H1000 B iç boru × SD-AY-01": 0,
+  "H1000 B iç boru × SD-PM-02": 0,
+  "H1000 B iç boru × SD-BK-03-1": 0,
+  "H1000 B pim × iç boru": 0,
+  "H1000 B pim × SD-DK-01": 0,
+  "H1000 B pim × SD-PM-02": 0,
+  "H1000 B pim × SD-PM-02 kapak": 0,
+  "H1000 B yay SD-PM-03 × pim": 0,
+  "H1000 B yay SD-PM-03 × SD-PM-02": 0,
+  "H1000 B yay SD-PM-03 × SD-PM-02 kapak": 0,
+  "H1750 A iç boru × SD-DK-01": 0,
+  "H1750 A iç boru × SD-AY-01": 0,
+  "H1750 A iç boru × SD-PM-02": 0,
+  "H1750 A iç boru × SD-BK-03-1": 0,
+  "H1750 A pim × iç boru": 0,
+  "H1750 A pim × SD-DK-01": 0,
+  "H1750 A pim × SD-PM-02": 0,
+  "H1750 A pim × SD-PM-02 kapak": 0,
+  "H1750 A yay SD-PM-03 × pim": 0,
+  "H1750 A yay SD-PM-03 × SD-PM-02": 0,
+  "H1750 A yay SD-PM-03 × SD-PM-02 kapak": 0,
+  "H1750 B iç boru × SD-DK-01": 0,
+  "H1750 B iç boru × SD-AY-01": 0,
+  "H1750 B iç boru × SD-PM-02": 0,
+  "H1750 B iç boru × SD-BK-03-1": 0,
+  "H1750 B pim × iç boru": 0,
+  "H1750 B pim × SD-DK-01": 0,
+  "H1750 B pim × SD-PM-02": 0,
+  "H1750 B pim × SD-PM-02 kapak": 0,
+  "H1750 B yay SD-PM-03 × pim": 0,
+  "H1750 B yay SD-PM-03 × SD-PM-02": 0,
+  "H1750 B yay SD-PM-03 × SD-PM-02 kapak": 0,
+  "pim çekili 70 × iç boru (serbest olmalı → 0)": 0,
+  "pim çekili 70: yay blok payı (mm)": 2.0
+ },
+ "kutle_kg": {
+  "SD-DA-00": {
+   "toplam": 6.207,
+   "kalemler": {
+    "SD-DK-01": 3.9702,
+    "SD-DA-01": 0.9929,
+    "SD-AY-01": 0.1855,
+    "SD-BK-03-1": 0.5958,
+    "SD-BK-03-2 B#1": 0.067,
+    "SD-BK-03-2 B#2": 0.067,
+    "SD-BK-03-2 X#1": 0.067,
+    "SD-BK-03-2 X#2": 0.067,
+    "SD-PM-02": 0.1811,
+    "SD-PM-02 kapak": 0.0138
+   },
+   "hacim_mm3": 790735.0
+  },
+  "SD-DB-00": {
+   "toplam": 6.246,
+   "kalemler": {
+    "SD-DK-01": 3.9702,
+    "SD-AY-01": 0.1855,
+    "SD-BK-04": 0.5958,
+    "SD-BK-03-1": 0.5958,
+    "SD-BK-03-2 B#1": 0.067,
+    "SD-BK-03-2 B#2": 0.067,
+    "SD-BK-05-1 iç plaka": 0.067,
+    "SD-BK-05-2 dış plaka": 0.1725,
+    "SD-BK-05-3 sırt": 0.098,
+    "SD-BK-05-4 kanat": 0.1055,
+    "SD-BK-05-5 kapak alt": 0.0633,
+    "SD-BK-05-5 kapak üst": 0.0633,
+    "SD-PM-02": 0.1811,
+    "SD-PM-02 kapak": 0.0138
+   },
+   "hacim_mm3": 795628.0
+  },
+  "SD-DK-02": 3.8139,
+  "SD-PM-01 (gövde+yaka+baş)": 0.3261
+ },
+ "zarf": {
+  "katlı A+B (iç borular H1000, pim+halka dahil)": {
+   "yB": 245.0,
+   "A–B boru yüz arası": 105.0,
+   "min": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "x×y×z": [
+    227.0,
+    251.0,
+    1000.0
+   ],
+   "hacim_L": 57.0,
+   "en_uzun": 1000.0
+  },
+  "x_max (R-8: alt yük kısa uçta geri çekilme)": {
+   "SD-BK-05": 117.0,
+   "bacak çatalı": 110.0,
+   "yay gövdesi kapağı": 173.0
+  }
+ },
+ "katli_cakisma_ornek": {
+  "uç açıklığı +25 mm (yB = 245, yüz arası 105)": 0,
+  "uç açıklığı +10 mm (yB = 230, yüz arası 90)": 0,
+  "uç açıklığı +0 mm (yB = 220, yüz arası 80)": 0,
+  "uç açıklığı -10 mm (yB = 210, yüz arası 70)": 0
+ }
+}

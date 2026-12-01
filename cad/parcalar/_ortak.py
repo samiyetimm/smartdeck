@@ -9,7 +9,7 @@ import parametreler as P  # noqa: E402
 import ag as AG           # noqa: E402
 
 VARYANT = "V2"
-CIKTI = os.path.join(CAD, "cikti", VARYANT)
+CIKTI = os.path.join(CAD, "cikti", VARYANT) if P.DIKME_REV == "A" else os.path.join(CAD, "cikti", VARYANT, "rev" + P.DIKME_REV)
 RESIM = os.path.join(CIKTI, "resim")
 STL = os.path.join(CIKTI, "stl")
 for d in (CIKTI, RESIM, STL):

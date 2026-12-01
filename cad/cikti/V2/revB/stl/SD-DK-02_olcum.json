@@ -1,0 +1,19 @@
+{
+ "parca": "SD-DK-02",
+ "hacim_mm3": 487196.0,
+ "kutle_kg": 3.8245,
+ "sinir_kutusu_mm": [
+  65.0,
+  65.0,
+  997.0
+ ],
+ "min": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "ucgen": 14616,
+ "su_gecirmez": true,
+ "bom_kg": 3.2796052631578947,
+ "fark_yuzde": 16.6
+}

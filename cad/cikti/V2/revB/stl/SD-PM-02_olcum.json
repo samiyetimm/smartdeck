@@ -1,0 +1,17 @@
+{
+ "parca": "SD-PM-02",
+ "hacim_mm3": 24830.0,
+ "kutle_kg": 0.1949,
+ "sinir_kutusu_mm": [
+  103.0,
+  32.0,
+  32.0
+ ],
+ "min": [
+  70.0,
+  -16.0,
+  -16.0
+ ],
+ "ucgen": 1120,
+ "su_gecirmez": true
+}

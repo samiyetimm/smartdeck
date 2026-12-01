@@ -310,3 +310,47 @@ EP_ALT_GEN = [100.0, 145.0, 100.0]                       # TAHMİN (genişlik DO
 # RAL renkleri (şartname §3.3; sRGB yaklaşık, Zeynep Çelik 2026-11-30, TAHMİN)
 RAL_HEX = ["#F1F0EA", "#F7B500", "#E25303", "#C1121C", "#2271B3", "#308446", "#0A0A0A"]
 RAL_NO = ["9016", "1023", "2004", "3020", "5015", "6024", "9005"]
+PM2_X0 = DK1_B                       # yay gövdesi başlangıcı = dış boru +x dış yüzü
+DZ_X_UST_PARCA = 60.0                # X üst bağlantısı tepe altından (parça çizimi; rev A)
+MANSON = False                       # manşonlu X kulağı (SD-BK-03) yok (rev A)
+
+# --- Dikme rev B (2026-12-02, E. Kaya) — kaynak: docs/kararlar.md 2026-12-01 + arayuzler a1.5/a1.6 -------------
+# Dikme v1.3 bazı □70×2,0 dış / □65×2,0 iç (Deniz v1.3: LC-F3 1,155, LC-K4 1,270), boşluk 0,5/taraf (I-01) korunur.
+# X alt kulağı z 100 → 50 (plaka z 30–70), X üst bağlantı tepe − 60 → − 30. Delik düzeni, Ø14 pim, adım 125, boylar aynı.
+# L kılıf 73×73×3 (a1.6 TAHMİN 75×75×3; 75'te kanat boru yüzünü 2 mm aşar — Kerem'e soruldu).
+# Pim/yay gövdesi boru +x yüzüne göre ötelenir (pim 160 → 170, strok 62 → 72; TAHMİN, A ile aynı mantık).
+# Rev A ile çalıştırmak için: SD_DIKME_REV=A python3 ...  (çıktı cad/cikti/V2/), rev B çıktı cad/cikti/V2/revB/.
+DIKME_REV = _os.environ.get("SD_DIKME_REV", "B")
+if DIKME_REV == "B":
+    DK1_B = 70.0
+    DK2_B = 65.0
+    Z_KULAK_X = 50.0
+    DZ_X_UST_PARCA = 30.0
+    DA1_A = 73.0                     # = DK1_B + DA1_T: kanat ucu boru yüzüyle aynı hizada
+    PM2_X0 = DK1_B
+    PM1_L = DK1_B + 100.0            # 170: gövde x ∈ [0,170], baş [170,175]
+    PM1_YAKA_X = DK1_B + 4.0         # 74
+    PM1_STROK = DK1_B + 2.0          # 72 (iç boru +x duvarı x 67,5'i boşaltır)
+    # Manşonlu kulak SD-BK-03 (Kerem KARAR 2026-12-02, M-1): yarım manşon L 73×73×3, ri 4, boy 180, z 10–190,
+    # boru +x/+y iç yüzlerinde; A'da L kılıfla, B'de SD-BK-04 düz yarım manşonla kapalı halka. X kulağı (pim z 50,
+    # plaka z 20–80) ve bacak kulağı (pim z 150, plaka z 120–180) halkanın üstünde; plaka 37 (çıkıntı) × 60 (z) × 4.
+    MANSON = True
+    BK3_A, BK3_T, BK3_L, BK3_Z0 = DK1_B + 3.0, 3.0, 180.0, 10.0
+    BK3_KULAK_C = BK2_C - BK3_T      # 37: delik boru yüzünden yine 22 (X pivotu değişmez), kenar 18
+    BK3_KULAK_H = 60.0
+    # Kaçık kutu çatal SD-BK-05 (B alt, X kol-2; Kerem KARAR): plakalar x 57–61 ve 113–117 (iç 52), z 20–80, t 4.
+    BK5_X = [(57.0, 61.0), (113.0, 117.0)]
+    BK5_KANAT_Y0 = 17.0              # kanat ve dış plaka y 17'den başlar (köşeyi saran kutu)
+    BK5_KAPAK_T = 4.0
+    # Dikme pimi Ø14 → Ø16 (Kerem KARAR 2026-12-02, P8 0,998 → ≈ 1,14 TAHMİN); delikler Ø16,5 +0,2/0, konumlar aynı.
+    PM1_D = 16.0
+    DK1_DELIK_D = 16.5
+    PM1_BAS_D, PM1_YAKA_D = 22.0, 24.0
+    PM2_DD, PM2_ID, PM2_KAPAK_ID = 32.0, 27.0, 16.6   # yay gövdesi Ø32×2,5 (TAHMİN)
+    # Yay SD-PM-03 (Ayşe denetimi A2: modelde görünür olmalı): tel Ø2, ort. çap Ø21 (iç 19 > pim 16, dış 23 < gövde 27),
+    # 9 sarım, takılı boy 90 (yaka x 80 → kapak x 170), strok 70'te 20 ≥ blok boyu ≈ 18 (TAHMİN). Bu yüzden gövde 87 → 100,
+    # pim 170 → 185, strok 72 → 70 (pim ucu x 70'e çekilir: iç boru +x duvarı x 67,5 + 2,5 pay).
+    PM2_L = 100.0
+    PM1_L = DK1_B + 115.0
+    PM1_STROK = 70.0
+    PM3_TEL_D, PM3_ORT_D, PM3_SARIM = 2.0, 21.0, 9

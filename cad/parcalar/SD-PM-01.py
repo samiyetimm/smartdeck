@@ -39,11 +39,42 @@ def _yuv_boru(dd, ic, L, ad, renk, n=40):
 
 
 def ag_govde(renk=GALV_KOYU):
-    b = _x(_yuv_boru(P.PM2_DD, P.PM2_ID, P.PM2_L, "SD-PM-02", renk), 60.0)
-    k = _x(_yuv_boru(P.PM2_DD, P.PM2_KAPAK_ID, P.PM2_KAPAK_T, "SD-PM-02 kapak", renk), 60.0 + P.PM2_L)
+    b = _x(_yuv_boru(P.PM2_DD, P.PM2_ID, P.PM2_L, "SD-PM-02", renk), P.PM2_X0)
+    k = _x(_yuv_boru(P.PM2_DD, P.PM2_KAPAK_ID, P.PM2_KAPAK_T, "SD-PM-02 kapak", renk), P.PM2_X0 + P.PM2_L)
     return [b, k]
 
 
+def ag_yay(cekili=0.0, renk=(0.20, 0.35, 0.65), m=8, ns=36):
+    """SD-PM-03 basma yayı (helis tel, kapalı uçlu katı ağ): yaka arka yüzü (x = YAKA_X + YAKA_L + cekili) ile
+    kapak iç yüzü (x = PM2_X0 + PM2_L) arasında. TAHMİN ölçüler (parametreler PM3_*)."""
+    x0 = P.PM1_YAKA_X + P.PM1_YAKA_L + cekili; x1 = P.PM2_X0 + P.PM2_L
+    r = P.PM3_TEL_D / 2; R = P.PM3_ORT_D / 2 - 0.0
+    n = P.PM3_SARIM * ns + 1
+    th = np.linspace(0, 2 * np.pi * P.PM3_SARIM, n)
+    x = np.linspace(x0 + r, x1 - r, n)
+    C = np.column_stack([x, R * np.cos(th), R * np.sin(th)])
+    Tg = np.gradient(C, axis=0); Tg /= np.linalg.norm(Tg, axis=1)[:, None]
+    N1 = np.column_stack([np.zeros(n), np.cos(th), np.sin(th)])
+    N1 -= (N1 * Tg).sum(1)[:, None] * Tg; N1 /= np.linalg.norm(N1, axis=1)[:, None]
+    N2 = np.cross(Tg, N1)
+    ph = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    V = (C[:, None, :] + r * (np.cos(ph)[None, :, None] * N1[:, None, :] + np.sin(ph)[None, :, None] * N2[:, None, :])).reshape(-1, 3)
+    T = []
+    for i in range(n - 1):
+        for j in range(m):
+            a = i * m + j; b = i * m + (j + 1) % m; c = a + m; d = b + m
+            T += [(a, b, d), (a, d, c)]
+    V = np.vstack([V, C[0], C[-1]]); c0, c1 = len(V) - 2, len(V) - 1
+    for j in range(m):
+        T.append((c0, (j + 1) % m, j)); T.append((c1, (n - 1) * m + j, (n - 1) * m + (j + 1) % m))
+    a = AG.Ag(V, np.array(T), "SD-PM-03", renk)
+    if AG.hacim(a) < 0:
+        a.T = a.T[:, ::-1]
+    return a
+
+
 if __name__ == "__main__":
+    if P.DIKME_REV != "A":
+        y = ag_yay(); print("SD-PM-03", AG.kontrol(y), round(AG.hacim(y) * P.RHO * 1000, 1), "g")
     olc(AG.birlestir(ag_pim()[:3]), NO)
     olc(AG.birlestir(ag_govde()), "SD-PM-02")

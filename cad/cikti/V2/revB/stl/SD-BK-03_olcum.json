@@ -1,0 +1,17 @@
+{
+ "parca": "SD-BK-03",
+ "hacim_mm3": 92964.0,
+ "kutle_kg": 0.7298,
+ "sinir_kutusu_mm": [
+  110.0,
+  73.0,
+  180.0
+ ],
+ "min": [
+  0.0,
+  0.0,
+  10.0
+ ],
+ "ucgen": 2632,
+ "su_gecirmez": true
+}

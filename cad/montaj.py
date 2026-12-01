@@ -141,9 +141,9 @@ def kesit_kapaklari(H, y=Y_PIM + 0.05, e=0.05):
     t2 = (P.PM2_DD - P.PM2_ID) / 2
     for sg in (-1, 1):
         z0_ = zp + sg * P.PM2_ID / 2; z1_ = zp + sg * P.PM2_DD / 2
-        out.append(kapak(60, 60 + P.PM2_L, y - e, y, min(z0_, z1_), max(z0_, z1_)))
+        out.append(kapak(P.PM2_X0, P.PM2_X0 + P.PM2_L, y - e, y, min(z0_, z1_), max(z0_, z1_)))
         z0_ = zp + sg * P.PM2_KAPAK_ID / 2
-        out.append(AG.kutu(60 + P.PM2_L, 60 + P.PM2_L + P.PM2_KAPAK_T, y - e, y, min(z0_, z1_), max(z0_, z1_),
+        out.append(AG.kutu(P.PM2_X0 + P.PM2_L, P.PM2_X0 + P.PM2_L + P.PM2_KAPAK_T, y - e, y, min(z0_, z1_), max(z0_, z1_),
                            3.0, "kesit", KESIT))
     return out
 
@@ -154,7 +154,7 @@ def bacak_ekseni(H):
 
 
 def x_ekseni(H):
-    return np.array([Y_PIM, P.DK1_B + P.BK2_E, P.Z_KULAK_X]), np.array([Y_PIM, P.PALET_W - 30, H - P.DZ_X_UST])
+    return np.array([Y_PIM, P.DK1_B + P.BK2_E, P.Z_KULAK_X]), np.array([Y_PIM, P.PALET_W - Y_PIM, H - P.DZ_X_UST_PARCA])
 
 
 def baglam_borular(H, uz=320.0):
@@ -211,7 +211,7 @@ def kontroller():
     r["cakisma"]["kulak B-1 × dış boru"] = AG.girisim(da["SD-BK-02 B-1"], da["SD-DK-01"], 2000)[0]
     r["cakisma"]["taban plakası × dış boru"] = AG.girisim(da["SD-AY-01"], da["SD-DK-01"], 2000)[0]
     # boşluklar (eksen mesafesi − yarıçaplar), H1000…H1750
-    gov0 = np.array([60.0, Y_PIM, Z_PIM]); gov1 = np.array([60.0 + P.PM2_L + P.PM2_KAPAK_T + 50, Y_PIM, Z_PIM])
+    gov0 = np.array([P.PM2_X0, Y_PIM, Z_PIM]); gov1 = np.array([P.PM2_X0 + P.PM2_L + P.PM2_KAPAK_T + 50, Y_PIM, Z_PIM])
     r_gov = P.PM2_DD / 2; r_bor = 50 / np.sqrt(2)  # □50 köşegen yarısı (muhafazakâr)
     for k in range(7):
         H = H_kademe(k)
