@@ -18,7 +18,7 @@ import montaj_revB as MB
 
 TARIH = "2026-12-02"
 STEP_NOTU = "STEP YOK: build123d/OCP kurulamadı; model numpy katı ağ (STL), resim matplotlib."
-KONTROL = os.environ.get("SD_KONTROL", "")      # Kerem Yıldız kalite kapısından sonra "K. Yıldız"
+KONTROL = os.environ.get("SD_KONTROL", "K. Yıldız")   # Kerem Yıldız kalite kapısı 2026-12-02 (ofis KARAR), rev B seti
 ISO13715 = "Keskin kenarlar ISO 13715 −0,3…−0,5 kırık (çapaksız)."
 KG = {}
 
