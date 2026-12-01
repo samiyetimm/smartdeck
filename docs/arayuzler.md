@@ -2,8 +2,8 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a1.6 (2026-12-01 03:00), Baş Mühendis (Kerem Yıldız) |
-| Referans varyant | **V2 (v1.2 kesitleri)** — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
+| Sürüm | a1.7 (2026-12-02 01:00), Baş Mühendis (Kerem Yıldız) |
+| Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
 
@@ -128,9 +128,29 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 | P-3 | Kapasite | Pençe çekme dayanımı **≥ 18,1 kN** (= 2 × 9,05 kN ayak kalkması, LC-K4 boş ünite, Deniz v1.3 ilk bulgu); 6A.4'teki 17 kN yetmez → kalınlık 10 mm (TAHMİN) |
 | P-4 | Sıra kilidi | T-14.1 (yeni tanım, §5.1 B-9) |
 
+### 5.4 a1.7 (2026-12-02) — manşonlu kulak, kol-2 kaçık çatal, dikme pimi Ø16 (KARAR; Emre'ye 00:40 mesajla)
+Durum: ONAYSIZ. El hesabı ön kontrolleri Kerem (TAHMİN) — **Deniz doğrulaması bekliyor** (yapisal-analiz bu gece çalışmadı).
+
+| No | Konu | Değer | Gerekçe / ön kontrol |
+|---|---|---|---|
+| M-1 | Manşon prensibi | Kulak kuvveti 2 mm boru yüzüne değil, boruyu saran **3 mm kapalı halkaya** verilir. Profil: soğuk büküm **L 73×73×3, r_i 4** (eş merkez, boru dış 70 + 3). Halka = iki L uç uca (düşey dikişler) | v13_ozet §5: SD-BK-02 boru yüzü X 0,94, bacak 1,33 < 2 → RED. Emre önerisi M-1 (tam □80×4 manşon M-2 A'da L kılıfla çakışır, RED) |
+| M-2 | A dikmesi halkası | Dış L = **SD-DA-01 L kılıf rev B: L 73×73×3, L 300** (x = 0 ve y = 0 dış yüzleri; a1.6'daki 75×75×3 iptal: kanat boru yüzünü 2 mm aşıyordu) + iç L = **SD-BK-03** (+x, +y yüzleri) | Tek profil stoğu (ölçüt 5) |
+| M-3 | B dikmesi halkası | **SD-BK-03** (+x, −y yüzleri; A'nınkinin aynası değil, aynı parça 90° döndürülmüş — Emre doğrular) + **SD-BK-04** kulaksız L (−x, +y dış yüzleri) | Dış yüz çıkıntısı 3 mm ≤ 8 (§14.3-7) |
+| M-4 | Halka boyu | **z 10–190 (L 180)**; X kulağı (y yüzü, pim z 50, plaka z 20–80) ve bacak kulağı (+x yüzü, pim z 150, plaka z 120–180) ikisi de halkada | Bacak kulağı da RED (1,33) olduğu için 80 mm boy yetmez |
+| M-5 | Kulak plakası (SD-BK-02 rev B) | 60 (z) × 37 (çıkıntı, manşondan) × 4, S355MC; delik Ø10,5 (+0,1/0) boru yüzünden 22 (manşondan 19), kenar 18 | Pivot konumu ve katlı A–B 105 (B-3) değişmez |
+| M-6 | Dikişler | Halka düşey dikişleri a 2; halka–boru üst ve alt yatay çevre a 1,5; kulak–manşon çift taraf a 2 (2 × 60) | a ≤ 0,7·t (t 3 → 2,1; boru t 2 → 1,4 ≈ 1,5, D-2) |
+| M-7 | Ön kontrol (TAHMİN) | Boru(manşon) yüzü: X 0,94 × (3/2)² × ≈ 1,3 (boy 40 → 60) ≈ **2,7**; bacak ≈ **3,9**; kaynak X 1,61 × (2/1,5) × (60/40) ≈ **3,2** (moment payı boyun karesiyle → daha iyi) | Hedef ≥ 2. Deniz FEA/kapalı form ile doğrular |
+| M-8 | Kütle | +≈ 1,8 kg/ünite (L 73×3 ≈ 3,4 kg/m × 0,18 m × 3 adet; uzun kulak plakaları dahil; TAHMİN) | 47,2 → ≈ 49 kg (P8 Ø16 dahil) |
+| K-1 | X kol-2 bağlantısı | **Kaçık kutu çatal SD-BK-05** (B alt ucu): iki plaka x 57–61 ve 113–117 (iç açıklık 52, kol-2 düzlemi x 62–112), z 20–80, pim Ø10 z 50; arka gövde 4 mm büküm sac −y yüzünde x 57–117 + köşeyi saran kanat +x yüzünde (y boyunca ≥ 60 mm, z ≤ 110), üst/alt kapak plakası → kapalı kutu, manşona kaynaklı. A tepesinde (kol-2 üst ucu, tepe − 30) aynı kaçık çatal **SD-DK-03'e entegre** (C-6) | Krank RED (α 1,36). Konsol pim + ara burç RED: 9,75 kN × ≈ 30 mm = 0,29 kN·m, Ø10 pim (W ≈ 98 mm³) taşımaz. Kaçıklık rijit üyeye (dikme) verilir |
+| K-2 | Kaçıklığın dikmeye etkisi (TAHMİN) | e ≈ 54 mm (kol-2 ekseni x 87 ↔ dikme ekseni x 35): burulma ≈ 7,6 kN × 0,054 = 0,41 kN·m → □70×2 τ ≈ 22 MPa; eğilme ≈ 6,0 kN × 0,054 = 0,32 kN·m → σ ≈ 27 MPa (W ≈ 12,0·10³ mm³). İç boru (tepe) τ ≈ 26 MPa | Dikme LC-K4 oranı 1,270 → payın bir kısmını yer; Deniz kaçık modelle (v13.coz_x_kacik) doğrular |
+| K-3 | X orta mafsalı | Kol-1 ↔ kol-2 aralığı 2 mm: Ø10 pim, ara pul Ø20×2 (SD-PM-11) | "Ara burç" adı yalnız bu pul için kullanılır |
+| K-4 | R-8 güncel | X parçalarının x_max ≈ 117 → **alt yük kısa uçta palet ucundan ≥ 120 mm geri** (şartname v1.4 §14.3-8) | Emre x_max'ı modelden raporlar |
+| P-5 | Dikme pimi | **Ø14 → Ø16** (SD-PM-01 rev B, h11); dikme delikleri **Ø16,5 (+0,2/0)**, konumlar/adım aynı (92 + k·125, yuva z 908); SD-PM-02 kapak deliği Ø16,6 | P8 servis 0,6·t·d·f_y/F, 4 duvar (iç boru da 2 mm → dış yuva pulu tek başına yetmez): 0,998 × 16/14 ≈ **1,14** ≥ 1 (TAHMİN). e1 = 45 ≥ 1,2·d0 = 19,8; p1 125 ≥ 2,2·d0 = 36,3. Alternatif iç boru t 2,5 (+1,8 kg) RED |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a1.7 | 2026-12-02 | §5.4: manşonlu kulak (L 73×73×3 halka, z 10–190, SD-BK-03/04; SD-DA-01 rev B L 73×73×3), kulak plakası 60×37×4, kol-2 kaçık kutu çatal SD-BK-05 (krank ve konsol pim RED), X orta pul, R-8 ≥ 120 mm, dikme pimi Ø16 (P8). Emre'ye KARAR 00:40. Deniz doğrulaması bekliyor. |
 | a1.6 | 2026-12-01 | **Dikme kesiti v1.3 bazı: dış □70×2,0 / iç □65×2,0** (geçici; Deniz tüm LC H1750: 60×2,0 LC-F3 0,789 / LC-K4 0,907 < 1; 70×2,0 1,155 / 1,270; +2,4 kg/ünite). Boşluk 0,5/taraf (I-01) korunur; delik düzeni, Ø14 pim, adım 125, boylar aynı. **Rev B gerekir:** SD-DK-01, SD-DK-02, SD-DA-00 (L kılıf 75×75×3, TAHMİN), SD-DA-01, SD-DB-00, SD-PM-02 konumu, SD-AY-01 (100×80 yeterli, kontrol). §3 tablosu (□60/□55) rev A'dır. |
 | a1.5 | 2026-12-01 | **X alt kulağı z = 100 → 50 (plaka z 30–70), X üst bağlantı tepe − 60 → tepe − 30** (geçici analiz bazı, Deniz v1.3: LC-K4 3,7 kN altında dış boru B1 z = 100'de M = 375 N·m, oran 0,846 < 1; z 60 / tepe − 30 ile 1,000; iç boru kalınlaştırmak etkisiz). Dikme □60×2,0 / □55×2,0 sabit. SD-DA-00 / SD-DB-00 rev B gerekir (Emre, 2026-12-02); üst bağlantı SD-DK-03 C-6 ile. Alternatif: B'ye manşon +0,7 kg. |
 | a1.4 | 2026-12-01 | Kaynak dikişleri I-04/I-05 a = 1,5 (t = 2,0 boru, inceleme D-2). X kol düzlemleri (B-8, R-8 = 113 mm), C-9, P-3 18,1 kN; bacak kulağı z = 150 kalır. G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
