@@ -1,9 +1,9 @@
-# SmartDeck Teknik Şartname — v1.3
+# SmartDeck Teknik Şartname — v1.4
 
 | Alan | Değer |
 |---|---|
-| Sürüm | v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
-| Tarih | 2026-11-30 |
+| Sürüm | **v1.4** (taslak, ONAYSIZ; 2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
 | Kapsam | İlk model: kamyon içi çift katlı yükleme (karar 2026-11-28) |
@@ -661,6 +661,7 @@ Aparat "üst kat komşusuz" durumu için boyutlandırılmaz. Bunun yerine aşağ
 5. Üstten bastırmalı bağlama yapılmaz (13.6).
 6. Etiketteki yükseklik–yük tablosu aşılmaz; H kademesi dorseye girmeden ayarlanır.
 7. Aparatın dış yüzünden çıkıntı (pim halkası, başlık pahı) ≤ 8 mm (komşuya kalan boşluk ≈ 13 mm/yüz; Zeynep 2026-11-30). Bu bir tasarım şartıdır (Emre).
+8. (v1.4, §15.4) **Alt paletin yükü, iki kısa uçta palet ucundan ≥ 120 mm geride durur** (X çaprazının iki kol düzlemi). Etikete madde 7 olarak eklenir.
 
 **Etiket metni (taslak, TR; NL/EN/DE çevirisi sonra):**
 > SMARTDECK — yalnız FORM KİLİTLİ dorse yüklemesi için.
@@ -697,11 +698,48 @@ Kurulum anında komşu palet yoktur, form kilidi yardım etmez (Sami). Değerler
 **Sınıf tanımı (öneri, [SAMİ KARARI]):** "Olası" hatalar normal tasarım durumu sayılır (S_y ≥ 2,0, S_b ≥ 3,0, CLAUDE.md). "Kaza" durumları (LC-K1c, LC-K3) yalnız göçmeme ve düşmeme ile kontrol edilir (S ≥ 1,0 plastik). Gerekçe: CLAUDE.md'nin ≥ 2,0 / ≥ 3,0 şartı statik yük içindir; kaza darbesini bu katsayılarla almak kütleyi büyük ölçüde artırır (TAHMİN). Alternatif: LC-K3'ü de S_y ≥ 2,0 ile almak (en güvenli, en ağır).
 
 ### 14.5 Tasarım şartları (LC-K'dan çıkan, Emre ve Zeynep'e)
-- T-14.1 Pençe–dikme sıra kilidi: pençe kilitli değilken B dikmesi açık konuma pimlenemez (LC-K5).
+- T-14.1 ~~Pençe–dikme sıra kilidi: pençe kilitli değilken B dikmesi açık konuma pimlenemez (LC-K5).~~ **v1.4'te §15.2 ile değiştirildi.**
 - T-14.2 Köşe başlığı: rijit yakalama **±15 mm** (x, y) ve dönme ±1,2° (dışa çıkıntı ≤ 10 mm bütçesiyle sınırlı; 13 mm/yüz komşu boşluğu); ağız (rim) 45°, R ≥ 3, palet ağız üstünde duramaz, kayarak oturur (tan 45° = 1 > μ 0,5) (Zeynep K6). Geniş yakalama (±50 mm) için yaylı katlanır kılavuz kanat alternatifi (+4 parça/ünite, TAHMİN) → [SAMİ KARARI].
-- T-14.3 Ø14 pim ekseni x, halka kısa uç dış yüzünde, gömme/katlanır, çıkıntı ≤ 8 mm (Zeynep, KARAR Kerem 2026-11-30).
+- T-14.3 Dikme pimi (v1.4: **Ø16**, §15.1) ekseni x, halka kısa uç dış yüzünde, gömme/katlanır, çıkıntı ≤ 8 mm (Zeynep, KARAR Kerem 2026-11-30).
 - T-14.5 Tepe kancası TK1 (Zeynep K3): forklift üst paleti kancalı haldeyken kaldırırsa kanca kuvveti forklift kapasitesine kadar çıkar → yük durumu değil, tasarım kuralı: (a) TK1 elle, forklift çekildikten sonra devreye alınır, sökümde önce açılır (etiket adımı); (b) TK1 dili yukarı çekmede **≈ 6 kN**'da (2 × v1.2 kanca kuvveti 3,09 kN, LC2u S_y ≥ 2,0'ı korur) sıyrılır/ayrılır, aparat ve alt palet çatalla kalkmaz. (b)'nin ≤ 1,5 kN seçeneği LC2u şartını sağlamadığı için RED.
 - T-14.4 Dikme alt bölgesi (z ≤ 400) çarpma bölgesidir: kulak ve pim burcu dış yüzde değil, mümkünse iç yüzde (LC-K1a).
+
+## 15. § v1.4 — Dikme 70/65 bazı, sıra kilidi, oturtma/düşürme testi, R-8 (2026-12-02)
+Kaynak: `analiz/sonuclar/v13_ozet.md` (Deniz, v1.3), `docs/arayuzler.md` a1.6–a1.7, `docs/kararlar.md` 2026-12-01/02. Durum ONAYSIZ (yapisal-analiz + kalite-test).
+
+### 15.1 Dikme bazı (v1.3 sonucunun şartnameye işlenmesi)
+| Madde | v1.4 değeri | Not |
+|---|---|---|
+| Dış boru SD-DK-01 | □70×70×2,0, L 950, S350GD+Z275 | LC-F3 1,155, LC-K4 1,270 (H1750). §3.5 ve arayüzler §3 (□60/□55) rev A'dır |
+| İç boru SD-DK-02 | □65×65×2,0, L 997 | Boşluk 0,5/taraf (I-01) |
+| Dikme pimi SD-PM-01 | **Ø16 h11**, delik Ø16,5 (+0,2/0); konumlar 92 + k·125, yuva z 908 | P8 servis 0,998 → ≈ 1,14 (TAHMİN, Deniz doğrulaması bekliyor). §13.3 delik kuralları Ø16,5 ile: e1 ≥ 1,2·d0 = 19,8, p1 ≥ 2,2·d0 = 36,3 sağlanır |
+| X alt kulağı / üst bağlantı | z 50 / tepe − 30 | a1.5 |
+| Kulak bağlantısı | 3 mm manşon halkası (L 73×73×3, z 10–190) üzerinde; doğrudan 2 mm boru yüzüne kulak kaynağı YASAK | SD-BK-02 boru yüzü 0,94 / 1,33 → RED (a1.7 M-1…M-8) |
+| X kol-2 | Krank YASAK (α 1,36); kaçıklık dikmeye bağlı kaçık kutu çatalla (SD-BK-05, SD-DK-03) | a1.7 K-1…K-3 |
+| Kaynak | Boru (t 2) dikişleri a 1,5; t 3 manşon a 2 | I-04/05 |
+
+### 15.2 T-14.1 Sıra kilidi — yeni tanım (bağlayıcı)
+**"Ünitenin pençesi (SD-AY-00) alt palete kilitli değilken, iç boru H1000 konumundan kaldırılamaz: dikme pimi hiçbir kademe deliğine giremez."**
+- Gerekçe: LC-K5 — pençesiz her ara konum devriliyor (M_stab/M_dev 0,03–0,64); pençe ancak B köşeye geldikten sonra kilitlenebildiği için eski tanım ("B açık konuma pimlenemez") uygulanamaz.
+- Kabul: (a) mekanik — kilit açıkken pim yuvası fiziksel olarak kapalı (sürgü/kam), insan dikkatine bağlı değil; (b) her iki dikme (A ve B) için ayrı ayrı; (c) H1000 (katlı/kurulum) konumunda pimsiz bekleme güvenli (iç boru sert dayamada); (d) kilit eldivenle (§9.2) ve −25 °C'de çalışır; (e) T-14.6 test 4 ile doğrulanır.
+- Mekanizma: Emre + Zeynep (açık). Bölge: taban plakası + dış boru z 0–190 (manşon) ve yuva z 908 bağlantısı; −x dış yüz çıkıntı bütçesi ≤ 8 mm.
+
+### 15.3 T-14.6 Oturtma / düşürme testi (prototip; onay şartı)
+Amaç: LC-K3a tasarım bazı φ_K = 3,65'i (δ_eş 5 mm) ve LC-K3b kaza davranışını doğrulamak. Test planı kalite-test'e (Ayşe) aittir; aşağıdakiler asgari şarttır (değerler TAHMİN, Ayşe önerisiyle güncellenir).
+| Test | Düzen | Ölçüt |
+|---|---|---|
+| 1. Oturtma (K3a) | 750 kg gerçek yüklü EUR palet, 2 ünite H1750 ve H1000 üstüne forkliftle 0,5 m/s inişle, merkezde ve LC6 eksantrikliğinde; ≥ 5 tekrar/konum | Dikme tepesinde ve kol ortasında dinamik şekil değiştirme ölçer: ölçülen φ ≤ 3,65; kalıcı ötelenme ≤ H/500; pim sökülebilir |
+| 2. Serbest düşürme kalibrasyonu | Aynı yük h = 15 mm serbest düşürme (vinç + hızlı açılan kanca), ≥ 3 tekrar | φ_ölçülen raporlanır; > 3,65 ise elastomer ped (Deniz seçenek B) eklenip test tekrarlanır |
+| 3. Kenar düşmesi (K3b, kaza) | Bir uzun kenar h = 50 mm düşer (diğer kenar desteklide), 1 tekrar | Göçme yok, üst palet düşmez; hasar kabul (servis dışı) |
+| 4. Sıra kilidi (T-14.1) | Pençe açıkken iç boruyu kaldırma ve pimleme denemesi, eldivenli 5 kişi × 3 deneme, −25 °C koşullandırılmış numune dahil | 0 başarı (pim hiçbir kademeye girmez) |
+- Testler yapılmadan LC-K3a "onaylı" sayılmaz; etiket "son 50 mm'de yavaş indir" kalır.
+- Test satın alma/dış laboratuvar Sami kararıdır (CLAUDE.md kural 3).
+
+### 15.4 R-8 — Alt yük kısa uç geri çekilmesi (kullanım kısıtı)
+X çaprazının iki kolu kesişmek için iki x düzleminde durur (kol-1 x 10–60, kol-2 x 62–112, kaçık çatal x_max ≈ 117). Bu nedenle **alt paletin yükü iki kısa uçta palet ucundan ≥ 120 mm geride olmalıdır** (y 60–740 bandında; köşelerde dikme ve yay gövdesi bölgesi x ≤ 202 ayrıca boştur).
+- Kullanım koşulu §14.3-8 ve etiket maddesi: "Alt paletin yükü kısa uçlarda en az 12 cm içeride olmalı."
+- Kapsam etkisi: kısa uca kadar dizilmiş alt yüklerde ürün kullanılamaz → [SAMİ KARARI 3] (konsept: K0 sürer mi, K4 tablalı alternatif paralel mi).
+- Tasarım şartı: hiçbir X/kol parçası katlı ya da açık konumda x > 117'ye çıkamaz; Emre modelden x_max raporlar.
 
 ## Kaynaklar (bu çalışmada açılıp okunanlar)
 1. Health and Safety Authority (IE) / Avrupa Komisyonu, *European Best Practice Guidelines on Cargo Securing for Road Transport*, 2014. EN 12195-1 ivmeleri (s. 12, 16–17) ve Ek 3 sürtünme tablosu (s. 89). https://www.HSA.ie/eng/Vehicles_at_Work/Load_Securing/Guidance_and_Publications/2014_European_Best_Practice.pdf
@@ -726,4 +764,5 @@ Kurulum anında komşu palet yoktur, form kilidi yardım etmez (Sami). Değerler
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
 | v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |
 | v1.2 | 2026-11-29 | Kalite denetimi (B1–B10, Y3, Y5, T1, C2) ve üretilebilirlik raporu işlendi. Yeni Bölüm 13 (Analiz yöntemi, bağlayıcı): birincil yöntem 2. mertebe + L/200 + n−1 teleskop kırığı (δ_max ile); S_b ≥ 3,0 kusurlu 2. mertebe yük çarpanı olarak tanımlandı ([SAMİ KARARI] K-13.2); dikmede yalnız 125 mm kademe delikleri, e1 ≥ 45 mm, 31,25 mm adım RED (p1 < 2,2·d0); pim kontrolleri P1–P10 (EN 1993-1-8 Tablo 3.4, 3.9, 3.10); pimler S6 (Ø10 + Ø14) ve tutsak pim poka-yoke; h_G(H) koda; LC2u, LC7b, LC8 (parametrik) bu turda; taşımada form kilidi ya da doğrudan bağlama, top-over yasak ([SAMİ KARARI] K-13.6); etiket bisection ile en çok 750 kg; S350GD+Z275 Sendzimir, sıcak daldırma yasak; S550 senaryoları geçersiz. Bölüm 1 ve 3.6 buna göre güncellendi. |
+| v1.4 | 2026-12-02 | Bölüm 15: dikme □70/□65×2,0 bazı; dikme pimi Ø16 (P8); kulaklar 3 mm manşonda, krank yasak; T-14.1 yeni tanım (pençe kilitsizken iç boru H1000'den kalkamaz); T-14.6 oturtma/düşürme testi (4 test, φ_K ≤ 3,65); R-8 alt yük kısa uçta ≥ 120 mm geri (§14.3-8). Kerem Yıldız. |
 | v1.3 | 2026-11-30 | Bölüm 14: LC3/LC4/LC5/LC6H kaldırıldı; LC-F1 (form kilidi, aparat payı 0,25 g TAHMİN), LC-F2 (≤ 13 mm boşluk kapanması), LC-F3 (destek direği teması 1,84 kN); streç film yapısal değil; kullanım koşulu ve etiket metni (≥ 6 direk, eşit/yüksek palet yanı, yükseklik eşleştirme); LC-K1a–K5 kurulum ve forklift hataları (2,5 kN çarpma, 11 kN eğik bırakma, 30 mm düşürme, 3,7 kN sürtme, kurulum devrilmesi), LC-T koşullu; "olası/kaza" sınıfı [SAMİ KARARI]; tasarım şartları T-14.1–T-14.4. Kerem Yıldız. |
