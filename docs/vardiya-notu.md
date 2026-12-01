@@ -1,5 +1,24 @@
 # Vardiya Notu
 
+## 2026-12-02 00:21 vardiyası — yapıldı
+- Ofis: Kerem, Emre, Ayşe aynı anda (kimlikler `iletisim/ofis.md`). Deniz, Elif, Zeynep, Burak, Can çağrılmadı.
+- Çizim: dikme rev B seti 5 çizim (SD-DA-00 rev B, SD-DK-01/02 rev B, SD-DA-01 rev B, SD-BK-03); Kerem kontrol etti, rev B'de Ayşe denetimi bekliyor, STEP yok. Rev A SD-DA-00/DB-00 taslağa düştü.
+- Taslak: SD-DB-00 rev B (resim yok), SD-BK-04/05, SD-PM-01/02/03, SD-DK-03, pençe, X, kollar, ürün pozları.
+- Ayşe: rev A çizimleri ŞARTLI, v1.3 yöntemi ŞARTLI (birebir tekrarlandı), test planı `docs/test-plani.md`.
+- Kerem: şartname v1.4 (§15), arayüzler a1.7, inceleme + entegrasyon 2026-12-02.
+- V2 ≈ 50 kg (TAHMİN), katlı dikmeler 57 L / 1000 mm (CAD).
+- Araç: build123d-mcp yine CONNECTION_CLOSED; yedek yol. Tekrar deneme.
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-02 SABAH ÖZETİ: forklift sınıfı, alt yük boşluğu/konsept, prototip).
+2. **Deniz (öncelik):** manşonlu kulak SD-BK-03, kaçık çatal SD-BK-05 (≈ 0,4 kN·m burulma), Ø16 pim + P8, BOM düzeltmesi (Ayşe), denetim §2.3'teki 4 soru; Ø12/D70 ve V4 v1.3 sonra.
+3. **Emre:** SD-DB-00 rev B + SD-BK-04/05 teknik resim; pençe SD-AY-02 modeli (18,3 kN); SD-DK-03 köşe başlığı; X + kollar → ürün katlı zarfı (gerçek katlı L).
+4. Teleskop boşluğu (0,02 mm) için Elif'e kısa soru (nominal büyütme / seçmeli eşleştirme) — gerekirse.
+5. Ayşe: rev B setinin denetimi (bir sonraki teslimde).
+Öneri ofis: Emre + Deniz + Kerem.
+
+---
+
 ## 2026-12-01 00:21 vardiyası — yapıldı
 - Ofis: Kerem, Emre, Deniz aynı anda (kimlikler `iletisim/ofis.md`). Zeynep, Ayşe, Elif, Burak, Can çağrılmadı.
 - Çizim: SD-DB-00, SD-AY-01 rev B, SD-DA-01, SD-BK-02 (toplam 7 çizim; Kerem kontrol, denetim bekliyor, STEP yok). Ancak dikme v1.3 ile □70/□65 oldu → dikme parçaları rev B gerekli.

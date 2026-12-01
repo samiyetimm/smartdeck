@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-02 00:47 — Gece vardiyası koordinasyonu
+- Görev: zamanlanmış çalışma vardiyası (Sami'nin gece rutini).
+- Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Ayşe'yi aynı anda başlattım (Ayşe'nin denetimi 3 gecedir bekliyordu); kimlikleri ofis.md'ye yazdım; rapor-2026-12-02, vardiya notu.
+- Ürettiğim dosyalar: docs/rapor-2026-12-02.md, docs/vardiya-notu.md, iletisim/ofis.md
+- Ofis görüşmeleri: aracılık yok; Kerem–Emre (manşon, Ø16, BK-05 kararları), Ayşe → Kerem 11 bulgu (hepsi kapandı), Ayşe → Emre 5 bulgu.
+- Varsayımlar / TAHMİN'ler: Sami'nin 3 kararı cevapsız → D akışı, K0/V2 ana hat sürdü. Ünite ≈ 50 kg TAHMİN.
+- Açık sorular ve riskler: Deniz doğrulaması olmadan manşon/BK-05/Ø16 kabul edilemez; teleskop boşluğu 0,02 mm.
+- Sonraki adım: Emre + Deniz + Kerem gecesi (vardiya notu).
+
 ## 2026-12-01 01:40 — Gece vardiyası koordinasyonu ve sabah raporu
 - Görev: zamanlanmış görev (Sami) — çalışma vardiyası.
 - Yaptıklarım: araç kontrolü (build123d/gmsh yok, MCP CONNECTION_CLOSED); ofis tablosu sıfırlandı; Kerem+Emre+Deniz aynı anda başlatıldı; dönüşte kimlikler ofis.md'ye yazıldı; SD-DB-00 izometrik render kontrol edildi (gölgeli katı, etiketli, palet bağlamı, ölçek çubuğu); rapor ve vardiya notu yazıldı.
