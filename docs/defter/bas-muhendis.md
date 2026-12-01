@@ -4,6 +4,22 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-01 03:30 — B dikmesi arayüzü (a1.3–a1.6), kalite kapısı (7 çizim), v1.3 sonuçlarının entegrasyonu
+- Görev: Selin Aydın (Ar-Ge Lideri) — Emre'ye SD-DB-00/SD-DK-03/pençe arayüz girdileri (a1.3), Deniz'e v1.3 öncelikleri; Emre'nin çiziminin tasarım incelemesi; Deniz'in v1.3 sonuçlarının değerlendirilmesi; entegrasyon raporu.
+- Yaptıklarım:
+  - Arayüzler a1.3 → a1.6: B dikmesi B-1…B-9 (ray yok, L kılıf yok, kayma pahı 1,5×45°, katlı A–B 105, T-14.1 yeniden tanım), köşe başlığı C-1…C-9 (H_gerçek = H + 3), pençe P-1…P-4 (≥ 18,3 kN), X kol düzlemleri (R-8: alt yük kısa uçta ≥ 113 mm geri), kaynak a 1,5, X kulağı z 50 / tepe − 30, dikme □70×2,0 / □65×2,0.
+  - KARAR'lar (10 mesaj): G-4 (c) iptal → (a); bacak kulağı z 150; φ_K tasarım bazı 3,65 + test; dikme 60×2,5 iptal (I-01 boşluğu 0); X z 50; dikme 70/65; P8 zarfı korunur; krank yok.
+  - Kalite kapısı: SD-DB-00, SD-AY-01 rev B, SD-DA-01, SD-BK-02 → ÇİZİM (10 bulgu, hepsi aynı gece kapandı). Toplam 7 çizim, "denetim bekliyor", STEP yok. Rev B gerekiyor (dikme 70).
+  - v1.3 değerlendirmesi (Deniz): V2 47,18 kg (v1.2 34,24), min α 2,26 / S_b 3,46 / λ 8,07, izinli yük 750 kg tüm H (GEÇİCİ), katlı 43,7 L / 1020 mm (tel kafes). 4 detay RED. LC-F1 payı etkisiz; kütleyi LC-K belirliyor; kaza sınıfı seçeneği ≈ 35 kg.
+  - LC-F1 kaynak araması (1 web araması): aparat payı için literatür değeri bulunamadı; 0,25 g TAHMİN kalır, artık kütleyi etkilemiyor.
+- Ürettiğim dosyalar: `docs/arayuzler.md` (a1.6), `docs/kararlar.md` (11 satır), `docs/inceleme-2026-12-01.md`, `docs/entegrasyon/2026-12-01.md`.
+- Ofis görüşmeleri:
+  - Emre Kaya: B dikmesi 4 soru → KARAR (ray yok, L kılıf yok, ortak parçalar, T-14.1 delik yok); G-4 (c) geometri → (a)'ya dönüş; X kol düzlemleri → R-8; bacak z 150; inceleme R-1…R-8, D-1…D-3 → hepsi giderildi, antet "K. Yıldız".
+  - Deniz Arslan: LC uygulama 7 madde → kabul + 3 ek; φ_K ACİL → tasarım bazı 3,65 + test (KARAR); 60×2,5 → arayüz çelişkisi, iptal; X z 50 / tepe − 30 → KARAR; dikme seçenekleri → 70/65 KARAR; kesin sonuçlar alındı.
+- Varsayımlar / TAHMİN'ler: φ_K 3,65 (δ_eş 5 mm), a_F 0,25 g, LC-K değerleri, kaza sınıfı ≈ 35 kg, □70 katlı zarf ≈ 52,6 L (dikmeler), L kılıf 75×75×3.
+- Açık sorular ve riskler: kütle 47 kg (R-1); R-8 alt yük geri çekilmesi; φ_K testi; 4 detay RED; Sami'nin 3 kararı (sınıf, akış, konsept) cevapsız.
+- Sonraki adım: şartname v1.4 (T-14.1, T-14.6, φ_K, P8, R-8 kullanım koşulu); Emre rev B + SD-DK-03 incelemesi; Sami kararlarını işleme.
+
 ## 2026-11-30 02:10 — Parça ağacı, şartname v1.3 (form kilidi + LC-K), konsept alternatifleri, ilk çizim kalite kapısı, entegrasyon
 - Görev: Selin Aydın (Ar-Ge Lideri) — vardiya notu 2026-11-30: parça ağacı/SD numaraları + arayüzler (V2/V4), şartname v1.3, en az 2 alternatif konsept (Sami talimatı), Emre'nin çıktısına tasarım incelemesi (kalite kapısı), entegrasyon raporu.
 - Yaptıklarım:
