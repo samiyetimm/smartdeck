@@ -1,0 +1,73 @@
+{
+ "etiket": "V2_v13_D70",
+ "a_kaynak": 1.5,
+ "uc_kuvvetleri": {
+  "x_capraz": {
+   "F": 9750.160476067706,
+   "N_bas": 9750.16047606751,
+   "LC": "LC-K4 sürtme 3.7kN B2_H y+ yüklü",
+   "H": 1750.0,
+   "LC_bas": "LC-K4 sürtme 3.7kN B2_H y+ yüklü",
+   "H_bas": 1750.0
+  },
+  "yatay_kol": {
+   "F": 4338.577654361277,
+   "N_bas": 4268.36254231559,
+   "LC": "LC-K4 sürtme 3.7kN A2_H x+ yüklü",
+   "H": 1000.0,
+   "LC_bas": "LC-K4 sürtme 3.7kN A2_H x- boş",
+   "H_bas": 1000.0
+  },
+  "diyag_kol": {
+   "F": 6964.470891467814,
+   "N_bas": 6964.47089146779,
+   "LC": "LC-K4 sürtme 3.7kN A2_H x+ yüklü",
+   "H": 1750.0,
+   "LC_bas": "LC-K4 sürtme 3.7kN A2_H x+ yüklü",
+   "H_bas": 1750.0
+  }
+ },
+ "SD-BK-02 x_capraz": {
+  "F_N": 9750.160476067706,
+  "LC": "LC-K4 sürtme 3.7kN B2_H y+ yüklü",
+  "teta_deg": 38.431235878178875,
+  "ezilme plaka 1,5·t·d·fy": 4.369158856878714,
+  "Tablo 3.9 a (≥1)": 1.7252690899628993,
+  "Tablo 3.9 c (≥1)": 2.88468954171487,
+  "net kesit plaka": 8.592679085194805,
+  "kaynak a1.5 (N/mm 201)": 1.607302760106563,
+  "boru yüzü (dik + moment, doğrusal etkileşim)": 0.9423136894836887,
+  "Fn_plaka": 3030.2276736256213,
+  "Ft_plaka": 3818.91706813092,
+  "N_Rk_yuz": 6813.904634642681,
+  "M_Rk_yuz": 136278.09269285362
+ },
+ "SD-BK-02 diyag_kol": {
+  "F_N": 6964.470891467814,
+  "LC": "LC-K4 sürtme 3.7kN A2_H x+ yüklü",
+  "teta_deg": 33.612220047370975,
+  "ezilme plaka 1,5·t·d·fy": 6.116760435051762,
+  "Tablo 3.9 a (≥1)": 1.904302759651257,
+  "Tablo 3.9 c (≥1)": 3.3600578429620436,
+  "net kesit plaka": 12.0296288556018,
+  "kaynak a1.5 (N/mm 148)": 2.1812885351225226,
+  "boru yüzü (dik + moment, doğrusal etkileşim)": 1.3314449152732262,
+  "Fn_plaka": 1927.6582277447983,
+  "Ft_plaka": 2900.016802801909,
+  "N_Rk_yuz": 6813.904634642681,
+  "M_Rk_yuz": 136278.09269285362
+ },
+ "SD-PM-02": {
+  "kaynak a1.5 (σ_w 94 MPa)": 2.280934738493065,
+  "boru yüzü moment (CHS dal, ×π/4)": 1.5922903983951844,
+  "M_Ed_Nmm": 87000.0,
+  "F_izin_S2_N": 796.1451991975922
+ },
+ "X kol-2 krank e=52": {
+  "N_bas": 9750.16047606751,
+  "LC": "LC-K4 sürtme 3.7kN B2_H y+ yüklü",
+  "alfa_kaciksiz": 3.5159992545446115,
+  "alfa_krank_dis": 2.080218975352101,
+  "alfa_krank_ic": 1.363955226906184
+ }
+}

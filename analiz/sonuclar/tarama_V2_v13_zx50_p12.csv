@@ -1,0 +1,17 @@
+grup;b0;t;kg_cerceve;oran_dikme;oran_x_capraz;oran_yatay_kol;oran_diyag_kol;lc_dikme;lc_x_capraz;lc_yatay_kol;lc_diyag_kol;oran_lam;uygun_grup
+diyag_kol+x_capraz;60;2.5;49.239;1.009;1.072;0.406;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;5.068;True
+diyag_kol+x_capraz;30;2.5;29.81;0.308;0.148;0.405;0.227;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;0.37;False
+diyag_kol+x_capraz;40;2.5;36.286;0.721;0.541;0.406;0.83;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;1.187;False
+diyag_kol+x_capraz;55;2.0;40.743;1.009;0.854;0.406;1.2;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;3.119;False
+diyag_kol+x_capraz;50;2.5;42.762;1.009;1.072;0.406;1.463;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;2.707;True
+diyag_kol+x_capraz;60;2.0;43.334;1.009;0.854;0.406;1.2;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;4.211;False
+yatay_kol;60;2.5;46.554;1.009;1.072;1.915;1.46;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC6D eksantrik+2.0g ex+ey+;LC6D eksantrik+2.0g ex+ey+;2.707;True
+yatay_kol;40;2.0;43.959;1.009;1.072;1.327;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;2.707;True
+yatay_kol;40;1.5;43.37;1.009;1.072;1.042;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;2.707;True
+yatay_kol;35;1.5;43.066;1.009;1.072;0.691;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;2.707;False
+yatay_kol;30;2.0;43.149;1.009;1.072;0.503;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;2.707;False
+diyag_kol+x_capraz;60;2.5;49.847;1.009;1.072;1.042;1.462;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC6D eksantrik+2.0g ex+ey+;5.125;True
+diyag_kol+x_capraz;30;2.5;30.417;0.308;0.148;1.038;0.227;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;0.37;False
+diyag_kol+x_capraz;40;2.5;36.894;0.721;0.541;1.04;0.829;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;1.187;False
+diyag_kol+x_capraz;55;2.0;41.351;1.009;0.854;1.041;1.199;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;3.119;False
+diyag_kol+x_capraz;60;2.0;43.941;1.009;0.854;1.042;1.199;LC6D eksantrik+2.0g ex+ey+;LC-K4 sürtme 3.7kN A1_H y+ yüklü;LC-K1b 1kN kol1_orta y+ yüklü;LC-K4 sürtme 3.7kN A1_H x- yüklü;4.211;False

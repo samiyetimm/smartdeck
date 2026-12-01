@@ -31,6 +31,28 @@ import v12 as V12
 from yukler import yuk_durumu, hG, kanca_kuvveti
 from varyant_analiz import _uc_kuvvet, _uc_geo
 
+# ------------------------------------------------------------------ kademe başına et kalınlığı (t_k)
+# Kerem KARAR 2026-12-01: dış dikme borusu □60×2,0 sabit (SD-DK-01 çizildi); güçlendirme iç boruda (□55×t_iç).
+# geometri.kesitler (cad/, Emre'nin alanı) değiştirilmeden, yalnız analiz sürecinde sarılır: tel["t_k"] = [t_dış, t_iç, ...].
+# Pim kontrolleri tel["t"] (= en ince kademe) ile yapılır (muhafazakâr).
+_kesitler_orj = GEO.kesitler
+
+
+def _kesitler_tk(tel, pd=P.PERF_D, grup=None):
+    if "t_k" not in tel:
+        return _kesitler_orj(tel, pd, grup)
+    out = []
+    for k, tk in enumerate(tel["t_k"]):
+        tt = {a: b for a, b in tel.items() if a != "t_k"}; tt["t"] = tk
+        out.append(_kesitler_orj(tt, pd, grup)[k])
+    return out
+
+
+GEO.kesitler = _kesitler_tk
+_anahtar_orj = V12._anahtar
+V12._anahtar = lambda v, g: _anahtar_orj(v, g) + (tuple(v[g].get("t_k", ())), v[g].get("pim_d"), v.get("pim_kademe_d"))
+
+KAZA_EK = tuple(x for x in os.environ.get("SMARTDECK_KAZA", "").split(",") if x)   # ör. "LC-K1b,LC-K4"
 A_F = 0.25              # g, LC-F1 aparat payı (TAHMİN, Kerem §14.1)
 A_F_DUY = 0.40          # g, LC-F1s
 BOSLUK_F2 = 13.0        # mm, LC-F2 (Zeynep 2026-11-30)
@@ -259,6 +281,8 @@ def lc_listesi(m, lab, c, H, m_ust=None, aF=A_F, kapsam="tam", bilgi=True):
         F = {}
         _ekle(F, lab["kol1_orta"], [0, 0, -1000.0]); _ekle(F, lab["A1_H"], vec)
         ad(f"LC-K5 kurulum 1kN+0.3kN {t} (pençeli)", F)
+    if KAZA_EK:   # duyarlılık: seçilen LC'ler kaza sınıfında (S ≥ 1,0) — Sami "forklift hata sınıfı" kararının bedeli
+        L = [(a, F, "kaza" if s == "olasi" and a.startswith(KAZA_EK) else s) for a, F, s in L]
     if kapsam == "tarama":
         L = [x for x in L if any(x[0].startswith(k) for k in TARAMA_SEC)]
     return L
@@ -288,7 +312,7 @@ def _delta_yuk(m, F):
 def servis_lc(m, lab, c, H, m_ust=None):
     """P8–P10 servis zarfı LC'leri (katsayısız): LC1, LC6, LC-F1, LC-F2, LC-K1a, LC-K4."""
     L = lc_listesi(m, lab, c, H, m_ust, kapsam="tam", bilgi=False)
-    on = ("LC1 ", "LC6 ", "LC-F1 ", "LC-F2", "LC-K1a", "LC-K4")
+    on = tuple(x for x in ("LC1 ", "LC6 ", "LC-F1 ", "LC-F2", "LC-K1a", "LC-K4") if x not in KAZA_EK)
     return [(a, F) for a, F, s in L if a.startswith(on)]
 
 
@@ -358,13 +382,15 @@ def kontrol(v, m, lab, H, F, sinif, F_ser_g, F_ser_uc, e_x=0.0):
         if (g == "x_capraz" and GEO.gergili(v)) or v[g].get("n", 1) < 2:
             continue
         Nmax = np.abs(r["N"][gr == g]).max()
-        o, Pn = V12.pim_oran(V12.pim_grup(v, g, Nmax, F_ser_g.get(g, Nmax)))
-        pk_g[g] = (o / hp, Pn)
+        od = V12.pim_grup(v, g, Nmax, F_ser_g.get(g, Nmax))
+        o, Pn = V12.pim_oran(od)
+        pk_g[g] = (o / hp, Pn, _pim_guv(od) / hp)
     pu_g = {}
     for g, Fuc in _uc_kuvvet(m, r).items():
         tu, bu = _uc_geo(v, g)
-        o, Pn = V12.pim_oran(V12.pim_uc(v, Fuc, F_ser_uc.get(g, Fuc), tu, bu))
-        pu_g[g] = (o / hp, Pn, Fuc)
+        od = V12.pim_uc(v, Fuc, F_ser_uc.get(g, Fuc), tu, bu)
+        o, Pn = V12.pim_oran(od)
+        pu_g[g] = (o / hp, Pn, Fuc, _pim_guv(od) / hp)
     ay = [lab[k] for k in ("A1_0", "B1_0", "A2_0", "B2_0")]
     Rz = [r["R"][m.dof[a][2]] for a in ay]
     Rh = [np.hypot(r["R"][m.dof[a][0]], r["R"][m.dof[a][1]]) for a in ay]
@@ -372,8 +398,11 @@ def kontrol(v, m, lab, H, F, sinif, F_ser_g, F_ser_uc, e_x=0.0):
     ukol = max(-m.oteleme(r["u"], lab[k])[2] for k in ("kol1_orta", "kol2_orta"))
     oran_lam = lam / hb
     tum = min([oran_lam] + list(oran_g.values()) + [x[0] for x in pk_g.values()] + [x[0] for x in pu_g.values()])
+    # güvenlik oranı: P8–P10 (servis: pim sökülebilirliği, kilit) hariç. İzinli yük bununla aranır; P8–P10 K1a/K4
+    # (kütleden bağımsız forklift kuvvetleri) ile belirlendiği için etiket kütlesiyle düzelmez, ayrı raporlanır.
+    guv = min([oran_lam] + list(oran_g.values()) + [x[2] for x in pk_g.values()] + [x[3] for x in pu_g.values()])
     return {"sinif": sinif, "alfa_min": a_min, "kritik": a_kr, "S_b": sb_min, "kritik_b": sb_kr, "lam": lam,
-            "oran_lam": oran_lam, "oran_g": oran_g, "kritik_g": kr_g, "pimK": pk_g, "pimU": pu_g, "oran": tum,
+            "oran_lam": oran_lam, "oran_guv": guv, "oran_g": oran_g, "kritik_g": kr_g, "pimK": pk_g, "pimU": pu_g, "oran": tum,
             "Rz_min": min(Rz), "Rh_max": max(Rh), "kanca": kanca_kuvveti(F, lab), "u_tepe": utop, "kol_sehim": ukol,
             "r": r}
 
@@ -411,8 +440,13 @@ def analiz(v, H, m_ust=None, aF=A_F, kapsam="tam", e_x=0.0, bilgi=True):
     return out, bilg
 
 
-def gecer(sat):
-    return all(k["oran"] >= 1.0 for _, k in sat if k["sinif"] != "bilgi")
+def gecer(sat, anahtar="oran"):
+    return all(k[anahtar] >= 1.0 for _, k in sat if k["sinif"] != "bilgi")
+
+
+def _pim_guv(o):
+    """P1–P7 (P5 hariç, pim_oran kuralı) en kötü oranı."""
+    return min(o[k] / V12.HEDEF_PIM[k] for k in ("P1", "P2", "P3", "P4", "P6", "P7"))
 
 
 def en_kotu(sat, siniflar=("olasi", "kaza")):

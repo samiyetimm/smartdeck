@@ -1,0 +1,63 @@
+{
+ "etiket": "V2_v13_zx50_p10",
+ "a_F": 0.25,
+ "d_pim": 10.0,
+ "delta_es": 5.0,
+ "kg_cerceve": 44.39,
+ "uygun": true,
+ "oran": {
+  "dikme": 1.009,
+  "x_capraz": 1.032,
+  "yatay_kol": 1.115,
+  "diyag_kol": 1.219
+ },
+ "lc": {
+  "dikme": "LC6D eksantrik+2.0g ex+ey+",
+  "x_capraz": "LC6D eksantrik+2.0g ex+ey+",
+  "yatay_kol": "LC-K1b 1kN kol1_orta y+ yüklü",
+  "diyag_kol": "LC6D eksantrik+2.0g ex+ey+"
+ },
+ "oran_lam": 2.707,
+ "kesitler": {
+  "dikme": "60x2.0 n=2 pim Ø14",
+  "x_capraz": "50x2.5 n=3 pim Ø10.0",
+  "yatay_kol": "40x1.5 n=2 pim Ø10.0",
+  "diyag_kol": "50x2.5 n=3 pim Ø10.0"
+ },
+ "v": {
+  "aciklama": "v1.2: chevron, 2 kademeli dikme, 3 kademeli X ve bacak (aynı boru seti), S6 pim (Ø14 + Ø10). Katlanmış ≈ 1010 mm",
+  "topoloji": "K",
+  "dikme": {
+   "b0": 60,
+   "t": 2.0,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 14
+  },
+  "x_capraz": {
+   "b0": 50,
+   "t": 2.5,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 10.0
+  },
+  "yatay_kol": {
+   "b0": 40,
+   "t": 1.5,
+   "n": 2,
+   "bindirme": 150.0,
+   "pim_d": 10.0
+  },
+  "diyag_kol": {
+   "b0": 50,
+   "t": 2.5,
+   "n": 3,
+   "bindirme": 150.0,
+   "pim_d": 10.0
+  },
+  "pim_kademe_d": 10.0,
+  "pim_kol_d": 10.0,
+  "z_x_alt": 50.0,
+  "dz_x_ust": 30.0
+ }
+}

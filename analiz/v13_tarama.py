@@ -16,7 +16,13 @@ import v13
 from tarama import adaylar_v12, grup_kg
 
 AF = float(os.environ.get("SMARTDECK_AF", v13.A_F))
+D_PIM = float(os.environ.get("SMARTDECK_PIM", 10.0))   # X, bacak, yatay kol kademe + uç pimi (S6: Ø10); perforasyon D_PIM + 0,5
 BLOKLAR = [("diyag_kol", "x_capraz"), ("yatay_kol",), ("dikme",)]
+# Kerem KARAR 2026-12-01: dış dikme □60×2,0 sabit -> SMARTDECK_DIKME_SABIT=1 ile dikme taranmaz (yalnız kontrol edilir).
+if os.environ.get("SMARTDECK_DIKME_SABIT"):
+    BLOKLAR = BLOKLAR[:2]
+# X bağlantı yükseklikleri (geometri önerisi, KARAR değil): SMARTDECK_ZX="z_x_alt,dz_x_ust" (v1.2: 100,60)
+ZX = [float(x) for x in os.environ["SMARTDECK_ZX"].split(",")] if os.environ.get("SMARTDECK_ZX") else None
 ALT = {"yatay_kol": (30, 1.5)}
 
 
@@ -49,8 +55,12 @@ def uygun(d, gs):
 def tara(v0, etiket, turlar=3, log=sys.stdout):
     v = copy.deepcopy(v0)
     for g in GEO.ELEMANLAR:
-        v[g]["pim_d"] = 14 if g == "dikme" else 10
-    v["pim_kademe_d"] = 10.0; v["pim_kol_d"] = 10.0
+        v[g]["pim_d"] = 14 if g == "dikme" else D_PIM
+    v["pim_kademe_d"] = D_PIM; v["pim_kol_d"] = D_PIM
+    if ZX:
+        v["z_x_alt"], v["dz_x_ust"] = ZX
+    if os.environ.get("SMARTDECK_DIKME_SABIT"):
+        v["dikme"]["b0"], v["dikme"]["t"] = 60, 2.0
     v["x_capraz"]["b0"], v["x_capraz"]["t"] = v["diyag_kol"]["b0"], v["diyag_kol"]["t"]
     kayit, cache = [], {}
 
@@ -98,7 +108,7 @@ def tara(v0, etiket, turlar=3, log=sys.stdout):
         if not degisti and tur > 0:
             break
     d = dene(BLOKLAR[0], (v[BLOKLAR[0][0]]["b0"], v[BLOKLAR[0][0]]["t"]))
-    sonuc = {"etiket": etiket, "a_F": AF, "delta_es": v13.DELTA_ES, "kg_cerceve": round(GEO.kutle(v)[0], 2),
+    sonuc = {"etiket": etiket, "a_F": AF, "d_pim": D_PIM, "delta_es": v13.DELTA_ES, "kg_cerceve": round(GEO.kutle(v)[0], 2),
              "uygun": all(x >= 1.0 for x in d["oran"].values()) and d["lam"] >= 1.0,
              "oran": {g: round(x, 3) for g, x in d["oran"].items()}, "lc": d["lc"], "oran_lam": round(d["lam"], 3),
              "kesitler": {g: f"{v[g]['b0']}x{v[g]['t']} n={v[g]['n']} pim Ø{v[g].get('pim_d', '-')}" for g in GEO.ELEMANLAR},
