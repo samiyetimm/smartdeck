@@ -164,7 +164,7 @@
    "hacim_mm3": 790735.0
   },
   "SD-DB-00": {
-   "toplam": 6.246,
+   "toplam": 6.314,
    "kalemler": {
     "SD-DK-01": 3.9702,
     "SD-AY-01": 0.1855,
@@ -178,10 +178,11 @@
     "SD-BK-05-4 kanat": 0.1055,
     "SD-BK-05-5 kapak alt": 0.0633,
     "SD-BK-05-5 kapak üst": 0.0633,
+    "SD-BK-05-6 uç plakası": 0.0678,
     "SD-PM-02": 0.1811,
     "SD-PM-02 kapak": 0.0138
    },
-   "hacim_mm3": 795628.0
+   "hacim_mm3": 804268.0
   },
   "SD-DK-02": 3.8139,
   "SD-PM-01 (gövde+yaka+baş)": 0.3261

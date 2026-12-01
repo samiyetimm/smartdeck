@@ -241,11 +241,12 @@ def renderler():
             kirp=((-60, 560, -10), (240, 860, 330)), sinir=((-10, 640, 0), (130, 810, 200)), zoom=1.05,
             baslik="Detay F2 — SD-BK-05 arka-alttan: +x kanadı (x 73–77), alt kapak z 16–20, sırt, iki plaka (kapalı kutu)",
             alt_yazi=ALT.replace("SD-DA-00", "SD-DB-00"), boyut=(11.7, 8.3),
-            etiketler=[("SD-BK-05-5 alt kapak 36×56×4 (z 16–20)", (95, 755, 16), (40, -30)),
-                       ("SD-BK-05-4 kanat x 73–77 (manşon +x yüzüne)", (75, 760, 50), (-60, -40)),
-                       ("SD-BK-05-2 dış plaka x 113–117", (117, 720, 50), (40, 20)),
-                       ("SD-BK-05-1 iç plaka x 57–61", (59, 700, 40), (-50, 30)),
-                       ("SD-AY-01 taban plakası (alt yüz z = 0)", (60, 760, 0), (-40, -40))],
+            etiketler=[("SD-BK-05-5 alt kapak 36×56×4 (z 16–20)", (95, 755, 16), (70, -50)),
+                       ("SD-BK-05-4 kanat x 73–77", (75, 750, 60), (-110, 60)),
+                       ("SD-BK-05-2 dış plaka x 113–117", (117, 700, 60), (70, 60)),
+                       ("SD-BK-05-1 iç plaka x 57–61", (59, 705, 50), (-120, -10)),
+                       ("SD-BK-05-6 uç plakası (y = 779–783)", (95, 781, 60), (90, 10)),
+                       ("SD-AY-01 taban plakası", (60, 770, 0), (-90, -60))],
             olcek=((0, 640, 0), 50, "y", "50 mm"))
     # 5. katlı A–B
     ya = max(v.sinir()[1][1] for v in da.values()); yB = ya + 25 + P.BK3_A + P.BK3_KULAK_C

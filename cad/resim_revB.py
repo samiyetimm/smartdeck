@@ -390,7 +390,7 @@ def _revA_modulu():
         # DA-01
         ('"65 ±0,5"', '"73 ±0,5"', 3),
         ('"3. BOM\'daki 50×50×3 değil 65×65×3 (Kerem KARAR 2026-11-30); kütle farkı +%26 (0,70 → model).",',
-         '"3. Rev B: L73×73×3 (Kerem KARAR 2026-12-02; SD-BK-03-1 ile aynı profil); A\'da yarım manşonla z 10–190 kapalı halka (alın a2).",\n'
+         '"3. Rev B: L73×73×3 (Kerem KARAR 2026-12-02; SD-BK-03-1 ile aynı profil);",\n               "   A\'da yarım manşonla z 10–190 kapalı halka (alın dikişi a2).",\n'
          '               "   ' + ISO13715 + '",', 1),
         ('"ek": "L65×65×3 – L300 · yalnız A dikmesi",', '"ek": "L73×73×3 – L300 · yalnız A dikmesi · rev B", "rev": "B", "tarih": TARIH,', 1),
     ]

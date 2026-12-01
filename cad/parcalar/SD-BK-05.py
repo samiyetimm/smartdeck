@@ -7,6 +7,7 @@ Parçalar (A-benzeri yerel koordinat, B'de y = 800 − y aynası; manşon dış 
   SD-BK-05-3 sırt       x 61–113,  y 73–77,  z 20–80 (manşon +y yüzüne kaynaklı)
   SD-BK-05-4 kanat      x 73–77,   y 17–73,  z 20–80 (manşon +x yüzüne kaynaklı, köşeyi sarar)
   SD-BK-05-5 kapak ×2   x 77–113,  y 17–73,  z 16–20 ve 80–84 (kutuyu kapatır)
+  SD-BK-05-6 uç plakası x 77–113,  y 17–21,  z 20–80 (Kerem inceleme İ-3: kutunun y = 17 ucu kapalı)
 Pim ekseni x (Ø10), kol-2 iç açıklık 52. x_max = 117 (R-8: alt yük kısa uçta ≥ 120 mm geri)."""
 import os, sys
 import numpy as np
@@ -34,7 +35,8 @@ def gruplar():
          "SD-BK-05-3 sırt": AG.kutu(a1, b0, ym, ym + P.BK2_T, Z0, Z1, 8.0, "SD-BK-05-3", RENK),
          "SD-BK-05-4 kanat": AG.kutu(ym, ym + P.BK2_T, yk, ym, Z0, Z1, 8.0, "SD-BK-05-4", RENK),
          "SD-BK-05-5 kapak alt": AG.kutu(ym + P.BK2_T, b0, yk, ym, Z0 - kt, Z0, 8.0, "SD-BK-05-5", RENK),
-         "SD-BK-05-5 kapak üst": AG.kutu(ym + P.BK2_T, b0, yk, ym, Z1, Z1 + kt, 8.0, "SD-BK-05-5", RENK)}
+         "SD-BK-05-5 kapak üst": AG.kutu(ym + P.BK2_T, b0, yk, ym, Z1, Z1 + kt, 8.0, "SD-BK-05-5", RENK),
+         "SD-BK-05-6 uç plakası": AG.kutu(ym + P.BK2_T, b0, yk, yk + P.BK2_T, Z0, Z1, 8.0, "SD-BK-05-6", RENK)}
     return p
 
 
