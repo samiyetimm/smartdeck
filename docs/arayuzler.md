@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a1.5 (2026-12-01 02:30), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a1.6 (2026-12-01 03:00), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.2 kesitleri)** — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -131,6 +131,7 @@ Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a1.6 | 2026-12-01 | **Dikme kesiti v1.3 bazı: dış □70×2,0 / iç □65×2,0** (geçici; Deniz tüm LC H1750: 60×2,0 LC-F3 0,789 / LC-K4 0,907 < 1; 70×2,0 1,155 / 1,270; +2,4 kg/ünite). Boşluk 0,5/taraf (I-01) korunur; delik düzeni, Ø14 pim, adım 125, boylar aynı. **Rev B gerekir:** SD-DK-01, SD-DK-02, SD-DA-00 (L kılıf 75×75×3, TAHMİN), SD-DA-01, SD-DB-00, SD-PM-02 konumu, SD-AY-01 (100×80 yeterli, kontrol). §3 tablosu (□60/□55) rev A'dır. |
 | a1.5 | 2026-12-01 | **X alt kulağı z = 100 → 50 (plaka z 30–70), X üst bağlantı tepe − 60 → tepe − 30** (geçici analiz bazı, Deniz v1.3: LC-K4 3,7 kN altında dış boru B1 z = 100'de M = 375 N·m, oran 0,846 < 1; z 60 / tepe − 30 ile 1,000; iç boru kalınlaştırmak etkisiz). Dikme □60×2,0 / □55×2,0 sabit. SD-DA-00 / SD-DB-00 rev B gerekir (Emre, 2026-12-02); üst bağlantı SD-DK-03 C-6 ile. Alternatif: B'ye manşon +0,7 kg. |
 | a1.4 | 2026-12-01 | Kaynak dikişleri I-04/I-05 a = 1,5 (t = 2,0 boru, inceleme D-2). X kol düzlemleri (B-8, R-8 = 113 mm), C-9, P-3 18,1 kN; bacak kulağı z = 150 kalır. G-4 (c) RED → (a): X kulakları y yüzlerinde, katlı A–B 105 mm; SD-AY-01 pah 1,5×45°. Emre + Deniz'e KARAR 01:10. |
 | a1.3 | 2026-12-01 | §5: SD-DB-00 B dikmesi arayüzü B-1…B-9 (ray yok, kapalı aralık ≥ 25, L kılıf yok, kulaklar +x, T-14.1 yeniden tanım önerisi); SD-DK-03 başlık zarfı C-1…C-8 (H_gerçek = H + 3); pençe zarfı P-1…P-4; yeni açık B-8 (X kol düzlemleri / alt yük kısa uç). Emre'ye KARAR mesajı 00:45. |
