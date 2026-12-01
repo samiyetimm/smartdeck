@@ -18,7 +18,7 @@ DK1 = yukle("SD-DK-01"); DA1 = yukle("SD-DA-01"); AY1 = yukle("SD-AY-01"); PM1 =
 BK3 = yukle("SD-BK-03"); BK4 = yukle("SD-BK-04"); BK5 = yukle("SD-BK-05")
 Z0, Z_PIM, Y_PIM = M.Z0, M.Z_PIM, M.Y_PIM
 H_kademe = M.H_kademe
-ALT = "SD-DA-00 rev B · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-02 · kontrol K. Yıldız · denetim bekliyor"
+ALT = "SD-DA-00 rev B · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-02 · kontrol bekliyor · denetim bekliyor"
 
 
 def _govde():
@@ -159,6 +159,12 @@ def kontroller():
     r["zarf"]["x_max (R-8: alt yük kısa uçta geri çekilme)"] = {"SD-BK-05": xs["SD-BK-05-2 dış plaka"],
                                                                  "bacak çatalı": xs["SD-BK-03-2 B#1"],
                                                                  "yay gövdesi kapağı": xs["SD-PM-02 kapak"]}
+    pal = M.palet()
+    zmin5 = min(v.sinir()[0][2] for k, v in db.items() if k.startswith("SD-BK-05"))
+    r["zarf"]["B kayarken SD-BK-05 alt kapak – üst tahta (z) açıklığı mm"] = round(zmin5, 1)
+    r["cakisma"]["SD-DB-00 × palet (tüm tahtalar, açık konum)"] = sum(AG.girisim(v, t, 800)[0] for v in db.values() for t in pal)
+    r["cakisma"]["SD-DA-00 × palet"] = sum(AG.girisim(v, t, 800)[0] for v in da.values() for t in pal)
+    r["not_pence"] = "SD-AY-02 pençe modellenmedi → pençe × SD-BK-05 kontrolü pençe modelinde (açık soru)"
     for tag, grp in (("SD-DA-00", da), ("SD-DB-00", db)):
         m = {k: round(AG.hacim(v) * P.RHO, 4) for k, v in grp.items()}
         r["kutle_kg"][tag] = {"toplam": round(sum(m.values()), 3), "kalemler": m,
@@ -178,11 +184,11 @@ def renderler():
             elev=20, azim=-55, sinir=((-40, -40, -150), (330, 270, 1050)), zoom=1.15,
             baslik="SD-DA-00 rev B A dikmesi kaynaklı grubu — izometrik, palet köşesinde (H1000)",
             alt_yazi=ALT, boyut=(8.3, 11.0),
-            etiketler=[("1  SD-DK-01 dış boru □70×70×2,0 L950", (0, 35, 620), (-25, 0)),
+            etiketler=[("1  SD-DK-01 dış boru □70×70×2,0 L950", (70, 0, 620), (40, 0)),
                        ("2  SD-DA-01 L kılıf L73×73×3 L300", (-3, 70, 250), (-25, 10)),
                        ("3  SD-AY-01 taban plakası 100×80×3", (95, 78, 3), (60, 20)),
-                       ("4  SD-BK-03 manşon L73×3 L180 + bacak çatalı (z 150)", (110, 7, 170), (35, 0)),
-                       ("5  SD-BK-03-2 X çatalı ×2 (z 50)", (63, 110, 75), (40, 20)),
+                       ("4  SD-BK-03 manşon L73×73×3 L180 + bacak çatalı (z 150)", (110, 7, 170), (35, 0)),
+                       ("5  X çatalı 2× SD-BK-03-2 (z 50)", (63, 110, 75), (40, 20)),
                        ("6  SD-PM-02 yay gövdesi Ø32×2,5 L100", (130, 35, 924), (35, 15)),
                        ("SD-PM-01 pim Ø16, halka Ø30", (210, 35, 900), (30, -20)),
                        ("SD-DK-02 iç boru □65 (H1000 beyaz)", (0, 35, 995), (-25, 10)),
@@ -212,8 +218,8 @@ def renderler():
             alt_yazi=ALT, boyut=(11.7, 8.3),
             etiketler=[("SD-DA-01 L kılıf L73×73×3 (dış yüzler), z 0–300", (-3, 40, 280), (-30, 10)),
                        ("SD-BK-03-1 yarım manşon L73×73×3 (iç yüzler), z 10–190", (73, 73, 185), (40, 30)),
-                       ("SD-BK-03-2 bacak çatalı 37×60×4, Ø10,5, pim z 150", (110, 65, 170), (50, 10)),
-                       ("SD-BK-03-2 X çatalı ×2 (+y yüzü), iç açıklık 52, pim z 50", (63, 108, 30), (90, -30)),
+                       ("SD-BK-03 bacak çatalı (2× SD-BK-03-2 plaka 37×60×4), pim z 150", (110, 65, 170), (50, 10)),
+                       ("X çatalı: 2× SD-BK-03-2 ayrı (+y yüzü), iç 52, pim z 50", (63, 108, 30), (90, -30)),
                        ("halka alın dikişleri a2 (2 düşey)", (73, 0, 100), (40, -40)),
                        ("SD-AY-01 taban plakası", (95, 75, 3), (30, -25)),
                        ("köşe takozu 145×100×78", (100, 0, -90), (-30, -20))],
@@ -230,6 +236,17 @@ def renderler():
                        ("SD-BK-03 manşon + bacak çatalı (+x, z 150)", (110, 760, 170), (40, 20)),
                        ("B'de L kılıf YOK (kayar)", (0, 800, 3), (-30, -30))],
             olcek=((-3, 600, -144), 100, "x", "100 mm"))
+    # 4b. B ayağı arka-alttan: SD-BK-05 kanat ve alt kapak (kutunun kapalı olduğu)
+    R.sahne(gb, os.path.join(CIKTI, "SD-DB-00_revB_detay_BK05_alt.png"), elev=-28, azim=60,
+            kirp=((-60, 560, -10), (240, 860, 330)), sinir=((-10, 640, 0), (130, 810, 200)), zoom=1.05,
+            baslik="Detay F2 — SD-BK-05 arka-alttan: +x kanadı (x 73–77), alt kapak z 16–20, sırt, iki plaka (kapalı kutu)",
+            alt_yazi=ALT.replace("SD-DA-00", "SD-DB-00"), boyut=(11.7, 8.3),
+            etiketler=[("SD-BK-05-5 alt kapak 36×56×4 (z 16–20)", (95, 755, 16), (40, -30)),
+                       ("SD-BK-05-4 kanat x 73–77 (manşon +x yüzüne)", (75, 760, 50), (-60, -40)),
+                       ("SD-BK-05-2 dış plaka x 113–117", (117, 720, 50), (40, 20)),
+                       ("SD-BK-05-1 iç plaka x 57–61", (59, 700, 40), (-50, 30)),
+                       ("SD-AY-01 taban plakası (alt yüz z = 0)", (60, 760, 0), (-40, -40))],
+            olcek=((0, 640, 0), 50, "y", "50 mm"))
     # 5. katlı A–B
     ya = max(v.sinir()[1][1] for v in da.values()); yB = ya + 25 + P.BK3_A + P.BK3_KULAK_C
     dbk = list(sd_db_00(yB).values())

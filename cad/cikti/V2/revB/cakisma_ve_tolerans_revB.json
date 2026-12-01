@@ -142,7 +142,9 @@
   "H1750 B yay SD-PM-03 × SD-PM-02": 0,
   "H1750 B yay SD-PM-03 × SD-PM-02 kapak": 0,
   "pim çekili 70 × iç boru (serbest olmalı → 0)": 0,
-  "pim çekili 70: yay blok payı (mm)": 2.0
+  "pim çekili 70: yay blok payı (mm)": 2.0,
+  "SD-DB-00 × palet (tüm tahtalar, açık konum)": 0,
+  "SD-DA-00 × palet": 0
  },
  "kutle_kg": {
   "SD-DA-00": {
@@ -205,12 +207,14 @@
    "SD-BK-05": 117.0,
    "bacak çatalı": 110.0,
    "yay gövdesi kapağı": 173.0
-  }
+  },
+  "B kayarken SD-BK-05 alt kapak – üst tahta (z) açıklığı mm": 16.0
  },
  "katli_cakisma_ornek": {
   "uç açıklığı +25 mm (yB = 245, yüz arası 105)": 0,
   "uç açıklığı +10 mm (yB = 230, yüz arası 90)": 0,
   "uç açıklığı +0 mm (yB = 220, yüz arası 80)": 0,
   "uç açıklığı -10 mm (yB = 210, yüz arası 70)": 0
- }
+ },
+ "not_pence": "SD-AY-02 pençe modellenmedi → pençe × SD-BK-05 kontrolü pençe modelinde (açık soru)"
 }
