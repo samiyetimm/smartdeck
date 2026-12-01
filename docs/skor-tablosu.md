@@ -7,7 +7,16 @@
 - Katlanmış ölçü: tel kafes zarfı (`cad/geometri.py`). Kütle ve maliyet: `analiz/bom.py` (birim fiyatlar TAHMİN; ek parçalar TAHMİN).
 - **Kalite denetimi 2026-11-29 (`docs/denetim-2026-11-29.md`): V2 RED, V3 RED** (dikme pim köprüsü 10,5 mm → yırtılma SF 1,2–1,34; teleskop kusuru n−1 eklem düzeltmesiyle X SF_y 1,89 / 1,32; etiket doğrusal ölçeklemesi muhafazakâr değil). Aşağıdaki SF değerleri **düzeltme öncesidir**; düzeltmeler yapılınca yeniden hesaplanacak. Tarama tablosundaki S550 sonuçları (18,7 / 18,3 kg) kesit sınıfı sınırı hatası nedeniyle **geçersiz**.
 
-## GÜNCEL — şartname v1.2 yöntemi (2026-11-29, 03:28; `analiz/sonuclar/v12_ozet.md`)
+## GÜNCEL — şartname v1.3 yük durumları (2026-12-01, Deniz Arslan; `analiz/sonuclar/v13_ozet.md`)
+Yöntem §13 aynen; LC'ler §14 (LC-F1/F2/F3, LC-K1a–K5; olası S_y ≥ 2 / S_b ≥ 3, kaza S ≥ 1). LC-K3a φ_K = 3,65 (δ_eş 5 mm, Kerem KARAR, TAHMİN; T-14.6 testi bekliyor). **Denetim bekliyor**, onaylı değil. Yalnız analiz sütunları Deniz'e aittir; kurulum ve katlanmış hacim bilgisi diğer rollerin kaynağıyla işlendi.
+
+| Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| V2 (v1.3, D70: dikme 70×2,0/65×2,0 Ø14; X+bacak 50×2,5/3; kol 40×1,5/2; Ø10; X kulak z50/tepe−30) | 2,26 (Yatay kol 1, LC-K1b, H1750) | S_b 3,46 (Dikme B1, LC-F3) / λ_cr 8,07 (LC-K4) | 43,7 (tel kafes); dikmeler A+B CAD-taslak 46,1 (60'lık dikme, Emre) | 1020 | **47,18** (ek parçalar TAHMİN) | 19 adım, ≈ 8–10 dk/set (TAHMİN, `docs/kurulum-senaryosu.md`) | 44 | 280 €/set (TAHMİN) | **RED (detay)**: çerçeve şartları sağlanıyor, izinli 750 kg tüm H (GEÇİCİ); SD-BK-02 boru yüzü S 0,94, X kol-2 krankı α 1,36, dikme pimi P8 0,998, pençe 17 < 18,3 kN |
+| V2 (v1.3, satır C: LC-K1b + LC-K4 kaza sınıfı) | — | — | — | — | ≈ 35 (TAHMİN: 60 dikme taraması 32,4 + dikme 70) | — | — | — | Sami "forklift hata sınıfı" kararının bedeli: ≈ −12 kg |
+| V2 (v1.3, φ_K 6,3 / 10,3) | K3a oranı 0,66 / 0,40 | — | — | — | yarın (TAHMİN ≈ 52 / ≥ 60) | — | — | — | φ_K ölçülmeden karar verilemez |
+
+## ÖNCEKİ — şartname v1.2 yöntemi (2026-11-29, 03:28; `analiz/sonuclar/v12_ozet.md`)
 Yöntem: §13 (2. mertebe elastik, e0 = L/200 + n−1 teleskop eklem kırığı, tolerans dahil boşluk, t − 0,04; pim P1–P10; dikme delikleri 125 mm adım; S6 pim seti Ø14 + Ø10; hG(H); LC2u, LC7b, LC8). Emniyet = yük çarpanı α. **Yeniden denetim bekliyor** (Kalite Denetçi, sonraki vardiya). "Onaylı" değil.
 
 | Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
