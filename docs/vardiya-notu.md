@@ -1,5 +1,21 @@
 # Vardiya Notu
 
+## 2026-12-01 00:21 vardiyası — yapıldı
+- Ofis: Kerem, Emre, Deniz aynı anda (kimlikler `iletisim/ofis.md`). Zeynep, Ayşe, Elif, Burak, Can çağrılmadı.
+- Çizim: SD-DB-00, SD-AY-01 rev B, SD-DA-01, SD-BK-02 (toplam 7 çizim; Kerem kontrol, denetim bekliyor, STEP yok). Ancak dikme v1.3 ile □70/□65 oldu → dikme parçaları rev B gerekli.
+- Analiz v1.3: V2 47,18 kg/ünite, çerçeve geçer, 4 detay RED (X kulağı, X krankı, P8, pençe). `analiz/sonuclar/v13_ozet.md`.
+- Arayüzler a1.6, inceleme-2026-12-01, entegrasyon 2026-12-01, kararlar +11 satır.
+- Araç: build123d-mcp yine CONNECTION_CLOSED; yedek yol. Tekrar deneme.
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-01 SABAH ÖZETİ: forklift hata sınıfı, akış R/D, konsept).
+2. Emre: SD-DK-03 köşe başlığı (2 seçenek), dikme rev B (□70), manşonlu X kulağı, kol-2 ara burç.
+3. Deniz: manşonlu kulak + P8 yuva takviyesi kontrolü; Ø12 + D70; φ_K 6,3/10,3; Sami kararı (b) seçerse 35 kg doğrulaması.
+4. Ayşe (uzun süredir bekliyor): 7 çizimin + v1.3 yöntemin denetimi — Kerem/Emre ile aynı anda başlatılmalı (en fazla 3 ajan: Kerem+Emre+Ayşe ya da Emre+Deniz+Ayşe).
+5. Kerem: şartname v1.4.
+
+---
+
 ## 2026-11-30 00:21 vardiyası — yapıldı
 - Ofis: Kerem, Emre, Zeynep aynı anda çalıştı (kimlikler `iletisim/ofis.md`). Deniz tasarruf için çağrılmadı.
 - Çizim standardı ilk kez uygulandı: SD-DA-00, SD-DK-01, SD-DK-02 **çizim** (Kerem kontrol etti, denetim bekliyor, STEP yok). `cad/parcalar/*.py`, `cad/cikti/V2/`.

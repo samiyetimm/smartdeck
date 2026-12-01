@@ -11,7 +11,7 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste: Kerem Yıldız (bas-muhendis), Emre Kaya (mekanik-tasarim), Deniz Arslan (yapisal-analiz) — aynı anda başlatıldı. Diğerleri bu gece çalışmıyor (kullanım tasarrufu). Ayşe çalışmadığı için bu gece hiçbir şey "onaylı" değil.
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (ListAgents) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (ListAgents) | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (ListAgents) | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti |
+| bas-muhendis | Kerem Yıldız | a2f3849cfad9a678a | bitti (entegrasyon yazıldı) |
+| mekanik-tasarim | Emre Kaya | a832cc77eb60dd433 | bitti |
+| yapisal-analiz | Deniz Arslan | adfac5fc7beb58aab | bitti |
