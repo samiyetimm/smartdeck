@@ -4,6 +4,22 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-02 01:00 — a1.7 (manşon, kaçık çatal, Ø16), şartname v1.4, rev B kalite kapısı, Ayşe denetiminin çözümü
+- Görev: Selin Aydın (Ar-Ge Lideri) — Emre'nin çizim incelemesi; manşonlu X kulağı ve kol-2 arayüz kararları (a1.7); şartname v1.4; Ayşe bulgularının çözümü; entegrasyon raporu.
+- Yaptıklarım:
+  - Arayüzler a1.7: manşon L 73×73×3 halka z 10–190 (SD-BK-03/03-2/04, L kılıf rev B aynı profil), kulak 60×37×4; kol-2 kaçık kutu çatal SD-BK-05 (konsol pim + ara burç RED: 0,29 kN·m Ø10'da); dikme pimi Ø14 → Ø16 (P8 4 duvar kuralı, ≈ 1,14); R-8 ≥ 120 mm.
+  - El hesabı ön kontrolleri (Deniz doğrulaması bekliyor): boru(manşon) yüzü X ≈ 2,7, bacak ≈ 3,9, kaynak ≈ 3,2; kaçıklık dikmede τ ≈ 22 / σ ≈ 27 MPa.
+  - Şartname v1.4 §15: dikme bazı, T-14.1 yeni tanım + kabul ölçütleri, T-14.6 (Ayşe planı, 6 test), R-8 (köşe x ≤ 230), §15.5 v1.3 metin düzeltmeleri.
+  - Kalite kapısı: rev B 14 bulgu (İ-1…3, G-1/2, R-1…R-11), hepsi kapandı → 5 ÇİZİM (SD-DA-00 rev B, SD-DK-01/02 rev B, SD-DA-01 rev B, SD-BK-03). Ayşe Ç-4 ile rev A SD-DA-00/SD-DB-00 taslağa düştü (yay A2; 01.12 kapımda kaçırmıştım).
+  - Ayşe'nin 11 bulgusu: çözüm tablosu (şartname + Emre KARAR + Deniz'e devir). Skor tablosu V2 a1.7 satırı (≈ 50 kg TAHMİN, ≥ 57 L dikmeler CAD).
+- Ürettiğim dosyalar: `docs/arayuzler.md` (a1.7), `docs/sartname.md` (v1.4), `docs/kararlar.md` (+4), `docs/inceleme-2026-12-02.md`, `docs/skor-tablosu.md`, `docs/entegrasyon/2026-12-02.md`.
+- Ofis görüşmeleri:
+  - Emre Kaya: manşon M-1 + L 73 sorusu → KARAR (boy 180, tek profil); kol-2 konsol pim/kaçık çatal sorusu → KARAR kaçık kutu çatal; Ø16 KARAR; parça ayrımı (BK-03 ortak) → kabul; render ön bulguları İ-1…3 ve resim bulguları G/R → hepsi kapandı; kontrol onayı verildi. SD-DB-00 rev B/BK-05 resmi sonraki geceye.
+  - Ayşe Koç: 11 bulgu (rev A ŞARTLI, v1.3 ŞARTLI) → KARAR mesajıyla çözüm; T-14.6 planı şartnameye girdi; rev B denetimi sonraki geceye.
+- Varsayımlar / TAHMİN'ler: manşon ve kaçık çatal el hesapları (Tablo 7.13 sınırda); Ø16 P8 ≈ 1,14; kütle ≈ 50 kg; kaza sınıfıyla ≈ 38 kg; T-14.6 değerleri; doğrusallık ≤ 0,5/1000.
+- Açık sorular ve riskler: Deniz doğrulaması (R-9); teleskop min boşluk ≈ 0,02 mm (R-11); katlı hacim CAD ≥ 57 L (R-12); R-8 alt yük geri çekilmesi; pençe 18,3 kN; Sami'nin 3 kararı.
+- Sonraki adım: SD-DB-00 rev B / BK-04/05 / pim grubu incelemesi; Deniz sonuçlarıyla a1.8; Sami kararlarını işleme.
+
 ## 2026-12-01 03:30 — B dikmesi arayüzü (a1.3–a1.6), kalite kapısı (7 çizim), v1.3 sonuçlarının entegrasyonu
 - Görev: Selin Aydın (Ar-Ge Lideri) — Emre'ye SD-DB-00/SD-DK-03/pençe arayüz girdileri (a1.3), Deniz'e v1.3 öncelikleri; Emre'nin çiziminin tasarım incelemesi; Deniz'in v1.3 sonuçlarının değerlendirilmesi; entegrasyon raporu.
 - Yaptıklarım:
