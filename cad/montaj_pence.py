@@ -40,7 +40,7 @@ def kontroller():
     r["kutle_kg"] = {"SD-AY-02": round(sum(m.values()), 3), "kalemler": m,
                      "a1.6 145×50×8 TAHMİN karşılığı": round(145 * 50 * 8 * P.RHO, 3)}
     r["not"] = ["Bağlantı braketi SD-AY-03 (pençe ↔ taban plakası/L kılıf, y 73→102) MODELLENMEDİ → TASLAK",
-                "Büküm keskin modellendi (iç R 15 TAHMİN)", "P-2: bacak t10 → çıkıntı 10 > 8 (Kerem'e soruldu)",
+                "Büküm keskin modellendi (iç R 15 TAHMİN)", "P-2: Kerem KARAR seçenek 2 → bacak t8 (çıkıntı 8), tırnak t10 kaynaklı; Deniz kontrolü bekliyor",
                 "Sıra kilidi T-14.1 için yer: bacak üstü z 0…60, mafsal deliği z 30 (mekanizma yok)"]
     return r
 
@@ -51,9 +51,9 @@ def render():
     R.sahne(M.palet(kes=(330, 480)) + list(da.values()) + pg, os.path.join(CIKTI, "SD-AY-02_TASLAK_izometrik.png"),
             elev=12, azim=-150, kirp=((-60, -60, -170), (340, 500, 340)), sinir=((-40, -20, -150), (220, 470, 320)),
             zoom=1.05, boyut=(11.7, 8.3),
-            baslik="TASLAK — SD-AY-02 pençe (t10 × b100, S355MC): enine + üst tahta paketinin altını kavrar (A köşesi, x = 0 yüzü)",
+            baslik="TASLAK — SD-AY-02 pençe (bacak t8, tırnak t10 × b100, S355MC): enine + üst tahta paketinin altını kavrar (A köşesi, x = 0 yüzü)",
             alt_yazi="TASLAK · bağlantı braketi yok · P-3 ≥ 19,2 kN (Deniz el hesabı) · STEP YOK · E. Kaya 2026-12-03",
-            etiketler=[("SD-AY-02 bacak t10, Ø10,5 mafsal deliği z 30", (-10, 152, 30), (-60, 40)),
+            etiketler=[("SD-AY-02 bacak t8, Ø10,5 mafsal deliği z 30", (-10, 152, 30), (-60, 40)),
                        ("tırnak 65 × 100 × 10 → enine tahta alt yüzü z −44", (30, 152, -49), (-80, -40)),
                        ("köşe takozu 145×100×78", (0, 50, -90), (40, -30)),
                        ("enine tahta 145×22 + üst tahta 22 (kavrama 44)", (0, 250, -30), (-40, 30)),
