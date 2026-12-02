@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-03 00:50 — Gece vardiyası: B dikmesi çizimi, rev B doğrulaması
+- Görev: zamanlanmış görev (Sami) — çalışma vardiyası, vardiya notu "ilk iş" listesi.
+- Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Deniz'i aynı anda başlattım; kimlikleri ofis.md'ye yazdım; rapor-2026-12-03, vardiya notu.
+- Ürettiğim dosyalar: docs/rapor-2026-12-03.md, docs/vardiya-notu.md, iletisim/ofis.md
+- Ofis görüşmeleri: aracılık yok; Deniz → Emre pençe girdisi, Kerem 3 karar (19,2 kN, BK-04 iptal, bacak t8 + köşe lamı).
+- Varsayımlar / TAHMİN'ler: Sami'nin 3 kararı cevapsız → geçici varsayımlar sürdü.
+- Açık sorular ve riskler: Ayşe denetimi birikti (8 sayfa); kulak yüzleri sınırda; pençe palet kapasitesi.
+- Sonraki adım: Emre + Ayşe + Kerem ofisi.
+
 ## 2026-12-02 00:47 — Gece vardiyası koordinasyonu
 - Görev: zamanlanmış çalışma vardiyası (Sami'nin gece rutini).
 - Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Ayşe'yi aynı anda başlattım (Ayşe'nin denetimi 3 gecedir bekliyordu); kimlikleri ofis.md'ye yazdım; rapor-2026-12-02, vardiya notu.

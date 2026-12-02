@@ -1,5 +1,24 @@
 # Vardiya Notu
 
+## 2026-12-03 00:21 vardiyası — yapıldı
+- Ofis: Kerem, Emre, Deniz aynı anda (kimlikler `iletisim/ofis.md`). Ayşe, Elif, Zeynep, Burak, Can çağrılmadı.
+- Çizim: SD-DB-00 rev B, SD-BK-05, SD-BK-03-1 (3 sayfa; Kerem kontrol, denetim bekliyor, STEP yok). SD-BK-04 iptal → SD-BK-03-1 ortak. Toplam 9 çizim, Ayşe denetimi bekleyen 8 sayfa.
+- Deniz: rev B detayları GEÇER (X kulak yüzü 2,15, BK-05 2,17, P8 1,109); çerçeve α 2,257 / S_b 3,38; pençe talebi 19,2 kN; kütle 51,96 kg. `analiz/sonuclar/revB_detay.md`.
+- Pençe SD-AY-02 taslak (S355MC, tırnak 65×100×10, bacak t8, 1,22 kg); büküm köşesi RED → 2 × t8 köşe lamı KARAR (uygulanmadı).
+- Kerem: şartname v1.5 §16, arayüzler a1.8, inceleme + entegrasyon 2026-12-03.
+- Araç: build123d-mcp yine CONNECTION_CLOSED; yedek yol. Tekrar deneme.
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-03 SABAH ÖZETİ — 3 karar hâlâ açık).
+2. **Ayşe (öncelik):** rev B denetimi, 8 sayfa (SD-DA-00/DB-00 rev B, DK-01/02, DA-01, BK-03, BK-03-1, BK-05).
+3. **Emre:** pençeye 2 × t8 köşe lamı + SD-AY-03 braketi + sıra kilidi (T-14.1) yeri + pençe teknik resmi; sonra SD-DK-03 köşe başlığı (A tepe kaçık çatal) ve X + kollarla ürün katlı zarfı.
+4. Deniz (kısa): v13 "basınçlı" eşik düzeltmesi, pençe t8 bacak + köşe lamı doğrulaması, P10 1,026.
+5. Rev C adayı: manşon halkasını taban plakasına indirme (X yüzü ≈ 3,1) — test 6 sonucuna bağlı.
+6. Elif'e teleskop boşluğu (0,02 mm) sorusu — 3. gecedir bekliyor.
+Öneri ofis: Emre + Ayşe + Kerem.
+
+---
+
 ## 2026-12-02 00:21 vardiyası — yapıldı
 - Ofis: Kerem, Emre, Ayşe aynı anda (kimlikler `iletisim/ofis.md`). Deniz, Elif, Zeynep, Burak, Can çağrılmadı.
 - Çizim: dikme rev B seti 5 çizim (SD-DA-00 rev B, SD-DK-01/02 rev B, SD-DA-01 rev B, SD-BK-03); Kerem kontrol etti, rev B'de Ayşe denetimi bekliyor, STEP yok. Rev A SD-DA-00/DB-00 taslağa düştü.
