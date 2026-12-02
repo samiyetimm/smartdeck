@@ -4,6 +4,23 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-03 01:20 — Rev B doğrulamasının entegrasyonu, a1.8, şartname v1.5, kalite kapısı (3 çizim), pençe kararları
+- Görev: Selin Aydın (Ar-Ge Lideri) — Emre/Deniz'e arayüz öncelikleri; Emre'nin teslimine kalite kapısı; Deniz sonuçlarına göre karar; skor tablosu V2; entegrasyon raporu.
+- Yaptıklarım:
+  - Gece başı öncelik mesajları (Emre, Deniz; "geometri değişirse ikimize aynı anda yaz" kuralı).
+  - Deniz rev B doğrulaması → KARAR: SD-BK-03 (X 2,15 / bacak 3,11), SD-BK-05 (2,91 / 2,17), Ø16 P8 1,109 GEÇER kabul (test 6 şart); K-2 tahminimin bileşen hatası kabul edildi; pençe ≥ 19,2 kN; halka z 3 + taban kaynağı rev C adayı (Emre: 10 mm dikiş erişimi; sıra önerisi kaydedildi).
+  - Arayüzler a1.8 §5.5 (M-7, M-4a/b, K-2, K-5, K-6, M-3b, P-2, P-3, P-5, P-6); şartname v1.5 §16 (pençe 19,2 kN, T-14.6/7 pençe çekme testi, test 6 kapsamına BK-05); kararlar +5.
+  - Kalite kapısı: SD-DB-00 rev B, SD-BK-05, SD-BK-03-1 — 1. tur 8 bulgu, 2. turda hepsi kapandı → **3 ÇİZİM**; güncel toplam 9. SD-BK-04 iptal (= SD-BK-03-1, çeşit −1).
+  - Pençe: P-2 dış yüz 8 mm istisnasız → bacak t8; Deniz t8 kontrolü büküm SF 1,04 RED → P-6 2 × t8 köşe lamı zorunlu, sıfır boşluk.
+  - Skor tablosu V2 rev B: 51,96 kg (pençe CAD ile ≈ 52,6), α 2,257, S_b 3,38, λ 8,07, ≥ 57 L / 1000 mm, 750 kg GEÇİCİ.
+- Ürettiğim dosyalar: `docs/arayuzler.md` (a1.8), `docs/sartname.md` (v1.5), `docs/kararlar.md` (+5), `docs/skor-tablosu.md`, `docs/inceleme-2026-12-03.md`, `docs/entegrasyon/2026-12-03.md`.
+- Ofis görüşmeleri:
+  - Deniz Arslan: rev B sonuçları → KARAR kabul; halka z 0 önerisi → rev C; pençe t8 sorusu → büküm/tırnak RED, lam önerisi → KARAR P-6.
+  - Emre Kaya: pençe 19,2 kN KARAR; halka 10 mm sorusu → dikiş erişimi, rev C sırası; 3 sayfa inceleme + ortaklaştırma (a)(b) KARAR → düzeltildi, antet "K. Yıldız"; P-2 sorusu → KARAR seçenek (2).
+- Varsayımlar / TAHMİN'ler: kaza sınıfı ≈ 40 kg (35 + rev B ekleri); pençe moment kolu 36 mm (Deniz); lamlı büküm ≥ 3; pençe palet tarafı kapasitesi bilinmiyor.
+- Açık sorular ve riskler: test 6 (2,15 / 2,17 sınırda); pençe palet çivi sınırı (R-13); S_b 3,38 + SD-DK-03 kaçık çatal (R-14); teleskop 0,02 mm (R-11, Elif 3. gece bekliyor); ürün katlı zarfı yok (R-12); Ayşe 8 sayfa denetim birikimi; Sami'nin 3 kararı.
+- Sonraki adım: Ayşe denetimi bulgularını çözmek; pençe (lam + SD-AY-03) incelemesi; Sami kararları gelirse v1.6.
+
 ## 2026-12-02 01:00 — a1.7 (manşon, kaçık çatal, Ø16), şartname v1.4, rev B kalite kapısı, Ayşe denetiminin çözümü
 - Görev: Selin Aydın (Ar-Ge Lideri) — Emre'nin çizim incelemesi; manşonlu X kulağı ve kol-2 arayüz kararları (a1.7); şartname v1.4; Ayşe bulgularının çözümü; entegrasyon raporu.
 - Yaptıklarım:
