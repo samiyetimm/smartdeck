@@ -4,6 +4,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-03 01:10 — Rev B (a1.7) detay doğrulaması: SD-BK-03, SD-BK-05, Ø16 pim, BOM
+- Görev: Selin (vardiya), Kerem öncelik sırası: manşonlu kulak, kaçık çatal, Ø16 + P8, Ayşe §2.3 + BOM (Y-3), pençe girdisi.
+- Yaptıklarım (el hesabı + çerçeve; test 6/FEA bekliyor):
+  - SD-BK-03: X yüzü **2,15** (Kerem TAHMİN 2,7; halka ucu etkisi), bacak 3,11, kaynak a2 4,72/6,48, Tablo 3.9 a 1,73 → GEÇER. Akma çizgisi bir-uç-serbest formülü türetildi.
+  - SD-BK-05: burulma e·F_y 0,32, eğilme e·F_z 0,46 kN·m (K-2 bileşenleri tersti) → □70 τ 17 / σ 39 MPa; U kaynak 2,91; manşon +x yüzü 2,17; çerçeve e_x 52 ile dikme 1,155 → 1,126 → GEÇER.
+  - Ø16: P8 1,109 (H1750), 1,31 (H1000) → GEÇER.
+  - Çerçeve rev B (Ø16 + e_x 52, tam LC, H1000/H1750): α 2,257, S_b 3,38, λ 8,07, kaza 2,05; kalkma −9,58 kN → pençe ≥ 19,2 kN. v13 basınç eşiği yapay RED (yatay kol N −2,1 N → 0,754; fiziksel 1,13).
+  - BOM rev B 51,96 kg/ünite (CAD dikme grupları); Ayşe §2.3 dört soru cevaplandı.
+- Ürettiğim dosyalar: `analiz/revB_detay.py`, `analiz/revB_cerceve.py`, `analiz/sonuclar/revB_detay.{md,json}`, `analiz/sonuclar/revB_cerceve_H{1000,1750}_e52.json`.
+- Ofis görüşmeleri: Emre — pençe sorusu (t, kavrama, bağlantı, yük yolu) → düşey çekme 19,2 kN, üst+bağlantı tahtası altı kavrama, ≥ 4900–5100 mm² temas, t10 × b80–100 S355MC, pim Ø10 ya da a3–a4 kaynak; t5 TAHMİN'i RED. Kerem — öncelik sırası alındı; sonuçlar + skor değerleri + halka z 0 önerisi iletildi (KARAR onda).
+- Varsayımlar / TAHMİN'ler: k_m 0,91; plaka ucu–halka ucu 10 mm serbest kenar; e_x dört X altına (tutucu); A tepesi çatal el hesabı; pençe 1,8 kg, DK-03 0,94 kg, f_c90 3,75 MPa.
+- Açık sorular ve riskler: X yüzü/BK-05 yüzü sınırda (test 6); palet çivisi sökülmesi pençe sınırı; X kademe pimi P10 1,026; φ_K ve K4 TAHMİN'leri.
+- Sonraki adım: v13 basınç eşiğini göreli yap; SD-DK-03 kaçık çatal modeli gelince kontrol; pençe modeli doğrulaması; Ø12/D70 ve V4 v1.3.
+
 ## 2026-12-01 03:30 — V2 v1.3 (§14) yeniden boyutlandırma, φ_K, detay kontrolleri
 - Görev: Selin (vardiya), Kerem öncelikleri: V2'yi §14 LC'leriyle boyutlandır; δ_st/φ_K; SD-BK-02, SD-PM-02; X krankı; LC-K5; a_F ve φ_K duyarlılığı; skor tablosu v1.3 satırı.
 - Yaptıklarım:
