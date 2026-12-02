@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.4** (taslak, ONAYSIZ; 2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -766,9 +766,26 @@ X çaprazının iki kolu kesişmek için iki x düzleminde durur (kol-1 x 10–6
 14. EPAL 1 ürün veri sayfası (Qimarox kopyası). https://www.qimarox.com/wp-content/uploads/2020/12/EPAL1_Produktdatenblatt_GB.pdf
 15. Wikipedia, EUR-pallet (yalnızca genel ölçüler ve en az 78 çivi; parça ölçüsü vermiyor). https://en.wikipedia.org/wiki/EUR-pallet
 
+## 16. § v1.5 — Rev B doğrulaması sonrası şartlar (2026-12-03)
+Kaynak: Deniz Arslan `analiz/sonuclar/revB_detay.md` (el hesabı + çerçeve modeli, e_x 52 dahil; formül biçimleri DOĞRULANMADI). Arayüz: `docs/arayuzler.md` a1.8 §5.5.
+
+### 16.1 Pençe (SD-AY-02) çekme şartı
+- Tasarım çekme kuvveti **≥ 19,2 kN** pençe başına (= 2 × 9,58 kN; LC-K4 boş ünite, H1750, X kol-2 kaçıklığı dahil, tutucu). §14 / AK1'deki 17 kN ve a1.6 P-3'teki 18,1/18,3 kN değerleri iptal.
+- §14.5-4 (kalkma ≤ pençe kapasitesinin 1/2'si) geçerli: pençe + palet bağlantısı (çivi/blok) kapasitesi ≥ 38,4 kN hedef; palet tarafı (çivi sökülmesi, ahşap basıncı) hesapla alınamaz (TAHMİN).
+- **T-14.6/7 (yeni, prototip):** gerçek EUR palet köşesinde (EN 13698-1, kullanılmış + yeni, ≥ 3'er) pençe çekme testi; kabul: 19,2 kN'da kalıcı şekil değiştirme yok, göçme ≥ 38,4 kN ya da ölçülen değerle §14.5-4 yeniden değerlendirilir.
+
+### 16.2 Test 6 kapsamı (T-14.6/6)
+- 1:1 manşonlu kulak testi hem **SD-BK-03-2 X kulağı (y yönü, ≥ 2 × 9,75 kN)** hem **SD-BK-05 kutu–manşon +x yüzü** (moment çifti, ≥ 2 × 5,4 kN eşdeğer) için yapılır. El hesabı oranları: 2,15 ve 2,17 (sınırda).
+- Test 6 ≥ 2,0 doğrulamazsa rev C: halka z 3'e iner, taban plakasına a2 çevre kaynak (X yüzü ≈ 3,1; sıralama a1.8 M-4b).
+
+### 16.3 Doğrulama durumu (bilgi)
+- Ø16 dikme pimi P8 servis 1,109 (H1750) → §15 P8 şartı sağlanır.
+- Çerçeve (kaçıklık dahil): α_min 2,257, S_b 3,38, λ_cr 8,07 → §13/§14 şartları sağlanır. İzinli yük 1,75 m'de 750 kg (GEÇİCİ; φ_K testi ve pençe açık).
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.5 | 2026-12-03 | Bölüm 16: pençe ≥ 19,2 kN (Deniz rev B), T-14.6/7 pençe çekme testi, test 6 kapsamına SD-BK-05; rev C halka z 3 koşulu. Kerem Yıldız. |
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
 | v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |
 | v1.2 | 2026-11-29 | Kalite denetimi (B1–B10, Y3, Y5, T1, C2) ve üretilebilirlik raporu işlendi. Yeni Bölüm 13 (Analiz yöntemi, bağlayıcı): birincil yöntem 2. mertebe + L/200 + n−1 teleskop kırığı (δ_max ile); S_b ≥ 3,0 kusurlu 2. mertebe yük çarpanı olarak tanımlandı ([SAMİ KARARI] K-13.2); dikmede yalnız 125 mm kademe delikleri, e1 ≥ 45 mm, 31,25 mm adım RED (p1 < 2,2·d0); pim kontrolleri P1–P10 (EN 1993-1-8 Tablo 3.4, 3.9, 3.10); pimler S6 (Ø10 + Ø14) ve tutsak pim poka-yoke; h_G(H) koda; LC2u, LC7b, LC8 (parametrik) bu turda; taşımada form kilidi ya da doğrudan bağlama, top-over yasak ([SAMİ KARARI] K-13.6); etiket bisection ile en çok 750 kg; S350GD+Z275 Sendzimir, sıcak daldırma yasak; S550 senaryoları geçersiz. Bölüm 1 ve 3.6 buna göre güncellendi. |
