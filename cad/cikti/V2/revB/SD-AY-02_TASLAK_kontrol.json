@@ -1,0 +1,35 @@
+{
+ "cakisma": {
+  "SD-AY-02 bacak × palet (tüm parçalar)": 0,
+  "SD-AY-02 bacak × SD-DA-00 rev B": 0,
+  "SD-AY-02 tırnak × palet (tüm parçalar)": 0,
+  "SD-AY-02 tırnak × SD-DA-00 rev B": 0,
+  "B: SD-AY-02 (ayna) × SD-DB-00 rev B": 0,
+  "B: SD-AY-02 (ayna) × palet": 0
+ },
+ "temas": {
+  "tırnak üst z / enine tahta alt z": [
+   -44.0,
+   -44.0
+  ],
+  "kavrama alanı mm² (x 0–65 × b 100)": 6500.0,
+  "gerekli (Deniz, 19,2 kN, C24 f_c90 TAHMİN)": 5100,
+  "takoz y-boşluğu mm": 2.0,
+  "dış yüz çıkıntısı mm (bütçe 8, P-2)": 10.0,
+  "R-8 köşe zarfı: pençe x_min": -10.0
+ },
+ "kutle_kg": {
+  "SD-AY-02": 1.398,
+  "kalemler": {
+   "SD-AY-02 bacak": 0.8881,
+   "SD-AY-02 tırnak": 0.5102
+  },
+  "a1.6 145×50×8 TAHMİN karşılığı": 0.455
+ },
+ "not": [
+  "Bağlantı braketi SD-AY-03 (pençe ↔ taban plakası/L kılıf, y 73→102) MODELLENMEDİ → TASLAK",
+  "Büküm keskin modellendi (iç R 15 TAHMİN)",
+  "P-2: bacak t10 → çıkıntı 10 > 8 (Kerem'e soruldu)",
+  "Sıra kilidi T-14.1 için yer: bacak üstü z 0…60, mafsal deliği z 30 (mekanizma yok)"
+ ]
+}

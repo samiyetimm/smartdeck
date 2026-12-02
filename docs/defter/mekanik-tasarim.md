@@ -4,6 +4,25 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-03 00:2x vardiyası — SD-DB-00 rev B + SD-BK-05 + SD-BK-03-1 teknik resim (3 s., ÇİZİM, STEP YOK); pençe SD-AY-02 TASLAK model
+- Görev: Selin Aydın — (1) SD-DB-00 rev B resmi + SD-BK-04/05 parça resimleri, gölgeli render; (2) zaman kalırsa pençe SD-AY-02 katı modeli (Deniz'den boyut).
+- Yaptıklarım:
+  - Araç: build123d-mcp CONNECTION_CLOSED, kurulum denenmedi → yedek yol. **STEP YOK.**
+  - `cad/resim_revB_DB.py` (yeni): B GERÇEK konumda (y aynası; ön görünüş A tarafından, −y bakış). s.1 SD-DB-00 rev B montaj: ön/sol 1:5 kırık, üst 1:5, Kesit F–F 1:2 (z 50, halka + SD-BK-05, delikte kesik), Detay D 1:2 (ayak, BK-05 ölçüleri, ISO 2553 kaynak sembolleri a1,5/a2/a3), Detay E 1:2 (pim+yay), balon 1–6, parça listesi. s.2 SD-BK-05: ön/sol 1:1, Kesit F–F 1:1, SD-BK-05-2 plaka detayı, 6 kalem parça listesi (kesim ölçüleri), delik tablosu D1–D2, kritik: eş eksen Ø0,2, 52 +0,5/0, z 50 ±0,5. s.3 SD-BK-03-1 (eski SD-BK-04): ön/sol 1:2, Kesit A–A 1:1.
+  - Render `cad/cikti/V2/revB/SD-DB-00_revB_izometrik.png` (palet köşesinde H1000, etiketli, ölçek; `montaj_revB.py --render-db`). Yakın plan: mevcut `SD-DB-00_revB_detay_BK05(_alt).png`.
+  - **Kütle (modelden):** SD-DB-00 rev B 6,314 kg (DK-01 3,970 · BK-03-1 kulaksız 0,596 · AY-01 0,185 · BK-03 0,730 · BK-05 0,637 · PM-02 0,195). BOM farkı dün yazıldığı gibi (dikme seti +15 %); geometri değişmedi.
+  - Çakışma: geometri değişmedi → `cakisma_ve_tolerans_revB.json` (57 kontrol, 0) geçerli.
+  - Kerem incelemesi (R-1…R-3, G-1…G-3) + KARAR (a) SD-BK-04 İPTAL → SD-BK-03-1 kulaksız (parça çeşidi −1), (b) SD-BK-05-1 = SD-BK-03-2 → uygulandı, antet "Kontrol eden: K. Yıldız".
+  - Pençe `cad/parcalar/SD-AY-02.py` + `cad/montaj_pence.py` (TASLAK): S355MC t10 × b100; bacak x −10…0, z −54…+60, Ø10,5 mafsal z 30; tırnak 65 × 100 × 10 enine tahta altında (z −44), y 102–202. **1,398 kg** (a1.6 145×50×8 TAHMİN 0,455 → +207 %). Çakışma 0 (palet, SD-DA-00 A; ayna B × SD-DB-00, palet). Kavrama 6500 ≥ 5100 mm². Dış yüz çıkıntısı **10 > 8** (P-2). Render `SD-AY-02_TASLAK_izometrik.png`, `SD-AY-02_TASLAK_kontrol.json`.
+- Self-check (SD-DB-00, SD-BK-05, SD-BK-03-1): A gerçek kesit ✔, delikler/pim/yay/kulak/çatal ✔, palet bağlamı ✔, gölgeli render izometrik + 2 yakın plan ✔, pozlar (açık/katlı dikmeler dün) ✔, kütle ✔ · B A3/ISO 5457/ISO 7200 ✔, 1. açı ≥ 3 görünüş + kesit + detay ✔, ölçüler + delik tablosu + ISO 2768-mK + kritik tol. ✔, balon + parça listesi ✔ → **3 sayfa ÇİZİM** (Kerem kontrol, denetim bekliyor). **SD-AY-02 TASLAK — eksik: bağlantı braketi SD-AY-03, büküm R, teknik resim, P-2 çözümü.**
+- Ürettiğim dosyalar: `cad/resim_revB_DB.py`, `cad/montaj_revB.py` (render_db), `cad/parcalar/SD-AY-02.py`, `cad/montaj_pence.py`, `cad/parcalar/SD-BK-04.py` (docstring boy 180); `cad/cikti/V2/revB/resim/SD-DB-00_revB_teknik_resim.pdf` + `SD-DB-00_revB.png`, `SD-BK-05.png`, `SD-BK-03-1.png`; `cad/cikti/V2/revB/SD-DB-00_revB_izometrik.png`, `SD-AY-02_TASLAK_izometrik.png`, `SD-AY-02_TASLAK_kontrol.json`, `stl/SD-AY-02.stl`.
+- Ofis görüşmeleri:
+  - Deniz: pençe yükü düşey çekme 19,2 kN (LC-K4, X kaçıklığı dahil) + 2,8 kN yanal TAHMİN; kavrama enine+üst tahta altı (I-07), ezilme ≥ 5100 mm²; tırnak t10 × b80 SF ≈ 2,1 (b100 rahat); bağlantı pim Ø10 (45 kN) ya da kaynak a3/a4; risk: palet çivi sökülmesi → çekme testi. Rev B detayları GEÇER.
+  - Kerem: P-3 KARAR ≥ 19,2 kN; inceleme + KARAR (a)/(b) → uygulandı, ÇİZİM. Soru (halka z 10 boşluğu) → cevabım: evet, boru–plaka a1,5 dikiş erişimi; rev C önerisi: önce boru–plaka, halka alt iç köşe 3×45° pah, halka–plaka a2 dış çevre; B'de dış yarım manşon plaka kenarı dışında. P-2 (çıkıntı 10 > 8) sorusu gönderildi — cevap bekleniyor.
+- Varsayımlar / TAHMİN'ler: pençe büküm iç R 15, bağlantı şekli; SD-BK-05 → manşon a3; EUR palet ölçüleri (alt tahta genişliği DOĞRULANMADI); C24 f_c90 (Deniz).
+- Açık sorular ve riskler: (1) P-2 çıkıntı 10 > 8 — Kerem KARAR; (2) SD-AY-03 bağlantı braketi (taban plakası/L kılıf ↔ pençe, y 73→102) ve sıra kilidi T-14.1 yeri; (3) palet çivi sökülme sınırı → test; (4) halka z 3 + taban kaynağı rev C adayı; (5) teleskop min boşluk 0,02 (dün) sürüyor.
+- Sonraki adım: P-2 kararıyla SD-AY-02 + SD-AY-03 modeli ve resmi; SD-DK-03 köşe başlığı; X + kollar → ürün katlı zarfı.
+
 ## 2026-12-02 00:21 vardiyası — Dikme rev B (□70/□65, Ø16 pim, SD-PM-03 yay) + manşonlu kulak SD-BK-03/04/05: katı model, 7 render, 5 sayfa A3 resim (STEP YOK)
 - Görev: Selin Aydın — (1) dikme rev B (v1.3 kararları) SD-DK-01/02, SD-DA-00 (+SD-DB-00), geçme boşluğu EN 10219-2, çakışma; SD-DA-00 rev B tam standart; (2) manşonlu X kulağı (SD-BK-02 yerine) + kol-2 kaçıklık; (3) zaman kalırsa P8 yuva takviyesi, SD-DK-03.
 - Yaptıklarım:

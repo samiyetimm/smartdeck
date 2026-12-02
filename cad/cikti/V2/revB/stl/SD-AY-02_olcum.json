@@ -1,0 +1,17 @@
+{
+ "parca": "SD-AY-02",
+ "hacim_mm3": 178140.0,
+ "kutle_kg": 1.3984,
+ "sinir_kutusu_mm": [
+  75.0,
+  100.0,
+  114.0
+ ],
+ "min": [
+  -10.0,
+  102.0,
+  -54.0
+ ],
+ "ucgen": 1316,
+ "su_gecirmez": true
+}
