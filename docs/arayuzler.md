@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a1.7 (2026-12-02 01:00), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a1.8 (2026-12-03 00:45), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -148,9 +148,25 @@ Durum: ONAYSIZ. El hesabı ön kontrolleri Kerem (TAHMİN) — **Deniz doğrulam
 | K-4 | R-8 güncel | X parçalarının x_max ≈ 117 → **alt yük kısa uçta palet ucundan ≥ 120 mm geri** (şartname v1.4 §14.3-8) | Emre x_max'ı modelden raporlar |
 | P-5 | Dikme pimi | **Ø14 → Ø16** (SD-PM-01 rev B, h11); dikme delikleri **Ø16,5 (+0,2/0)**, konumlar/adım aynı (92 + k·125, yuva z 908); SD-PM-02 kapak deliği Ø16,6 | P8 servis 0,6·t·d·f_y/F, 4 duvar (iç boru da 2 mm → dış yuva pulu tek başına yetmez): 0,998 × 16/14 ≈ **1,14** ≥ 1 (TAHMİN). e1 = 45 ≥ 1,2·d0 = 19,8; p1 125 ≥ 2,2·d0 = 36,3. Alternatif iç boru t 2,5 (+1,8 kg) RED |
 
+### 5.5 a1.8 (2026-12-03) — Deniz rev B doğrulaması sonrası (KARAR; Emre + Deniz'e 00:42 mesajla)
+Durum: ONAYSIZ (el hesabı + çerçeve modeli, `analiz/sonuclar/revB_detay.md`; test 6 / FEA bekliyor; Ayşe denetimi bekliyor). Geometri DEĞİŞMEDİ; yalnız şartlar ve ön kontrol değerleri güncellendi.
+
+| No | Konu | Değer | Gerekçe |
+|---|---|---|---|
+| M-7 (rev) | Manşon ön kontrolü | X yüzü **2,15** (2,7 TAHMİN iptal), bacak 3,11, kulak–manşon kaynağı 4,72 / 6,48, Tablo 3.9 a 1,73 → GEÇER | Deniz: plaka ucu halka ucuna 10 mm → bir uçta yayılım yok; halka sınıf 1 (b0/t0 24,3, c/t 21,3 ≤ 27,0) |
+| M-4a (aday, rev C) | Halka alt ucu | z 10 → z 3, SD-AY-01'e çevre kaynak (X yüzü ≈ 3,1, +0,04 kg) — **bu gece uygulanmaz** | 2,15 ≥ 2,0 geçiyor; boru–plaka a1,5 dikişine erişim sorusu (Emre); test 6 sonucu 2,15'i doğrulamazsa uygulanır |
+| K-2 (rev) | Kaçıklığın dikmeye etkisi | e_x 52 mm; **burulma T = e·F_y = 0,32 kN·m, eğilme M_y = e·F_z = 0,46 kN·m** → □70 τ 17 / σ 39 MPa; A tepe iç □65 τ 20 / σ 45 MPa; çerçeve dikme oranı 1,155 → 1,126 | a1.7'de bileşenler ters atanmıştı (Deniz düzeltmesi) |
+| K-5 | SD-BK-05 bağlantısı | Kutu–manşon U kaynağı a2 2,91; manşon +x yüzü 2,17 (sınırda); kutu 19,4 → GEÇER | test 6 kapsamına BK-05 yönü de eklenir |
+| P-3 (rev) | Pençe çekme şartı | **≥ 19,2 kN** (2 × 9,58 kN, LC-K4 boş ünite, kaçıklık dahil, tutucu); 18,1/18,3 iptal | Deniz rev B çerçeve; palet çivi sökülmesi sınırı okunmadı → pençe çekme testi (gerçek EUR palet köşesi) |
+| M-3b | SD-BK-04 iptal (Emre önerisi a) | B'nin dış yarım manşonu = **SD-BK-03-1** (kulaksız; A ve B ortak stok, L73×73×3 L180). B dikmesi: 2 × SD-BK-03-1 (biri BK-03 grubunda kulaklı) | Geometri özdeş → parça çeşidi −1 (ölçüt 5) |
+| K-6 | SD-BK-05 iç plaka (Emre önerisi b) | SD-BK-05 kalem 1 = **SD-BK-03-2** (37×60×4 Ø10,5) | Ortak parça |
+| M-4b (rev C sırası, Emre) | Halka z 3 uygulanırsa | Önce boru–plaka a1,5 (+ görsel muayene), sonra halka alt iç köşesinde 3×45° pah (dikişi örter), halka plakaya oturur, dış çevreden halka–plaka a2. B'de SD-BK-03-1 dış kanatları plaka kenarı dışında → orada yalnız alın | Emre 00:50 cevabı |
+| P-5 (rev) | Dikme pimi Ø16 | P8 servis **1,109** (H1750), H1000 1,31 → GEÇER | Ø14: 0,998 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a1.8 | 2026-12-03 | §5.5: Deniz rev B doğrulaması → M-7 X yüzü 2,15 (GEÇER), K-2 bileşen düzeltmesi (T 0,32 / M_y 0,46 kN·m), pençe P-3 ≥ 19,2 kN, P8 1,109; halka z 3 + taban kaynağı rev C adayı (M-4b sıra); SD-BK-04 iptal → SD-BK-03-1 ortak (M-3b), BK-05 iç plaka = BK-03-2 (K-6). Geometri değişmedi. |
 | a1.7 | 2026-12-02 | §5.4: manşonlu kulak (L 73×73×3 halka, z 10–190, SD-BK-03/04; SD-DA-01 rev B L 73×73×3), kulak plakası 60×37×4, kol-2 kaçık kutu çatal SD-BK-05 (krank ve konsol pim RED), X orta pul, R-8 ≥ 120 mm, dikme pimi Ø16 (P8). Emre'ye KARAR 00:40. Deniz doğrulaması bekliyor. |
 | a1.6 | 2026-12-01 | **Dikme kesiti v1.3 bazı: dış □70×2,0 / iç □65×2,0** (geçici; Deniz tüm LC H1750: 60×2,0 LC-F3 0,789 / LC-K4 0,907 < 1; 70×2,0 1,155 / 1,270; +2,4 kg/ünite). Boşluk 0,5/taraf (I-01) korunur; delik düzeni, Ø14 pim, adım 125, boylar aynı. **Rev B gerekir:** SD-DK-01, SD-DK-02, SD-DA-00 (L kılıf 75×75×3, TAHMİN), SD-DA-01, SD-DB-00, SD-PM-02 konumu, SD-AY-01 (100×80 yeterli, kontrol). §3 tablosu (□60/□55) rev A'dır. |
 | a1.5 | 2026-12-01 | **X alt kulağı z = 100 → 50 (plaka z 30–70), X üst bağlantı tepe − 60 → tepe − 30** (geçici analiz bazı, Deniz v1.3: LC-K4 3,7 kN altında dış boru B1 z = 100'de M = 375 N·m, oran 0,846 < 1; z 60 / tepe − 30 ile 1,000; iç boru kalınlaştırmak etkisiz). Dikme □60×2,0 / □55×2,0 sabit. SD-DA-00 / SD-DB-00 rev B gerekir (Emre, 2026-12-02); üst bağlantı SD-DK-03 C-6 ile. Alternatif: B'ye manşon +0,7 kg. |
