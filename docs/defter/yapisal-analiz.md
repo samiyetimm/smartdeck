@@ -16,6 +16,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Ofis görüşmeleri: Emre — pençe sorusu (t, kavrama, bağlantı, yük yolu) → düşey çekme 19,2 kN, üst+bağlantı tahtası altı kavrama, ≥ 4900–5100 mm² temas, t10 × b80–100 S355MC, pim Ø10 ya da a3–a4 kaynak; t5 TAHMİN'i RED. Kerem — öncelik sırası alındı; sonuçlar + skor değerleri + halka z 0 önerisi iletildi (KARAR onda).
 - Varsayımlar / TAHMİN'ler: k_m 0,91; plaka ucu–halka ucu 10 mm serbest kenar; e_x dört X altına (tutucu); A tepesi çatal el hesabı; pençe 1,8 kg, DK-03 0,94 kg, f_c90 3,75 MPa.
 - Açık sorular ve riskler: X yüzü/BK-05 yüzü sınırda (test 6); palet çivisi sökülmesi pençe sınırı; X kademe pimi P10 1,026; φ_K ve K4 TAHMİN'leri.
+- Ek (Kerem SORU, kayıttan sonra): pençe t8×b100 → bacak çekmesi SF 29,6 GEÇER; büküm SF 1,04 ve tırnak t10 kökü 1,69 (W_el, e ≈ 36 mm TAHMİN) RED → büküm köşesine +x tarafında 2 × t8 köşe lamı (≥ 40×40) ZORUNLU; ahşap 2,95 MPa GEÇER; bacak dış yüze sıfır boşlukla oturmalı.
 - Sonraki adım: v13 basınç eşiğini göreli yap; SD-DK-03 kaçık çatal modeli gelince kontrol; pençe modeli doğrulaması; Ø12/D70 ve V4 v1.3.
 
 ## 2026-12-01 03:30 — V2 v1.3 (§14) yeniden boyutlandırma, φ_K, detay kontrolleri
