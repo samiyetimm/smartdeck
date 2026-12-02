@@ -1,0 +1,65 @@
+{
+ "H": 1000.0,
+ "e_x": 52.0,
+ "pim_d_dikme": 16,
+ "oran_tum_olasi": [
+  0.7573882349279111,
+  "LC-K1b 1kN kol1_orta y+ boş"
+ ],
+ "oran_guv_olasi": [
+  0.7573882349279111,
+  "LC-K1b 1kN kol1_orta y+ boş"
+ ],
+ "alfa_min_olasi": [
+  2.2523452001499686,
+  "LC-K1b 1kN kol1_orta y+ yüklü"
+ ],
+ "S_b_olasi": [
+  2.2721647047837332,
+  "LC-K1b 1kN kol1_orta y+ boş"
+ ],
+ "lam_olasi": [
+  28.93253982443673,
+  "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ ],
+ "oran_tum_kaza": [
+  2.370501595666109,
+  "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+ ],
+ "Rz_min": [
+  -6296.941496656796,
+  "LC-F2 y+0.800g (u=13mm)"
+ ],
+ "oran_dikme": [
+  1.5180495812121186,
+  "Dikme A2",
+  "LC-K3a oturtma φK=3.65 ex+ey+"
+ ],
+ "oran_x_capraz": [
+  2.1779249722503207,
+  "X çapraz 1b",
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_yatay_kol": [
+  0.7573882349279111,
+  "Yatay kol 1",
+  "LC-K1b 1kN kol1_orta y+ boş"
+ ],
+ "oran_diyag_kol": [
+  3.059931848022229,
+  "Diyagonal kol 2A",
+  "LC-K4 sürtme 3.7kN A2_H x+ yüklü"
+ ],
+ "pim_dikme": [
+  1.314725268113965,
+  "P2",
+  1.314725268113965,
+  "LC-K3a oturtma φK=3.65 ex+ey+"
+ ],
+ "pim_x_capraz": [
+  1.2535636813229774,
+  "P10",
+  806.5708228140033,
+  "LC1 statik 1,0g"
+ ]
+}

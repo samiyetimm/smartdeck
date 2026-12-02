@@ -1,0 +1,213 @@
+{
+ "kaynak_kuvvetler": "v13_detay_V2_v13_D70.json (LC-K4, H1750 kuvvet, H1000 açı)",
+ "SD-BK-03 X kulağı (A, +y)": {
+  "F_N": 9750.160476067706,
+  "LC": "LC-K4 sürtme 3.7kN B2_H y+ yüklü",
+  "teta_deg": 38.431235878178875,
+  "plaka ezilme 1,5·t·d·fy": 4.369158856878714,
+  "Tablo 3.9 a (≥1)": 1.7252690899628993,
+  "Tablo 3.9 c (≥1)": 4.327034312572305,
+  "plaka net kesit": 14.418224227699758,
+  "kaynak kulak–manşon a2": 4.714690798681473,
+  "manşon yüzü (çekme, halka ucu a=10)": 2.149603285957239,
+  "manşon yüzü (halka ucu kaynaklı/sürekli, bilgi)": 3.0793297462164753,
+  "yüz (basınç, halka + boru, bilgi)": 3.1271446130864895,
+  "halka–boru çevre kaynağı a1,5 (tek uç, 3 yüz)": 8.889482338239187,
+  "halka köşe dikişi a2": 25.607275933244786,
+  "Fn_plaka_N": 3030.2276736256213,
+  "Ft_plaka_N": 3818.91706813092,
+  "N_Rk_yuz_a10_N": 11712.919927444056,
+  "N_Rk_yuz_iki_uc_N": 16778.88333314898
+ },
+ "SD-BK-03 bacak kulağı (A/B, +x)": {
+  "F_N": 6964.470891467814,
+  "LC": "LC-K4 sürtme 3.7kN A2_H x+ yüklü",
+  "teta_deg": 33.612220047370975,
+  "plaka ezilme 1,5·t·d·fy": 6.116760435051762,
+  "Tablo 3.9 a (≥1)": 1.904302759651257,
+  "Tablo 3.9 c (≥1)": 5.040086764443066,
+  "plaka net kesit": 20.185309435670817,
+  "kaynak kulak–manşon a2": 6.480040172183492,
+  "manşon yüzü (çekme, halka ucu a=10)": 3.1115504489037895,
+  "manşon yüzü (halka ucu kaynaklı/sürekli, bilgi)": 4.457329367123633,
+  "yüz (basınç, halka + boru, bilgi)": 4.52654138007765,
+  "halka–boru çevre kaynağı a1,5 (tek uç, 3 yüz)": 11.70620659699291,
+  "halka köşe dikişi a2": 40.25395947385679,
+  "Fn_plaka_N": 1927.6582277447983,
+  "Ft_plaka_N": 2900.016802801909,
+  "N_Rk_yuz_a10_N": 11712.919927444056,
+  "N_Rk_yuz_iki_uc_N": 16778.88333314898
+ },
+ "SD-BK-05 kaçık kutu çatal": {
+  "F_N": 9750.160476067706,
+  "dikme dış boru yalnız kaçıklık (von Mises, bilgi)": 7.185594411385571,
+  "halka–boru çevre kaynağı burulma (tek uç)": 10.489647146613034,
+  "kutu–manşon U kaynağı a2": 2.909705523315058,
+  "kutu kesiti (von Mises)": 19.367350873104375,
+  "manşon +x yüzü (moment çifti çekme, a=10)": 2.1692313614872205,
+  "dış plaka Tablo 3.9 a (≥1)": 1.7252690899628993,
+  "Fy_N": 6060.4553472512425,
+  "Fz_N": 8934.002247871003,
+  "T_Nmm": 315143.6780570646,
+  "My_Nmm": 464568.1168892922,
+  "tau_dis_MPa": 17.038477403604272,
+  "sig_dis_MPa": 38.75042283651915,
+  "W_dis": 11988.723809523808,
+  "tau_ic_MPa": 19.850319857461866,
+  "sig_ic_MPa": 45.241282822450344,
+  "kaynak_U_L_mm": 175.0,
+  "M_kaynak_Nmm": [
+   253546.98379457908,
+   -187614.04720529108,
+   127269.5622922761
+  ],
+  "fw_max_N_mm": 148.1552677893594,
+  "P_cek_N": 5399.571541974067
+ },
+ "cerceve_revB": {
+  "1000": {
+   "H": 1000.0,
+   "e_x": 52.0,
+   "pim_d_dikme": 16,
+   "oran_tum_olasi": [
+    0.7573882349279111,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "oran_guv_olasi": [
+    0.7573882349279111,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "alfa_min_olasi": [
+    2.2523452001499686,
+    "LC-K1b 1kN kol1_orta y+ yüklü"
+   ],
+   "S_b_olasi": [
+    2.2721647047837332,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "lam_olasi": [
+    28.93253982443673,
+    "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+   ],
+   "oran_tum_kaza": [
+    2.370501595666109,
+    "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+   ],
+   "Rz_min": [
+    -6296.941496656796,
+    "LC-F2 y+0.800g (u=13mm)"
+   ],
+   "oran_dikme": [
+    1.5180495812121186,
+    "Dikme A2",
+    "LC-K3a oturtma φK=3.65 ex+ey+"
+   ],
+   "oran_x_capraz": [
+    2.1779249722503207,
+    "X çapraz 1b",
+    "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+   ],
+   "oran_yatay_kol": [
+    0.7573882349279111,
+    "Yatay kol 1",
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "oran_diyag_kol": [
+    3.059931848022229,
+    "Diyagonal kol 2A",
+    "LC-K4 sürtme 3.7kN A2_H x+ yüklü"
+   ],
+   "pim_dikme": [
+    1.314725268113965,
+    "P2",
+    1.314725268113965,
+    "LC-K3a oturtma φK=3.65 ex+ey+"
+   ],
+   "pim_x_capraz": [
+    1.2535636813229774,
+    "P10",
+    806.5708228140033,
+    "LC1 statik 1,0g"
+   ]
+  },
+  "1750": {
+   "H": 1750.0,
+   "e_x": 52.0,
+   "pim_d_dikme": 16,
+   "oran_tum_olasi": [
+    0.7544358678668622,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "oran_guv_olasi": [
+    0.7544358678668622,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "alfa_min_olasi": [
+    2.2568933293855076,
+    "LC-K1b 1kN kol1_orta y+ yüklü"
+   ],
+   "S_b_olasi": [
+    2.2633076036005866,
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "lam_olasi": [
+    8.066099505851417,
+    "LC-K4 sürtme 3.7kN B2_H y+ yüklü"
+   ],
+   "oran_tum_kaza": [
+    2.0527335804550724,
+    "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+   ],
+   "Rz_min": [
+    -9584.201988476587,
+    "LC-K4 sürtme 3.7kN B2_H y- boş"
+   ],
+   "oran_dikme": [
+    1.1263868095290088,
+    "Dikme B1",
+    "LC-F3 direk 1.84kN B1 z=836 y+"
+   ],
+   "oran_x_capraz": [
+    1.1719877714883828,
+    "X çapraz 1b",
+    "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+   ],
+   "oran_yatay_kol": [
+    0.7544358678668622,
+    "Yatay kol 1",
+    "LC-K1b 1kN kol1_orta y+ boş"
+   ],
+   "oran_diyag_kol": [
+    1.7753073997215514,
+    "Diyagonal kol 2A",
+    "LC-K4 sürtme 3.7kN A2_H x+ yüklü"
+   ],
+   "pim_dikme": [
+    1.1086800417214837,
+    "P8",
+    8.647109558613764,
+    "LC1 statik 1,0g"
+   ],
+   "pim_x_capraz": [
+    1.0263667902275557,
+    "P10",
+    539.1071603783892,
+    "LC1 statik 1,0g"
+   ]
+  }
+ },
+ "BOM_revB": {
+  "kalemler": {
+   "X + kollar boru (BOM, kademe boyları Ls = (Lmax+(n−1)·150)/n)": 27.22,
+   "SD-DA-00 A dikmesi grubu (CAD rev B)": 6.207,
+   "SD-DB-00 B dikmesi grubu (CAD rev B)": 6.314,
+   "SD-DK-02 iç boru ×2 (CAD, L997)": 7.6278,
+   "SD-PM-01 dikme pimi Ø16 ×2 (CAD)": 0.6522,
+   "X/kol pimleri Ø10 ×19 (0,05 kg, TAHMİN)": 0.9500000000000001,
+   "SD-DK-03 köşe başlığı + A tepesi kaçık çatal (TAHMİN ≈ SD-BK-05 0,64)": 0.94,
+   "üst uç kulakları (B tepe X, kollar; TAHMİN)": 0.25,
+   "SD-AY-02 pençe ×2 (TAHMİN; t10 × 80 ile ≈ 2 × 0,9)": 1.8
+  },
+  "toplam_kg": 51.961
+ }
+}
