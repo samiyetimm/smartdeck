@@ -1,4 +1,4 @@
-"""SD-BK-04 Düz yarım manşon (yalnız B dikmesi; ÖNERİ M-1): soğuk büküm L 73×73×3, ri 4, boy 80, S350GD+Z275.
+"""SD-BK-04 Düz yarım manşon (yalnız B dikmesi; ÖNERİ M-1): soğuk büküm L 73×73×3, ri 4, boy 180, S350GD+Z275.
 SD-BK-03-1 ile aynı profil ve boy, kulaksız. B'de borunun dış yüzlerine (x = 0 ve y = 800) oturur ve SD-BK-03-1 ile
 uç uca kaynakla kapalı halka yapar (A'da bu görevi L kılıf SD-DA-01 görür). Dış yüz çıkıntısı 3 mm (≤ 8, §14.3-7).
 Parça koordinatı: dış köşe orijinde, malzeme x,y ≥ 0 (SD-DA-01 ile aynı yönelim), z ∈ [0, 80]."""

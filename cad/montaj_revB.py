@@ -274,7 +274,31 @@ def renderler():
             olcek=((0, -120, -144), 500, "x", "500 mm"))
 
 
+def render_db():
+    """SD-DB-00 rev B izometrik (B köşesinde, A tarafından bakış), 2026-12-03."""
+    import render as R
+    db = sd_db_00(); yB = P.PALET_W
+    ib = ic_boru(H_kademe(0), yB); pp = pim(yB=yB)
+    R.sahne(M.palet(kes=(330, 820)) + list(db.values()) + pp + [ib],
+            os.path.join(CIKTI, "SD-DB-00_revB_izometrik.png"), elev=20, azim=-125,
+            kirp=((-60, 520, -150), (340, 860, 1100)), sinir=((-40, 540, -150), (330, 840, 1050)), zoom=1.15,
+            baslik="SD-DB-00 rev B — B dikmesi kaynaklı grubu\nizometrik, palet köşesinde (H1000), A tarafından",
+            alt_yazi=ALT.replace("SD-DA-00", "SD-DB-00").replace("2026-12-02", "2026-12-03"), boyut=(8.3, 11.0),
+            etiketler=[("1  SD-DK-01 dış boru □70×70×2,0 L950", (70, 765, 620), (40, 0)),
+                       ("2  SD-BK-04 düz yarım manşon (dış yüzler)", (-3, 780, 120), (-10, 40)),
+                       ("3  SD-AY-01 taban plakası 100×80×3", (98, 760, 3), (60, -10)),
+                       ("4  SD-BK-03 manşon + bacak çatalı (z 150)", (110, 740, 170), (40, 10)),
+                       ("5  SD-BK-05 kaçık kutu çatal (X kol-2, z 50)", (117, 700, 60), (40, -10)),
+                       ("6  SD-PM-02 yay gövdesi Ø32×2,5 L100", (130, 765, 924), (35, 15)),
+                       ("SD-PM-01 pim Ø16, halka", (210, 765, 900), (30, -20)),
+                       ("SD-DK-02 iç boru □65 (H1000)", (0, 765, 995), (-25, 10)),
+                       ("B'de L kılıf YOK (B palet üstünde kayar)", (0, 800, 3), (-5, -45))],
+            olcek=((-40, 840, 400), 100, "z", "100 mm (düşey)"))
+
+
 def _ana():
+    if "--render-db" in sys.argv:
+        render_db(); return
     da = sd_da_00(); db = sd_db_00()
     for tag, grp in (("SD-DA-00", da), ("SD-DB-00", db)):
         for k, v in grp.items():
