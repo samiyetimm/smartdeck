@@ -285,7 +285,7 @@ def render_db():
             baslik="SD-DB-00 rev B — B dikmesi kaynaklı grubu\nizometrik, palet köşesinde (H1000), A tarafından",
             alt_yazi=ALT.replace("SD-DA-00", "SD-DB-00").replace("2026-12-02", "2026-12-03"), boyut=(8.3, 11.0),
             etiketler=[("1  SD-DK-01 dış boru □70×70×2,0 L950", (70, 765, 620), (40, 0)),
-                       ("2  SD-BK-04 düz yarım manşon (dış yüzler)", (-3, 780, 120), (-10, 40)),
+                       ("2  SD-BK-03-1 yarım manşon (kulaksız, dış)", (-3, 780, 120), (20, 40)),
                        ("3  SD-AY-01 taban plakası 100×80×3", (98, 760, 3), (60, -10)),
                        ("4  SD-BK-03 manşon + bacak çatalı (z 150)", (110, 740, 170), (40, 10)),
                        ("5  SD-BK-05 kaçık kutu çatal (X kol-2, z 50)", (117, 700, 60), (40, -10)),

@@ -18,7 +18,7 @@ import montaj_revB as MB
 from resim_revB import rect, notlar, L_kesit, kaynak_sembol, f, ISO13715, STEP_NOTU, antet as _antet
 
 TARIH = "2026-12-03"
-KONTROL = os.environ.get("SD_KONTROL_DB", "")      # Kerem GEÇER bildirince "K. Yıldız"
+KONTROL = os.environ.get("SD_KONTROL_DB", "K. Yıldız")   # Kerem Yıldız kalite kapısı 2026-12-03 (ofis KARAR, R-1…R-3, G-1…G-3)
 KG = {}
 
 
@@ -85,7 +85,7 @@ def bk05_kesit(S, T, kesit=True):
         for (ya, yb) in parcalar:
             q = [T(x0, -ya), T(x1, -ya), T(x1, -yb), T(x0, -yb)]
             if kesit:
-                S.tara(q, aci=45 if k in ("1", "2") else -45)
+                S.dolu(q, renk="black")
             S.cizgi(q, "kalin", kapali=True)
 
 
@@ -179,16 +179,16 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     rect(S, T3, gx, -(b / 2 - gr), gx + gL, -(b / 2 + gr))
     S.eksen(T3(b / 2, 6), T3(b / 2, -(A + kc + 6))); S.eksen(T3(-8, -b / 2), T3(gx + gL + 6, -b / 2))
     S.olcu(T3(-mt, mt), T3(A, mt), 5, "76", yon="yatay")
-    S.yazi((T3(-40, 0)[0], T3(0, -(YM + kc))[1] - 9), "Üst görünüş 1:5 (A tarafı aşağıda)", 3.3, kalin=True)
+    S.yazi((T3(-40, 0)[0], T3(0, -(YM + kc))[1] - 9), "Üst görünüş 1:5 (A aşağıda)", 3.3, kalin=True)
 
     # ================= Kesit F–F 1:2 (z = 50): halka (SD-BK-04 dış + SD-BK-03-1 iç) + SD-BK-05
     T4 = _T((132, 138), 1 / 2)
     pol_b = np.vstack([dis + b / 2, (dis + b / 2)[:1], (ic + b / 2)[:1], (ic + b / 2)[::-1]])
-    S.tara([T4(p[0], -p[1]) for p in pol_b])
+    S.dolu([T4(p[0] + b / 2, -(p[1] + b / 2)) for p in dis], renk="black"); S.dolu([T4(p[0] + b / 2, -(p[1] + b / 2)) for p in ic], renk="white", z=1.5)
     S.cizgi([T4(p[0] + b / 2, -(p[1] + b / 2)) for p in dis], "kalin", kapali=True)
     S.cizgi([T4(p[0] + b / 2, -(p[1] + b / 2)) for p in ic], "kalin", kapali=True)
-    pk = [T4(-mt + u, -(-mt + v)) for u, v in L_kesit(A, mt, P.DK_RO)]; S.tara(pk, aci=-45); S.cizgi(pk, "kalin", kapali=True)
-    pm = [T4(A - u, -(A - v)) for u, v in L_kesit(A, mt, P.DK_RO)]; S.tara(pm, aci=-45); S.cizgi(pm, "kalin", kapali=True)
+    pk = [T4(-mt + u, -(-mt + v)) for u, v in L_kesit(A, mt, P.DK_RO)]; S.dolu(pk, renk="black", z=1.7); S.cizgi(pk, "kalin", kapali=True)
+    pm = [T4(A - u, -(A - v)) for u, v in L_kesit(A, mt, P.DK_RO)]; S.dolu(pm, renk="black", z=1.7); S.cizgi(pm, "kalin", kapali=True)
     bk05_kesit(S, T4)
     S.eksen(T4(A0 - 8, -YP), T4(B1 + 8, -YP)); S.eksen(T4(b / 2, 8), T4(b / 2, -(YM + kc + 6)))
     S.olcu(T4(A1, -(YM + kc)), T4(B0, -(YM + kc)), -8, "52 +0,5/0", yon="yatay")
@@ -198,8 +198,8 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     S.olcu(T4(B1, 0), T4(B1, -YM), -22, "73", yon="dusey")
     S.olcu(T4(B1, -YP), T4(B1, -(YM + kc)), -14, "18", yon="dusey")
     S.olcu(T4(-mt, 0), T4(-mt, -YK), 8, "17", yon="dusey")
-    S.kilavuz(T4(-mt, -40), T4(-22, -95), "SD-BK-04 t3", h=2.4)
-    S.kilavuz(T4(A - 1.5, -30), T4(A + 12, -8), "SD-BK-03-1 t3", h=2.4)
+    S.kilavuz(T4(-mt, -40), T4(-25, 10), "SD-BK-03-1 t3 (dış)", h=2.4)
+    S.kilavuz(T4(A - 1.5, -30), T4(A + 12, -8), "SD-BK-03-1 t3 (iç)", h=2.4)
     S.yazi((T4(-10, 0)[0], T4(0, 0)[1] + 19), "Kesit F–F 1:2 (z = 50) · kol-2 düzlemi x 62–112", 3.3, kalin=True)
 
     # ================= Detay D 1:2 (ayak, ön görünüş z 0…220)
@@ -246,13 +246,13 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     rect(S, T6, xy0, -P.PM1_YAKA_D / 2, xy1, P.PM1_YAKA_D / 2, "ince")
     ry = P.PM3_ORT_D / 2; xs = np.linspace(xy1, gx + P.PM2_L, 2 * P.PM3_SARIM + 1)
     S.cizgi([T6(x_, ry * (1 if i % 2 else -1)) for i, x_ in enumerate(xs)], "ince")
-    S.yazi((T6(-8, 0)[0], T6(0, -24)[1]), "ince çizgi: pim Ø16 h11, yaka Ø24, yay SD-PM-03 (Ø2 tel, 9 sarım)", 2.1)
+    S.yazi((T6(10, 0)[0], T6(0, -42)[1]), "ince çizgi: pim Ø16 h11, yaka Ø24, yay SD-PM-03 (Ø2 tel, 9 sarım)", 2.1)
     S.yazi((T6(-4, 0)[0], T6(0, 60)[1]), "Detay E 1:2 (z = 908, A ile aynı)", 3.5, kalin=True)
 
     # ================= parça listesi + notlar
     S.tablo(232, 284, [("No", 7), ("Parça no", 21), ("Ad", 72), ("Ad.", 8), ("Malzeme", 29), ("kg/ad", 12)],
             [["1", "SD-DK-01", "Dikme dış boru □70×2 L950 rev B", "1", "S350GD+Z275", f(round(kutle('SD-DK-01'), 3))],
-             ["2", "SD-BK-04", "Düz yarım manşon L73×73×3 L180", "1", "S350GD+Z275", f(round(kutle('SD-BK-04'), 3))],
+             ["2", "SD-BK-03-1", "Yarım manşon L73×73×3 L180, kulaksız", "1", "S350GD+Z275", f(round(kutle('SD-BK-04'), 3))],
              ["3", "SD-AY-01", "Taban plakası 100×80×3 rev B", "1", "S350GD+Z275", f(round(kutle('SD-AY-01'), 3))],
              ["4", "SD-BK-03", "Manşonlu bacak kulağı (03-1 + 2×03-2)", "1", "bkz. SD-BK-03", f(round(kutle('SD-BK-03'), 3))],
              ["5", "SD-BK-05", "Kaçık kutu çatal (kaynaklı, 6 plaka)", "1", "S355MC t4", f(round(kutle('SD-BK-05'), 3))],
@@ -261,14 +261,15 @@ def sayfa_DB00(pdf, sayfa_no, toplam):
     notlar(S, 22, 66, [
         "1. Kaynak MAG, EN ISO 5817 C. Boru dikişleri a1,5; halka alın dikişleri, kulak–manşon a2; SD-BK-05 → manşon a3 (TAHMİN, Deniz).",
         "2. z = 0: taban plakası alt yüzü. B GERÇEK konumda çizildi (SD-DA-00'ın y aynası): ön görünüş A tarafından (−y) bakış.",
-        "3. B'de L kılıf YOK (B palet üstünde kayar): halka = SD-BK-04 (dış yüzler) + SD-BK-03-1 (iç yüzler), z 10–190.",
+        "3. B'de L kılıf YOK (B kayar): halka = SD-BK-03-1 kulaksız (dış yüzler) + SD-BK-03 içindeki 03-1 (iç), z 10–190. (SD-BK-04 iptal, a1.8)",
         "4. KRİTİK teleskop ve kademe yuvası: SD-DA-00 rev B not 3–4 ile aynı (EN 10305-5 özel, çap boşluğu 0,10…1,90;",
         "    z 908 ±0,5, Ø16,5 +0,2/0; Z275 ile min ≈ 0,02 → prototipte kayma kontrolü T-14.6/5).",
         "5. KRİTİK X kol-2 çatalı (SD-BK-05): delikler eş eksen Ø0,2, z 50 ±0,5, y_l 92 ±0,3; iç açıklık 52 +0,5/0.",
         "    x_max 117 (SD-BK-05), yay gövdesi 173, halka 227 (R-8). Alt kapak z 16 ≥ 0 (B kayarken tahtaya değmez).",
-        "6. " + ISO13715 + " Belirtilmeyen tol. ISO 2768-mK.",
-        "7. " + STEP_NOTU], h=2.2)
-    antet(S, {"no": "SD-DB-00", "ad": "B dikmesi kaynaklı grup", "ek": "□70, Ø16 pim, SD-BK-04 halka, SD-BK-05 kaçık çatal",
+        "6. Pim SD-PM-01 Ø16 h11, yay SD-PM-03 ve iç boru SD-DK-02 ayrı parça (gruba dahil değil). SD-BK-05 (S355MC, kaplamasız)",
+        "    kaynak sonrası Zn-zengin boya. Kesitlerde ince et dolu siyah (ISO 128-50). " + ISO13715,
+        "7. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU], h=2.2)
+    antet(S, {"no": "SD-DB-00", "ad": "B dikmesi kaynaklı grup", "ek": "□70, Ø16 pim, SD-BK-03-1 halka, SD-BK-05 kaçık çatal",
               "malzeme": "bkz. parça listesi", "yuzey": "Z275 + kaynakta Zn rötuş", "kutle": kgs("SD-DB-00"),
               "olcek": "1:5 (1:2)", "tip": "Montaj resmi (kaynaklı)"}, sayfa_no, toplam)
     S.kaydet(pdf, os.path.join(RESIM, "SD-DB-00_revB.png"))
@@ -288,7 +289,6 @@ def sayfa_BK05(pdf, sayfa_no, toplam):
     S.olcu(T(A1, Z1 + KT), T(B0, Z1 + KT), 5, "52 +0,5/0", yon="yatay")
     S.olcu(T(B1, Z0 - KT), T(B1, Z1 + KT), -16, "68", yon="dusey")
     S.olcu(T(B1, Z0), T(B1, Z1), -8, "60 ±0,3", yon="dusey")
-    S.olcu(T(A0, Z0), T(A0, zx), 7, "30 ±0,2", yon="dusey")
     S.olcu(T(KAPAK[0], Z0 - KT), T(KAPAK[1], Z0 - KT), -6, "36", yon="yatay")
     S.olcu(T(KAPAK[1], Z0 - KT), T(B1, Z0 - KT), -6, "4", yon="yatay")
     S.yazi((T(A0, 0)[0] - 10, T(0, Z1 + KT)[1] + 22), "Ön görünüş 1:1 (A tarafından)", 3.5, kalin=True)
@@ -310,8 +310,6 @@ def sayfa_BK05(pdf, sayfa_no, toplam):
     # ---- Kesit F–F 1:1 (z = 50; ön görünüşün ALTINDA, +z'den bakış): u = x, v = −y_l
     T3 = _T((223, 217), 1)
     bk05_kesit(S, T3)
-    S.cizgi([T3(YM, -8), T3(YM, -YM), T3(40, -YM)], "ince")      # manşon/halka izi (ince hayali)
-    S.yazi(T3(22, -68), "manşon izi", 2.2)
     S.eksen(T3(A0 - 8, -YP), T3(B1 + 8, -YP))
     S.olcu(T3(B1, -YK), T3(B1, -y1), -14, "93", yon="dusey")
     S.olcu(T3(B1, -YK), T3(B1, -YM), -6, "56", yon="dusey")
@@ -350,8 +348,8 @@ def sayfa_BK05(pdf, sayfa_no, toplam):
         "    krank ve pim konsolu RED. Yalnız B dikmesi (SD-DB-00) alt ucu; y_l = 800 − y, manşon dış köşesi (73, 73).",
         "2. Kaynak MAG, EN ISO 5817 C: plakalar arası köşe a3 (t4); kutu → SD-BK-03-1 (+x, +y yüzü) a3 çevre (TAHMİN, Deniz).",
         "3. KRİTİK: D1–D2 eş eksen Ø0,2 (kaynaktan SONRA birlikte delme/raybalama önerisi); iç açıklık 52 +0,5/0 (kol □50).",
-        "4. Plaka 1 = SD-BK-03-2 ile özdeş (ortak parça). Kaçıklık: ≈ 0,4 kN·m burulma + 0,32 kN·m eğilme → dikmeye.",
-        "5. " + ISO13715 + " Belirtilmeyen tol. ISO 2768-mK.",
+        "4. Plaka 1 = SD-BK-03-2 (Kerem KARAR b, ortak parça). Kaçıklık: ≈ 0,4 kN·m burulma + 0,32 kN·m eğilme → dikmeye.",
+        "5. Kesitte ince et dolu siyah (ISO 128-50). " + ISO13715 + " Belirtilmeyen tol. ISO 2768-mK.",
         "6. " + STEP_NOTU], h=2.2)
     antet(S, {"no": "SD-BK-05", "ad": "Kaçık kutu çatal (X kol-2)", "ek": "kaynaklı alt grup, 7 plaka · yalnız B dikmesi",
               "malzeme": "S355MC sac t4 (EN 10149-2)", "yuzey": "Zn-zengin boya (TAHMİN)",
@@ -386,19 +384,19 @@ def sayfa_BK04(pdf, sayfa_no, toplam):
     S.kilavuz(T3(mt + P.DK_RO * 0.3, mt + P.DK_RO * 0.3), T3(30, 20), "ri 4 / R_dış 7 (boru R4 eş merkez)", h=2.6)
     S.yazi((T3(0, 0)[0], T3(0, 0)[1] - 20), "Kesit A–A 1:1 (her z; = üst görünüş)", 3.5, kalin=True)
     S.tablo(232, 284, [("No", 8), ("Parça no", 22), ("Ad", 62), ("Ad.", 8), ("Malzeme", 30), ("kg/ad", 13)],
-            [["1", "SD-BK-04", "Düz yarım manşon L73×73×3, L180", "1", "S350GD+Z275", f(round(kutle('SD-BK-04'), 3))]],
-            baslik=f"SD-BK-04 — {kgs('SD-BK-04')} (modelden)", h=2.4, sh=5.0)
+            [["1", "SD-BK-03-1", "Yarım manşon L73×73×3, L180", "1", "S350GD+Z275", f(round(kutle('SD-BK-04'), 3))]],
+            baslik=f"SD-BK-03-1 — {kgs('SD-BK-04')} (modelden)", h=2.4, sh=5.0)
     notlar(S, 22, 66, [
         "1. Soğuk büküm (abkant) L73×73×3, ri 4 (= boru dış R4 eş merkez), S350GD+Z275 sac (EN 10346). Delik yok.",
-        "2. Yalnız B dikmesi: borunun DIŞ yüzlerine (x = 0 ve y = 800) oturur, z 10–190;",
-        "    SD-BK-03-1 ile uç uca alın dikişi a2 (2×) → kapalı halka.",
-        "3. Geometri SD-BK-03-1 ile ÖZDEŞ (aynı kesim/büküm) → ortak stok numarası önerisi (parça çeşidi −1; Kerem kararı).",
+        "2. A ve B ortak: A/B'de SD-BK-03 içinde 1'er (iç yüzler, kulaklı); B'de ayrıca 1 adet KULAKSIZ, borunun DIŞ yüzlerine",
+        "    (x = 0 ve y = 800), z 10–190; iki yarım manşon uç uca alın dikişi a2 (2×) → kapalı halka.",
+        "3. Kerem KARAR 2026-12-03 (a1.8): SD-BK-04 numarası İPTAL → bu parça; parça çeşidi −1.",
         "4. Kesim uçları dik ≤ 0,5. Dış yüz çıkıntısı 3 ≤ 8 (§14.3-7). " + ISO13715,
         "5. Belirtilmeyen tol. ISO 2768-mK. " + STEP_NOTU], h=2.2)
-    antet(S, {"no": "SD-BK-04", "ad": "Düz yarım manşon (B)", "ek": "L73×73×3 – L180 · yalnız B dikmesi",
+    antet(S, {"no": "SD-BK-03-1", "ad": "Yarım manşon L73×73×3 L180", "ek": "A ve B ortak (B'de 1 adet kulaksız; A/B'de SD-BK-03 içinde 1'er)",
               "malzeme": "S350GD+Z275 (EN 10346)", "yuzey": "Z275, kesimde Zn rötuş", "kutle": kgs("SD-BK-04"),
               "olcek": "1:2 (1:1)", "tip": "Parça resmi", "rev": "A"}, sayfa_no, toplam)
-    S.kaydet(pdf, os.path.join(RESIM, "SD-BK-04.png"))
+    S.kaydet(pdf, os.path.join(RESIM, "SD-BK-03-1.png"))
 
 
 if __name__ == "__main__":
