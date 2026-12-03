@@ -1,0 +1,60 @@
+"""SD-XC-00 X çaprazı kolu alt montajı (ünite başına 2): SD-XC-01 (dış, alt uç kaçık burçlu) + SD-XC-02 (orta) + SD-XC-03
+(iç, üst uç) + 2 × SD-PM-10 kademe pimi (±n ekseninde) + 2 × SD-PM-10 uç pimi (x ekseninde, çatala). Kerem KARAR a1.9.
+kur(P0, P1, uzak, durum): P0 alt pim, P1 üst pim (global), uzak = alt dikmeden uzaklaşan yön, durum 'H1000'…'H1750' | 'katlı'.
+Kol-1: x 35, A alt (y 92, z 50) → B üst (y 708, z H − 30); kol-2: x 87, B alt (y 708) → A üst (y 92)."""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _ortak import P, AG, PIM, olc, yukle
+import _teleskop as TL
+
+NO = "SD-XC-00"
+XC1, XC2, XC3 = yukle("SD-XC-01"), yukle("SD-XC-02"), yukle("SD-XC-03")
+
+
+def kur(P0, P1, uzak, durum="H1000", pimli=True):
+    d = TL.x_delikler()[durum]
+    cf = TL.cerceve(P0, P1, P.BK1_KACIK, uzak)
+    L = cf["L"]; L1, L2, L3 = P.XC_L; e = P.XC_E_SABIT; b2 = d["b2"]
+    yer = {}
+    for k, v in XC1.kur().items():
+        yer[k] = v
+    for k, v in XC2.kur().items():
+        yer[k] = v.tasi((0, 0, b2))
+    for k, v in XC3.kur().items():
+        yer[k] = v.tasi((0, 0, L - L3))
+    if pimli:
+        b = [bb for bb, _ in TL.x_kademeler()]
+        for i, (s, bw) in enumerate(((b2 + e, b[0]), (b2 + L2 - e, b[1]))):
+            for j, m in enumerate(TL.pim(bw + 6.0, f"SD-PM-10 kademe {i+1}")):
+                yer[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))
+        Ry = AG.Ry(np.pi / 2)
+        for i, (pp, n) in enumerate(((cf["p0"], "alt"), (cf["p1"], "üst"))):
+            for j, m in enumerate(TL.pim(70.0, f"SD-PM-10 uç {n}")):
+                # pim b (n) ekseninde kurulur → a (x) eksenine çevir
+                mm = m.dondur(AG.Rz(-np.pi / 2)).tasi(pp)
+                yer[m.ad + ("" if j == 0 else f" #{j}")] = mm
+    return {k: TL.yerlestir(v, cf) for k, v in yer.items()}, cf
+
+
+def kol1(H, durum=None, yB=None):
+    yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0   # B ekseni → B X pimi 57
+    P0 = (P.DK1_B / 2, P.X_PIM_Y0, P.X_PIM_Z0); P1 = (P.DK1_B / 2, yb, H + P.DK3_X_PIM_Z)
+    return kur(P0, P1, np.array([0, 1.0, 0]), durum or f"H{H:.0f}")
+
+
+def kol2(H, durum=None, yB=None):
+    yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0
+    P0 = (87.0, yb, P.X_PIM_Z0); P1 = (87.0, P.X_PIM_Y0, H + P.DK3_X_PIM_Z)
+    return kur(P0, P1, np.array([0, -1.0, 0]), durum or f"H{H:.0f}")
+
+
+if __name__ == "__main__":
+    for durum, H, yB in (("H1000", 1000.0, None), ("H1750", 1750.0, None), ("katlı", 1000.0, P.B_KATLI_Y)):
+        p, cf = kol1(H, durum, yB)
+        print(durum, "L pimden pime", round(cf["L"], 1), "parça", len(p),
+              "kg", round(sum(AG.hacim(v) for v in p.values()) * P.RHO, 3))
+        for k, v in p.items():
+            assert AG.kontrol(v)["manifold"], k
+    p, _ = kol1(1000.0)
+    olc(AG.birlestir(list(p.values()), NO), NO, bom_kg=(4.89 + 4.34 + 3.78) / 2 + 4 * 0.05)

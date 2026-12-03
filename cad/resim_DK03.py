@@ -237,7 +237,7 @@ def sayfa_kesit_AC(pdf, n, top):
     D(GC, (70, 35, -47), (92, 35, -47), -8, "22", "yatay")
     D(GC, (70, 35, -47), (107, 35, -47), -16, "37", "yatay")
     D(GC, (63, 35, -60), (111, 35, -60), -24, "48 (X çatalı dış)", "yatay")
-    D(GC, (117, 35, 0), (117, 35, P.DK3_KOL_PIM_Z), -8, "17 ±0,3", "dusey")
+    D(GC, (117, 35, 0), (117, 35, P.DK3_KOL_PIM_Z), -13, "17 ±0,3", "dusey")
     D(GC, (117, 35, 0), (117, 35, -47), -24, "47", "dusey")
     D(GC, (117, 35, 0), (117, 35, -60), -36, "60", "dusey")
     S.kilavuz(GC(92, 35, P.DK3_KOL_PIM_Z + 5.25), GC(92, 35, P.DK3_KOL_PIM_Z) + [12, 42], "K1: 2× Ø10,5 +0,2/0\neş eksen Ø0,2")
@@ -296,14 +296,14 @@ def sayfa_kesit_B(pdf, n, top, tip="A"):
     D(GL, (0, 0, 3), (0, 0, P.DK3_KOL_PIM_Z), 18, "20", "dusey")
     S.kilavuz(GL(0, P.DK3_X_PIM_Y + 4, P.DK3_X_PIM_Z - 4), GL(0, P.DK3_X_PIM_Y, P.DK3_X_PIM_Z) + [-30, -40],
               "X1: 2× Ø10,5 +0,2/0\neş eksen Ø0,2")
-    S.tablo(25, 112, [("Delik", 11), ("Parça", 18), ("Çap", 23), ("x", 15), ("y", 13), ("z'", 10), ("Eksen", 11),
+    S.tablo(25, 98, [("Delik", 11), ("Parça", 18), ("Çap", 23), ("x", 15), ("y", 13), ("z'", 10), ("Eksen", 11),
                       ("Not", 92)],
             [["P1", "1, 2, 6", "Ø10,5 +0,2/0", "35", "0 / 70", "−21", "y", "SD-PM-10; kovan + tapa + ara lam eş eksen Ø0,3"],
              ["X1", "8 (×2)", "Ø10,5 +0,2/0", f"{xa:.0f}–{xb1:.0f}", "92" + ("" if tip == "A" else " (y_l)"), "−30", "x",
               ("X kol-2" if tip == "A" else "X kol-1") + " üst pimi (□38 ucu); eş eksen Ø0,2"],
              ["K1", "9 (×2)", "Ø10,5 +0,2/0", "92", "9–61", "−17", "y", "yatay kol pimi (□40 ucu); eş eksen Ø0,2"]],
             h=2.3, sh=5.0, baslik="Delik tablosu (ref: kovan köşesi x = y = 0; z' = 0 iç boru tepesi; konum ±0,3)")
-    S.tablo(25, 84, [("No", 8), ("Parça", 22), ("Kesim / büküm ölçüsü", 112), ("Delik", 34)],
+    S.tablo(25, 69, [("No", 8), ("Parça", 22), ("Kesim / büküm ölçüsü", 112), ("Delik", 34)],
             [["1", "SD-DK-03-1", "□70×2 L42 (SD-DK-01 stoğu), uçlar dik ±0,2", "2×Ø10,5 (35; 21)"],
              ["2", "SD-DK-03-2", "□60×3 L70 (S355J2H), uçlar dik ±0,2", "2×Ø10,5 (30; 49)"],
              ["3", "SD-DK-03-3", "lazer t3: 122 × 117; kol kesiği 47 × 44 +0,5/0 (x ≥ 70, y 13–57)", "—"],

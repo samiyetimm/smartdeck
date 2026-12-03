@@ -153,3 +153,36 @@ def ust_uc(b, t, ad="SD-XC-03 üst uç", renk=(0.74, 0.77, 0.80)):
             ad + " n+ duvar": AG.kutu(-h + t, h - t, h - t, h, -R, 0.0, 8.0, ad, renk),
             ad + " n− duvar": AG.kutu(-h + t, h - t, -h, -h + t, -R, 0.0, 8.0, ad, renk),
             "SD-BK-01-1 burç (üst)": burc(b)}
+
+
+# ---------------------------------------------------------------- X ölçü zinciri (a1.9-4)
+def L_X(H=None):
+    """X pimden pime boy. H None → katlı (H1000, B ekseni y 210)."""
+    if H is None:
+        ic = (P.PALET_W - P.DK1_B / 2) - (P.PALET_W - P.X_PIM_Y0)   # B ekseni → B X pimi: 765 − 708 = 57
+        dy = (P.B_KATLI_Y - ic) - P.X_PIM_Y0                       # 153 − 92 = 61
+        return float(np.hypot(dy, 1000.0 + P.DK3_X_PIM_Z - P.X_PIM_Z0))
+    return float(np.hypot(P.PALET_W - 2 * P.X_PIM_Y0, H + P.DK3_X_PIM_Z - P.X_PIM_Z0))
+
+
+def x_kademeler():
+    """Kesitler: [(b, t)] dıştan içe."""
+    return [(P.XC_B0 - k * P.XC_ADIM, P.XC_T) for k in range(P.XC_N)]
+
+
+def x_delikler():
+    """Her H (ve 'katlı') için: L, b2 (kademe 2 alt ucu, s), kademe 1 deliği (alt uçtan), kademe 3 deliği (alt uçtan),
+    bindirmeler. s: alt pim ekseni (kol yerel, boru ekseni doğrultusu)."""
+    L1, L2, L3 = P.XC_L; R1 = P.XC_B0 / 2 - P.BK1_KACIK; e = P.XC_E_SABIT
+    out = {}
+    for k, H in enumerate(list(P.H_KADEMELER) + [None]):
+        L = L_X(H)
+        b2 = (L - (L2 + L3 - L1 + R1)) / 2
+        h1 = b2 + e + R1
+        h3 = b2 + L2 - e - (L - L3)
+        out["katlı" if H is None else f"H{H}"] = {
+            "L": round(L, 1), "b2": round(b2, 2), "k1_delik": round(h1, 2), "k3_delik": round(h3, 2),
+            "bindirme12": round(L1 - R1 - b2, 1), "bindirme23": round(b2 + L2 - (L - L3), 1),
+            "renk": RENK_H[k], "ral": (P.RAL_NO + ["7004"])[k],
+            "k3_alt_ust_pim1": round((L - L3) - (b2 + e), 1)}
+    return out

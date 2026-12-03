@@ -400,3 +400,8 @@ BC_B0, BC_T, BC_N = XC_B0, XC_T, 3
 # Pim SD-PM-10 (bilyeli tutsak pim Ø10, TAHMİN: ISO 8735 değil, ticari "ball lock pin" + çelik ip)
 PM10_D, PM10_BAS_D, PM10_BAS_L, PM10_HALKA_D = 10.0, 18.0, 6.0, 28.0
 PM11_D, PM11_ID, PM11_T = 20.0, 10.5, 2.0   # X orta pulu (K-3)
+# X kademe boyları (Emre 2026-12-04): Σ = L_X(H1750) + 2·150 + R1 = 1780 + 300 + 17 → 720 / 700 / 677 (kademe 3: pimden alt uca)
+XC_L = (720.0, 700.0, 677.0)
+XC_E_SABIT = 40.0           # kademe 2 sabit delikleri uçlardan 40 (e1 ≥ 32)
+X_PIM_Y0, X_PIM_Z0 = 92.0, 50.0   # X alt pimi (A: y 92; B: y 708), üst pim z H − 30
+B_KATLI_Y = 210.0           # katlı: B ekseni y 210 (yüzler arası 105)
