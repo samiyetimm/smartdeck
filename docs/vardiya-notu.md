@@ -1,5 +1,11 @@
 # Vardiya Notu
 
+## 2026-12-03 06:21 — SAMİ TALİMATI (sabah görüşmesi, bağlayıcı; `docs/kararlar.md` 2026-12-03 son 2 satır)
+1. **Bu geceden itibaren öncelik X diyagonaller + kollar + köşeler (SD-DK-03 köşe başlığı) ve ürünün genel yapısı.** Hedef: Sami ürünün bütününü görsün — X ve kolların katı modeli (teleskop kademeleri, uç kulakları SD-BK-01, Ø10 pimler), köşe başlığı, iki ünite + bağlantı pimi ile ürün montajı, açık en yüksek / açık en alçak / katlı pozlar ve gerçek katlı zarf (L, en uzun boy). Az ama tam: her gece en az bir X/kol/köşe parçası çizim standardında.
+2. **Kütle bu fazda engel değil.** Mevcut V2 rev B kesitleriyle çiz; kesitleri parametrik tut (et kalınlığı, kademe sayısı, profil ölçüsü `cad/parametreler.py` üzerinden). Her gece ünite kütlesini raporla, ama kütle optimizasyonuna gece harcama. Kütle azaltma ayrı faz (yol haritası raporda: yük sınıfı kararı, ölçülmüş forklift yükleri, kademe sayısı/varyant, malzeme, taşıma modülleri).
+3. Dikme tarafında yeni revizyon yalnız X/köşe arayüzü zorunlu kılarsa. Pençe kalan işi (köşe lamı, SD-AY-03) ikinci öncelik.
+4. Öneri ofis: Emre (X + kollar + köşe modeli) + Kerem (genel yapı/arayüzler, inceleme) + Ayşe (8 sayfa birikmiş denetim). Deniz yalnız X/köşe geometrisi kesinleşince kısa kontrol.
+
 ## 2026-12-03 00:21 vardiyası — yapıldı
 - Ofis: Kerem, Emre, Deniz aynı anda (kimlikler `iletisim/ofis.md`). Ayşe, Elif, Zeynep, Burak, Can çağrılmadı.
 - Çizim: SD-DB-00 rev B, SD-BK-05, SD-BK-03-1 (3 sayfa; Kerem kontrol, denetim bekliyor, STEP yok). SD-BK-04 iptal → SD-BK-03-1 ortak. Toplam 9 çizim, Ayşe denetimi bekleyen 8 sayfa.
