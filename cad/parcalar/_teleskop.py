@@ -84,8 +84,7 @@ def pim(L, ad="SD-PM-10", renk=(0.45, 0.47, 0.50)):
     g = AG.silindir(P.PM10_D / 2, L, 20, ad, renk).tasi((0, 0, -L / 2))
     b = AG.silindir(P.PM10_BAS_D / 2, P.PM10_BAS_L, 20, ad + " baş", renk).tasi((0, 0, L / 2))
     Rh = P.PM10_HALKA_D / 2
-    h = AG.simit(Rh, 1.5, 30, 8, ad + " halka", (0.80, 0.16, 0.12)).dondur(AG.Rx(np.pi / 2)).tasi(
-        (0, 0, L / 2 + P.PM10_BAS_L + Rh - 1))
+    h = AG.simit(Rh, 1.5, 30, 8, ad + " halka", (0.80, 0.16, 0.12)).tasi((0, 0, L / 2 + P.PM10_BAS_L + 1.5))  # düz (eksene dik)
     R = AG.Rx(-np.pi / 2)   # z -> y (n)
     return [m.dondur(R) for m in (g, b, h)]
 

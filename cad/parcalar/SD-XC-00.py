@@ -27,7 +27,7 @@ def kur(P0, P1, uzak, durum="H1000", pimli=True):
         b = [bb for bb, _ in TL.x_kademeler()]
         for i, (s, bw) in enumerate(((b2 + e, b[0]), (b2 + L2 - e, b[1]))):
             for j, m in enumerate(TL.pim(bw + 6.0, f"SD-PM-10 kademe {i+1}")):
-                yer[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))
+                yer[m.ad + ("" if j == 0 else f" #{j}")] = m.dondur(AG.Rx(np.pi)).tasi((0, 0, s))   # baş −n (alt dikme) tarafında
         Ry = AG.Ry(np.pi / 2)
         for i, (pp, n) in enumerate(((cf["p0"], "alt"), (cf["p1"], "üst"))):
             for j, m in enumerate(TL.pim(70.0, f"SD-PM-10 uç {n}")):
