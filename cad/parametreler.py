@@ -354,3 +354,46 @@ if DIKME_REV == "B":
     PM1_L = DK1_B + 115.0
     PM1_STROK = 70.0
     PM3_TEL_D, PM3_ORT_D, PM3_SARIM = 2.0, 21.0, 9
+
+# --- Köşe başlığı SD-DK-03A/B + X + kollar (2026-12-04, E. Kaya) — kaynak: arayuzler §5.2 C-1…C-9, §5.4 K-1/K-3, a1.8;
+# Sami talimatı 2026-12-03 (kesitler parametrik). TAHMİN etiketliler Kerem KARAR'ı bekliyor.
+# Başlık yerel z' = z − H_nom (H_nom = iç boru tepesi, ör. 1000). Kapak üstü z' = +3 → H_gerçek = H + 3 (C-4).
+DK3_KOVAN_L = 42.0          # kovan = SD-DK-01 stoğu □70×2 (iç 66 → iç boruya 0,5/taraf, I-01 ile aynı), z' −42…0
+DK3_KAPAK_T = 3.0           # C-4
+DK3_DUVAR_T = 3.0           # Kerem KARAR a1.9 2a (C-7 3,7 kN kök momenti → Deniz kontrolü)
+DK3_DUVAR_BOSLUK = 5.0      # a1.9 2a: iç ölçü 1210 (şartname 6.3.3), dış yüz −8 (§14.3-7)
+DK3_DUVAR_UST = 60.0        # C-2: kapak üstünden
+DK3_DUVAR_PAH = 2.0         # ağız: iç üst kenar 2×45° (t3; C-2 'ağız 45°' TAHMİN yorumu)
+DK3_DUVAR_BOY_X = 117.0     # −y duvarı x −4…117 (X kutusu boyunca)
+DK3_DUVAR_BOY_Y = 112.0     # −x duvarı y −8…112 (kapak y 112'ye, a1.9 2b)
+DK3_PIM_Z = -21.0           # SD-PM-10 Ø10 başlık pimi z' (y ekseni), SD-DK-02 rev C: üst uçtan 21'de 2 × Ø10,5 (±y yüzleri)
+DK3_X_PIM_Z = -30.0   # X üst pimi tepe − 30 (DZ_X_UST_PARCA, rev B)
+DK3_X_PIM_Y = 92.0          # = 70 + 22 (BK-05 ile aynı)
+DK3_KOL_KULAK = (37.0, 47.0, 4.0)   # yatay kol çatal plakası (çıkıntı × z × t), delik kovan yüzünden 22 (x 92), z' −17
+DK3_KOL_PIM_Z = -17.0       # yatay kol □40 ekseni (üst yüzü z' +3 = kapak üstü)
+DK3_KOL_ACIKLIK = 44.0      # a1.9 6: kol □40 ucu çatala doğrudan girer (iç 44)
+DK3_X_ACIKLIK = 40.0        # a1.9 3: X üst ucu □38, çatal iç 40 (kaçıklık yok)
+DK3_XCAT = (40.0, 60.0, 4.0)  # X üst çatal plakası (y çıkıntı kovan yüzünden × z × t), delik 22 / 30
+DK3_TAPA_B, DK3_TAPA_T, DK3_TAPA_L = 60.0, 3.0, 70.0   # a1.9 2b: iç tapa □60×3 (iç boru içi 61), L ≤ 78
+# X çapraz (SD-XC-01/02/03): görev metni + arayüzler §2/I-09 → □50/45/40 × 1,5, adım 5 (1 mm/taraf).
+# Kerem KARAR a1.9 (2026-12-04): v13 D70 analiz bazı t 2,5, adım 6 (EN 10305-5 özel ölçü 44/38).
+XC_B0, XC_T, XC_ADIM, XC_N = 50.0, 2.5, 6.0, 3   # Kerem KARAR a1.9-1: □50/44/38 × 2,5, 0,5/taraf
+XC_RO_K = 2.0               # dış köşe radyüsü = 2t
+XC_BINDIRME_MIN = 150.0     # bindirme (şartname 3.5)
+XC_DELIK_D = 10.5           # I-09/I-10
+# Uç bağlantısı SD-BK-01 (dil + burç; Emre 2026-12-04, TAHMİN): pivottan boru ucuna 120 (katlı konumda boru yanı
+# dikme yüzünden ≥ 2 mm; θ_katlı ≈ 3,8°), burç Ø25 × Ø10,5 L50 (çatal 52'ye 1/taraf), dil lama 8 × 25.
+BK1_BURC_D, BK1_BURC_L = 25.0, 50.0
+BK1_DIL_T, BK1_DIL_B = 8.0, 25.0
+BK1_PIVOT_UC = 120.0        # pivot → boru ucu (uç plakası dış yüzü)
+BK1_PLAKA_T = 4.0
+BK1_DIL_ICERI = 30.0        # dil boru içine
+# Yatay kol SD-KL-01/02 (v13 D70: □40×1,5 n2 — TAHMİN, arayüzler §2'de □30/25), bacak SD-KL-11/12/13 = X kesiti.
+KL_B0, KL_T, KL_N, KL_ADIM = 40.0, 1.5, 2, 5.0   # a1.9-1: □40/35 × 1,5
+KL_PIM_ARA = 1016.0         # a1.9-6: kol pimleri x 92 ve 1108 (sabit)
+BK1_KACIK = 8.0             # a1.9-3: alt uç (□50) burcu boru ekseninden dikme tarafına 8 mm kaçık, R ≤ 17
+BK1_BURC_D2, BK1_BURC_T2 = 16.0, 2.75   # a1.9-3: çapraz burç Ø16×2,75 (Ø10,5)
+BC_B0, BC_T, BC_N = XC_B0, XC_T, 3
+# Pim SD-PM-10 (bilyeli tutsak pim Ø10, TAHMİN: ISO 8735 değil, ticari "ball lock pin" + çelik ip)
+PM10_D, PM10_BAS_D, PM10_BAS_L, PM10_HALKA_D = 10.0, 18.0, 6.0, 28.0
+PM11_D, PM11_ID, PM11_T = 20.0, 10.5, 2.0   # X orta pulu (K-3)
