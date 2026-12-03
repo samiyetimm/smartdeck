@@ -111,7 +111,7 @@ def liste(p, tip):
         ["5", "SD-DK-03-5", "Duvar " + ("−y" if tip == "A" else "+y") + " t3 122×105", "1", "S355MC",
          tek("SD-DK-03-5 duvar -y")],
         ["6", "SD-DK-03-6", "Ara lam 70×42×5 Ø10,5", "2", "S355MC", m("SD-DK-03-6")],
-        ["7", "SD-DK-03-7", "Sırt 40×42×4", "1", "S355MC", tek("SD-DK-03-7 sırt")],
+        ["7", "SD-DK-03-7", "Sırt 40×8×4", "1", "S355MC", tek("SD-DK-03-7 sırt")],
         ["8", "SD-DK-03-8", "X üst çatal plakası 40×60×4", "2", "S355MC", m("SD-DK-03-8")],
         ["9", "SD-DK-03-9", "Kol kulağı 37×47×4", "2", "S355MC", m("SD-DK-03-9")],
         ["10", "SD-PM-10", "Tutsak pim Ø10 (montajda)", "1", "C45 / paslanmaz ip", m("SD-PM-10")],
@@ -150,8 +150,8 @@ def sayfa_grup(pdf, tip, n, top):
     S.olcu(GT(-8, 112, 0), GT(-8, -8, 0), -8, "120", "dusey")
     S.olcu(GT(117, 112, 0), GT(-5, 112, 0), -7, "122", "yatay")
     # H referansı
-    q = GF(-8, 0, 3); S.cizgi([q, q + [10, 0]], "ince"); S.yazi(q + [11, -1.0], "H + 3 (H_gerçek)", 2.5)
-    q = GF(-8, 0, 0); S.yazi(GF(-8, 0, -3) + [11, -2.0], "z' = 0: iç boru tepesi H", 2.5)
+    q = GF(-8, 0, 3); S.cizgi([q, q + [6, 0]], "ince"); S.yazi(q + [6.5, 0.6], "H+3", 2.3)
+    S.yazi(GF(-8, 0, 0) + [6.5, -3.2], "z'=0", 2.3)
     # balonlar (ön ve sol görünüşte parça merkezlerine)
     bal = {"1": ("SD-DK-03-1 kovan", GL, (-18, -4)), "2": ("SD-DK-03-2 iç tapa", GF, (14, -14)),
            "3": ("SD-DK-03-3 kapak", GT, (-28, -14)), "4": ("SD-DK-03-4 duvar -x", GF, (14, 10)),
@@ -185,12 +185,16 @@ def sayfa_grup(pdf, tip, n, top):
         "6. Dış yüz çıkıntısı 8 (duvar dış yüzü x, y = −8; §14.3-7). Duvar iç yüzü palet yüzünden 5 (6.3.3).",
         "7. SD-PM-10 ve SD-DK-02 rev C (üstten 21'de 2 × Ø10,5, ±y) bu grubun arayüzüdür (a1.9-2c).",
         "8. Kovan yüzü + sırt kaynağı (X üst kuvveti ≈ 11,3 kN): Deniz doğrulaması bekliyor (R-17).",
-        "9. " + STEP_NOTU,
+        "9. Kütle modelden (pimsiz); BOM TAHMİN 0,47 kg/başlık (revB_detay §5) → fark +%" + f"{(tot / 0.47 - 1) * 100:.0f}"
+        + " (tapa, kapak, duvarlar).",
+        "10. Çakışma (montaj_DK03.py → cakisma_DK03.json): H1000/H1750, 182 kontrol, girişim 0. Kovan alt ucu ↔ dış boru",
+        "    tepesi 5 mm (C-5); duvar ↔ üst palet 5 mm; kol (−60…+20° dönerken) ↔ kapak kesiği/K1 0; X □38 ucu ↔ sırt 3 mm.",
+        "11. " + STEP_NOTU,
     ], h=2.15, ara=3.55)
     ad = "Köşe başlığı " + ("A" if tip == "A" else "B") + " — kaynaklı grup"
     ek = ("A dikmesi: duvar −x/−y, X kol-2 üst çatalı kaçık (eksen x 87)" if tip == "A"
           else "B: duvar −x/+y, X kol-1 çatalı eksende; çizim y_l = 800 − y")
-    antet(S, {"no": "SD-DK-03" + tip, "ad": ad, "ek": ek, "malzeme": "S355MC / S350GD+Z275 / S355J2H",
+    antet(S, {"no": "SD-DK-03" + tip, "ad": ad, "ek": ek, "malzeme": "S355MC (+ liste)",
               "yuzey": "Zn-zengin boya rötuşu (C4)", "kutle": fmt(tot) + " kg", "olcek": "1:2",
               "tip": "Kaynaklı grup resmi"}, n, top)
     S.kaydet(pdf, os.path.join(RESIM, f"SD-DK-03{tip}.png"))
@@ -236,10 +240,10 @@ def sayfa_kesit_AC(pdf, n, top):
     D(GC, (117, 35, 0), (117, 35, P.DK3_KOL_PIM_Z), -8, "17 ±0,3", "dusey")
     D(GC, (117, 35, 0), (117, 35, -47), -24, "47", "dusey")
     D(GC, (117, 35, 0), (117, 35, -60), -36, "60", "dusey")
-    S.kilavuz(GC(92, 35, P.DK3_KOL_PIM_Z + 5.25), GC(92, 35, P.DK3_KOL_PIM_Z) + [36, 30], "K1: 2× Ø10,5 +0,2/0\neş eksen Ø0,2")
+    S.kilavuz(GC(92, 35, P.DK3_KOL_PIM_Z + 5.25), GC(92, 35, P.DK3_KOL_PIM_Z) + [12, 42], "K1: 2× Ø10,5 +0,2/0\neş eksen Ø0,2")
     S.kilavuz(GC(70, 35, 3), GC(70, 35, 3) + [-10, 26], "kapak kol kesiği\nx ≥ 70, y 13–57")
     # kesit izleri (küçük üst görünüş anahtarı yerine notla)
-    notlar(S, 25, 120, [
+    notlar(S, 25, 100, [
         "Kesit düzlemleri: A–A x = 35 (pim P1 ekseni, +x'ten bakış); C–C y = 35 (dikme ekseni, −y'den bakış);",
         "B–B z' = −21 (s.3). İzler s.3 Kesit B–B üzerinde gösterilmiştir.",
         "Kritik toleranslar:",
@@ -259,19 +263,20 @@ def sayfa_kesit_AC(pdf, n, top):
     S.kaydet(pdf, os.path.join(RESIM, "SD-DK-03A_kesit_AC.png"))
 
 
-def sayfa_kesit_B(pdf, n, top):
+def sayfa_kesit_B(pdf, n, top, tip="A"):
     """SD-DK-03A Kesit B–B (z' −21) 1:1 + Sol görünüş 1:1 (X çatalı delikleri) + delik tablosu + kesim listesi."""
     S = Sayfa(); S.cerceve()
-    p, ag_ = _kesit_hazirla()
+    p = A.kur(tip, pimli=True, ayna=False); ag_ = list(A.kaynakli(p).values()) + [p["SD-PM-10"]]
     D = lambda G, a, b, o, t, y=None: S.olcu(G(*a), G(*b), o, t, y)
-    GB = Gor(VT, (165, 250), 1.0)
+    (xa, xb), (xi0, xi1) = A.xcat_x(tip); xa1, xb1 = xa + 4, xb + 4
+    GB = Gor(VT, (165, 244), 1.0)
     ciz_kesit(S, ag_, GB, VT, (0, 0, P.DK3_PIM_Z), (0, 0, 1))
     S.gorunus_adi((GB(55, 0, 0)[0], 278), "Kesit B–B  1:1 (z' = −21)", 3.8)
-    S.kesit_izi(GB(35, -14, 0), GB(35, 118, 0), "A", np.array([-1.0, 0]))
+    S.kesit_izi(GB(35, -14, 0), GB(35, 114, 0), "A", np.array([-1.0, 0]))
     S.kesit_izi(GB(-14, 35, 0), GB(123, 35, 0), "C", np.array([0, 1.0]))
-    D(GB, (63, 112, 0), (67, 112, 0), -7, "4", "yatay")
-    D(GB, (67, 112, 0), (107, 112, 0), -7, "40 +0,5/0", "yatay")
-    D(GB, (0, 112, 0), (63, 112, 0), -15, "63", "yatay")
+    D(GB, (xa, 112, 0), (xa1, 112, 0), -27, "4", "yatay")
+    D(GB, (xa1, 112, 0), (xb, 112, 0), -27, "40 +0,5/0", "yatay")
+    D(GB, (0, 112, 0), (xa, 112, 0), -15, f"{xa:.0f}", "yatay")
     D(GB, (70, -8, 0), (0, -8, 0), 8, "70", "yatay")
     D(GB, (117, -8, 0), (-8, -8, 0), 16, "125", "yatay")
     D(GB, (117, 70, 0), (117, 110, 0), 8, "40", "dusey")
@@ -289,38 +294,41 @@ def sayfa_kesit_B(pdf, n, top):
     D(GL, (0, 110, 3), (0, 110, P.DK3_X_PIM_Z), -8, "33 ±0,3", "dusey")
     D(GL, (0, 110, 0), (0, 110, -60), -22, "60", "dusey")
     D(GL, (0, 0, 3), (0, 0, P.DK3_KOL_PIM_Z), 18, "20", "dusey")
-    S.kilavuz(GL(0, P.DK3_X_PIM_Y + 4, P.DK3_X_PIM_Z - 4), GL(0, P.DK3_X_PIM_Y, P.DK3_X_PIM_Z) + [18, -24],
+    S.kilavuz(GL(0, P.DK3_X_PIM_Y + 4, P.DK3_X_PIM_Z - 4), GL(0, P.DK3_X_PIM_Y, P.DK3_X_PIM_Z) + [-30, -40],
               "X1: 2× Ø10,5 +0,2/0\neş eksen Ø0,2")
-    S.tablo(25, 117, [("Delik", 11), ("Parça", 18), ("Çap", 23), ("x", 15), ("y", 13), ("z'", 10), ("Eksen", 11),
+    S.tablo(25, 112, [("Delik", 11), ("Parça", 18), ("Çap", 23), ("x", 15), ("y", 13), ("z'", 10), ("Eksen", 11),
                       ("Not", 92)],
             [["P1", "1, 2, 6", "Ø10,5 +0,2/0", "35", "0 / 70", "−21", "y", "SD-PM-10; kovan + tapa + ara lam eş eksen Ø0,3"],
-             ["X1", "8 (×2)", "Ø10,5 +0,2/0", "63–111", "92", "−30", "x", "X kol-2 üst pimi (□38 ucu); eş eksen Ø0,2"],
+             ["X1", "8 (×2)", "Ø10,5 +0,2/0", f"{xa:.0f}–{xb1:.0f}", "92" + ("" if tip == "A" else " (y_l)"), "−30", "x",
+              ("X kol-2" if tip == "A" else "X kol-1") + " üst pimi (□38 ucu); eş eksen Ø0,2"],
              ["K1", "9 (×2)", "Ø10,5 +0,2/0", "92", "9–61", "−17", "y", "yatay kol pimi (□40 ucu); eş eksen Ø0,2"]],
             h=2.3, sh=5.0, baslik="Delik tablosu (ref: kovan köşesi x = y = 0; z' = 0 iç boru tepesi; konum ±0,3)")
-    S.tablo(25, 88, [("No", 8), ("Parça", 22), ("Kesim / büküm ölçüsü", 112), ("Delik", 34)],
+    S.tablo(25, 84, [("No", 8), ("Parça", 22), ("Kesim / büküm ölçüsü", 112), ("Delik", 34)],
             [["1", "SD-DK-03-1", "□70×2 L42 (SD-DK-01 stoğu), uçlar dik ±0,2", "2×Ø10,5 (35; 21)"],
              ["2", "SD-DK-03-2", "□60×3 L70 (S355J2H), uçlar dik ±0,2", "2×Ø10,5 (30; 49)"],
-             ["3", "SD-DK-03-3", "lazer t3: 122 × 117; kesik 47 × 44 (x ≥ 70, y 13–57)", "—"],
+             ["3", "SD-DK-03-3", "lazer t3: 122 × 117; kol kesiği 47 × 44 +0,5/0 (x ≥ 70, y 13–57)", "—"],
              ["4", "SD-DK-03-4", "lazer t3: 120 × 105; iç üst kenar 2×45°", "—"],
              ["5", "SD-DK-03-5", "lazer t3: 122 × 105; iç üst kenar 2×45°", "—"],
              ["6", "SD-DK-03-6", "lazer t5: 70 × 42 (×2)", "Ø10,5 (35; 21)"],
-             ["7", "SD-DK-03-7", "lazer t4: 40 × 42", "—"],
+             ["7", "SD-DK-03-7", "lazer t4: 40 × 8 (yalnız kapak altı)", "—"],
              ["8", "SD-DK-03-8", "lazer t4: 40 × 60 (×2)", "Ø10,5 (22; 30)"],
              ["9", "SD-DK-03-9", "lazer t4: 37 × 47 (×2)", "Ø10,5 (22; 30)"]],
             h=2.3, sh=4.8, baslik="Kesim listesi (delik konumu: kenardan; kaynak sonrası birlikte delik/rayba önerilir)")
-    antet(S, {"no": "SD-DK-03A", "ad": "Köşe başlığı A — kesit B–B, D", "ek": "Plaka konumları, delik tablosu, kesim listesi",
+    antet(S, {"no": "SD-DK-03" + tip, "ad": f"Köşe başlığı {tip} — kesit B–B, D", "ek": "Plaka konumları, delik tablosu, kesim listesi"
+              + ("" if tip == "A" else " (y_l = 800 − y)"),
               "malzeme": "s.1 parça listesi", "yuzey": "Zn-zengin boya rötuşu (C4)",
               "kutle": fmt(kg(A.kaynakli(p), "SD-DK")) + " kg", "olcek": "1:1", "tip": "Kesit resmi"}, n, top)
-    S.kaydet(pdf, os.path.join(RESIM, "SD-DK-03A_kesit_B.png"))
+    S.kaydet(pdf, os.path.join(RESIM, f"SD-DK-03{tip}_kesit_B.png"))
 
 
 def main():
     yol = os.path.join(RESIM, "SD-DK-03_teknik_resim.pdf")
     with PdfPages(yol) as pdf:
-        ma = sayfa_grup(pdf, "A", 1, 4)
-        sayfa_kesit_AC(pdf, 2, 4)
-        sayfa_kesit_B(pdf, 3, 4)
-        mb = sayfa_grup(pdf, "B", 4, 4)
+        ma = sayfa_grup(pdf, "A", 1, 5)
+        sayfa_kesit_AC(pdf, 2, 5)
+        sayfa_kesit_B(pdf, 3, 5, "A")
+        mb = sayfa_grup(pdf, "B", 4, 5)
+        sayfa_kesit_B(pdf, 5, 5, "B")
     print(yol, "A", round(ma, 3), "B", round(mb, 3))
 
 

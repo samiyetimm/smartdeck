@@ -34637,1472 +34637,492 @@ solid SD-DK-03A
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -42.00000
-   vertex 72.71429 70.00000 -42.00000
-   vertex 72.71429 70.00000 -36.00000
+   vertex 67.00000 70.00000 -8.00000
+   vertex 72.71429 70.00000 -8.00000
+   vertex 72.71429 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -42.00000
-   vertex 72.71429 70.00000 -36.00000
-   vertex 67.00000 70.00000 -36.00000
+   vertex 67.00000 70.00000 -8.00000
+   vertex 72.71429 70.00000 -4.00000
+   vertex 67.00000 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 70.00000 -42.00000
-   vertex 78.42857 70.00000 -42.00000
-   vertex 78.42857 70.00000 -36.00000
+   vertex 72.71429 70.00000 -8.00000
+   vertex 78.42857 70.00000 -8.00000
+   vertex 78.42857 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 70.00000 -42.00000
-   vertex 78.42857 70.00000 -36.00000
-   vertex 72.71429 70.00000 -36.00000
+   vertex 72.71429 70.00000 -8.00000
+   vertex 78.42857 70.00000 -4.00000
+   vertex 72.71429 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 70.00000 -42.00000
-   vertex 84.14286 70.00000 -42.00000
-   vertex 84.14286 70.00000 -36.00000
+   vertex 78.42857 70.00000 -8.00000
+   vertex 84.14286 70.00000 -8.00000
+   vertex 84.14286 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 70.00000 -42.00000
-   vertex 84.14286 70.00000 -36.00000
-   vertex 78.42857 70.00000 -36.00000
+   vertex 78.42857 70.00000 -8.00000
+   vertex 84.14286 70.00000 -4.00000
+   vertex 78.42857 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 70.00000 -42.00000
-   vertex 89.85714 70.00000 -42.00000
-   vertex 89.85714 70.00000 -36.00000
+   vertex 84.14286 70.00000 -8.00000
+   vertex 89.85714 70.00000 -8.00000
+   vertex 89.85714 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 70.00000 -42.00000
-   vertex 89.85714 70.00000 -36.00000
-   vertex 84.14286 70.00000 -36.00000
+   vertex 84.14286 70.00000 -8.00000
+   vertex 89.85714 70.00000 -4.00000
+   vertex 84.14286 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 70.00000 -42.00000
-   vertex 95.57143 70.00000 -42.00000
-   vertex 95.57143 70.00000 -36.00000
+   vertex 89.85714 70.00000 -8.00000
+   vertex 95.57143 70.00000 -8.00000
+   vertex 95.57143 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 70.00000 -42.00000
-   vertex 95.57143 70.00000 -36.00000
-   vertex 89.85714 70.00000 -36.00000
+   vertex 89.85714 70.00000 -8.00000
+   vertex 95.57143 70.00000 -4.00000
+   vertex 89.85714 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 70.00000 -42.00000
-   vertex 101.28571 70.00000 -42.00000
-   vertex 101.28571 70.00000 -36.00000
+   vertex 95.57143 70.00000 -8.00000
+   vertex 101.28571 70.00000 -8.00000
+   vertex 101.28571 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 70.00000 -42.00000
-   vertex 101.28571 70.00000 -36.00000
-   vertex 95.57143 70.00000 -36.00000
+   vertex 95.57143 70.00000 -8.00000
+   vertex 101.28571 70.00000 -4.00000
+   vertex 95.57143 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 70.00000 -42.00000
-   vertex 107.00000 70.00000 -42.00000
-   vertex 107.00000 70.00000 -36.00000
+   vertex 101.28571 70.00000 -8.00000
+   vertex 107.00000 70.00000 -8.00000
+   vertex 107.00000 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 70.00000 -42.00000
-   vertex 107.00000 70.00000 -36.00000
-   vertex 101.28571 70.00000 -36.00000
+   vertex 101.28571 70.00000 -8.00000
+   vertex 107.00000 70.00000 -4.00000
+   vertex 101.28571 70.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -36.00000
-   vertex 72.71429 70.00000 -36.00000
-   vertex 72.71429 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -36.00000
-   vertex 72.71429 70.00000 -30.00000
-   vertex 67.00000 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -36.00000
-   vertex 78.42857 70.00000 -36.00000
-   vertex 78.42857 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -36.00000
-   vertex 78.42857 70.00000 -30.00000
-   vertex 72.71429 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -36.00000
-   vertex 84.14286 70.00000 -36.00000
-   vertex 84.14286 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -36.00000
-   vertex 84.14286 70.00000 -30.00000
-   vertex 78.42857 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -36.00000
-   vertex 89.85714 70.00000 -36.00000
-   vertex 89.85714 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -36.00000
-   vertex 89.85714 70.00000 -30.00000
-   vertex 84.14286 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -36.00000
-   vertex 95.57143 70.00000 -36.00000
-   vertex 95.57143 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -36.00000
-   vertex 95.57143 70.00000 -30.00000
-   vertex 89.85714 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -36.00000
-   vertex 101.28571 70.00000 -36.00000
-   vertex 101.28571 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -36.00000
-   vertex 101.28571 70.00000 -30.00000
-   vertex 95.57143 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -36.00000
-   vertex 107.00000 70.00000 -36.00000
-   vertex 107.00000 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -36.00000
-   vertex 107.00000 70.00000 -30.00000
-   vertex 101.28571 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -30.00000
-   vertex 72.71429 70.00000 -30.00000
-   vertex 72.71429 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -30.00000
-   vertex 72.71429 70.00000 -24.00000
-   vertex 67.00000 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -30.00000
-   vertex 78.42857 70.00000 -30.00000
-   vertex 78.42857 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -30.00000
-   vertex 78.42857 70.00000 -24.00000
-   vertex 72.71429 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -30.00000
-   vertex 84.14286 70.00000 -30.00000
-   vertex 84.14286 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -30.00000
-   vertex 84.14286 70.00000 -24.00000
-   vertex 78.42857 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -30.00000
-   vertex 89.85714 70.00000 -30.00000
-   vertex 89.85714 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -30.00000
-   vertex 89.85714 70.00000 -24.00000
-   vertex 84.14286 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -30.00000
-   vertex 95.57143 70.00000 -30.00000
-   vertex 95.57143 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -30.00000
-   vertex 95.57143 70.00000 -24.00000
-   vertex 89.85714 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -30.00000
-   vertex 101.28571 70.00000 -30.00000
-   vertex 101.28571 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -30.00000
-   vertex 101.28571 70.00000 -24.00000
-   vertex 95.57143 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -30.00000
-   vertex 107.00000 70.00000 -30.00000
-   vertex 107.00000 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -30.00000
-   vertex 107.00000 70.00000 -24.00000
-   vertex 101.28571 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -24.00000
-   vertex 72.71429 70.00000 -24.00000
-   vertex 72.71429 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -24.00000
-   vertex 72.71429 70.00000 -18.00000
-   vertex 67.00000 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -24.00000
-   vertex 78.42857 70.00000 -24.00000
-   vertex 78.42857 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -24.00000
-   vertex 78.42857 70.00000 -18.00000
-   vertex 72.71429 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -24.00000
-   vertex 84.14286 70.00000 -24.00000
-   vertex 84.14286 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -24.00000
-   vertex 84.14286 70.00000 -18.00000
-   vertex 78.42857 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -24.00000
-   vertex 89.85714 70.00000 -24.00000
-   vertex 89.85714 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -24.00000
-   vertex 89.85714 70.00000 -18.00000
-   vertex 84.14286 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -24.00000
-   vertex 95.57143 70.00000 -24.00000
-   vertex 95.57143 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -24.00000
-   vertex 95.57143 70.00000 -18.00000
-   vertex 89.85714 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -24.00000
-   vertex 101.28571 70.00000 -24.00000
-   vertex 101.28571 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -24.00000
-   vertex 101.28571 70.00000 -18.00000
-   vertex 95.57143 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -24.00000
-   vertex 107.00000 70.00000 -24.00000
-   vertex 107.00000 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -24.00000
-   vertex 107.00000 70.00000 -18.00000
-   vertex 101.28571 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -18.00000
-   vertex 72.71429 70.00000 -18.00000
-   vertex 72.71429 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -18.00000
-   vertex 72.71429 70.00000 -12.00000
-   vertex 67.00000 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -18.00000
-   vertex 78.42857 70.00000 -18.00000
-   vertex 78.42857 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -18.00000
-   vertex 78.42857 70.00000 -12.00000
-   vertex 72.71429 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -18.00000
-   vertex 84.14286 70.00000 -18.00000
-   vertex 84.14286 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -18.00000
-   vertex 84.14286 70.00000 -12.00000
-   vertex 78.42857 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -18.00000
-   vertex 89.85714 70.00000 -18.00000
-   vertex 89.85714 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -18.00000
-   vertex 89.85714 70.00000 -12.00000
-   vertex 84.14286 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -18.00000
-   vertex 95.57143 70.00000 -18.00000
-   vertex 95.57143 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -18.00000
-   vertex 95.57143 70.00000 -12.00000
-   vertex 89.85714 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -18.00000
-   vertex 101.28571 70.00000 -18.00000
-   vertex 101.28571 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -18.00000
-   vertex 101.28571 70.00000 -12.00000
-   vertex 95.57143 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -18.00000
-   vertex 107.00000 70.00000 -18.00000
-   vertex 107.00000 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -18.00000
-   vertex 107.00000 70.00000 -12.00000
-   vertex 101.28571 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -12.00000
-   vertex 72.71429 70.00000 -12.00000
-   vertex 72.71429 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -12.00000
-   vertex 72.71429 70.00000 -6.00000
-   vertex 67.00000 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -12.00000
-   vertex 78.42857 70.00000 -12.00000
-   vertex 78.42857 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 70.00000 -12.00000
-   vertex 78.42857 70.00000 -6.00000
-   vertex 72.71429 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -12.00000
-   vertex 84.14286 70.00000 -12.00000
-   vertex 84.14286 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 70.00000 -12.00000
-   vertex 84.14286 70.00000 -6.00000
-   vertex 78.42857 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -12.00000
-   vertex 89.85714 70.00000 -12.00000
-   vertex 89.85714 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 70.00000 -12.00000
-   vertex 89.85714 70.00000 -6.00000
-   vertex 84.14286 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -12.00000
-   vertex 95.57143 70.00000 -12.00000
-   vertex 95.57143 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 70.00000 -12.00000
-   vertex 95.57143 70.00000 -6.00000
-   vertex 89.85714 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -12.00000
-   vertex 101.28571 70.00000 -12.00000
-   vertex 101.28571 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 70.00000 -12.00000
-   vertex 101.28571 70.00000 -6.00000
-   vertex 95.57143 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -12.00000
-   vertex 107.00000 70.00000 -12.00000
-   vertex 107.00000 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 70.00000 -12.00000
-   vertex 107.00000 70.00000 -6.00000
-   vertex 101.28571 70.00000 -6.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -6.00000
-   vertex 72.71429 70.00000 -6.00000
+   vertex 67.00000 70.00000 -4.00000
+   vertex 72.71429 70.00000 -4.00000
    vertex 72.71429 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -6.00000
+   vertex 67.00000 70.00000 -4.00000
    vertex 72.71429 70.00000 0.00000
    vertex 67.00000 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 70.00000 -6.00000
-   vertex 78.42857 70.00000 -6.00000
+   vertex 72.71429 70.00000 -4.00000
+   vertex 78.42857 70.00000 -4.00000
    vertex 78.42857 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 70.00000 -6.00000
+   vertex 72.71429 70.00000 -4.00000
    vertex 78.42857 70.00000 0.00000
    vertex 72.71429 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 70.00000 -6.00000
-   vertex 84.14286 70.00000 -6.00000
+   vertex 78.42857 70.00000 -4.00000
+   vertex 84.14286 70.00000 -4.00000
    vertex 84.14286 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 70.00000 -6.00000
+   vertex 78.42857 70.00000 -4.00000
    vertex 84.14286 70.00000 0.00000
    vertex 78.42857 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 70.00000 -6.00000
-   vertex 89.85714 70.00000 -6.00000
+   vertex 84.14286 70.00000 -4.00000
+   vertex 89.85714 70.00000 -4.00000
    vertex 89.85714 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 70.00000 -6.00000
+   vertex 84.14286 70.00000 -4.00000
    vertex 89.85714 70.00000 0.00000
    vertex 84.14286 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 70.00000 -6.00000
-   vertex 95.57143 70.00000 -6.00000
+   vertex 89.85714 70.00000 -4.00000
+   vertex 95.57143 70.00000 -4.00000
    vertex 95.57143 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 70.00000 -6.00000
+   vertex 89.85714 70.00000 -4.00000
    vertex 95.57143 70.00000 0.00000
    vertex 89.85714 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 70.00000 -6.00000
-   vertex 101.28571 70.00000 -6.00000
+   vertex 95.57143 70.00000 -4.00000
+   vertex 101.28571 70.00000 -4.00000
    vertex 101.28571 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 70.00000 -6.00000
+   vertex 95.57143 70.00000 -4.00000
    vertex 101.28571 70.00000 0.00000
    vertex 95.57143 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 70.00000 -6.00000
-   vertex 107.00000 70.00000 -6.00000
+   vertex 101.28571 70.00000 -4.00000
+   vertex 107.00000 70.00000 -4.00000
    vertex 107.00000 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 70.00000 -6.00000
+   vertex 101.28571 70.00000 -4.00000
    vertex 107.00000 70.00000 0.00000
    vertex 101.28571 70.00000 0.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 74.00000 -36.00000
-   vertex 72.71429 74.00000 -42.00000
-   vertex 67.00000 74.00000 -42.00000
+   vertex 72.71429 74.00000 -4.00000
+   vertex 72.71429 74.00000 -8.00000
+   vertex 67.00000 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 74.00000 -36.00000
-   vertex 72.71429 74.00000 -36.00000
-   vertex 67.00000 74.00000 -42.00000
+   vertex 67.00000 74.00000 -4.00000
+   vertex 72.71429 74.00000 -4.00000
+   vertex 67.00000 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 74.00000 -36.00000
-   vertex 78.42857 74.00000 -42.00000
-   vertex 72.71429 74.00000 -42.00000
+   vertex 78.42857 74.00000 -4.00000
+   vertex 78.42857 74.00000 -8.00000
+   vertex 72.71429 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 72.71429 74.00000 -36.00000
-   vertex 78.42857 74.00000 -36.00000
-   vertex 72.71429 74.00000 -42.00000
+   vertex 72.71429 74.00000 -4.00000
+   vertex 78.42857 74.00000 -4.00000
+   vertex 72.71429 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 74.00000 -36.00000
-   vertex 84.14286 74.00000 -42.00000
-   vertex 78.42857 74.00000 -42.00000
+   vertex 84.14286 74.00000 -4.00000
+   vertex 84.14286 74.00000 -8.00000
+   vertex 78.42857 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 78.42857 74.00000 -36.00000
-   vertex 84.14286 74.00000 -36.00000
-   vertex 78.42857 74.00000 -42.00000
+   vertex 78.42857 74.00000 -4.00000
+   vertex 84.14286 74.00000 -4.00000
+   vertex 78.42857 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 74.00000 -36.00000
-   vertex 89.85714 74.00000 -42.00000
-   vertex 84.14286 74.00000 -42.00000
+   vertex 89.85714 74.00000 -4.00000
+   vertex 89.85714 74.00000 -8.00000
+   vertex 84.14286 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 84.14286 74.00000 -36.00000
-   vertex 89.85714 74.00000 -36.00000
-   vertex 84.14286 74.00000 -42.00000
+   vertex 84.14286 74.00000 -4.00000
+   vertex 89.85714 74.00000 -4.00000
+   vertex 84.14286 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 74.00000 -36.00000
-   vertex 95.57143 74.00000 -42.00000
-   vertex 89.85714 74.00000 -42.00000
+   vertex 95.57143 74.00000 -4.00000
+   vertex 95.57143 74.00000 -8.00000
+   vertex 89.85714 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 89.85714 74.00000 -36.00000
-   vertex 95.57143 74.00000 -36.00000
-   vertex 89.85714 74.00000 -42.00000
+   vertex 89.85714 74.00000 -4.00000
+   vertex 95.57143 74.00000 -4.00000
+   vertex 89.85714 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 74.00000 -36.00000
-   vertex 101.28571 74.00000 -42.00000
-   vertex 95.57143 74.00000 -42.00000
+   vertex 101.28571 74.00000 -4.00000
+   vertex 101.28571 74.00000 -8.00000
+   vertex 95.57143 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 95.57143 74.00000 -36.00000
-   vertex 101.28571 74.00000 -36.00000
-   vertex 95.57143 74.00000 -42.00000
+   vertex 95.57143 74.00000 -4.00000
+   vertex 101.28571 74.00000 -4.00000
+   vertex 95.57143 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 107.00000 74.00000 -36.00000
-   vertex 107.00000 74.00000 -42.00000
-   vertex 101.28571 74.00000 -42.00000
+   vertex 107.00000 74.00000 -4.00000
+   vertex 107.00000 74.00000 -8.00000
+   vertex 101.28571 74.00000 -8.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
-   vertex 101.28571 74.00000 -36.00000
-   vertex 107.00000 74.00000 -36.00000
-   vertex 101.28571 74.00000 -42.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -30.00000
-   vertex 72.71429 74.00000 -36.00000
-   vertex 67.00000 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 74.00000 -30.00000
-   vertex 72.71429 74.00000 -30.00000
-   vertex 67.00000 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -30.00000
-   vertex 78.42857 74.00000 -36.00000
-   vertex 72.71429 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -30.00000
-   vertex 78.42857 74.00000 -30.00000
-   vertex 72.71429 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -30.00000
-   vertex 84.14286 74.00000 -36.00000
-   vertex 78.42857 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -30.00000
-   vertex 84.14286 74.00000 -30.00000
-   vertex 78.42857 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -30.00000
-   vertex 89.85714 74.00000 -36.00000
-   vertex 84.14286 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -30.00000
-   vertex 89.85714 74.00000 -30.00000
-   vertex 84.14286 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -30.00000
-   vertex 95.57143 74.00000 -36.00000
-   vertex 89.85714 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -30.00000
-   vertex 95.57143 74.00000 -30.00000
-   vertex 89.85714 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -30.00000
-   vertex 101.28571 74.00000 -36.00000
-   vertex 95.57143 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -30.00000
-   vertex 101.28571 74.00000 -30.00000
-   vertex 95.57143 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -30.00000
-   vertex 107.00000 74.00000 -36.00000
-   vertex 101.28571 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -30.00000
-   vertex 107.00000 74.00000 -30.00000
-   vertex 101.28571 74.00000 -36.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -24.00000
-   vertex 72.71429 74.00000 -30.00000
-   vertex 67.00000 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 74.00000 -24.00000
-   vertex 72.71429 74.00000 -24.00000
-   vertex 67.00000 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -24.00000
-   vertex 78.42857 74.00000 -30.00000
-   vertex 72.71429 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -24.00000
-   vertex 78.42857 74.00000 -24.00000
-   vertex 72.71429 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -24.00000
-   vertex 84.14286 74.00000 -30.00000
-   vertex 78.42857 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -24.00000
-   vertex 84.14286 74.00000 -24.00000
-   vertex 78.42857 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -24.00000
-   vertex 89.85714 74.00000 -30.00000
-   vertex 84.14286 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -24.00000
-   vertex 89.85714 74.00000 -24.00000
-   vertex 84.14286 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -24.00000
-   vertex 95.57143 74.00000 -30.00000
-   vertex 89.85714 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -24.00000
-   vertex 95.57143 74.00000 -24.00000
-   vertex 89.85714 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -24.00000
-   vertex 101.28571 74.00000 -30.00000
-   vertex 95.57143 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -24.00000
-   vertex 101.28571 74.00000 -24.00000
-   vertex 95.57143 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -24.00000
-   vertex 107.00000 74.00000 -30.00000
-   vertex 101.28571 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -24.00000
-   vertex 107.00000 74.00000 -24.00000
-   vertex 101.28571 74.00000 -30.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -18.00000
-   vertex 72.71429 74.00000 -24.00000
-   vertex 67.00000 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 74.00000 -18.00000
-   vertex 72.71429 74.00000 -18.00000
-   vertex 67.00000 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -18.00000
-   vertex 78.42857 74.00000 -24.00000
-   vertex 72.71429 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -18.00000
-   vertex 78.42857 74.00000 -18.00000
-   vertex 72.71429 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -18.00000
-   vertex 84.14286 74.00000 -24.00000
-   vertex 78.42857 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -18.00000
-   vertex 84.14286 74.00000 -18.00000
-   vertex 78.42857 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -18.00000
-   vertex 89.85714 74.00000 -24.00000
-   vertex 84.14286 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -18.00000
-   vertex 89.85714 74.00000 -18.00000
-   vertex 84.14286 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -18.00000
-   vertex 95.57143 74.00000 -24.00000
-   vertex 89.85714 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -18.00000
-   vertex 95.57143 74.00000 -18.00000
-   vertex 89.85714 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -18.00000
-   vertex 101.28571 74.00000 -24.00000
-   vertex 95.57143 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -18.00000
-   vertex 101.28571 74.00000 -18.00000
-   vertex 95.57143 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -18.00000
-   vertex 107.00000 74.00000 -24.00000
-   vertex 101.28571 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -18.00000
-   vertex 107.00000 74.00000 -18.00000
-   vertex 101.28571 74.00000 -24.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -12.00000
-   vertex 72.71429 74.00000 -18.00000
-   vertex 67.00000 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 74.00000 -12.00000
-   vertex 72.71429 74.00000 -12.00000
-   vertex 67.00000 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -12.00000
-   vertex 78.42857 74.00000 -18.00000
-   vertex 72.71429 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -12.00000
-   vertex 78.42857 74.00000 -12.00000
-   vertex 72.71429 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -12.00000
-   vertex 84.14286 74.00000 -18.00000
-   vertex 78.42857 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -12.00000
-   vertex 84.14286 74.00000 -12.00000
-   vertex 78.42857 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -12.00000
-   vertex 89.85714 74.00000 -18.00000
-   vertex 84.14286 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -12.00000
-   vertex 89.85714 74.00000 -12.00000
-   vertex 84.14286 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -12.00000
-   vertex 95.57143 74.00000 -18.00000
-   vertex 89.85714 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -12.00000
-   vertex 95.57143 74.00000 -12.00000
-   vertex 89.85714 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -12.00000
-   vertex 101.28571 74.00000 -18.00000
-   vertex 95.57143 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -12.00000
-   vertex 101.28571 74.00000 -12.00000
-   vertex 95.57143 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -12.00000
-   vertex 107.00000 74.00000 -18.00000
-   vertex 101.28571 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -12.00000
-   vertex 107.00000 74.00000 -12.00000
-   vertex 101.28571 74.00000 -18.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -6.00000
-   vertex 72.71429 74.00000 -12.00000
-   vertex 67.00000 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 74.00000 -6.00000
-   vertex 72.71429 74.00000 -6.00000
-   vertex 67.00000 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -6.00000
-   vertex 78.42857 74.00000 -12.00000
-   vertex 72.71429 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 72.71429 74.00000 -6.00000
-   vertex 78.42857 74.00000 -6.00000
-   vertex 72.71429 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -6.00000
-   vertex 84.14286 74.00000 -12.00000
-   vertex 78.42857 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 78.42857 74.00000 -6.00000
-   vertex 84.14286 74.00000 -6.00000
-   vertex 78.42857 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -6.00000
-   vertex 89.85714 74.00000 -12.00000
-   vertex 84.14286 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 84.14286 74.00000 -6.00000
-   vertex 89.85714 74.00000 -6.00000
-   vertex 84.14286 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -6.00000
-   vertex 95.57143 74.00000 -12.00000
-   vertex 89.85714 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 89.85714 74.00000 -6.00000
-   vertex 95.57143 74.00000 -6.00000
-   vertex 89.85714 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -6.00000
-   vertex 101.28571 74.00000 -12.00000
-   vertex 95.57143 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 95.57143 74.00000 -6.00000
-   vertex 101.28571 74.00000 -6.00000
-   vertex 95.57143 74.00000 -12.00000
-  endloop
- endfacet
- facet normal 0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -6.00000
-   vertex 107.00000 74.00000 -12.00000
-   vertex 101.28571 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -0.000000e+00 1.000000e+00 0.000000e+00
-  outer loop
-   vertex 101.28571 74.00000 -6.00000
-   vertex 107.00000 74.00000 -6.00000
-   vertex 101.28571 74.00000 -12.00000
+   vertex 101.28571 74.00000 -4.00000
+   vertex 107.00000 74.00000 -4.00000
+   vertex 101.28571 74.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 72.71429 74.00000 0.00000
-   vertex 72.71429 74.00000 -6.00000
-   vertex 67.00000 74.00000 -6.00000
+   vertex 72.71429 74.00000 -4.00000
+   vertex 67.00000 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 67.00000 74.00000 0.00000
    vertex 72.71429 74.00000 0.00000
-   vertex 67.00000 74.00000 -6.00000
+   vertex 67.00000 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 78.42857 74.00000 0.00000
-   vertex 78.42857 74.00000 -6.00000
-   vertex 72.71429 74.00000 -6.00000
+   vertex 78.42857 74.00000 -4.00000
+   vertex 72.71429 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 72.71429 74.00000 0.00000
    vertex 78.42857 74.00000 0.00000
-   vertex 72.71429 74.00000 -6.00000
+   vertex 72.71429 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 84.14286 74.00000 0.00000
-   vertex 84.14286 74.00000 -6.00000
-   vertex 78.42857 74.00000 -6.00000
+   vertex 84.14286 74.00000 -4.00000
+   vertex 78.42857 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 78.42857 74.00000 0.00000
    vertex 84.14286 74.00000 0.00000
-   vertex 78.42857 74.00000 -6.00000
+   vertex 78.42857 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 89.85714 74.00000 0.00000
-   vertex 89.85714 74.00000 -6.00000
-   vertex 84.14286 74.00000 -6.00000
+   vertex 89.85714 74.00000 -4.00000
+   vertex 84.14286 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 84.14286 74.00000 0.00000
    vertex 89.85714 74.00000 0.00000
-   vertex 84.14286 74.00000 -6.00000
+   vertex 84.14286 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 95.57143 74.00000 0.00000
-   vertex 95.57143 74.00000 -6.00000
-   vertex 89.85714 74.00000 -6.00000
+   vertex 95.57143 74.00000 -4.00000
+   vertex 89.85714 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 89.85714 74.00000 0.00000
    vertex 95.57143 74.00000 0.00000
-   vertex 89.85714 74.00000 -6.00000
+   vertex 89.85714 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 101.28571 74.00000 0.00000
-   vertex 101.28571 74.00000 -6.00000
-   vertex 95.57143 74.00000 -6.00000
+   vertex 101.28571 74.00000 -4.00000
+   vertex 95.57143 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 95.57143 74.00000 0.00000
    vertex 101.28571 74.00000 0.00000
-   vertex 95.57143 74.00000 -6.00000
+   vertex 95.57143 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 107.00000 74.00000 0.00000
-   vertex 107.00000 74.00000 -6.00000
-   vertex 101.28571 74.00000 -6.00000
+   vertex 107.00000 74.00000 -4.00000
+   vertex 101.28571 74.00000 -4.00000
   endloop
  endfacet
  facet normal -0.000000e+00 1.000000e+00 0.000000e+00
   outer loop
    vertex 101.28571 74.00000 0.00000
    vertex 107.00000 74.00000 0.00000
-   vertex 101.28571 74.00000 -6.00000
+   vertex 101.28571 74.00000 -4.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 72.71429 74.00000 -42.00000
-   vertex 72.71429 70.00000 -42.00000
-   vertex 67.00000 70.00000 -42.00000
+   vertex 72.71429 74.00000 -8.00000
+   vertex 72.71429 70.00000 -8.00000
+   vertex 67.00000 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 67.00000 74.00000 -42.00000
-   vertex 72.71429 74.00000 -42.00000
-   vertex 67.00000 70.00000 -42.00000
+   vertex 67.00000 74.00000 -8.00000
+   vertex 72.71429 74.00000 -8.00000
+   vertex 67.00000 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 78.42857 74.00000 -42.00000
-   vertex 78.42857 70.00000 -42.00000
-   vertex 72.71429 70.00000 -42.00000
+   vertex 78.42857 74.00000 -8.00000
+   vertex 78.42857 70.00000 -8.00000
+   vertex 72.71429 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 72.71429 74.00000 -42.00000
-   vertex 78.42857 74.00000 -42.00000
-   vertex 72.71429 70.00000 -42.00000
+   vertex 72.71429 74.00000 -8.00000
+   vertex 78.42857 74.00000 -8.00000
+   vertex 72.71429 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 84.14286 74.00000 -42.00000
-   vertex 84.14286 70.00000 -42.00000
-   vertex 78.42857 70.00000 -42.00000
+   vertex 84.14286 74.00000 -8.00000
+   vertex 84.14286 70.00000 -8.00000
+   vertex 78.42857 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 78.42857 74.00000 -42.00000
-   vertex 84.14286 74.00000 -42.00000
-   vertex 78.42857 70.00000 -42.00000
+   vertex 78.42857 74.00000 -8.00000
+   vertex 84.14286 74.00000 -8.00000
+   vertex 78.42857 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 89.85714 74.00000 -42.00000
-   vertex 89.85714 70.00000 -42.00000
-   vertex 84.14286 70.00000 -42.00000
+   vertex 89.85714 74.00000 -8.00000
+   vertex 89.85714 70.00000 -8.00000
+   vertex 84.14286 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 84.14286 74.00000 -42.00000
-   vertex 89.85714 74.00000 -42.00000
-   vertex 84.14286 70.00000 -42.00000
+   vertex 84.14286 74.00000 -8.00000
+   vertex 89.85714 74.00000 -8.00000
+   vertex 84.14286 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 95.57143 74.00000 -42.00000
-   vertex 95.57143 70.00000 -42.00000
-   vertex 89.85714 70.00000 -42.00000
+   vertex 95.57143 74.00000 -8.00000
+   vertex 95.57143 70.00000 -8.00000
+   vertex 89.85714 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 89.85714 74.00000 -42.00000
-   vertex 95.57143 74.00000 -42.00000
-   vertex 89.85714 70.00000 -42.00000
+   vertex 89.85714 74.00000 -8.00000
+   vertex 95.57143 74.00000 -8.00000
+   vertex 89.85714 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 101.28571 74.00000 -42.00000
-   vertex 101.28571 70.00000 -42.00000
-   vertex 95.57143 70.00000 -42.00000
+   vertex 101.28571 74.00000 -8.00000
+   vertex 101.28571 70.00000 -8.00000
+   vertex 95.57143 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 95.57143 74.00000 -42.00000
-   vertex 101.28571 74.00000 -42.00000
-   vertex 95.57143 70.00000 -42.00000
+   vertex 95.57143 74.00000 -8.00000
+   vertex 101.28571 74.00000 -8.00000
+   vertex 95.57143 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 -0.000000e+00 -1.000000e+00
   outer loop
-   vertex 107.00000 74.00000 -42.00000
-   vertex 107.00000 70.00000 -42.00000
-   vertex 101.28571 70.00000 -42.00000
+   vertex 107.00000 74.00000 -8.00000
+   vertex 107.00000 70.00000 -8.00000
+   vertex 101.28571 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 -1.000000e+00
   outer loop
-   vertex 101.28571 74.00000 -42.00000
-   vertex 107.00000 74.00000 -42.00000
-   vertex 101.28571 70.00000 -42.00000
+   vertex 101.28571 74.00000 -8.00000
+   vertex 107.00000 74.00000 -8.00000
+   vertex 101.28571 70.00000 -8.00000
   endloop
  endfacet
  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
@@ -36205,198 +35225,58 @@ solid SD-DK-03A
  endfacet
  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -42.00000
-   vertex 67.00000 70.00000 -36.00000
-   vertex 67.00000 74.00000 -36.00000
+   vertex 67.00000 70.00000 -8.00000
+   vertex 67.00000 70.00000 -4.00000
+   vertex 67.00000 74.00000 -4.00000
   endloop
  endfacet
  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -42.00000
-   vertex 67.00000 74.00000 -36.00000
-   vertex 67.00000 74.00000 -42.00000
+   vertex 67.00000 70.00000 -8.00000
+   vertex 67.00000 74.00000 -4.00000
+   vertex 67.00000 74.00000 -8.00000
   endloop
  endfacet
  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -36.00000
-   vertex 67.00000 70.00000 -30.00000
-   vertex 67.00000 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -36.00000
-   vertex 67.00000 74.00000 -30.00000
-   vertex 67.00000 74.00000 -36.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -30.00000
-   vertex 67.00000 70.00000 -24.00000
-   vertex 67.00000 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -30.00000
-   vertex 67.00000 74.00000 -24.00000
-   vertex 67.00000 74.00000 -30.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -24.00000
-   vertex 67.00000 70.00000 -18.00000
-   vertex 67.00000 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -24.00000
-   vertex 67.00000 74.00000 -18.00000
-   vertex 67.00000 74.00000 -24.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -18.00000
-   vertex 67.00000 70.00000 -12.00000
-   vertex 67.00000 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -18.00000
-   vertex 67.00000 74.00000 -12.00000
-   vertex 67.00000 74.00000 -18.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -12.00000
-   vertex 67.00000 70.00000 -6.00000
-   vertex 67.00000 74.00000 -6.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -12.00000
-   vertex 67.00000 74.00000 -6.00000
-   vertex 67.00000 74.00000 -12.00000
-  endloop
- endfacet
- facet normal -1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 67.00000 70.00000 -6.00000
+   vertex 67.00000 70.00000 -4.00000
    vertex 67.00000 70.00000 0.00000
    vertex 67.00000 74.00000 0.00000
   endloop
  endfacet
  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
-   vertex 67.00000 70.00000 -6.00000
+   vertex 67.00000 70.00000 -4.00000
    vertex 67.00000 74.00000 0.00000
-   vertex 67.00000 74.00000 -6.00000
+   vertex 67.00000 74.00000 -4.00000
   endloop
  endfacet
  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
-   vertex 107.00000 74.00000 -36.00000
-   vertex 107.00000 70.00000 -36.00000
-   vertex 107.00000 70.00000 -42.00000
+   vertex 107.00000 74.00000 -4.00000
+   vertex 107.00000 70.00000 -4.00000
+   vertex 107.00000 70.00000 -8.00000
   endloop
  endfacet
  facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
   outer loop
-   vertex 107.00000 74.00000 -42.00000
-   vertex 107.00000 74.00000 -36.00000
-   vertex 107.00000 70.00000 -42.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -30.00000
-   vertex 107.00000 70.00000 -30.00000
-   vertex 107.00000 70.00000 -36.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -36.00000
-   vertex 107.00000 74.00000 -30.00000
-   vertex 107.00000 70.00000 -36.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -24.00000
-   vertex 107.00000 70.00000 -24.00000
-   vertex 107.00000 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -30.00000
-   vertex 107.00000 74.00000 -24.00000
-   vertex 107.00000 70.00000 -30.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -18.00000
-   vertex 107.00000 70.00000 -18.00000
-   vertex 107.00000 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -24.00000
-   vertex 107.00000 74.00000 -18.00000
-   vertex 107.00000 70.00000 -24.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -12.00000
-   vertex 107.00000 70.00000 -12.00000
-   vertex 107.00000 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -18.00000
-   vertex 107.00000 74.00000 -12.00000
-   vertex 107.00000 70.00000 -18.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -6.00000
-   vertex 107.00000 70.00000 -6.00000
-   vertex 107.00000 70.00000 -12.00000
-  endloop
- endfacet
- facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
-  outer loop
-   vertex 107.00000 74.00000 -12.00000
-   vertex 107.00000 74.00000 -6.00000
-   vertex 107.00000 70.00000 -12.00000
+   vertex 107.00000 74.00000 -8.00000
+   vertex 107.00000 74.00000 -4.00000
+   vertex 107.00000 70.00000 -8.00000
   endloop
  endfacet
  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
   outer loop
    vertex 107.00000 74.00000 0.00000
    vertex 107.00000 70.00000 0.00000
-   vertex 107.00000 70.00000 -6.00000
+   vertex 107.00000 70.00000 -4.00000
   endloop
  endfacet
  facet normal 1.000000e+00 0.000000e+00 -0.000000e+00
   outer loop
-   vertex 107.00000 74.00000 -6.00000
+   vertex 107.00000 74.00000 -4.00000
    vertex 107.00000 74.00000 0.00000
-   vertex 107.00000 70.00000 -6.00000
+   vertex 107.00000 70.00000 -4.00000
   endloop
  endfacet
  facet normal -1.000000e+00 0.000000e+00 -0.000000e+00

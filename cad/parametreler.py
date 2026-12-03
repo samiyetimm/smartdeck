@@ -366,6 +366,7 @@ DK3_DUVAR_UST = 60.0        # C-2: kapak üstünden
 DK3_DUVAR_PAH = 2.0         # ağız: iç üst kenar 2×45° (t3; C-2 'ağız 45°' TAHMİN yorumu)
 DK3_DUVAR_BOY_X = 117.0     # −y duvarı x −4…117 (X kutusu boyunca)
 DK3_DUVAR_BOY_Y = 112.0     # −x duvarı y −8…112 (kapak y 112'ye, a1.9 2b)
+DK2_REV_C = True            # SD-DK-02 rev C: başlık pim delikleri (a1.9-2c)
 DK3_PIM_Z = -21.0           # SD-PM-10 Ø10 başlık pimi z' (y ekseni), SD-DK-02 rev C: üst uçtan 21'de 2 × Ø10,5 (±y yüzleri)
 DK3_X_PIM_Z = -30.0   # X üst pimi tepe − 30 (DZ_X_UST_PARCA, rev B)
 DK3_X_PIM_Y = 92.0          # = 70 + 22 (BK-05 ile aynı)
@@ -373,6 +374,7 @@ DK3_KOL_KULAK = (37.0, 47.0, 4.0)   # yatay kol çatal plakası (çıkıntı × 
 DK3_KOL_PIM_Z = -17.0       # yatay kol □40 ekseni (üst yüzü z' +3 = kapak üstü)
 DK3_KOL_KESIK = (13.0, 57.0)   # kapakta kol bandı kesiği y (x ≥ 70), Kerem İ-1
 DK3_KOL_ACIKLIK = 44.0      # a1.9 6: kol □40 ucu çatala doğrudan girer (iç 44)
+DK3_SIRT_H = 8.0            # sırt yalnız kapak altında z' −8…0: X □38 ucu (R19, pim y 92) ile 1 mm girişim vardı (Emre 2026-12-04)
 DK3_X_ACIKLIK = 40.0        # a1.9 3: X üst ucu □38, çatal iç 40 (kaçıklık yok)
 DK3_XCAT = (40.0, 60.0, 4.0)  # X üst çatal plakası (y çıkıntı kovan yüzünden × z × t), delik 22 / 30
 DK3_TAPA_B, DK3_TAPA_T, DK3_TAPA_L = 60.0, 3.0, 70.0   # a1.9 2b: iç tapa □60×3 (iç boru içi 61), L ≤ 78

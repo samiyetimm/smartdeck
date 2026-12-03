@@ -1,6 +1,6 @@
 """SD-DK-02 Dikme iç boru □55×55×2,0 L997 (A ve B ortak). S350GD+Z275.
 Parça koordinatı: x,y ∈ [0, 55], z ∈ [0, 997], üst uç z = 997.
-7 kademe deliği Ø14,5 +0,2/0, üst uçtan 92 + k·125 (k = 0..6), ±x yüzlerinde, y = 27,5.
+7 kademe deliği Ø14,5 (rev B: Ø16,5) +0,2/0; rev C (2026-12-04): +2 × Ø10,5 ±y yüzlerinde üst uçtan 21 (SD-DK-03 pimi), üst uçtan 92 + k·125 (k = 0..6), ±x yüzlerinde, y = 27,5.
 Renk kodu: her deliğin çevresinde 20 mm RAL bant (k=0 beyaz H1000 ... k=6 siyah H1750)."""
 import os, sys
 import numpy as np
@@ -21,6 +21,8 @@ def ag(renk=GALV, renkli=True):
     dl = []
     for z in delik_z():
         dl += [(yuz["-x"], z, P.DK1_DELIK_D, 10.0), (yuz["+x"], z, P.DK1_DELIK_D, 10.0)]
+    if P.DK2_REV_C:   # rev C (Kerem KARAR a1.9-2c): başlık pimi SD-PM-10, üst uçtan 21'de 2 × Ø10,5 (±y yüzleri)
+        dl += [(yuz[f], P.DK2_L + P.DK3_PIM_Z, P.XC_DELIK_D, 8.0) for f in ("-y", "+y")]
     zs = []
     for z in delik_z():
         zs += [z - BANT / 2, z + BANT / 2]

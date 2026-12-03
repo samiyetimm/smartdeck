@@ -1,0 +1,155 @@
+"""Teleskop kol yardımcıları (X çaprazı SD-XC, bacak SD-KL-1x, yatay kol SD-KL-0x) — Kerem KARAR a1.9 (2026-12-04).
+Yerel kol çerçevesi (a, b, c) = (x: pim ekseni, n: kol düzleminde dik, s: boru ekseni). Boru kesitleri parametrik
+(P.XC_B0, P.XC_T, P.XC_ADIM, P.XC_N). Delik konumları her H için hesaplanır (I-09 rev, a1.9-4):
+  kademe 1 (dış) — H'ye göre delikler (alt uçtan L/2 − 280); kademe 2 — iki sabit delik (uçlardan 40);
+  kademe 3 (iç) — H'ye göre delikler (alt uçtan 1000 − L/2). Pim 1: kademe 2 alt deliği ↔ kademe 1; pim 2: kademe 2 üst
+  deliği ↔ kademe 3. Böylece her pimin geçtiği yerde yalnız iki boru bulunur (üçüncü kademe orada yok, kontrol edildi).
+"""
+import numpy as np
+from _ortak import P, AG
+
+RENK_H = P.RAL_HEX + ["#8D9399"]   # 7 kademe + katlı taşıma deliği (gri, RAL 7004 TAHMİN)
+
+
+def yildiz_plaka(poly, c, r, t, n=64, ad="", renk=(0.7, 0.72, 0.75)):
+    """(u, v) düzleminde c merkezine göre yıldız biçimli dış çokgen, c'de Ø2r delik, kalınlık w ∈ [0, t].
+    Döner Ag (u, v, w)."""
+    poly = np.asarray(poly, float); c = np.asarray(c, float)
+    ang_v = np.arctan2(poly[:, 1] - c[1], poly[:, 0] - c[0])
+    angs = np.unique(np.round(np.concatenate([ang_v, np.linspace(-np.pi, np.pi, n, endpoint=False)]), 9))
+    dis = []
+    for a in angs:
+        d = np.array([np.cos(a), np.sin(a)]); best = None
+        for k in range(len(poly)):
+            p, q = poly[k], poly[(k + 1) % len(poly)]
+            M = np.array([d, p - q]).T
+            if abs(np.linalg.det(M)) < 1e-12:
+                continue
+            tt, ss = np.linalg.solve(M, p - c)
+            if tt > 1e-9 and -1e-9 <= ss <= 1 + 1e-9 and (best is None or tt < best):
+                best = tt
+        dis.append(c + best * d)
+    dis = np.array(dis); ic = c + r * np.column_stack([np.cos(angs), np.sin(angs)])
+    m = len(angs)
+    V = [(*p, 0.0) for p in dis] + [(*p, 0.0) for p in ic] + [(*p, t) for p in dis] + [(*p, t) for p in ic]
+    D0, I0, D1, I1 = 0, m, 2 * m, 3 * m
+    T = []
+    for k in range(m):
+        j = (k + 1) % m
+        T += [(D0 + k, I0 + j, D0 + j), (D0 + k, I0 + k, I0 + j)]        # alt yüz
+        T += [(D1 + k, D1 + j, I1 + j), (D1 + k, I1 + j, I1 + k)]        # üst yüz
+        T += [(D0 + k, D0 + j, D1 + j), (D0 + k, D1 + j, D1 + k)]        # dış kenar
+        T += [(I0 + k, I1 + j, I0 + j), (I0 + k, I1 + k, I1 + j)]        # delik duvarı
+    a = AG.Ag(V, T, ad, renk)
+    if AG.hacim(a) < 0:
+        a.T = a.T[:, ::-1]
+    return a
+
+
+def boru(b, t, s0, s1, delik_n=(), delik_x=(), ad="", renk=(0.74, 0.77, 0.80), renkli=None, d=None):
+    """□b×t boru, eksen c (s0…s1), merkez (0, 0). delik_n: ±n (b) yüzlerinde s konumları; delik_x: ±a yüzlerinde.
+    renkli: [(s, renk_hex)] → deliğin çevresinde 20 mm renk bandı (dış yüz)."""
+    d = P.XC_DELIK_D if d is None else d
+    pr, S, sab, yuz = AG.kare_profil(b, P.XC_RO_K * t, 0.0, 0.0)
+    dl = [(yuz[f], s - s0, d, d / 2 + 3.0) for s in delik_n for f in ("-y", "+y")]
+    dl += [(yuz[f], s - s0, d, d / 2 + 3.0) for s in delik_x for f in ("-x", "+x")]
+    a = AG.kalin_sac(pr, S, sab, 0.0, s1 - s0, [], t, dl, True, hs=8.0, hz=25.0, ad=ad, renk=renk).tasi((0, 0, s0))
+    if renkli:
+        C = np.tile(renk, (len(a.T), 1)); cc = a.V[a.T].mean(1)
+        dis = np.maximum(np.abs(cc[:, 0]), np.abs(cc[:, 1])) > b / 2 - 0.6
+        for s, h in renkli:
+            C[dis & (np.abs(cc[:, 2] - s) < 10.0)] = AG_hex(h)
+        a.yuz_renk = C
+    return a
+
+
+def AG_hex(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def burc(L, ad="SD-BK-01-1", renk=(0.55, 0.57, 0.60)):
+    """Çapraz burç Ø16×2,75 (Ø10,5), eksen a, a ∈ [−L/2, L/2]."""
+    r = P.BK1_BURC_D2 / 2
+
+    def profil(s):
+        a = s / r; nn = np.array([np.cos(a), np.sin(a)]); return r * nn, nn
+    S = 2 * np.pi * r
+    g = AG.kalin_sac(profil, S, list(np.linspace(0, S, 33)), 0.0, L, [], P.BK1_BURC_T2, [], True, hs=S / 32,
+                     hz=L / 2, ad=ad, renk=renk)
+    return g.dondur(AG.Ry(np.pi / 2)).tasi((-L / 2, 0, 0))
+
+
+def pim(L, ad="SD-PM-10", renk=(0.45, 0.47, 0.50)):
+    """Ø10 bilyeli tutsak pim, eksen b (n), gövde b ∈ [−L/2, L/2], baş +b ucunda, halka."""
+    g = AG.silindir(P.PM10_D / 2, L, 20, ad, renk).tasi((0, 0, -L / 2))
+    b = AG.silindir(P.PM10_BAS_D / 2, P.PM10_BAS_L, 20, ad + " baş", renk).tasi((0, 0, L / 2))
+    Rh = P.PM10_HALKA_D / 2
+    h = AG.simit(Rh, 1.5, 30, 8, ad + " halka", (0.80, 0.16, 0.12)).dondur(AG.Rx(np.pi / 2)).tasi(
+        (0, 0, L / 2 + P.PM10_BAS_L + Rh - 1))
+    R = AG.Rx(-np.pi / 2)   # z -> y (n)
+    return [m.dondur(R) for m in (g, b, h)]
+
+
+def cerceve(P0, P1, kacik, uzak):
+    """Kol çerçevesi. P0 alt pim, P1 üst pim (global). Boru ekseni (P0 + kacik·en) → P1.
+    uzak: alt dikmeden uzaklaşan yön (global birim, kol düzleminde). Döner dict(O, ex, en, es, L, p0, p1) — p0, p1 yerel."""
+    P0, P1 = np.asarray(P0, float), np.asarray(P1, float)
+    es0 = (P1 - P0) / np.linalg.norm(P1 - P0)
+    en0 = np.asarray(uzak, float) - np.dot(uzak, es0) * es0; en0 /= np.linalg.norm(en0)
+    O = P0 + kacik * en0
+    es = (P1 - O) / np.linalg.norm(P1 - O)
+    en = en0 - np.dot(en0, es) * es; en /= np.linalg.norm(en)
+    ex = np.cross(en, es)
+    M = np.column_stack([ex, en, es])
+    yerel = lambda p: M.T @ (np.asarray(p, float) - O)
+    return {"O": O, "ex": ex, "en": en, "es": es, "M": M, "L": float(np.linalg.norm(P1 - O)), "p0": yerel(P0),
+            "p1": yerel(P1)}
+
+
+def yerlestir(a, cf):
+    b = a.kopya(); b.V = a.V @ cf["M"].T + cf["O"]
+    if np.linalg.det(cf["M"]) < 0:
+        b.T = b.T[:, ::-1]
+    return b
+
+
+# ---------------------------------------------------------------- uç parçaları (yerel a, b=n, c=s)
+def _x_plaka(poly_sn, c_sn, r, a0, t, ad, renk):
+    """(s, n) düzleminde yıldız plaka, kalınlık a ∈ [a0, a0 + t]."""
+    g = yildiz_plaka(poly_sn, c_sn, r, t, 64, ad, renk)
+    # (u = s, v = n, w) -> (a = w + a0, b = n, c = s)
+    V = g.V; g.V = np.column_stack([V[:, 2] + a0, V[:, 1], V[:, 0]])
+    g.T = g.T[:, ::-1]
+    if AG.hacim(g) < 0:
+        g.T = g.T[:, ::-1]
+    return g
+
+
+def alt_uc(b, t, kacik, ad="SD-XC-01 alt uç", renk=(0.74, 0.77, 0.80)):
+    """□b dış kademe alt ucu (Kerem a1.9-3): pim (s = 0, n = −kacik), dikme tarafında R = b/2 − kacik yay,
+    x-duvarları yıldız plaka (burç deliği Ø16), n+ duvarı s −R…R, n− duvarı s 0…R, uç plakası s −R. Döner dict."""
+    h = b / 2; R = h - kacik; pc = (0.0, -kacik)
+    arc = [(R * np.cos(f), -kacik + R * np.sin(f)) for f in np.linspace(-np.pi / 2, -np.pi, 9)]
+    poly = [(R, -h)] + arc + [(-R, h), (R, h)]
+    rb = P.BK1_BURC_D2 / 2
+    p = {ad + " x-duvar −": _x_plaka(poly, pc, rb, -h, t, ad, renk),
+         ad + " x-duvar +": _x_plaka(poly, pc, rb, h - t, t, ad, renk),
+         ad + " n+ duvar": AG.kutu(-h + t, h - t, h - t, h, -R, R, 8.0, ad, renk),
+         ad + " n− duvar": AG.kutu(-h + t, h - t, -h, -h + t, 0.0, R, 8.0, ad, renk),
+         ad + " uç plakası": AG.kutu(-h + t, h - t, -kacik, h - t, -R, -R + t, 8.0, ad, renk),
+         "SD-BK-01-1 burç (alt)": burc(b).tasi((0, -kacik, 0))}
+    return p
+
+
+def ust_uc(b, t, ad="SD-XC-03 üst uç", renk=(0.74, 0.77, 0.80)):
+    """□b iç kademe üst ucu: pim (s' = 0, n = 0), yarım daire R = b/2 (s' > 0), x-duvarları yıldız plaka, n duvarları
+    s' −R…0. s' = s − L (üst pim). Döner dict (yerel s' ile; çağıran L kadar öteler)."""
+    h = b / 2; R = h
+    arc = [(R * np.cos(f), R * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 17)]
+    poly = [(-R, -h)] + arc + [(-R, h)]
+    rb = P.BK1_BURC_D2 / 2
+    return {ad + " x-duvar −": _x_plaka(poly, (0, 0), rb, -h, t, ad, renk),
+            ad + " x-duvar +": _x_plaka(poly, (0, 0), rb, h - t, t, ad, renk),
+            ad + " n+ duvar": AG.kutu(-h + t, h - t, h - t, h, -R, 0.0, 8.0, ad, renk),
+            ad + " n− duvar": AG.kutu(-h + t, h - t, -h, -h + t, -R, 0.0, 8.0, ad, renk),
+            "SD-BK-01-1 burç (üst)": burc(b)}

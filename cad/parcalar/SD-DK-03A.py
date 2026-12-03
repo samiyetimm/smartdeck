@@ -10,7 +10,7 @@ Kalemler (A; B'de x değerleri parantezde):
   SD-DK-03-4 duvar −x     t3, x −8…−5, y −8…112, z' −42…63 (kapaktan 60); iç üst kenar 2×45°
   SD-DK-03-5 duvar −y     t3, x −5…117, y −8…−5, z' −42…63; iç üst kenar 2×45°
   SD-DK-03-6 ara lam ×2   t5, 70×42, kovan ↔ duvar; Ø10,5 (pim ucu −y'de; −x'tekinde aynı delik → tek parça)
-  SD-DK-03-7 sırt         t4 × 42, y 70–74, x 67–107 (B: 15–55), kovan +y yüzüne kaynaklı
+  SD-DK-03-7 sırt         t4 × 8 (z' −8…0; X □38 ucu R19 için), y 70–74, x 67–107 (B: 15–55), kovan +y yüzüne kaynaklı
   SD-DK-03-8 X çatalı ×2  40×60×4, Ø10,5 (kovan yüzünden 22, alttan 30): x 63–67 ve 107–111 (B: 11–15, 55–59),
                           y 70–110, z' −60…0 → pim (y 92, z' −30), iç açıklık 40 (X üst ucu □38, a1.9-3)
   SD-DK-03-9 kol kulağı ×2 37×47×4, Ø10,5 (kovan yüzünden 22, alttan 30): +x yüzü, y 9–13 ve 57–61, x 70–107,
@@ -135,7 +135,7 @@ def _gruplar(tip):
                                           "SD-DK-03-6", RENK),
          "SD-DK-03-6 ara lam -y": plaka_y(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
                                           "SD-DK-03-6", RENK),
-         "SD-DK-03-7 sırt": plaka_y(sirt[0], sirt[1], Z_ALT, 0.0, P.DK1_B, 4.0, (), "SD-DK-03-7", RENK)}
+         "SD-DK-03-7 sırt": plaka_y(sirt[0], sirt[1], -P.DK3_SIRT_H, 0.0, P.DK1_B, 4.0, (), "SD-DK-03-7", RENK)}
     for i, x0 in enumerate(xs):
         p[f"SD-DK-03-8 X çatalı #{i+1}"] = plaka_x(P.DK1_B, P.DK1_B + xc, P.DK3_X_PIM_Z - 30.0, P.DK3_X_PIM_Z + 30.0,
                                                    x0, xt, [(P.DK3_X_PIM_Y, P.DK3_X_PIM_Z, d)], "SD-DK-03-8",
