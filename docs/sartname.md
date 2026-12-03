@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.4
+# SmartDeck Teknik Şartname — v1.6
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -782,9 +782,28 @@ Kaynak: Deniz Arslan `analiz/sonuclar/revB_detay.md` (el hesabı + çerçeve mod
 - Ø16 dikme pimi P8 servis 1,109 (H1750) → §15 P8 şartı sağlanır.
 - Çerçeve (kaçıklık dahil): α_min 2,257, S_b 3,38, λ_cr 8,07 → §13/§14 şartları sağlanır. İzinli yük 1,75 m'de 750 kg (GEÇİCİ; φ_K testi ve pençe açık).
 
+## 17. § v1.6 — X, kollar, köşe başlığı ve hesap kuralları (2026-12-04)
+Kaynak: `docs/arayuzler.md` a1.9 §5.6, `docs/genel-yapi.md` g1.0, Ayşe denetimi `docs/denetim-2026-12-04.md`. Çelişkide sıra: Bölüm 17 > 16 > 15 > 14 > 13.
+
+### 17.1 Hesap kuralları (bağlayıcı; Deniz'in sonraki koşusu)
+1. **Bağlantı geometrisi:** X ve bacak uçları gerçek pim konumlarıyla modellenir: X pimleri y 92 / 708 (açıklık 616), z 50 / iç boru tepesi − 30; bacak pimleri x 92 (z 150) ve x 600 (z H_g − 60); dikme eksenine göre kaçıklık momentleri (y 57 mm, x 52 mm) dikmeye uygulanır. Eksenden eksene model (açıklık 730) yalnız karşılaştırma içindir. Oran: X eksenel kuvveti × 1,156 (H1750) / × 1,117 (H1000) (R-15).
+2. **Et kalınlığı:** tol > %5 ise t_tasarım = (t_nom − 0,04) · (100 − tol)/95 (tol = negatif tolerans, %; EN 1993-1-3 §3.2.4(3), DOĞRULANMADI). Boru için tol = 10. Halka sacı resim notuyla −0 olduğu için t = 2,96.
+3. **Yüz dayanımı:** b0, kapalı halkanın dış ölçüsüdür (76).
+
+### 17.2 Yapı şartları
+- Yatay kol sökülebilir ve simetriktir. Üniteler yalnız kollar ve bacak düğümüyle birbirine bağlanır (a1.9 U-1).
+- X ve bacak kademe delikleri H'ye özgüdür ve dikmeyle aynı renk kodunu taşır. Sürekli perforasyon yasaktır (§3.3 renk kuralı X ve bacak için de geçerlidir).
+- Köşe başlığı duvarının iç yüzü palet dış yüzünden 5 mm dışarıda, dış yüzü −8'de olur (6.3.3 ve §14.3-7 bütçesi). §6.3.1'deki "A başlığı = L kılıfın uzatması" ve 6.3.6'daki "B başlığı kola menteşeli" ifadeleri iptaldir: başlık iç boru tepesinde, ayrı parçadır (SD-DK-03A/B, iç tapalı, iç boruya Ø10 pimli).
+- Halka (SD-DA-01, SD-BK-03-1, SD-BK-03) rev C'de z 3'e iner ve taban plakasına a2 ile kaynaklanır (M-4b sırası); sac t 3,0 −0/+0,2. Test 6 yine yapılır (doğrulama için).
+- Teleskop: doğrusallık ≤ 0,3/1000; dikme kabul şartı olarak kaynak sonrası tam boy □65,3 geçer mastarı; test 5.
+
+### 17.3 Katlı ölçü (bilgi, TAHMİN)
+Ünite katlı zarfı ≈ 235 × 261 × 1063 mm ≈ 65 L (pençe çevrilmezse en uzun 1117). §8 seçenek A (≤ 1000) bu konseptte sağlanmıyor → **[SAMİ KARARI]** (öneri: 1063 kabul).
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.6 | 2026-12-04 | Bölüm 17: gerçek pim geometrisiyle hesap (R-15), t_cor kuralı, b0 = 76; sökülebilir kol, H'ye özgü X/bacak delikleri, başlık duvarı −5/−8, rev C halka z 3, teleskop mastarı; katlı ölçü ≈ 1063 (§8 Sami kararı). Kerem Yıldız. |
 | v1.5 | 2026-12-03 | Bölüm 16: pençe ≥ 19,2 kN (Deniz rev B), T-14.6/7 pençe çekme testi, test 6 kapsamına SD-BK-05; rev C halka z 3 koşulu. Kerem Yıldız. |
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |
 | v1.1 | 2026-11-29 | V1 analiz bulguları işlendi. EPAL parça ölçüleri (Bölüm 2, kısmen doğrulandı). 6.3 chevron topolojisine göre somutlaştırıldı: köşe başlığı ve tepe kancası (TK1); kalkma kuvveti kabulü 0,3·m·g yerine kanca başına 3,3 kN (el hesabı). Yeni Bölüm 6A: ayak ile alt palet arasındaki bağlantı (AK1–AK5, öneri AK1, alt yükle çakışma şartı). Yeni Bölüm 11: kısa uç üst başlık ve halat X, V4 fikri (≈ −6,9 kg/ünite, TAHMİN). Yeni Bölüm 12: chevron ve kol sayısı, [SAMİ KARARI] K-12 (S1/S2/S3). Açık noktalar A9–A14 eklendi. A9 sonucu: S2 RED, öneri S1 ya da S3. |
