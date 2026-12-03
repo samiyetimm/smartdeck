@@ -16,7 +16,8 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Ofis görüşmeleri: Emre'ye D-1…D-6 + antet kuralı (BİLGİ) → Emre: önce SD-DK-03 + X, süre kalırsa D-1/D-2/D-3/D-6 metin düzeltmeleri; D-4/D-5 Kerem KARAR'ından sonra; antet kuralını uygulayacak. Kerem'e K-1…K-4 (BİLGİ) + K-3 düzeltme mesajı (halka sac, boru ±%10 değil; X yüzü 1,9 değil 2,05/1,97). Kerem cevabı bu kayıt anında gelmedi.
 - Varsayımlar / TAHMİN'ler: EN 1993-1-3 §3.2.4(3) t_cor kuralı ve EN 10143 sac toleransı (−0,20) hafızadan, DOĞRULANMADI; kayma kuvveti tahmini (μ 0,3, basit kiriş rijitliği) TAHMİN.
 - Açık sorular ve riskler: Ç-3 X kulak yüzü payı %2–3 (test 6 ya da rev C halka z 3 öne alınmalı mı — Kerem); Ç-1 teleskop sıkışma riski; SD-DK-03 / X resimleri bu gece denetlenmedi; `docs/standartlar.md` hâlâ yok.
-- Sonraki adım: Emre'nin düzelttiği PDF'lerin yeniden kontrolü ("denetlendi" ataması); SD-DK-03 + X denetimi; standartlar analizi.
+- EK (Kerem KARAR + SD-DK-03): Kerem K-1 (b), K-2 b0 76, K-3 + R-15 (X yüzü ≈ 1,77 RED → rev C öne), K-4 kabul. Benim R-15 kontrolüm 1,157 / 1,116 ✓; yan etkiler: X pim P10 ≈ 0,95, BK-05 +x ≈ 1,83 (TAHMİN). Sayım düzeltmesi 8 ŞARTLI / 0 GEÇER. SD-DK-03A/B (5 s.) denetlendi: ikisi ŞARTLI; E-1 R-17 kovan yüzü hesapsız (M-1 moduna benzer, kritik), E-2 dış çıkıntı 8 + tolerans > 8, E-3 S355MC kaplama, E-4 a1,5 > 0,7·2, E-5 SD-DK-02 rev C resmi yok. Script tekrarı ✓, çakışma 182/0 ✓. SD-XC (X kolu) → sonraki gece.
+- Sonraki adım: Emre'nin düzelttiği PDF'lerin yeniden kontrolü ("denetlendi" ataması); SD-XC X kolu denetimi; R-17 / R-15 Deniz koşumlarının denetimi; standartlar analizi.
 
 ## 2026-12-02 01:10 — 7 çizim + v1.3 yöntem denetimi, test planı t1.0
 - Görev: Selin Aydın — 7 çizimin (SD-DK-01, SD-DK-02, SD-DA-00, SD-DB-00, SD-AY-01 rev B, SD-DA-01, SD-BK-02) standart A/B/C denetimi; v1.3 yöntem denetimi; test planı (T-14.1, T-14.6, LC-K ölçümleri).
