@@ -4,6 +4,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-04 01:30 — rev B dikme seti 8 sayfa denetimi + rev B el hesabı yöntem denetimi
+- Görev: Selin Aydın — birikmiş rev B denetimi (SD-DA-00, SD-DB-00, SD-DK-01/02, SD-DA-01 rev B, SD-BK-03, SD-BK-03-1, SD-BK-05), revB_detay el hesaplarının örnekleme ile tekrarı, test planı güncellemesi.
+- Yaptıklarım:
+  - 8 sayfa 110 dpi görsel incelendi; resim_revB.py / resim_revB_DB.py / montaj_revB.py / revB_cerceve.py 1750 52 repo kopyasında koşuldu: PDF metinleri ve json'lar birebir; model kütleleri antetlerle aynı (6,207 / 6,314 kg; BOM farkı < %0,1). BK-05 16 temas çifti ek çakışma koşusu: girişim 0.
+  - El hesabı: X yüzü 2,15 ve BK-05 +x 2,17 bağımsız olarak birebir (Fn 3,03 / Ft 3,82 kN, N_Rk 11,71 kN, P_çek 5,40 kN); P8 formülü ve koşum birebir 1,109.
+  - Hükümler: RED yok; 8 sayfa ŞARTLI (SD-DA-01, SD-BK-03-1 hafif). Yöntem ŞARTLI.
+  - Ana bulgular: Ç-1 teleskop zinciri doğrusallığı içermiyor (H1000 etkin min −0,91 mm; kayma ≈ 0,3–0,6 kN TAHMİN); Ç-2 halka b0 73 → 76; Ç-3 et kalınlığı toleransı hesapta yok (tutarlı kural ile X yüzü 2,05 / 2,07, sac toleransıyla ≈ 1,97); D-3 BK-05 notunda eski moment değerleri; D-4 kaynak a3 (hesap a2, > 0,7·t); D-5 L bacak 73 ±0,5 halka kapanmasına uymuyor.
+  - Test planı t1.1: T-09 = T-14.6/6 kapsamı, T-10 = T-14.6/7 19,2 / 38,4 kN, yeni T-15 kaynak sonrası mastar + kayma.
+- Ürettiğim dosyalar: `docs/denetim-2026-12-04.md`, `docs/test-plani.md` (t1.1), bu kayıt.
+- Ofis görüşmeleri: Emre'ye D-1…D-6 + antet kuralı (BİLGİ) → Emre: önce SD-DK-03 + X, süre kalırsa D-1/D-2/D-3/D-6 metin düzeltmeleri; D-4/D-5 Kerem KARAR'ından sonra; antet kuralını uygulayacak. Kerem'e K-1…K-4 (BİLGİ) + K-3 düzeltme mesajı (halka sac, boru ±%10 değil; X yüzü 1,9 değil 2,05/1,97). Kerem cevabı bu kayıt anında gelmedi.
+- Varsayımlar / TAHMİN'ler: EN 1993-1-3 §3.2.4(3) t_cor kuralı ve EN 10143 sac toleransı (−0,20) hafızadan, DOĞRULANMADI; kayma kuvveti tahmini (μ 0,3, basit kiriş rijitliği) TAHMİN.
+- Açık sorular ve riskler: Ç-3 X kulak yüzü payı %2–3 (test 6 ya da rev C halka z 3 öne alınmalı mı — Kerem); Ç-1 teleskop sıkışma riski; SD-DK-03 / X resimleri bu gece denetlenmedi; `docs/standartlar.md` hâlâ yok.
+- Sonraki adım: Emre'nin düzelttiği PDF'lerin yeniden kontrolü ("denetlendi" ataması); SD-DK-03 + X denetimi; standartlar analizi.
+
 ## 2026-12-02 01:10 — 7 çizim + v1.3 yöntem denetimi, test planı t1.0
 - Görev: Selin Aydın — 7 çizimin (SD-DK-01, SD-DK-02, SD-DA-00, SD-DB-00, SD-AY-01 rev B, SD-DA-01, SD-BK-02) standart A/B/C denetimi; v1.3 yöntem denetimi; test planı (T-14.1, T-14.6, LC-K ölçümleri).
 - Yaptıklarım:
