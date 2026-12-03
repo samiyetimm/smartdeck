@@ -187,6 +187,9 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | R-15 (yeni) | X pim kaçıklığı (y) | X pimleri dikme ekseninden y'de 57 mm içeride. Analiz eksenden eksene 730 alıyor, gerçek açıklık 616 → X eksenel kuvveti **× 1,156 (H1750) / × 1,117 (H1000)**; dikmede ek moment F_z × 57 mm | Ayşe oranı teyit etti. Etkisi (TAHMİN, Ayşe): X yüzü 2,05 → ≈ 1,77, BK-05 +x 2,12 → ≈ 1,83, X kademe pimi P10 1,026 → ≈ 0,95 → **Deniz yeniden koşusu zorunlu** |
 | M-4a (rev) | Halka z 3 + taban kaynağı | **Öne alındı (rev C, KARAR).** M-4b sırası geçerli; halka sacına "t 3,0 −0/+0,2 (EN 10143 dar tolerans)" notu. BK-05 +x yüzünü de kapsamalı | Ayşe K-3 (t_cor ile 1,97) ve R-15. Dikme revizyonunu X arayüzü zorunlu kılıyor (Sami talimatı 3) |
 | Q-1 | Ayşe K-1…K-4 | K-1 (b): doğrusallık ≤ 0,3/1000 + kaynak sonrası tam boy □65,3 geçer mastarı (resim notu), prototipte test 5. K-2: b0 = 76 (tutucu). K-4: kutu → manşon a2, plaka–plaka a2,5; L73 bacak 73 +0/−0,5 | `docs/denetim-2026-12-04.md` |
+| C-8 (rev 2) | Başlık kilidi | SD-PM-10 başlıkta **iptal** → **SD-PM-12 V-yaylı buton kilidi Ø10**, tapa içinde, iki uçlu (±y), dışarı çıkıntı 0; A ve B'de aynı. Başlık yalnız X üst ucu sökülünce çıkar (servis) | 03B'de pim başı ve halkası kol-1 üst ucuna çarpıyordu (Emre `cakisma_X.json`); başka giriş yönü yok (duvarlar ve kol çatalı). Buton yükü R-21 (Deniz) |
+| K-5 (rev C) | SD-BK-05 sırtı | **Kaldırıldı** (BK-05 rev C). Kutu: iç ve dış plaka + kanat + 2 kapak + uç plakası | Kol-2 alt ucu (kaçık burç, R17) sırta 2 mm giriyordu (H1000, H1750, katlı). Kapalı kutu açık kesite döndü → R-20 (Deniz) |
+| E-2/E-4 | Ayşe DK-03 bulguları | Duvar iç yüzü 5 +0/−0,5 (dış yüz en kötü −8); kovan–kapak a1,4; E-1 kovan yüzü → R-17 kritik (yedek: kovan □72×3 ya da plaka #1'i kapak + tapaya bağlamak) | `docs/denetim-2026-12-04.md` §8 |
 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
