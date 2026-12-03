@@ -17,7 +17,9 @@ Kalemler (A; B'de x değerleri parantezde):
                           z' −47…0 → pim (x 92, z' −17), eksen y, iç açıklık 44 (yatay kol □40, a1.9-6)
   SD-PM-10   tutsak pim Ø10 (y ekseni, +y'den takılır, x 35, z' −21): kovan + iç boru (SD-DK-02 rev C) + tapa
 Dış yüz çıkıntısı 8 (duvar dış yüzü −8; §14.3-7), duvar iç yüzü palet yüzünden 5 (iç ölçü 1210, 6.3.3).
-Malzeme: kovan S350GD+Z275 (stok), tapa □60×3 S355J2H (EN 10219), sac S355MC; grup sıcak daldırma galvaniz (EN ISO 1461).
+  Kapakta yatay kol bandı kesiği x ≥ 70, y 13…57 (Kerem İ-1, 2026-12-04).
+Malzeme: kovan S350GD+Z275 (stok), tapa □60×3 S355J2H (EN 10219), sac S355MC; kaynak sonrası çinkoca zengin boya rötuşu
+(sıcak daldırma YASAK, şartname 13.7; Ç-7 kaplama kararı Elif/Burak). Kovan yüzü + sırt kaynağı: Deniz doğrulaması bekliyor (R-17).
 Çalıştır: python3 cad/parcalar/SD-DK-03A.py [A|B] → cad/cikti/V2/revB/stl/SD-DK-03A.stl + ölçüm."""
 import os, sys
 import numpy as np
@@ -68,6 +70,25 @@ def prizma(poly, eksen, s0, s1, ad="", renk=RENK):
     return a
 
 
+def kapak():
+    """SD-DK-03-3 kapak t3, x −5…117, y −5…112, yatay kol bandı kesiği x ≥ 70, y 13…57 (Kerem İ-1: kol üstü z' +3 =
+    kapak üstü, kol kapağın altına girmez). Dışbükey olmayan çokgen → kapaklar açık üçgenlerle."""
+    x0, x1, y0, y1 = -G_D, P.DK3_DUVAR_BOY_X, -G_D, P.DK3_DUVAR_BOY_Y
+    xk = P.DK1_B; k0, k1 = P.DK3_KOL_KESIK
+    poly = [(x0, y0), (xk, y0), (x1, y0), (x1, k0), (xk, k0), (xk, k1), (x1, k1), (x1, y1), (xk, y1), (x0, y1)]
+    caps = [(0, 1, 4), (0, 4, 5), (0, 5, 8), (0, 8, 9), (1, 2, 3), (1, 3, 4), (5, 6, 7), (5, 7, 8)]
+    n = len(poly); t = P.DK3_KAPAK_T
+    V = [(x, y, 0.0) for x, y in poly] + [(x, y, t) for x, y in poly]
+    T = [(a, c, b) for a, b, c in caps] + [(a + n, b + n, c + n) for a, b, c in caps]
+    for k in range(n):
+        j = (k + 1) % n
+        T.append((k, j, n + j)); T.append((k, n + j, n + k))
+    a = AG.Ag(V, T, "SD-DK-03-3", RENK)
+    if AG.hacim(a) < 0:
+        a.T = a.T[:, ::-1]
+    return a
+
+
 def duvar_kesit(ic, dis):
     """Duvar kesiti (a = palete dik koordinat, b = z'): iç yüz a = ic, dış yüz a = dis; iç üst kenar pahlı."""
     s = 1.0 if ic > dis else -1.0
@@ -105,8 +126,7 @@ def _gruplar(tip):
     zk = P.DK3_KOL_PIM_Z - 30.0             # −47 (delik alttan 30, üstten 17)
     d = P.XC_DELIK_D
     p = {"SD-DK-03-1 kovan": kovan(), "SD-DK-03-2 iç tapa": tapa(),
-         "SD-DK-03-3 kapak": AG.kutu(-G_D, P.DK3_DUVAR_BOY_X, -G_D, P.DK3_DUVAR_BOY_Y, 0.0, P.DK3_KAPAK_T, 10.0,
-                                     "SD-DK-03-3", RENK),
+         "SD-DK-03-3 kapak": kapak(),
          "SD-DK-03-4 duvar -x": prizma(duvar_kesit(-G_D, X_D0), "y", X_D0, P.DK3_DUVAR_BOY_Y, "SD-DK-03-4",
                                        DUVAR_RENK),
          "SD-DK-03-5 duvar -y": prizma(duvar_kesit(-G_D, X_D0), "x", -G_D, P.DK3_DUVAR_BOY_X, "SD-DK-03-5",

@@ -371,6 +371,7 @@ DK3_X_PIM_Z = -30.0   # X üst pimi tepe − 30 (DZ_X_UST_PARCA, rev B)
 DK3_X_PIM_Y = 92.0          # = 70 + 22 (BK-05 ile aynı)
 DK3_KOL_KULAK = (37.0, 47.0, 4.0)   # yatay kol çatal plakası (çıkıntı × z × t), delik kovan yüzünden 22 (x 92), z' −17
 DK3_KOL_PIM_Z = -17.0       # yatay kol □40 ekseni (üst yüzü z' +3 = kapak üstü)
+DK3_KOL_KESIK = (13.0, 57.0)   # kapakta kol bandı kesiği y (x ≥ 70), Kerem İ-1
 DK3_KOL_ACIKLIK = 44.0      # a1.9 6: kol □40 ucu çatala doğrudan girer (iç 44)
 DK3_X_ACIKLIK = 40.0        # a1.9 3: X üst ucu □38, çatal iç 40 (kaçıklık yok)
 DK3_XCAT = (40.0, 60.0, 4.0)  # X üst çatal plakası (y çıkıntı kovan yüzünden × z × t), delik 22 / 30
