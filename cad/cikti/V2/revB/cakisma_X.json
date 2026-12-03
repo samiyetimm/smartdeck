@@ -1,27 +1,9 @@
 {
  "aciklama": "Girişim örneklemesi (AG.girisim, 2500 nokta, sınır kutusu örtüşürse); 0 = çakışma yok. X parçaları (kademeler, uçlar, burçlar, pimler) × dikme grupları, iç borular, başlıklar, palet; kol-1 × kol-2.",
  "cakisma": {
-  "H1000 X kol-1/SD-BK-01-1 burç (üst) × başlık B/SD-PM-10 halka": 231,
-  "H1000 X kol-1/SD-PM-10 uç üst × başlık B/SD-PM-10 halka": 168,
-  "H1000 X kol-2/SD-XC-01 alt uç x-duvar − × B/SD-BK-05-3 sırt": 490,
-  "H1000 X kol-2/SD-XC-01 alt uç x-duvar + × B/SD-BK-05-3 sırt": 490,
   "H1000 X kol-1 × X kol-2": 0,
-  "H1000 X kol-1 uç pimi × başlık B/SD-PM-10 halka": 168,
-  "H1750 X kol-1/SD-BK-01-1 burç (üst) × başlık B/SD-PM-10 halka": 232,
-  "H1750 X kol-1/SD-PM-10 uç üst × başlık B/SD-PM-10 halka": 169,
-  "H1750 X kol-2/SD-XC-01 alt uç x-duvar − × B/SD-BK-05-3 sırt": 552,
-  "H1750 X kol-2/SD-XC-01 alt uç x-duvar + × B/SD-BK-05-3 sırt": 552,
-  "H1750 X kol-2/SD-XC-01 alt uç n− duvar × B/SD-BK-05-3 sırt": 200,
   "H1750 X kol-1 × X kol-2": 0,
-  "H1750 X kol-1 uç pimi × başlık B/SD-PM-10 halka": 169,
-  "katlı X kol-1/SD-BK-01-1 burç (üst) × başlık B/SD-PM-10 halka": 233,
-  "katlı X kol-1/SD-PM-10 uç üst × başlık B/SD-PM-10 halka": 168,
-  "katlı X kol-2/SD-XC-01 boru × B/SD-BK-05-3 sırt": 1146,
-  "katlı X kol-2/SD-XC-01 alt uç x-duvar − × B/SD-BK-05-3 sırt": 1322,
-  "katlı X kol-2/SD-XC-01 alt uç x-duvar + × B/SD-BK-05-3 sırt": 1322,
-  "katlı X kol-2/SD-XC-01 alt uç n− duvar × B/SD-BK-05-3 sırt": 1856,
-  "katlı X kol-1 × X kol-2": 0,
-  "katlı X kol-1 uç pimi × başlık B/SD-PM-10 halka": 168
+  "katlı X kol-1 × X kol-2": 0
  },
  "olcu": {
   "H1000": {
@@ -79,6 +61,6 @@
    "kol-1 × kol-2 x aralığı (mm)": 2.0
   }
  },
- "toplam_girisim": 9636,
- "kontrol_ozet": "21 kayıt (yalnız sıfır olmayanlar + kol-1×kol-2)"
+ "toplam_girisim": 0,
+ "kontrol_ozet": "3 kayıt (yalnız sıfır olmayanlar + kol-1×kol-2)"
 }

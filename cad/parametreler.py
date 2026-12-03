@@ -405,3 +405,5 @@ XC_L = (720.0, 700.0, 677.0)
 XC_E_SABIT = 40.0           # kademe 2 sabit delikleri uçlardan 40 (e1 ≥ 32)
 X_PIM_Y0, X_PIM_Z0 = 92.0, 50.0   # X alt pimi (A: y 92; B: y 708), üst pim z H − 30
 B_KATLI_Y = 210.0           # katlı: B ekseni y 210 (yüzler arası 105)
+
+BK5_REV = _os.environ.get("SD_BK5_REV", "C")   # SD-BK-05 rev C: sırt kaldırıldı (X arayüzü, Kerem KARAR 2026-12-04)

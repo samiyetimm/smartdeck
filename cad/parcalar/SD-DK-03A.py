@@ -15,7 +15,8 @@ Kalemler (A; B'de x değerleri parantezde):
                           y 70–110, z' −60…0 → pim (y 92, z' −30), iç açıklık 40 (X üst ucu □38, a1.9-3)
   SD-DK-03-9 kol kulağı ×2 37×47×4, Ø10,5 (kovan yüzünden 22, alttan 30): +x yüzü, y 9–13 ve 57–61, x 70–107,
                           z' −47…0 → pim (x 92, z' −17), eksen y, iç açıklık 44 (yatay kol □40, a1.9-6)
-  SD-PM-10   tutsak pim Ø10 (y ekseni, +y'den takılır, x 35, z' −21): kovan + iç boru (SD-DK-02 rev C) + tapa
+  SD-PM-12   V-yaylı buton kilidi Ø10, iki uçlu (x 35, z' −21, ±y): kovan + iç boru (SD-DK-02 rev C) + tapa; çıkıntı 0
+             (Kerem KARAR 2026-12-04: B'de dış pim X kol-1 ucuyla çakışıyordu → SD-PM-10 başlıkta iptal, A = B aynı parça)
 Dış yüz çıkıntısı 8 (duvar dış yüzü −8; §14.3-7), duvar iç yüzü palet yüzünden 5 (iç ölçü 1210, 6.3.3).
   Kapakta yatay kol bandı kesiği x ≥ 70, y 13…57 (Kerem İ-1, 2026-12-04).
 Malzeme: kovan S350GD+Z275 (stok), tapa □60×3 S355J2H (EN 10219), sac S355MC; kaynak sonrası çinkoca zengin boya rötuşu
@@ -148,17 +149,21 @@ def _gruplar(tip):
 
 
 def pim():
-    """SD-PM-10 Ø10 bilyeli tutsak pim, y ekseni: uç y −3 (ara lam deliğinde), baş y 71…77, halka."""
-    y_uc, y_bas = -3.0, P.DK1_B + 1.0
-    L = y_bas - y_uc
-    R = AG.Rx(-np.pi / 2)   # z -> y
-    g = AG.silindir(P.PM10_D / 2, L, 24, "SD-PM-10", PIM).dondur(R).tasi((P.DK1_B / 2, y_uc, P.DK3_PIM_Z))
-    b = AG.silindir(P.PM10_BAS_D / 2, P.PM10_BAS_L, 24, "SD-PM-10 baş", PIM).dondur(R).tasi(
-        (P.DK1_B / 2, y_bas, P.DK3_PIM_Z))
-    Rh = P.PM10_HALKA_D / 2
-    h = AG.simit(Rh, 1.5, 36, 8, "SD-PM-10 halka", (0.80, 0.16, 0.12)).dondur(AG.Ry(np.pi / 2)).tasi(
-        (P.DK1_B / 2, y_bas + P.PM10_BAS_L + Rh - 1.0, P.DK3_PIM_Z))
-    return {"SD-PM-10": g, "SD-PM-10 baş": b, "SD-PM-10 halka": h}
+    """SD-PM-12 V-yaylı buton kilidi Ø10, iki uçlu (Kerem KARAR 2026-12-04, SD-PM-10 başlıkta iptal): tapa içinde V yay
+    (yay çeliği şerit 0,8 × 8, TAHMİN), iki buton Ø10 (yaka Ø14 × 2 tapa iç yüzünde tutar), uçları kovan dış yüzleriyle
+    aynı hizada (y 0 ve 70; dışarı çıkıntı 0). Başlık yalnız X üst ucu sökülünce, buton +y'den bastırılarak çıkar."""
+    R = AG.Rx(-np.pi / 2); x, z = P.DK1_B / 2, P.DK3_PIM_Z
+    y_ic0 = (P.DK1_B - P.DK3_TAPA_B) / 2 + P.DK3_TAPA_T; y_ic1 = P.DK1_B - y_ic0   # 8, 62
+    out = {}
+    for i_, (y0, y1, yk) in enumerate(((0.0, y_ic0 + 4.0, y_ic0), (y_ic1 - 4.0, P.DK1_B, y_ic1 - 2.0))):
+        out[f"SD-PM-12 buton #{i_+1}"] = AG.silindir(P.PM10_D / 2, y1 - y0, 24, "SD-PM-12", PIM).dondur(R).tasi((x, y0, z))
+        out[f"SD-PM-12 yaka #{i_+1}"] = AG.silindir(7.0, 2.0, 24, "SD-PM-12 yaka", PIM).dondur(R).tasi((x, yk, z))
+    ya, yb_, xt = y_ic0 + 4.0, y_ic1 - 4.0, 55.0
+    for i_, (pa, pb) in enumerate((((x, ya), (xt, (ya + yb_) / 2)), ((xt, (ya + yb_) / 2), (x, yb_)))):
+        L = float(np.hypot(pb[0] - pa[0], pb[1] - pa[1])); ang = np.arctan2(pb[1] - pa[1], pb[0] - pa[0])
+        k = AG.kutu(0.0, L, -0.4, 0.4, -4.0, 4.0, 8.0, "SD-PM-12 V yay", (0.20, 0.22, 0.25))
+        out[f"SD-PM-12 V yay #{i_+1}"] = k.dondur(AG.Rz(ang)).tasi((pa[0], pa[1], z))
+    return out
 
 
 def _ayna_y(a, yB=P.PALET_W):

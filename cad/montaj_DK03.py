@@ -74,7 +74,7 @@ def kontroller():
     for k in (0, 6):
         H = H_of(k); tag = f"H{H:.0f}"
         da, ib, pp, bas, kol, xu, pal, up = sahne_parcalari(H, kes=None)
-        kay = A3.kaynakli(bas); pim = AG.birlestir([bas[k_] for k_ in bas if k_.startswith("SD-PM-10")])
+        kay = A3.kaynakli(bas); pim = AG.birlestir([bas[k_] for k_ in bas if k_.startswith("SD-PM-12 buton")])
         dis = da["SD-DK-01"]
         d[f"{tag} kovan alt ucu z − dış boru tepesi z (≥ 5, C-5)"] = round(
             float(bas["SD-DK-03-1 kovan"].sinir()[0][2] - dis.sinir()[1][2]), 2)
@@ -85,9 +85,9 @@ def kontroller():
             for i, t in enumerate(up):
                 if AG.kesisim_kutu(g, t):
                     c[f"{tag} {ad} × üst palet {t.ad}"] = _g(g, t)
-        c[f"{tag} SD-PM-10 × iç boru (rev C delik)"] = _g(pim, ib)
+        c[f"{tag} SD-PM-12 buton × iç boru (rev C delik)"] = _g(pim, ib)
         for ad in ("SD-DK-03-1 kovan", "SD-DK-03-2 iç tapa", "SD-DK-03-6 ara lam -y"):
-            c[f"{tag} SD-PM-10 × {ad}"] = _g(pim, bas[ad])
+            c[f"{tag} SD-PM-12 buton × {ad}"] = _g(pim, bas[ad])
         # kol: takılı (0°) ve sökülürken dönen (−60…+20°)
         for aci in (-60, -40, -20, 0, 10, 20):
             kk = AG.birlestir(list(kol_ucu(H, aci).values()))
@@ -137,7 +137,7 @@ def _kesit_kapaklari(H, x=35.0):
     kp(65.5, 67.5, z(-15.75), z(0))
     kp(0, 2, M.Z0 + 860, M.Z0 + P.DK1_L); kp(68, 70, M.Z0 + 860, M.Z0 + P.DK1_L)
     kp(-5, 112, z(0), z(3)); kp(-8, -5, z(-42), z(63)); kp(-5, 0, z(-42), z(-26.25)); kp(-5, 0, z(-15.75), z(0))
-    kp(-3, 71, z(-26), z(-16))     # pim (eksen düzleminde)
+    kp(0, 12, z(-26), z(-16)); kp(58, 70, z(-26), z(-16))     # butonlar
     return k
 
 
@@ -166,18 +166,18 @@ def renderler():
                  ("X1: SD-DK-03-8 × 2, pim Ø10 (eksen x)", (111, 100, H - 50), (40, -20)),
                  ("SD-BK-01 burç Ø16×2,75", (87, 92, H - 30), (-60, -45)),
                  ("kapak kol kesiği (x ≥ 70, y 13–57)", (100, 35, H + 3), (-40, 45)),
-                 ("SD-PM-10 tutsak pim (+y'den)", (35, 77, H - 21), (-70, 15))],
+                 ("SD-PM-12 buton (çıkıntı 0)", (35, 70, H - 21), (-70, 15))],
              olcek=((140, -10, H - 100), 50.0, "y", "50 mm"))
     # 3. yarım kesit x = 35 (pim P1, kovan, tapa, iç boru)
     kirp = ((-100, -100, 0), (35.0, 400, 3000))
     RN.sahne(grp, os.path.join(CIKTI, "SD-DK-03A_detay_kesit_pim.png"), elev=12, azim=-12, kirp=kirp,
              kirpma_disi=_kesit_kapaklari(H), sinir=((-10, -15, H - 130), (35, 120, H + 70)),
-             baslik="SD-DK-03A — yarım kesit x = 35: SD-PM-10 Ø10 pim kovan + iç boru (rev C) + iç tapa + ara lamdan geçer",
+             baslik="SD-DK-03A — yarım kesit x = 35: SD-PM-12 V-yaylı buton kilidi (tapa içinde, kovan yüzünde çıkıntı 0)",
              alt_yazi=ALT + " · kesit yüzleri kırmızı", etiketler=[
                  ("SD-DK-03-2 iç tapa □60×3 (iç boruyu arkadan destekler)", (35, 35, H - 60), (60, -30)),
                  ("SD-DK-03-1 kovan □70×2 L42", (35, 69, H - 35), (70, 10)),
                  ("SD-DK-02 iç boru □65×2 (0,5/taraf)", (35, 66, H - 100), (70, -10)),
-                 ("SD-PM-10 Ø10 (uç ara lam deliğinde)", (35, 10, H - 21), (-60, -30)),
+                 ("SD-PM-12 buton Ø10 + V yay", (35, 10, H - 21), (-60, -30)),
                  ("kapak t3 (üstü H + 3)", (35, 50, H + 3), (40, 30)),
                  ("duvar t3 + ara lam t5", (35, -6, H + 30), (-60, 20))],
              olcek=((35, 0, H - 125), 50.0, "y", "50 mm"))
