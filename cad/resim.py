@@ -223,7 +223,7 @@ class Sayfa:
         def kutu(xa, ya, w, h, etiket, deger, hv=3.2, kalin=False):
             self.cizgi([(xa, ya), (xa + w, ya), (xa + w, ya + h), (xa, ya + h)], "ince", kapali=True, z=5)
             self.yazi((xa + 1.0, ya + h - 2.6), etiket, 1.8, renk="#444444", z=6)
-            hv = min(hv, (w - 2.4) / max(len(str(deger)) * (0.66 if kalin else 0.6), 1))   # kutuya sığdır
+            hv = min(hv, (w - 2.4) / max(len(str(deger)) * (0.72 if kalin else 0.66), 1))   # kutuya sığdır
             self.yazi((xa + 1.2, ya + 1.5), deger, hv, kalin=kalin, z=6)
         y = y0
         # alt satır: kimlik no | rev | tarih | dil | sayfa

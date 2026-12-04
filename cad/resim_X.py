@@ -55,7 +55,6 @@ def sayfa_xc01(pdf, n, top):
     # üst görünüşte kademe delikleri ve renk bantları (konum tablodan)
     d = TL.x_delikler()
     S.olcu(GT(25, 25, -R1), GT(25, 25, d["H1000"]["k1_delik"] - R1), 6, "k1 (tablo)", "yatay")
-    S.olcu(GT(-25, 25, -R1), GT(-25, 25, 0), -5, f"{R1:.0f}", "yatay")
     # Kesit A–A 1:1 (a = 0, −a'dan bakış, a < 0 kaldırılır), alt uç bölgesi
     uc = {k: v for k, v in p.items() if "alt uç" in k or "burç" in k}
     kisa = TL.boru(b, t, R1, 85.0, ad="SD-XC-01", renk=XC1.RENK)
@@ -75,8 +74,8 @@ def sayfa_xc01(pdf, n, top):
     S.olcu(GA(0, -25, -R1), GA(0, -kc, -R1), 18, f"{R1:.0f}", "dusey")
     S.cap(GA(0, -kc, 0), R1, f"R{R1:.0f}", aci=225, uzun=10)
     S.kilavuz(GA(0, -kc + 5, 5), GA(0, -kc, 0) + [44, -34], "SD-BK-01-1 burç Ø16×2,75\n(Ø10,5 +0,2/0), L50")
-    S.kilavuz(GA(0, 10, -R1 + 1), GA(0, 10, -R1) + [-8, 34], "uç plakası t2,5")
-    kaynak_sembol(S, GA(0, -kc, 8), GA(0, -kc, 8) + [60, 40], "a2", "burç çevresi, 2 yüz")
+    S.kilavuz(GA(0, 10, -R1 + 1), GA(0, 10, -R1) + [-22, -40], "uç plakası t2,5")
+    kaynak_sembol(S, GA(0, -kc, 8), GA(0, -kc, 8) + [60, 40], "a1,5", "burç çevresi, 2 yüz")
     # Kesit B–B 1:1 (s = k1 H1000 deliği, −s'den)
     sB = d["H1000"]["k1_delik"] - R1
     GB = Gor(VL, (200, 160), 1.0)
@@ -92,8 +91,8 @@ def sayfa_xc01(pdf, n, top):
     rows = []
     for k, v in d.items():
         rows.append([k, v["ral"], fmt(v["k1_delik"], 1) + " ±0,3", fmt(v["L"], 1), fmt(v["bindirme12"], 0)])
-    S.tablo(25, 112, [("Kademe", 18), ("RAL bant", 18), ("Delik, alt uçtan (s)", 40), ("L_X pim–pim", 26),
-                      ("Bindirme 1–2", 24)], rows, h=2.3, sh=4.7,
+    S.tablo(25, 112, [("Kademe", 18), ("RAL bant", 20), ("Delik, alt uçtan (s)", 40), ("L_X pim–pim", 28),
+                      ("Bindirme 1–2", 30)], rows, h=2.3, sh=4.7,
             baslik="Kademe delikleri (pim 1, ±n yüzleri, Ø10,5 +0,2/0, birikimsiz)")
     # kalem listesi
     m = lambda *e: fmt(kg_(p, *e))
@@ -113,12 +112,12 @@ def sayfa_xc01(pdf, n, top):
         "   alt uçtan s = L_X/2 − 280; her deliğin çevresinde 20 mm RAL bant",
         "   (dikme kademe rengi), katlı taşıma deliği RAL 7004 (gri).",
         "4. Pim 1: SD-XC-02 alt deliği (uçtan 40) ↔ bu delik; orada 3. kademe yok.",
-        "5. Kaynak ISO 2553: burç–boru a2 (2 yüz), uç plakası a2 çevre.",
+        "5. Kaynak ISO 2553: burç–boru a1,5 (2 yüz), uç plakası a1,5 çevre (≤ 0,7·t = 1,75); burç Ø10,5 kaynak sonrası raybalanır.",
         "6. Genel tolerans ISO 2768-mK; boru dış ölçü ±0,25, doğrusallık 1/1000",
         "   (EN 10305-5 TAHMİN); teleskop boşluğu 0,5/taraf (□45 iç ↔ □44).",
         "7. Yüzey: Zn-zengin boya rötuşu (TAHMİN, Ç-7 açık).",
         "8. B altında SD-BK-05 rev C (sırtsız) ile çalışır (Kerem KARAR 2026-12-04).",
-        "9. Dayanım: kaçıklık momenti 9,75 kN × 8 ≈ 78 N·m — Deniz doğrulaması bekliyor.",
+        "9. Dayanım: kaçıklık momenti 11,3 kN × 8 ≈ 90 N·m (R-15 dahil) — Deniz doğrulaması bekliyor.",
         "10. " + STEP_NOTU[:60], "    " + STEP_NOTU[60:],
     ], h=2.15, baslik="Notlar", ara=3.5)
     antet(S, {"no": "SD-XC-01", "ad": "X çaprazı dış kademe", "ek": "□50×2,5 L720, kaçık burçlu alt uç, H delikleri (8)",
@@ -149,20 +148,37 @@ def sayfa_xc00(pdf, n, top):
         q = GF(*c); S.balon(q, q + np.array(dlt, float), no)
     # parça listesi
     m = lambda *e_: fmt(kg_(p, *e_))
-    S.tablo(230, 136, [("No", 8), ("Parça no", 24), ("Ad", 56), ("Ad.", 8), ("Malzeme", 46), ("kg", 16)],
-            [["1", "SD-XC-01", "Dış kademe □50×2,5 (kaynaklı)", "1", "S355 / S355MC", m("SD-XC-01")],
+    S.tablo(230, 136, [("No", 8), ("Parça no", 22), ("Ad", 66), ("Ad.", 8), ("Malzeme", 34), ("kg", 14)],
+            [["1", "SD-XC-01", "Dış kademe □50×2,5 + burç", "1", "S355 / S355MC",
+              m("SD-XC-01", "SD-BK-01-1 burç (alt)")],
              ["2", "SD-XC-02", "Orta kademe □44×2,5 L700", "1", "S355 (EN 10305-5)", m("SD-XC-02")],
-             ["3", "SD-XC-03", "İç kademe □38×2,5 (kaynaklı)", "1", "S355 / S355MC", m("SD-XC-03")],
-             ["4/5", "SD-BK-01-1", "Burç Ø16×2,75 (01/03'te)", "2", "E355", m("SD-BK-01-1")],
+             ["3", "SD-XC-03", "İç kademe □38×2,5 + burç", "1", "S355 / S355MC",
+              m("SD-XC-03", "SD-BK-01-1 burç (üst)")],
+             ["4/5", "SD-BK-01-1", "Burç Ø16×2,75 (1 ve 3 içinde)", "(2)", "E355", "—"],
              ["6", "SD-PM-10", "Bilyeli tutsak pim Ø10 (kademe)", "2", "C45 + ip", m("SD-PM-10 kademe")],
              ["7", "SD-PM-10", "Bilyeli tutsak pim Ø10 (uç)", "2", "C45 + ip", m("SD-PM-10 uç")],
              ["", "SD-XC-00", "X kolu alt montajı (ünitede ×2)", "", "", fmt(kg_(p))]], h=2.3, sh=5.0)
     # ölçü zinciri tablosu
     rows = [[k, v["ral"], fmt(v["L"], 1), fmt(v["b2"], 1), fmt(v["k1_delik"], 1), fmt(v["k3_delik"], 1),
              fmt(v["bindirme12"], 0), fmt(v["k3_alt_ust_pim1"], 0)] for k, v in d.items()]
-    S.tablo(25, 170, [("Poz", 14), ("RAL", 12), ("L_X", 18), ("XC-02 alt (s)", 24), ("XC-01 deliği", 24),
-                      ("XC-03 deliği", 24), ("Bindirme", 18), ("XC-03 alt − pim 1", 30)], rows, h=2.3, sh=4.8,
-            baslik="Ölçü zinciri (a1.9-4): X pimleri y 92/708, alt z 50, üst z H − 30; delikler alt uçlardan, ±0,3")
+    S.tablo(25, 170, [("Poz", 14), ("RAL", 12), ("L_X", 18), ("XC-02 alt (s)", 25), ("XC-01 deliği", 25),
+                      ("XC-03 deliği", 25), ("Bindirme", 19), ("XC-03 alt − pim 1", 34)], rows, h=2.3, sh=4.8,
+            baslik="Ölçü zinciri (a1.9-4): pimler y 92/708, alt z 50, üst z H − 30; delik alt uçtan ±0,3")
+    # B-2: Kesit C–C 1:1, pim 1 bölgesi (a = 0 düzlemi, −a'dan): iki boru + pim + boşluk
+    sp = b2 + e
+    (b1_, t1_), (b2_, t2_) = TL.x_kademeler()[0], TL.x_kademeler()[1]
+    kC = [TL.boru(b1_, t1_, sp - 40, sp + 40, delik_n=[sp], ad="SD-XC-01", renk=XC1.RENK),
+          TL.boru(b2_, t2_, sp - 40, sp + 40, delik_n=[sp], ad="SD-XC-02", renk=XC2.RENK)]
+    kC += [mm.dondur(AG.Rx(np.pi)).tasi((0, 0, sp)) for mm in TL.pim(b1_ + 6.0, "SD-PM-10")]
+    GC = Gor(VF, (330 - sp, 215), 1.0)
+    ciz_kesit(S, kC, GC, VF, (0, 0, 0), (-1, 0, 0), px=8.0)
+    S.gorunus_adi((GC(0, 0, sp)[0], 262), "Kesit C–C  1:1 (pim 1, H1000)", 3.6)
+    S.olcu(GC(0, 25, sp - 40), GC(0, 25, sp + 40), 8, "", "yatay") if False else None
+    S.kilavuz(GC(0, 22, sp + 25), GC(0, 22, sp + 25) + [-10, 40], "boşluk 0,5/taraf\n(□45 iç ↔ □44)")
+    S.kilavuz(GC(0, -10, sp), GC(0, -10, sp) + [-30, -36], "SD-PM-10 Ø10 bilyeli\n(baş −n tarafında)")
+    S.olcu(GC(0, -25, sp + 40), GC(0, 25, sp + 40), -8, "□50×2,5", "dusey")
+    S.olcu(GC(0, -22, sp - 40), GC(0, 22, sp - 40), 8, "□44×2,5", "dusey")
+    S.kesit_izi(GF(0, -30, sp), GF(0, 30, sp), "C", np.array([-1.0, 0]))
     notlar(S, 25, 112, [
         "1. Kol-1 (x 10–60): A altı → B üstü; kol-2 (x 62–112): B altı → A üstü; aynı alt montaj, z ekseni etrafında 180°.",
         "   Kesişimde 2 mm aralık, orta pim YOK (a1.9-5).",
@@ -181,11 +197,75 @@ def sayfa_xc00(pdf, n, top):
     return kg_(p)
 
 
+def sayfa_xc0203(pdf, n, top):
+    """SD-XC-02 (orta) + SD-XC-03 (iç) parça resimleri — Kerem B-3."""
+    S = Sayfa(); S.cerceve()
+    s5 = 0.2; e = P.XC_E_SABIT
+    p2 = XC2.kur(); p3 = XC3.kur(); d = TL.x_delikler()
+    (b2_, t2_), L2 = TL.x_kademeler()[1], P.XC_L[1]
+    (b3_, t3_), L3 = TL.x_kademeler()[2], P.XC_L[2]
+    # --- XC-02
+    F2 = Gor(VF, (40, 258), s5); T2 = Gor(VT, (40, 232), s5)
+    ciz_gor(S, list(p2.values()), F2, VF, px=4.0); ciz_gor(S, list(p2.values()), T2, VT, px=4.0)
+    S.gorunus_adi((F2(0, 0, 350)[0], 270), "SD-XC-02 — Ön 1:5", 3.4)
+    S.gorunus_adi((T2(0, 0, 350)[0], 219), "Üst (+n'den) 1:5", 3.2)
+    S.olcu(F2(0, -22, 0), F2(0, -22, L2), -9, "700 ±1", "yatay")
+    S.olcu(T2(-22, 22, 0), T2(-22, 22, e), -5, "40 ±0,3", "yatay")
+    S.olcu(T2(-22, 22, L2), T2(-22, 22, L2 - e), -5, "40 ±0,3", "yatay")
+    E2 = Gor(VL, (215, 228), 1.0)
+    g2 = TL.boru(b2_, t2_, e - 25, e + 25, delik_n=[e], ad="SD-XC-02", renk=XC2.RENK)
+    ciz_kesit(S, [g2], E2, VL, (0, 0, e), (0, 0, -1), px=8.0)
+    S.gorunus_adi((E2(0, 0, 0)[0], 262), "Kesit E–E 1:1", 3.4)
+    S.olcu(E2(-22, 22, e), E2(22, 22, e), 5, "44 ±0,25", "yatay")
+    S.olcu(E2(22, -22, e), E2(22, 22, e), -7, "44 ±0,25", "dusey")
+    S.kilavuz(E2(0, 22, e), E2(0, 22, e) + [36, 2], "2× Ø10,5 +0,2/0\n(±n) eş eksen Ø0,2")
+    S.kesit_izi(F2(0, -28, e), F2(0, 28, e), "E", np.array([-1.0, 0]))
+    # --- XC-03
+    F3 = Gor(VF, (40, 182), s5); T3 = Gor(VT, (40, 156), s5)
+    ciz_gor(S, list(p3.values()), F3, VF, px=4.0); ciz_gor(S, list(p3.values()), T3, VT, px=4.0)
+    S.gorunus_adi((F3(0, 0, 350)[0], 194), "SD-XC-03 — Ön 1:5", 3.4)
+    S.gorunus_adi((T3(0, 0, 350)[0], 137), "Üst (+n'den) 1:5", 3.2)
+    S.olcu(F3(0, -19, 0), F3(0, -19, L3), -9, "677 ±1 (pime)", "yatay")
+    S.olcu(T3(-19, 19, 0), T3(-19, 19, d["H1000"]["k3_delik"]), -5, "k3 (tablo)", "yatay")
+    # Kesit D–D üst uç 1:1 (a = 0)
+    uc = {k: v for k, v in p3.items() if "üst uç" in k or "burç" in k}
+    kisa = TL.boru(b3_, t3_, L3 - 19 - 55, L3 - 19, ad="SD-XC-03", renk=XC3.RENK)
+    D3 = Gor(VF, (300 - L3, 168), 1.0)
+    ciz_kesit(S, list(uc.values()) + [kisa], D3, VF, (0, 0, 0), (-1, 0, 0), px=8.0)
+    S.gorunus_adi((D3(0, 0, L3 - 20)[0], 198), "Kesit D–D 1:1 (üst uç, a = 0)", 3.4)
+    S.cap(D3(0, 0, L3), 19, "R19", aci=40, uzun=8)
+    S.olcu(D3(0, -19, L3 - 74), D3(0, 19, L3 - 74), 8, "□38×2,5", "dusey")
+    S.kilavuz(D3(0, 4, L3 + 4), D3(0, 0, L3) + [24, 30], "SD-BK-01-1 burç Ø16×2,75\nL38, eksende (kaçıklık 0);\nçatal SD-DK-03-8 iç 40")
+    S.olcu(D3(0, -19, L3), D3(0, -19, L3 + 19), -7, "19", "yatay")
+    # tablolar
+    rows = [[k, v["ral"], fmt(v["k3_delik"], 1) + " ±0,3", fmt(v["bindirme23"], 0)] for k, v in d.items()]
+    S.tablo(25, 132, [("Kademe", 18), ("RAL bant", 20), ("XC-03 deliği, alt uçtan", 44), ("Bindirme 2–3", 30)],
+            rows, h=2.3, sh=4.7, baslik="SD-XC-03 kademe delikleri (pim 2, ±n, Ø10,5 +0,2/0)")
+    S.tablo(232, 136, [("Parça", 22), ("Ad", 62), ("Malzeme", 52), ("kg", 16)],
+            [["SD-XC-02", "Orta kademe □44×2,5 L700, 2 delik", "S355 EN 10305-5 (özel)", fmt(kg_(p2))],
+             ["SD-XC-03", "İç kademe □38×2,5 + üst uç + burç", "S355 / S355MC / E355", fmt(kg_(p3))]],
+            h=2.3, sh=5.0, baslik="Parça listesi (bu sayfa)")
+    notlar(S, 25, 78, [
+        "1. Kesitler a1.9-1: □44 ve □38 EN 10305-5 özel ölçü (üretilebilirlik riski Burak), t 2,5, adım 6 → 0,5/taraf.",
+        "2. SD-XC-02 delikleri sabit (uçlardan 40): renk bandı YOK; alt delik pim 1, üst delik pim 2.",
+        "3. SD-XC-03 delikleri H'ye göre (1000 − L_X/2), 20 mm RAL bandı; katlı taşıma deliği RAL 7004.",
+        "4. Üst uç: x-duvarları R19 lazer kesim, n duvarları pim hizasında biter; burç a1,5 (2 yüz), kaynak sonrası rayba.",
+        "5. Boru doğrusallığı 1/1000, dış ölçü ±0,25 (TAHMİN); delik konumu ±0,3 uçtan, birikimsiz.",
+        "6. Genel tolerans ISO 2768-mK. Yüzey: Zn-zengin boya rötuşu (TAHMİN, Ç-7 açık).",
+        "7. " + STEP_NOTU,
+    ], h=2.2, baslik="Notlar", ara=3.6)
+    antet(S, {"no": "SD-XC-02 / -03", "ad": "X çaprazı orta ve iç kademe", "ek": "□44×2,5 L700 · □38×2,5 L677 + üst uç",
+              "malzeme": "S355 (EN 10305-5)", "yuzey": "Zn-boya rötuşu (TAHMİN, Ç-7)",
+              "kutle": fmt(kg_(p2)) + " / " + fmt(kg_(p3)) + " kg", "olcek": "1:5 / 1:1", "tip": "Parça resmi"}, n, top)
+    S.kaydet(pdf, os.path.join(RESIM, "SD-XC-02_03.png"))
+
+
 def main():
     yol = os.path.join(RESIM, "SD-XC_teknik_resim.pdf")
     with PdfPages(yol) as pdf:
-        m1 = sayfa_xc01(pdf, 1, 2)
-        m0 = sayfa_xc00(pdf, 2, 2)
+        m1 = sayfa_xc01(pdf, 1, 3)
+        m0 = sayfa_xc00(pdf, 2, 3)
+        sayfa_xc0203(pdf, 3, 3)
     print(yol, round(m1, 3), round(m0, 3))
 
 
