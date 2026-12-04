@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | g1.0 (2026-12-04), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | g1.1 (2026-12-04 gece sonu: CAD kütle ve katlı zarf, buton kilidi, R-8), Baş Mühendis (Kerem Yıldız) |
 | Amaç | Sami'nin "genel yapıyı görmek" isteğine kısa ve sayısal cevap: parça ağacı, kinematik, 4 poz, ölçü zinciri, açık noktalar |
 | Durum | ONAYSIZ (Deniz doğrulaması ve Ayşe denetimi bekliyor). Ayrıntılı arayüz kararları: `docs/arayuzler.md` §5.6 (a1.9) |
 | Koordinat | Ünite 1, A köşesi (0, 0); x uzun kenar (0–1200), y kısa kenar (0–800), z = 0 alt paletin üst tahta yüzü. Ünite 2 = ünite 1'in z ekseni etrafında 180° döndürülmüşü |
@@ -11,7 +11,7 @@
 - **Set = 2 özdeş ünite + 2 sökülebilir yatay kol** (her ünite kendi kolunu park klipsinde taşır).
 - **Ünite = A dikmesi (köşeye sabit) + B dikmesi (A'ya kayar) + kısa uçta X (2 teleskop kol) + uzun kenarlara giden 2 bacak + 2 köşe başlığı + 2 pençe.**
 - Yük yolu: üst palet → köşe başlıkları (4 köşe) ve yatay kol (uzun kenar, chevron düğümü x 600) → dikmeler ve bacaklar → taban plakası → alt palet. Yatay yükü kısa uçta X, uzun kenarda chevron (kol + 2 bacak) taşır; kalkmayı pençe tutar.
-- Ünite kütlesi: **≈ 52,6 kg** (rev B, Deniz/Emre; X, kol ve başlık bu gece modelleniyor → sayı `docs/entegrasyon/2026-12-04.md`'de güncellenir). Kütle bu fazda engel değildir (Sami, 2026-12-03).
+- Ünite kütlesi: **55,29 kg (CAD, ürün montajı, Emre 2026-12-04)**: A 6,21 · B 6,22 · iç boru 2 × 3,81 · Ø16 pim 2 × 0,35 · başlık 2 × 1,92 · X 2 × 6,83 · bacak 2 × 6,18 · yatay kol 2,26 · pençe 2,44 (taslak). Kütle bu fazda engel değildir (Sami, 2026-12-03).
 
 ## 2. Parça ağacı (ünite başına adet; ↺ = A/B ortak parça)
 ```
@@ -37,7 +37,7 @@ SD-00 Set
 │  ├─ SD-KL bacak (□50/44/38×2,5, n3) ×2 (A-bacağı = B-bacağı, üst uçta t8 dil) ↺
 │  ├─ SD-KL yatay kol (□40/35×1,5, n2, L pimden pime 1016) ×1, sökülebilir, simetrik, düğüm braketi x 600
 │  ├─ SD-AY-00 pençe grubu ×2 (SD-AY-02 + köşe lamları + SD-AY-03 braket) ... taslak
-│  ├─ SD-PM-10 Ø10 tutsak pim: X kademe 4 + X uç 4 + bacak kademe 4 + bacak alt 2 + başlık 2 + kol kilidi 1 + kol uçları 2 + düğüm 1 ≈ 20
+│  ├─ SD-PM-10 Ø10 tutsak pim: X kademe 4 + X uç 4 + bacak kademe 4 + bacak alt 2 + kol kilidi 1 + kol uçları 2 + düğüm 1 ≈ 18; SD-PM-12 başlık buton kilidi ×2
 │  └─ SD-ET-01 etiket ×1
 ```
 Parça çeşidi bu ağaçta ≈ 30 (TAHMİN, rev B 48 kalem sayımı farklı yöntemle yapılmıştı; Emre BOM'u yeniler).
@@ -53,7 +53,7 @@ Parça çeşidi bu ağaçta ≈ 30 (TAHMİN, rev B 48 kalem sayımı farklı yö
 | Düğüm pimi (x 600) | kenar başına 1 (set: 2) | İki bacağın kola bağlantısı; uzun kenar x rijitliği | Bacaklar düşer, uzun kenar mekanizma olur |
 | Kol uç pimleri | set: 4 | Kolun A tepesine ve karşı B tepesine bağlantısı = **iki ünitenin bağlantısı** | Ünite ayrılır |
 | Kol kilit pimi | set: 2 | Kol teleskopu açık (1016) | Kol kısalır |
-| Başlık pimi Ø10 | 2 | Başlık ↔ iç boru (servis parçası, kullanıcı sökmez) | — |
+| Başlık buton kilidi SD-PM-12 | 2 | Başlık ↔ iç boru (servis; yalnız X üst ucu sökülünce çıkar) | — |
 | Pençe kam kilidi | 2 | Ünite ↔ alt palet (kalkma ≥ 19,2 kN, R-15 ile yeniden hesaplanacak) | Ünite kalkabilir (LC-K5) |
 Kural: H değişince **dikme + X + bacak pimleri aynı renge** takılır. Bu poka-yoke'dir: renkler uyuşmazsa pim girmez, çünkü delikler H'ye özeldir (I-09 rev).
 
@@ -87,7 +87,7 @@ Katlama bu sıranın tersidir. Pim işlemi sayısı: ilk kurulumda yaklaşık 30
 |---|---|
 | Dikme eksenleri | A (35, 35), B (35, 765); ünite 2: (1165, 765), (1165, 35) |
 | X pimleri | y 92 (A tarafı) ↔ 708 (B tarafı) → açıklık 616 (eksenler arası 730, R-15) |
-| X kol düzlemleri | kol-1 x 5–65 (dikme ekseninde), kol-2 x 57–117 (kaçık) → alt yük kısa uçta ≥ 120 mm geri (R-8) |
+| X kol düzlemleri | kol-1 x 10–60 (dikme ekseninde), kol-2 x 62–112 (kaçık; X-4 ile rev C'de x 65–115) → X x_max 122 → alt yük kısa uçta ≥ 125 mm (rev C'den sonra ≥ 128) geri (R-8) |
 | Bacak ve kol pimleri | x 92 ↔ 1108 (kol, 1016); bacak düğümü x 600 |
 | Dış yüz çıkıntısı | ≤ 8 mm (başlık duvarı −8, pençe bacağı −8, L kılıf −3) |
 
@@ -100,7 +100,7 @@ Katlama bu sıranın tersidir. Pim işlemi sayısı: ilk kurulumda yaklaşık 30
 | P4 Kurulum anı | P1 ya da P2 tam kurulu (pençe kilitli, kollar ve bacaklar pimli); üst palet başlık ağzının 50 mm üstünde, ±3 mm kaçık iniyor | — | Çakışma: palet ↔ duvar pahı; forklift çatalı ↔ kol (§14.4 LC-K) |
 Aradaki H'ler (1125…1625): X 1213,0 / 1322,3 / 1434,0 / 1547,9 / 1663,3; bacak 1049,2 / 1160,1 / 1273,7 / 1389,2 / 1506,2.
 
-### 4.4 Katlı zarf (ünite) — TAHMİN, Emre modelden ölçecek
+### 4.4 Katlı zarf (ünite) — CAD ölçümü (Emre, `cad/montaj_urun.py`): **232 × 261 × 1117 mm = 67,6 L**, pençe hariç 64,4 L / 1063. Bacak tepesi z 862; kol 620 mm, park konumu x 146 / y 120. Aşağıdaki tablo ön tahmindir, CAD ile uyumlu
 | Yön | Aralık | Belirleyen |
 |---|---|---|
 | x | −8 … 227 → 235 | pençe bacağı (−8) … Ø16 pim çekme halkası (227) |
@@ -116,7 +116,7 @@ Aradaki H'ler (1125…1625): X 1213,0 / 1322,3 / 1434,0 / 1547,9 / 1663,3; bacak
 | R-16 | Pim sayısı: yaklaşık 30 pim/set, H değişince ünite başına 10 pim (2 dikme + 4 X + 4 bacak) → kurulum süresi | Zeynep (sayım), sonraki faz: kademe sayısı/varyant |
 | R-17 | Başlık kovanı 42 mm boy + 3 mm yüz: X üst kuvveti ve LC-K4 3,7 kN (H + 60). İç tapa ile destek TAHMİN | Deniz |
 | R-18 | X/bacak alt ucunda 8 mm kaçık burç: moment ≈ 78 N·m, ters simetrik ilk kusur | Deniz |
-| R-12 | Katlı zarf 65–68 L / 1063+ (TAHMİN): kompaktlık ölçütü kötüleşti; en uzun > 1000 | Emre ölçer; Sami (§8) |
+| R-12 | Katlı zarf 67,6 L / 1117 (CAD; pençe hariç 64,4 / 1063): kompaktlık ölçütü kötüleşti, en uzun > 1000 | Sami (§8); pençe katlı konumu (Emre) |
 | R-19 | 44/38 özel boru ölçüsü (EN 10305-5) tedariki | Burak |
 | — | Kol park klipsi ve bacak katlı tutucusunun yeri | Emre + Zeynep |
 | — | Tepe kancası TK1 (kalkma) hâlâ yok; yeri başlıkta ayrılacak | Emre (sonra) |
