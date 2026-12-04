@@ -1,0 +1,97 @@
+{
+ "H": 1000.0,
+ "kip": "gercek",
+ "t_cor": true,
+ "e_x2": 55.0,
+ "oran_tum_olasi": [
+  0.9389648582918148,
+  "LC-K1b 1kN kol1_orta y- yüklü"
+ ],
+ "oran_guv_olasi": [
+  0.9389648582918148,
+  "LC-K1b 1kN kol1_orta y- yüklü"
+ ],
+ "alfa_min_olasi": [
+  2.8138385456733706,
+  "LC-K1b 1kN kol1_orta y+ yüklü"
+ ],
+ "S_b_olasi": [
+  2.816894574875444,
+  "LC-K1b 1kN kol1_orta y- yüklü"
+ ],
+ "lam_olasi": [
+  36.49183888303123,
+  "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ ],
+ "oran_tum_kaza": [
+  2.3841621753530537,
+  "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+ ],
+ "Rz_min": [
+  -6138.6116597388345,
+  "LC-F2 y+0.800g (u=13mm)"
+ ],
+ "uye_dikme": {
+  "oran": 1.4376950209782127,
+  "uye": "Dikme A1",
+  "alfa": 4.313085062934638,
+  "N_N": -3090.2170659770804,
+  "M_Nmm": 646056.6714572194,
+  "basinc": true,
+  "LC": "LC-K1a 2.5kN A1 z=379 y- yüklü"
+ },
+ "uye_x_capraz": {
+  "oran": 2.0286743937500265,
+  "uye": "X çapraz 1b",
+  "alfa": 6.086023181250079,
+  "N_N": -6701.534842195673,
+  "M_Nmm": 3.74935911456123,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ },
+ "uye_yatay_kol": {
+  "oran": 0.9389648582918148,
+  "uye": "Yatay kol 1",
+  "alfa": 2.816894574875444,
+  "N_N": -27.801530898136747,
+  "M_Nmm": 254776.53596047827,
+  "basinc": true,
+  "LC": "LC-K1b 1kN kol1_orta y- yüklü"
+ },
+ "uye_diyag_kol": {
+  "oran": 3.009158583933207,
+  "uye": "Diyagonal kol 2A",
+  "alfa": 9.02747575179962,
+  "N_N": -4779.390642510974,
+  "M_Nmm": 0.443237130966736,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ },
+ "pim_dikme": [
+  1.245893401680975,
+  "P2",
+  1.245893401680975,
+  "LC-K3a oturtma φK=3.65 ex+ey-"
+ ],
+ "pim_x_capraz": [
+  1.2049826288426122,
+  "P10",
+  810.5250420666823,
+  "LC1 statik 1,0g"
+ ],
+ "uc_x_capraz": {
+  "F_N": 6701.53484219611,
+  "pim_oran": 1.204982628842573,
+  "LC": "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ },
+ "uc_yatay_kol": {
+  "F_N": 4063.8905687631377,
+  "pim_oran": 1.1920810876765269,
+  "LC": "LC-K4 sürtme 3.7kN B2_H x+ yüklü"
+ },
+ "uc_diyag_kol": {
+  "F_N": 4779.390642510991,
+  "pim_oran": 1.4268609800466736,
+  "LC": "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ }
+}
