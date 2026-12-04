@@ -4,6 +4,24 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-04 01:20 — a1.9 (DK-03, X, kollar, katlı poz), genel yapı, R-15, kalite kapısı (6 çizim), şartname v1.6
+- Görev: Selin Aydın (Ar-Ge Lideri). Sami talimatı 2026-12-03'e göre: Emre'ye X/kol/köşe arayüz KARAR'ları, `docs/genel-yapi.md`, Emre'nin resimlerinin incelemesi, Ayşe bulgularının çözümü, entegrasyon raporu.
+- Yaptıklarım:
+  - ≈ 00:50'de Emre'ye KARAR a1.9 (9 madde): X ve bacak □50/44/38×2,5 (adım 6), kol □40/35; DK-03A/B (Emre önerisi + duvar −5/−8 + iç tapa + DK-02 rev C); X ve bacak alt ucunda 8 mm kaçık burç (katlıyken manşona 6 mm giriyordu); 25 mm perforasyon iptal → H'ye özgü delikler (L_X 1107,2…1780,0, katlı 922,0; L_B 941,8…1624,5); X orta pimi iptal; **yatay kol sökülebilir** (menteşeli kol katlıyken yay gövdesine çarpıyor); bacak düğümünde tek pim; üniteler kollarla bağlanır; katlı poz tanımı.
+  - **R-15 buldum:** analiz X'i eksenden eksene modelliyor (730), gerçek pim açıklığı 616 → X kuvveti × 1,156 (H1750) / × 1,117 (H1000). Ayşe teyit etti. X yüzü ≈ 1,77, BK-05 ≈ 1,83, P10 ≈ 0,95 (TAHMİN) → rev C halka z 3 öne alındı.
+  - Ayşe K-1…K-4 (teleskop mastarı ve 0,3/1000, b0 76, t_cor, a2/a2,5, 73 +0/−0,5), E-1…E-6, X-1…X-4 (kesişim aralığı 5 mm, rev C) → KARAR.
+  - Emre'nin ACİL'ine KARAR: BK-05 sırtı kaldırıldı (rev C), başlıkta SD-PM-12 buton kilidi.
+  - Kalite kapısı: SD-DK-03A/B (ön bulgu İ-1…3, 1. tur 9 bulgu, 2. tur G-8) → ÇİZİM; SD-XC-00/01/02/03 (1. tur 6, 2. tur 2) → ÇİZİM. Bu gece 6 parça/grup, 8 sayfa; **toplam 15 çizim**.
+  - `docs/genel-yapi.md` g1.1 (parça ağacı, pim ve serbestlik tablosu, açılma sırası, z/y/x zinciri, 4 poz, katlı zarf, açıklar); arayüzler a1.9 (§5.6 + 3 ek); şartname v1.6 §17 (gerçek pim geometrisi, t_cor, b0, yapı şartları, R-8 ≥ 125, katlı ölçü); kararlar +5; entegrasyon raporu.
+  - Sayılar: ünite 55,29 kg (CAD, Emre), katlı 232 × 261 × 1117 = 67,6 L (pençe hariç 64,4 L / 1063), min SF'ler 12-03 değerleri (Deniz yok), R-15 ile geçersiz adayı.
+- Ürettiğim dosyalar: `docs/arayuzler.md` (a1.9), `docs/genel-yapi.md`, `docs/sartname.md` (v1.6), `docs/kararlar.md` (+5), `docs/inceleme-2026-12-04.md`, `docs/entegrasyon/2026-12-04.md`.
+- Ofis görüşmeleri:
+  - Emre Kaya: 3 SORU (t, DK-03, X ucu/perforasyon) → KARAR a1.9; DK-03 numaraları → kabul; İ-1…İ-3 → kapandı; DK-03 1./2. tur → ÇİZİM; ACİL (BK-05 sırtı, 03B pimi) → KARAR; X 1./2. tur → ÇİZİM; kol ucu e1 → burç; gece sonu kütle ve zarf alındı.
+  - Ayşe Koç: rev B 8 sayfa (8 ŞARTLI, 0 RED), K-1…K-4 → KARAR; R-15 → teyit ve yan etkileri; DK-03 denetimi (ŞARTLI, E-1 kritik) → KARAR; X ön denetimi, X-4 → 5 mm (rev C).
+- Varsayımlar / TAHMİN'ler: R-15 etkisinin oranla ölçeklenmesi (X yüzü 1,77, P10 0,95); kaçık burç momenti 90 N·m; buton kilidi kapasitesi; kovan yüz dayanımı; kol tutsak pimlerinin tel halatı; pim sayısı ≈ 30/set.
+- Açık sorular ve riskler: R-15 (Deniz'in yeniden koşusu zorunlu), R-17 kovan yüzü (Ayşe: kritik), R-18/R-20/R-21, R-16 pim sayısı, R-19 44/38 tedariki, R-12 katlı en uzun 1117 > 1000; pençe katlı konumu; Sami'nin 3 kararı (sınıf; konsept: sökülebilir kol + 1063; prototip).
+- Sonraki adım: Deniz sonuçlarıyla a2.0 ve v1.7; rev C setinin incelemesi; kol, bacak ve ürün montaj resmi incelemesi.
+
 ## 2026-12-03 01:20 — Rev B doğrulamasının entegrasyonu, a1.8, şartname v1.5, kalite kapısı (3 çizim), pençe kararları
 - Görev: Selin Aydın (Ar-Ge Lideri) — Emre/Deniz'e arayüz öncelikleri; Emre'nin teslimine kalite kapısı; Deniz sonuçlarına göre karar; skor tablosu V2; entegrasyon raporu.
 - Yaptıklarım:
