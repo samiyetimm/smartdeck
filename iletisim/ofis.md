@@ -12,9 +12,10 @@ Bu gece ofiste: Deniz Arslan (yapisal-analiz), Emre Kaya (mekanik-tasarim), Elif
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (başlatılıyor) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (başlatılıyor) | çalışıyor |
-| malzeme-metalurji | Elif Demir | (başlatılıyor) | çalışıyor |
+| yapisal-analiz | Deniz Arslan | a9fc35539e4411edc | bitti |
+| mekanik-tasarim | Emre Kaya | a7d210fb4c906b91e | bitti |
+| malzeme-metalurji | Elif Demir | a190d53f9d985c705 | bitti |
+| bas-muhendis | Kerem Yıldız | (başlatılıyor) | çalışıyor |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-04: Kerem ad1c2937f0b1b0558, Emre aa235a0bbddb2b501, Ayşe a56fd244c8953d100
