@@ -407,3 +407,12 @@ X_PIM_Y0, X_PIM_Z0 = 92.0, 50.0   # X alt pimi (A: y 92; B: y 708), üst pim z H
 B_KATLI_Y = 210.0           # katlı: B ekseni y 210 (yüzler arası 105)
 
 BK5_REV = _os.environ.get("SD_BK5_REV", "C")   # SD-BK-05 rev C: sırt kaldırıldı (X arayüzü, Kerem KARAR 2026-12-04)
+# Yatay kol SD-KL-01/02 (a1.9-6: iki ucu pimli, sökülebilir; pimler x 92 / 1108) ve bacak SD-KL-11/12/13 (a1.9-7) — Emre 2026-12-04 TAHMİN
+KL_L = (590.0, 576.0)       # dış kademe pimden açık uca, iç kademe pimden iç uca (bindirme 150 açıkta)
+KL_KATLI = 620.0            # katlı (kısaltılmış) pim–pim
+KL_KILIT_E = 40.0           # kilit pimi dış kademenin açık ucundan 40 (eksen y)
+KL_DUGUM_X = 600.0          # düğüm braketi x (dış kademede, kol altında); düğüm pimi z H − 57
+KL_DUGUM_ACIKLIK = 18.0     # bacak dilleri için çatal iç açıklığı (a1.9-7)
+BC_L = (660.0, 645.0, 637.0)   # bacak kademeleri: Σ = L_B(H1750) 1624,5 + 300 + 17
+BC_KATLI = 700.0            # katlı bacak pim–dil deliği (tepe 150 + 700 + 12,5 = 862,5 ≤ 880)
+BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 25.0, 5.0

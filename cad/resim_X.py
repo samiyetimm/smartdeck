@@ -17,7 +17,7 @@ import _teleskop as TL
 from resim_DK03 import Gor, ciz_gor, ciz_kesit, notlar, fmt, gorsel_ekle, STEP_NOTU, kaynak_sembol
 
 TARIH = "2026-12-04"
-KONTROL = os.environ.get("SD_KONTROL_X", "")
+KONTROL = os.environ.get("SD_KONTROL_X", "K. Yıldız")   # Kerem X 2. tur KARAR 2026-12-04: ÇİZİM
 DURUM = os.environ.get("SD_DURUM_X", "denetim bekliyor")
 REF = "V2 · şartname v1.6 · a1.9"
 XC1, XC2, XC3, XC0 = (yukle(n) for n in ("SD-XC-01", "SD-XC-02", "SD-XC-03", "SD-XC-00"))
@@ -176,7 +176,7 @@ def sayfa_xc00(pdf, n, top):
     ciz_kesit(S, kC, GC, VF, (0, 0, 0), (-1, 0, 0), px=8.0)
     S.gorunus_adi((GC(0, 0, sp)[0], 262), "Kesit C–C  1:1 (pim 1, H1000)", 3.6)
     S.olcu(GC(0, 25, sp - 40), GC(0, 25, sp + 40), 8, "", "yatay") if False else None
-    S.kilavuz(GC(0, 22, sp + 25), GC(0, 22, sp + 25) + [-10, 40], "boşluk 0,5/taraf\n(□45 iç ↔ □44)")
+    S.kilavuz(GC(0, -22, sp + 30), GC(0, -22, sp + 30) + [6, -46], "boşluk 0,5/taraf\n(□45 iç ↔ □44)")
     S.kilavuz(GC(0, -10, sp), GC(0, -10, sp) + [-30, -36], "SD-PM-10 Ø10 bilyeli\n(baş −n tarafında)")
     S.olcu(GC(0, -25, sp + 40), GC(0, 25, sp + 40), -8, "□50×2,5", "dusey")
     S.olcu(GC(0, -22, sp - 40), GC(0, 22, sp - 40), 8, "□44×2,5", "dusey")
@@ -213,8 +213,8 @@ def sayfa_xc0203(pdf, n, top):
     S.gorunus_adi((F2(0, 0, 350)[0], 270), "SD-XC-02 — Ön 1:5", 3.4)
     S.gorunus_adi((T2(0, 0, 350)[0], 219), "Üst (+n'den) 1:5", 3.2)
     S.olcu(F2(0, -22, 0), F2(0, -22, L2), -9, "700 ±1", "yatay")
-    S.olcu(T2(-22, 22, 0), T2(-22, 22, e), -5, "40 ±0,3", "yatay")
-    S.olcu(T2(-22, 22, L2), T2(-22, 22, L2 - e), -5, "40 ±0,3", "yatay")
+    S.olcu(T2(-22, 22, 0), T2(-22, 22, e), -10, "40 ±0,3", "yatay")
+    S.olcu(T2(-22, 22, L2), T2(-22, 22, L2 - e), -10, "40 ±0,3", "yatay")
     E2 = Gor(VL, (215, 228), 1.0)
     g2 = TL.boru(b2_, t2_, e - 25, e + 25, delik_n=[e], ad="SD-XC-02", renk=XC2.RENK)
     ciz_kesit(S, [g2], E2, VL, (0, 0, e), (0, 0, -1), px=8.0)
@@ -229,7 +229,7 @@ def sayfa_xc0203(pdf, n, top):
     S.gorunus_adi((F3(0, 0, 350)[0], 194), "SD-XC-03 — Ön 1:5", 3.4)
     S.gorunus_adi((T3(0, 0, 350)[0], 137), "Üst (+n'den) 1:5", 3.2)
     S.olcu(F3(0, -19, 0), F3(0, -19, L3), -9, "677 ±1 (pime)", "yatay")
-    S.olcu(T3(-19, 19, 0), T3(-19, 19, d["H1000"]["k3_delik"]), -5, "k3 (tablo)", "yatay")
+    S.olcu(T3(-19, 19, 0), T3(-19, 19, d["H1000"]["k3_delik"]), -10, "k3 (tablo)", "yatay")
     # Kesit D–D üst uç 1:1 (a = 0)
     uc = {k: v for k, v in p3.items() if "üst uç" in k or "burç" in k}
     kisa = TL.boru(b3_, t3_, L3 - 19 - 55, L3 - 19, ad="SD-XC-03", renk=XC3.RENK)
