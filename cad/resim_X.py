@@ -75,7 +75,7 @@ def sayfa_xc01(pdf, n, top):
     S.cap(GA(0, -kc, 0), R1, f"R{R1:.0f}", aci=225, uzun=10)
     S.kilavuz(GA(0, -kc + 5, 5), GA(0, -kc, 0) + [44, -34], "SD-BK-01-1 burç Ø16×2,75\n(Ø10,5 +0,2/0), L50")
     S.kilavuz(GA(0, 10, -R1 + 1), GA(0, 10, -R1) + [4, -52], "uç plakası t2,5")
-    kaynak_sembol(S, GA(0, -kc, 8), GA(0, -kc, 8) + [60, 40], "a1,5", "burç çevresi, 2 yüz")
+    kaynak_sembol(S, GA(0, -kc, 8), GA(0, -kc, 8) + [60, 40], "a1,7", "burç çevresi, 2 yüz")
     # Kesit B–B 1:1 (s = k1 H1000 deliği, −s'den)
     sB = d["H1000"]["k1_delik"] - R1
     GB = Gor(VL, (200, 160), 1.0)
@@ -112,12 +112,13 @@ def sayfa_xc01(pdf, n, top):
         "   alt uçtan s = L_X/2 − 280; her deliğin çevresinde 20 mm RAL bant",
         "   (dikme kademe rengi), katlı taşıma deliği RAL 7004 (gri).",
         "4. Pim 1: SD-XC-02 alt deliği (uçtan 40) ↔ bu delik; orada 3. kademe yok.",
-        "5. Kaynak ISO 2553: burç–boru a1,5 (2 yüz), uç plakası a1,5 çevre (≤ 0,7·t = 1,75);",
+        "5. Kaynak ISO 2553: burç–boru a1,7 (2 yüz), uç plakası a1,7 çevre (≤ 0,7·t = 1,75);",
         "   burç Ø10,5 kaynak sonrası raybalanır.",
         "6. Genel tolerans ISO 2768-mK; boru dış ölçü ±0,25, doğrusallık 1/1000",
         "   (EN 10305-5 TAHMİN); teleskop boşluğu 0,5/taraf (□45 iç ↔ □44).",
         "7. Yüzey: Zn-zengin boya rötuşu (TAHMİN, Ç-7 açık).",
         "8. B altında SD-BK-05 rev C (sırtsız) ile çalışır (Kerem KARAR 2026-12-04).",
+        "8a. X-4 (Kerem KARAR): kol-1 × kol-2 aralığı 2 → 5 mm, kol-2 +3 mm (x 65–115) — rev C setinde.",
         "9. Dayanım: kaçıklık momenti 11,3 kN × 8 ≈ 90 N·m (R-15 dahil) — Deniz doğrulaması bekliyor.",
         "10. " + STEP_NOTU[:60], "    " + STEP_NOTU[60:],
     ], h=2.15, baslik="Notlar", ara=3.5)
@@ -189,7 +190,8 @@ def sayfa_xc00(pdf, n, top):
         "3. Uç pimleri SD-PM-10 Ø10, eksen a (x): alt uç SD-BK-03-2 (A) / SD-BK-05 rev C (B) çatalına (iç 52),",
         "   üst uç SD-DK-03-8 çatalına (iç 40). SD-BK-05 rev C: sırt kaldırıldı (X alt ucu y_l 75'e iner).",
         "4. Kütle modelden (pimler dahil); BOM (bom_V2_v13_D70, 3 kademe □50/45/40×2,46 L708) 6,71 kg → fark +%2.",
-        "5. Genel tolerans ISO 2768-mK. " + STEP_NOTU,
+        "5. X-4 (Kerem KARAR 2026-12-04): kesişim aralığı 2 → 5 mm, kol-2 düzlemi +3 (x 65–115; BK-05 ve DK-03A çatalı) — rev C; R-8 ≥ 128.",
+        "6. Genel tolerans ISO 2768-mK. " + STEP_NOTU,
     ], h=2.2, baslik="Notlar", ara=3.7)
     antet(S, {"no": "SD-XC-00", "ad": "X çaprazı kolu — alt montaj", "ek": "3 kademe □50/44/38×2,5, 4 pim; H1000 pozu",
               "malzeme": "parça listesi", "yuzey": "Zn-boya rötuşu (TAHMİN, Ç-7)",
@@ -250,7 +252,7 @@ def sayfa_xc0203(pdf, n, top):
         "1. Kesitler a1.9-1: □44 ve □38 EN 10305-5 özel ölçü (üretilebilirlik riski Burak), t 2,5, adım 6 → 0,5/taraf.",
         "2. SD-XC-02 delikleri sabit (uçlardan 40): renk bandı YOK; alt delik pim 1, üst delik pim 2.",
         "3. SD-XC-03 delikleri H'ye göre (1000 − L_X/2), 20 mm RAL bandı; katlı taşıma deliği RAL 7004.",
-        "4. Üst uç: x-duvarları R19 lazer kesim, n duvarları pim hizasında biter; burç a1,5 (2 yüz), kaynak sonrası rayba.",
+        "4. Üst uç: x-duvarları R19 lazer kesim, n duvarları pim hizasında biter; burç a1,7 (2 yüz), kaynak sonrası rayba.",
         "5. Boru doğrusallığı 1/1000, dış ölçü ±0,25 (TAHMİN); delik konumu ±0,3 uçtan, birikimsiz.",
         "6. Genel tolerans ISO 2768-mK. Yüzey: Zn-zengin boya rötuşu (TAHMİN, Ç-7 açık).",
         "7. " + STEP_NOTU,

@@ -189,7 +189,8 @@ def sayfa_grup(pdf, tip, n, top):
         + " (tapa, kapak, duvarlar).",
         "10. Çakışma (montaj_DK03.py → cakisma_DK03.json): H1000/H1750, 182 kontrol, girişim 0. Kovan alt ucu ↔ dış boru",
         "    tepesi 5 mm (C-5); duvar ↔ üst palet 5 mm; kol (−60…+20° dönerken) ↔ kapak kesiği/K1 0; X □38 ucu ↔ sırt 3 mm.",
-        "11. " + STEP_NOTU,
+        "11. X-4 (Kerem KARAR 2026-12-04): X kol-2 düzlemi +3 mm → 03A X çatalı (8) x 66–70 / 110–114, rev C setinde.",
+        "12. " + STEP_NOTU,
     ], h=2.15, ara=3.55)
     ad = "Köşe başlığı " + ("A" if tip == "A" else "B") + " — kaynaklı grup"
     ek = ("A dikmesi: duvar −x/−y, X kol-2 üst çatalı kaçık (eksen x 87)" if tip == "A"
