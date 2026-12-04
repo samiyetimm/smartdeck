@@ -190,6 +190,8 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | C-8 (rev 2) | Başlık kilidi | SD-PM-10 başlıkta **iptal** → **SD-PM-12 V-yaylı buton kilidi Ø10**, tapa içinde, iki uçlu (±y), dışarı çıkıntı 0; A ve B'de aynı. Başlık yalnız X üst ucu sökülünce çıkar (servis) | 03B'de pim başı ve halkası kol-1 üst ucuna çarpıyordu (Emre `cakisma_X.json`); başka giriş yönü yok (duvarlar ve kol çatalı). Buton yükü R-21 (Deniz) |
 | K-5 (rev C) | SD-BK-05 sırtı | **Kaldırıldı** (BK-05 rev C). Kutu: iç ve dış plaka + kanat + 2 kapak + uç plakası | Kol-2 alt ucu (kaçık burç, R17) sırta 2 mm giriyordu (H1000, H1750, katlı). Kapalı kutu açık kesite döndü → R-20 (Deniz) |
 | E-2/E-4 | Ayşe DK-03 bulguları | Duvar iç yüzü 5 +0/−0,5 (dış yüz en kötü −8); kovan–kapak a1,4; E-1 kovan yüzü → R-17 kritik (yedek: kovan □72×3 ya da plaka #1'i kapak + tapaya bağlamak) | `docs/denetim-2026-12-04.md` §8 |
+| X-4 | X kesişim aralığı | 2 → **5 mm**: kol-2 düzlemi +3 (x 65–115); BK-05 plakaları x 60–64 / 116–120 (rev C), DK-03A X çatalı +3 (rev B); **R-8 ≥ 128**. Rev C setinde uygulanır (bu gece değil) | Ayşe §9: çatal oynaması ±1 mm/uç ve doğrusallık 1,1–1,8 mm toplamda > 2 → temas ve boya aşınması |
+| X-1/X-2 | X kaynak ve not | Burç–boru a1,7 (≤ 0,7·2,5); kaçık burç momenti ≈ 90 N·m (R-15 ile) | Ayşe §9 |
 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
