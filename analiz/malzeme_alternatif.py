@@ -75,18 +75,18 @@ def yerel_ok(m, b, t, kaynakli):
 # r_*: referans payları (kapasite/hedef) — kaynak: analiz/sonuclar/v13_ozet.md §1, revB_detay.md §3-4.
 # kaynakli: kritik kesitte kaynak var mı (Al'de HAZ). cad_boru/cad_diger: CAD kütle (rapor-2026-12-04) boru / bağlantı payı.
 GRUP = {
-    "dikme": dict(b=[70, 65], t=1.96, L=[950, 997], n=2, r_bk=1.126, r_M=1.126, r_p=1.109, kaynakli=True,
+    "dikme": dict(b=[70, 65], t=1.96, L=[950, 997], n=2, r_bk=0.75, r_M=0.75, r_p=1.077, kaynakli=True,
                   cad_boru=8.10 + 7.62, cad_diger=12.43 - 8.10,
-                  not_="LC-F3 S_b 3,38/3,0; P8 Ø16 1,109 (revB_detay §3-4). Kritik kesit manşon/kulak bölgesi (kaynaklı)"),
-    "X": dict(b=[50, 45, 40], t=2.46, L=[708] * 3, n=2, r_bk=1.172, r_M=1.172, r_p=1.026, kaynakli=False,
+                  not_="Deniz eleman_kriter.md (R-15 gerçek pim geometrisi): 2. mertebe eğilmeli burkulma α 2,24/3,0 = 0,75 RED (LC-K4); P8 Ø16 1,077. Kritik kesit manşon/kulak bölgesi (kaynaklı)"),
+    "X": dict(b=[50, 44, 38], t=2.46, L=[708] * 3, n=2, r_bk=1.05, r_M=1.05, r_p=0.94, kaynakli=False,
               cad_boru=13.01, cad_diger=13.66 - 13.01,
-              not_="LC-K4 basınç 1,172; P10 servis 1,026 (v13_ozet §1, revB §3). Uç kulakları pimli"),
-    "bacak": dict(b=[50, 45, 40], t=2.46, L=[666] * 3, n=2, r_bk=1.78, r_M=1.78, r_p=1.44, kaynakli=False,
+              not_="Deniz eleman_kriter.md: LC-K4 basınç burkulması 3,16/3,0 = 1,05; kademe pimi Ø10 servis ezilme 0,94 RED"),
+    "bacak": dict(b=[50, 44, 38], t=2.46, L=[666] * 3, n=2, r_bk=1.71, r_M=1.71, r_p=1.32, kaynakli=False,
                   cad_boru=12.24, cad_diger=12.35 - 12.24,
-                  not_="LC-K4 1,78 (v13_ozet); pim payı 1,026·9,75/6,96 = 1,44 TAHMİN (kuvvet oranı)"),
-    "yatay_kol": dict(b=[40, 35], t=1.46, L=[640] * 2, n=1, r_bk=99.0, r_M=1.128, r_p=1.128, kaynakli=False,
+                  not_="Deniz eleman_kriter.md: burkulma 5,14/3,0 = 1,71 (belirleyici değil); pim payı 0,94·9,75/6,96 = 1,32 TAHMİN (kuvvet oranı)"),
+    "yatay_kol": dict(b=[40, 35], t=1.46, L=[640] * 2, n=1, r_bk=99.0, r_M=1.39, r_p=1.39, kaynakli=False,
                       cad_boru=1.97, cad_diger=2.26 - 1.97,
-                      not_="LC-K1b eğilme α 2,257/2,0 (revB §4); basınç yok (r_bk serbest); pim payı = üye payı TAHMİN"),
+                      not_="Deniz eleman_kriter.md: LC-K1b eğilme 2,78/2,0 = 1,39; basınç yok (r_bk serbest); pim payı = üye payı TAHMİN"),
 }
 SABIT = {"başlıklar (SD-DK-03)": 3.84, "pençe (SD-AY-02)": 2.44, "pimler": 0.88}   # CAD, rapor-2026-12-04
 
@@ -180,19 +180,19 @@ def senaryo(sonuc):
     sab = sum(SABIT.values())
     tanim = {
         "S0 çelik referans (V2 rev B)": {g: ("S350GD", 1.0, 1.0, True) for g in GRUP},
-        "S0' çelik, mevcut paylar kullanılmış (aynı zarf)": {g: ("S350GD", 1.0, 1.0, True) for g in GRUP},
-        "S1 S550GD tüm borular (aynı zarf)": {g: ("S550GD", 1.0, 1.0, True) for g in GRUP},
+        "S0' çelik, Deniz oranlarıyla gerekli kesit (dikme RED düzeltilmiş)": {g: ("S350GD", 1.25, 1.0, True) for g in GRUP},
+        "S1 S550GD tüm borular (zarf ≤ ×1,25)": {g: ("S550GD", 1.25, 1.0, True) for g in GRUP},
         "A melez: Al 6082 bacak + yatay kol, çelik X + dikme": {
-            "dikme": ("S350GD", 1.0, 1.0, True), "X": ("S350GD", 1.0, 1.0, True),
+            "dikme": ("S350GD", 1.25, 1.0, True), "X": ("S350GD", 1.0, 1.0, True),
             "bacak": ("6082-T6", 1.25, 1.6, True), "yatay_kol": ("6082-T6", 1.0, 1.6, True)},
         "B melez: Al 6082 X + bacak + yatay kol, çelik dikme": {
-            "dikme": ("S350GD", 1.0, 1.0, True), "X": ("6082-T6", 1.5, 1.6, True),
+            "dikme": ("S350GD", 1.25, 1.0, True), "X": ("6082-T6", 1.5, 1.6, True),
             "bacak": ("6082-T6", 1.25, 1.6, True), "yatay_kol": ("6082-T6", 1.0, 1.6, True)},
         "C tam Al 6082 (dikme mekanik birleşimli, kaynaksız)": {
-            "dikme": ("6082-T6", 1.25, 1.6, False), "X": ("6082-T6", 1.5, 1.6, True),
+            "dikme": ("6082-T6", 1.5, 1.6, False), "X": ("6082-T6", 1.5, 1.6, True),
             "bacak": ("6082-T6", 1.25, 1.6, True), "yatay_kol": ("6082-T6", 1.0, 1.6, True)},
         "C' tam Al 6082, dikme kaynaklı (HAZ)": {
-            "dikme": ("6082-T6", 1.25, 1.6, True), "X": ("6082-T6", 1.5, 1.6, True),
+            "dikme": ("6082-T6", 1.5, 1.6, True), "X": ("6082-T6", 1.5, 1.6, True),
             "bacak": ("6082-T6", 1.25, 1.6, True), "yatay_kol": ("6082-T6", 1.0, 1.6, True)},
     }
     out = []
