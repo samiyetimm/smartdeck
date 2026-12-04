@@ -795,6 +795,7 @@ Kaynak: `docs/arayuzler.md` a1.9 §5.6, `docs/genel-yapi.md` g1.0, Ayşe denetim
 - X ve bacak kademe delikleri H'ye özgüdür ve dikmeyle aynı renk kodunu taşır. Sürekli perforasyon yasaktır (§3.3 renk kuralı X ve bacak için de geçerlidir).
 - Köşe başlığı duvarının iç yüzü palet dış yüzünden 5 mm dışarıda, dış yüzü −8'de olur (6.3.3 ve §14.3-7 bütçesi). §6.3.1'deki "A başlığı = L kılıfın uzatması" ve 6.3.6'daki "B başlığı kola menteşeli" ifadeleri iptaldir: başlık iç boru tepesinde, ayrı parçadır (SD-DK-03A/B, iç tapalı, iç boruya Ø10 pimli).
 - Halka (SD-DA-01, SD-BK-03-1, SD-BK-03) rev C'de z 3'e iner ve taban plakasına a2 ile kaynaklanır (M-4b sırası); sac t 3,0 −0/+0,2. Test 6 yine yapılır (doğrulama için).
+- R-8 güncel: X x_max 122 (kol-2 alt ucu pim başı, Emre `cakisma_X.json`) → alt yük kısa uçta palet ucundan **≥ 125 mm** geri (§14.3-8 ve §15.4'teki 120 yerine).
 - Teleskop: doğrusallık ≤ 0,3/1000; dikme kabul şartı olarak kaynak sonrası tam boy □65,3 geçer mastarı; test 5.
 
 ### 17.3 Katlı ölçü (bilgi, TAHMİN)
