@@ -334,4 +334,5 @@ def main():
 
 
 if __name__ == "__main__":
+    assert P.SET_REV == "B", "Bu rev B/2026-12-04 resim seti: rev C geometrisiyle karışmasın → SD_SET_REV=B ile çalıştır (Emre 2026-12-05)"
     main()

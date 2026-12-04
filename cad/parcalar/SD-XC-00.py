@@ -57,7 +57,7 @@ def kol1(H, durum=None, yB=None):
 
 def kol2(H, durum=None, yB=None):
     yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0
-    P0 = (87.0, yb, P.X_PIM_Z0); P1 = (87.0, P.X_PIM_Y0, H + P.DK3_X_PIM_Z)
+    P0 = (P.X_KOL2_X, yb, P.X_PIM_Z0); P1 = (P.X_KOL2_X, P.X_PIM_Y0, H + P.DK3_X_PIM_Z)   # rev C X-4: x 90
     return kur(P0, P1, np.array([0, -1.0, 0]), durum or f"H{H:.0f}")
 
 

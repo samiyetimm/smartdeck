@@ -114,7 +114,7 @@ def tapa():
 
 def xcat_x(tip):
     """X üst çatal plakaları x0 (iç açıklık 40): A kol-2 ekseni x 87, B kol-1 ekseni x 35. Döner (x0 listesi, sırt x)."""
-    xm = 87.0 if tip == "A" else P.DK1_B / 2
+    xm = P.X_KOL2_X if tip == "A" else P.DK1_B / 2   # rev C X-4: 87 → 90
     a = P.DK3_X_ACIKLIK / 2; t = P.DK3_XCAT[2]
     return [xm - a - t, xm + a], (xm - a, xm + a)
 

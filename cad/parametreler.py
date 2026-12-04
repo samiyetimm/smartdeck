@@ -422,3 +422,15 @@ BC_KATLI = 700.0            # katlı bacak pim–dil deliği (tepe 150 + 700 + 1
 BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 28.0, 5.0   # 2026-12-05 Deniz (revC_detay.json): b25/e1 12,5 RED (EN 1993-1-8 e ≥ 1,2 d0, Tablo 3.9 a 0,77) → b28
 BC_DIL_E1 = 16.0           # delik merkezi → dil ucu (uç yayı R14, merkezi pimden 2 mm ileride); e2 = 14
 BC_DIL_BOY = 72.0          # pim → bacak borusu ucu: H1750'de iki bacak (yarı açı 18°) uç plakaları çakışmasın (19/sin18° + pay)
+
+# --- Rev C seti (2026-12-05, E. Kaya) — Kerem KARAR 2026-12-04 (kararlar.md; denetim-2026-12-04 K-1…K-4, R-15, X-4) -------------
+# SD_SET_REV=B ile rev B geometrisi yeniden üretilir. Rev C: (1) manşon halkası SD-BK-03-1 alt ucu z 10 → z 3, taban plakası
+# SD-AY-01 üst yüzüne (z 3) oturur ve kaynaklanır; boy 180 (z 3–183; bacak kulağı plakası z 120–180 içinde), sac t 3,0 −0/+0,2.
+# (2) X-4: kol-1 × kol-2 kesişim aralığı 2 → 5 mm: kol-2 düzlemi +3 (eksen x 87 → 90, x 65–115); SD-BK-05 plakaları
+# x 60–64 / 116–120 (iç 52), SD-DK-03A kol-2 çatalı x 66–70 / 110–114 (iç 40). R-8: x_max 117 → 120 (alt yük ≥ 128 geri).
+SET_REV = _os.environ.get("SD_SET_REV", "C")
+X_KOL2_X = 87.0
+if SET_REV == "C" and DIKME_REV == "B":
+    BK3_Z0 = 3.0
+    X_KOL2_X = 90.0
+    BK5_X = [(60.0, 64.0), (116.0, 120.0)]

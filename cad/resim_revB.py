@@ -417,6 +417,7 @@ def _revA_modulu():
 
 
 if __name__ == "__main__":
+    assert P.SET_REV == "B", "Bu rev B/2026-12-04 resim seti: rev C geometrisiyle karışmasın → SD_SET_REV=B ile çalıştır (Emre 2026-12-05)"
     os.makedirs(RESIM, exist_ok=True)
     yol = os.path.join(RESIM, "SD-DA-00_revB_teknik_resim.pdf")
     RA = _revA_modulu()

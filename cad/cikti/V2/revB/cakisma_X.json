@@ -19,10 +19,10 @@
    ],
    "X_x_min_max": [
     0.0,
-    122.0
+    125.0
    ],
    "X_z_min": 17.6,
-   "kol-1 × kol-2 x aralığı (mm)": 2.0
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
   },
   "H1750": {
    "zarf_min": [
@@ -37,10 +37,10 @@
    ],
    "X_x_min_max": [
     0.0,
-    122.0
+    125.0
    ],
    "X_z_min": 22.7,
-   "kol-1 × kol-2 x aralığı (mm)": 2.0
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
   },
   "katlı": {
    "zarf_min": [
@@ -55,10 +55,10 @@
    ],
    "X_x_min_max": [
     0.0,
-    122.0
+    125.0
    ],
    "X_z_min": 31.1,
-   "kol-1 × kol-2 x aralığı (mm)": 2.0
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
   }
  },
  "toplam_girisim": 0,

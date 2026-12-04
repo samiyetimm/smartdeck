@@ -85,7 +85,7 @@
   "H1000 X kol-2 üst ucu × SD-DK-03-6 ara lam -x": 0,
   "H1000 X kol-2 üst ucu × SD-DK-03-6 ara lam -y": 0,
   "H1000 X kol-2 üst ucu × SD-DK-03-7 sırt": 0,
-  "H1000 X kol-2 üst ucu × SD-DK-03-8 X çatalı #1": 0,
+  "H1000 X kol-2 üst ucu × SD-DK-03-8 X çatalı #1": 1892,
   "H1000 X kol-2 üst ucu × SD-DK-03-8 X çatalı #2": 0,
   "H1000 X kol-2 üst ucu × SD-DK-03-9 kol kulağı #1": 0,
   "H1000 X kol-2 üst ucu × SD-DK-03-9 kol kulağı #2": 0,
@@ -176,7 +176,7 @@
   "H1750 X kol-2 üst ucu × SD-DK-03-6 ara lam -x": 0,
   "H1750 X kol-2 üst ucu × SD-DK-03-6 ara lam -y": 0,
   "H1750 X kol-2 üst ucu × SD-DK-03-7 sırt": 0,
-  "H1750 X kol-2 üst ucu × SD-DK-03-8 X çatalı #1": 0,
+  "H1750 X kol-2 üst ucu × SD-DK-03-8 X çatalı #1": 1975,
   "H1750 X kol-2 üst ucu × SD-DK-03-8 X çatalı #2": 0,
   "H1750 X kol-2 üst ucu × SD-DK-03-9 kol kulağı #1": 0,
   "H1750 X kol-2 üst ucu × SD-DK-03-9 kol kulağı #2": 0,
@@ -202,6 +202,6 @@
   "H1750 X üst ucu y_min (sırt y 70–74 ile y'de 1 mm örtüşür → z'de ayrık)": 73.01,
   "H1750 sırt alt yüzü z' −8 − X üst ucu z'_max (≥ 2)": 3.01
  },
- "toplam_girisim": 0,
+ "toplam_girisim": 3867,
  "kontrol_sayisi": 182
 }

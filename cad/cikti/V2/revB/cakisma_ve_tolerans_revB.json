@@ -164,7 +164,7 @@
    "hacim_mm3": 790735.0
   },
   "SD-DB-00": {
-   "toplam": 6.314,
+   "toplam": 6.232,
    "kalemler": {
     "SD-DK-01": 3.9702,
     "SD-AY-01": 0.1855,
@@ -174,17 +174,16 @@
     "SD-BK-03-2 B#2": 0.067,
     "SD-BK-05-1 iç plaka": 0.067,
     "SD-BK-05-2 dış plaka": 0.1725,
-    "SD-BK-05-3 sırt": 0.098,
     "SD-BK-05-4 kanat": 0.1055,
-    "SD-BK-05-5 kapak alt": 0.0633,
-    "SD-BK-05-5 kapak üst": 0.0633,
-    "SD-BK-05-6 uç plakası": 0.0678,
+    "SD-BK-05-5 kapak alt": 0.0686,
+    "SD-BK-05-5 kapak üst": 0.0686,
+    "SD-BK-05-6 uç plakası": 0.0735,
     "SD-PM-02": 0.1811,
     "SD-PM-02 kapak": 0.0138
    },
-   "hacim_mm3": 804268.0
+   "hacim_mm3": 793852.0
   },
-  "SD-DK-02": 3.8139,
+  "SD-DK-02": 3.8112,
   "SD-PM-01 (gövde+yaka+baş)": 0.3261
  },
  "zarf": {
@@ -205,7 +204,7 @@
    "en_uzun": 1000.0
   },
   "x_max (R-8: alt yük kısa uçta geri çekilme)": {
-   "SD-BK-05": 117.0,
+   "SD-BK-05": 120.0,
    "bacak çatalı": 110.0,
    "yay gövdesi kapağı": 173.0
   },
@@ -215,7 +214,7 @@
   "uç açıklığı +25 mm (yB = 245, yüz arası 105)": 0,
   "uç açıklığı +10 mm (yB = 230, yüz arası 90)": 0,
   "uç açıklığı +0 mm (yB = 220, yüz arası 80)": 0,
-  "uç açıklığı -10 mm (yB = 210, yüz arası 70)": 0
+  "uç açıklığı -10 mm (yB = 210, yüz arası 70)": 600
  },
  "not_pence": "SD-AY-02 pençe modellenmedi → pençe × SD-BK-05 kontrolü pençe modelinde (açık soru)"
 }
