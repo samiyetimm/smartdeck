@@ -1,5 +1,25 @@
 # Vardiya Notu
 
+## 2026-12-04 00:21 vardiyası — yapıldı
+- Ofis: Kerem, Emre, Ayşe aynı anda (kimlikler `iletisim/ofis.md`). Deniz, Elif, Zeynep, Burak, Can çağrılmadı.
+- Çizim: SD-DK-03A/B (5 sayfa) + SD-XC-00/01/02/03 (3 sayfa) → toplam 15 çizim; Kerem kontrol, DK-03 Ayşe "denetlendi (şartlı)", XC denetim bekliyor. STEP yok.
+- Taslak: yatay kol SD-KL-01/02, bacak SD-KL-11/12/13, ürün montajı 4 poz (çakışma 0), pençe, SD-PM-12 buton kilidi.
+- Kerem: arayüzler a1.9 (X/bacak □50/44/38×2,5 adım 6, kol □40/35×1,5 sökülebilir, X orta pimi iptal, başlık A/B ayrı, DK-02 rev C, BK-05 sırtsız), şartname v1.6 §17, `docs/genel-yapi.md`, inceleme + entegrasyon 2026-12-04.
+- Ayşe: rev B 8 sayfa 8 ŞARTLI / 0 RED (`docs/denetim-2026-12-04.md`), test planı t1.1 (T-15 mastar).
+- CAD ünite 55,3 kg; katlı 67,6 L / 1117 mm (pençesiz 64,4 L / 1063).
+- **R-15:** gerçek X pim aralığı 616 (analiz 730) → X kuvveti ×1,16; X kulak yüzü ≈ 1,77, BK-05 ≈ 1,83, P10 ≈ 0,95 (TAHMİN). Rev C halka öne alındı.
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-04 SABAH ÖZETİ — 3 karar).
+2. **Deniz (öncelik):** R-15 ile çerçeve + detay yeniden koşusu (gerçek pim geometrisi, t_cor kuralı §17); R-17 kovan yüzü, R-20 sırtsız BK-05, R-21 buton kilidi, X alt ucu 90 N·m, bacak dili t8; rev C halka (z 3) doğrulaması; kalkma → pençe şartı. Ardından Elif'e eleman bazında belirleyici kriter + kütle payı.
+3. **Emre:** rev C seti (halka z 3, X-4 kol-2 +3 mm, DK-02 rev C resmi, rev B D-1/2/3/6 metin düzeltmeleri); sonra kol/bacak parça resimleri + ürün montaj resmi (balon + parça listesi).
+4. Ayşe: X seti kesin denetimi (Kerem incelemesinden sonra) + rev C.
+5. **Elif:** çelik dışı malzeme alternatifleri (Sami 12-03) — 2 gecedir başlamadı; Deniz girdisiyle aynı gece başlatılmalı.
+6. Burak: □44/□38 özel boru tedarik riski (sonra).
+Öneri ofis: Deniz + Emre + Elif (Kerem entegrasyonu gece sonunda kısa).
+
+---
+
 ## 2026-12-03 06:21 — SAMİ TALİMATI (sabah görüşmesi, bağlayıcı; `docs/kararlar.md` 2026-12-03 son 2 satır)
 1. **Bu geceden itibaren öncelik X diyagonaller + kollar + köşeler (SD-DK-03 köşe başlığı) ve ürünün genel yapısı.** Hedef: Sami ürünün bütününü görsün — X ve kolların katı modeli (teleskop kademeleri, uç kulakları SD-BK-01, Ø10 pimler), köşe başlığı, iki ünite + bağlantı pimi ile ürün montajı, açık en yüksek / açık en alçak / katlı pozlar ve gerçek katlı zarf (L, en uzun boy). Az ama tam: her gece en az bir X/kol/köşe parçası çizim standardında.
 2. **Kütle bu fazda engel değil.** Mevcut V2 rev B kesitleriyle çiz; kesitleri parametrik tut (et kalınlığı, kademe sayısı, profil ölçüsü `cad/parametreler.py` üzerinden). Her gece ünite kütlesini raporla, ama kütle optimizasyonuna gece harcama. Kütle azaltma ayrı faz (yol haritası raporda: yük sınıfı kararı, ölçülmüş forklift yükleri, kademe sayısı/varyant, malzeme, taşıma modülleri).

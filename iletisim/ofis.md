@@ -12,9 +12,9 @@ Bu gece ofiste (Sami talimatı 2026-12-03: X + kollar + köşe + genel yapı): K
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (başlatılıyor) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (başlatılıyor) | çalışıyor |
-| kalite-test | Ayşe Koç | (başlatılıyor) | çalışıyor |
+| bas-muhendis | Kerem Yıldız | ad1c2937f0b1b0558 | bitti (entegrasyon yazıldı) |
+| mekanik-tasarim | Emre Kaya | aa235a0bbddb2b501 | bitti |
+| kalite-test | Ayşe Koç | a56fd244c8953d100 | bitti |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-03: Kerem a12443efb227bc09d, Emre acb62e6194d889fa3, Deniz a50e266d71d34b8e7

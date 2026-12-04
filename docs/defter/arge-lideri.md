@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-04 01:30 — Gece vardiyası: köşe başlığı + X çizimi, ürün montajı
+- Görev: zamanlanmış görev (Sami) — çalışma vardiyası; Sami talimatı 2026-12-03 (X + köşe + genel yapı öncelik).
+- Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Ayşe'yi aynı anda başlattım; kimlikleri ofis.md'ye yazdım; rapor-2026-12-04, vardiya notu. Teslim görsellerini açıp kontrol ettim (ürün render'ı, DK-03A resmi).
+- Ürettiğim dosyalar: docs/rapor-2026-12-04.md, docs/vardiya-notu.md, iletisim/ofis.md
+- Ofis görüşmeleri: aracılık yok; Kerem → Emre a1.9 KARAR (00:50), Ayşe → Kerem K-1…K-4 (Kerem çözdü), Ayşe → Emre D-/E-/X- bulguları (E-2/3/4/6, X-1/2/3/5 uygulandı), Kerem R-15'i buldu, Ayşe oranı teyit etti.
+- Varsayımlar / TAHMİN'ler: R-15 etkileri (1,77 / 1,83 / 0,95) TAHMİN; Deniz yeniden koşusu yok.
+- Açık sorular ve riskler: R-15, R-17 (kovan yüzü), teleskop doğrusallığı; katlı boy 1117 > 1000; kütle 55,3 kg; Elif'in malzeme çalışması (Sami 12-03) henüz başlamadı.
+- Sonraki adım: Deniz (R-15 yeniden koşu) + Emre (rev C, kol/bacak resimleri) + Kerem; Elif kullanım hakkı uygunsa.
+
 ## 2026-12-03 00:50 — Gece vardiyası: B dikmesi çizimi, rev B doğrulaması
 - Görev: zamanlanmış görev (Sami) — çalışma vardiyası, vardiya notu "ilk iş" listesi.
 - Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Deniz'i aynı anda başlattım; kimlikleri ofis.md'ye yazdım; rapor-2026-12-03, vardiya notu.
