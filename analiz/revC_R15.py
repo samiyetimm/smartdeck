@@ -32,6 +32,7 @@ DZ_B = 0.0        # bacak üst pimi: gerçekte kol ekseninin 40 altında (KL_DUG
                   # gerçekte kol çatalı burulmayı tutar → kaçıklık 0 alındı (TAHMİN; kol burulması ayrıca el hesabı)
 RIJIT = kare_boru(200.0, 20.0)
 PK = float(os.environ.get("SMARTDECK_PK", 0)) or None
+TK = tuple(float(x) for x in os.environ.get("SMARTDECK_TK", "").split(",") if x) or None   # dikme kademe başına t (dış, iç)
 TD = float(os.environ.get("SMARTDECK_TD", 0)) or None   # dikme et kalınlığı (duyarlılık, ör. 2,5)
 
 
@@ -135,6 +136,8 @@ def kos(H, kip="gercek", tcor=True):
             v[g]["pim_d"] = PK
     if TD:
         v["dikme"]["t"] = TD
+    if TK:
+        v["dikme"]["t_k"] = list(TK)
     sat, _ = v13.analiz(v, H, e_x=(0.0 if kip == "gercek" else 52.0), bilgi=False)
     ol = [(a, k) for a, k in sat if k["sinif"] == "olasi"]
     kz = [(a, k) for a, k in sat if k["sinif"] == "kaza"]
@@ -165,7 +168,7 @@ if __name__ == "__main__":
     H, kip = float(sys.argv[1]), sys.argv[2]
     tc = (sys.argv[3] != "0") if len(sys.argv) > 3 else True
     out = kos(H, kip, tc)
-    ad = f"revC_cerceve_H{int(H)}_{kip}{'' if tc else '_tnom'}{'_pk%d' % PK if PK else ''}{'_td%s' % TD if TD else ''}{'_ey%d' % E_Y if E_Y != 57.0 else ''}.json"
+    ad = f"revC_cerceve_H{int(H)}_{kip}{'' if tc else '_tnom'}{'_pk%d' % PK if PK else ''}{'_td%s' % TD if TD else ''}{'_ey%d' % E_Y if E_Y != 57.0 else ''}{'_tk' + '-'.join(str(x) for x in TK) if TK else ''}.json"
     with open(os.path.join(SON, ad), "w") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, default=float)
     print(json.dumps(out, ensure_ascii=False, indent=1, default=float))

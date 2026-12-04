@@ -4,6 +4,23 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-05 03:40 — R-15 gerçek pim geometrisi + t_cor yeniden koşusu, rev C doğrulaması
+- Görev: Selin (vardiya): R-15 yeniden koşusu, rev C halka z3 doğrulaması, kısa detaylar (dil t8, R-18, R-17, R-20, R-21), Elif'e eleman kriter tablosu.
+- Yaptıklarım:
+  - `revC_R15.py`: §17.1 kurallarını uyguladım. X pimleri rijit bağla 57 mm içeride, kol-2 x 55 kaçık iki uçta, bacak alt pimi x 92, kol pimleri 92↔1108, t_cor, b0 76. Eksen modeliyle karşılaştırdım.
+  - X uç kuvveti ×1,064 (H1750) / ×1,025 (H1000); Kerem'in ×1,156'sı fazlaydı. **Asıl etki dikmede:** X düşey bileşeni × 57 mm → dikme S_b H1750 3,22 → **2,24 RED** (K4), K4/K1b kaza sayılsa bile 2,79 RED; H1500 2,80 RED; H1000 4,31 GEÇER. **750 kg etiketi H1500–1750 için geçersiz.**
+  - X kademe pimi Ø10 P8 servis 0,943 RED (t_cor) → Ø12 ile ≈ 1,13. Dikme pimi Ø16 P8 1,077 GEÇER. λ 7,65; kaza 1,89 GEÇER. Kalkma −9,20 kN → pençe ≥ 18,4 kN.
+  - Dikme taraması: iç boru □65×2,5 → K4 olası 2,73, kaza ise 3,01 (H1750), H1500 3,40 GEÇER. t2,5 dış+iç: teleskop boşluğu 0 RED. Y kaçıklığı 40 + t2,5 → 3,42 (bilgi amaçlı).
+  - Rev C: X kulak yüzü rev B t_cor 1,78 RED → rev C 2,08 (taban kaynağı sayılmadan) / 2,87 (kaynaklı, TAHMİN) GEÇER. BK-05 manşon 2,10, U kaynağı 2,82, sırtsız plaka 3,16 GEÇER.
+  - Bacak dili t8 b25 e1 12,5: Tablo 3.9 a 0,77 ve e/d0 1,19 RED → b 28 / e1 16 → 1,14 GEÇER (Emre uyguladı). R-18 kaçık burç: X oranı 1,05 → 0,95–1,00 (sınırda) → burç ortalı olsun önerisi.
+  - Eleman kriter tablosu: kütlenin %83'ü rijitlik/burkulma ile boyutlanıyor, bacak 1,71 oranla aşırı.
+- Ürettiğim dosyalar: `analiz/revC_R15.py`, `analiz/revC_detay.py`, `analiz/sonuclar/revC_R15.md`, `analiz/sonuclar/eleman_kriter.md`, `analiz/sonuclar/revC_cerceve_H{1000,1500,1750}_*.json`, `revC_detay.json`.
+- Ofis görüşmeleri: Elif — eleman kriter tablosu istedi, tablo + yol gönderildi. Elif bunu docs/malzeme-alternatifleri.md rev 1'e işledi (çelik gerekli 56,8 kg; A 51,6, B 45,0, C 40,9 kg). Sami A/B seçerse Al bacak □60/54/48×2,5 çerçeve koşusu benden. Emre — kol/bacak SF ve dil t8 sordu: kol 2,78, bacak 5,14 resim notuna yazıldı; dil RED → b28/e1 16 uygulandı (SD-KL-13-3, çakışma 0). İç boru □65×2,5 önerisi ve tapa (iç 60) kontrol sorusu iletildi; Emre Kerem kararını bekliyor.
+- Varsayımlar / TAHMİN'ler: bacak üst pimi kol ekseninde (gerçekte −40); kol/bacak düğümü y = dikme ekseni; rev C kaynaklı kenar = iki uç yayılımı; R-18 e/2 tahmini; Ø12 P3 el hesabı (script p1 25 kullanıyor); iç boru t2,5 kütlesi.
+- Açık sorular ve riskler: dikme H1750 ancak Sami karar 1(b) ile geçiyor (3,01, pay yok); X yüzü 2,08 payı az (test 6); dikmede eğilmeli basınç için test 5 ya da FEA; R-17 kovan ve R-21 buton kilidi yapılmadı; v13 basınç eşiği hâlâ mutlak.
+- Sonraki adım: Kerem kararından sonra (iç boru t2,5, Ø12, burç ortalı) tam doğrulama, H1625 ve H1750 izinli yük bisection'ı; R-17, R-21; delik adımı p1'i H'ye özgü delik zincirinden okumak.
+
+
 ## 2026-12-03 01:10 — Rev B (a1.7) detay doğrulaması: SD-BK-03, SD-BK-05, Ø16 pim, BOM
 - Görev: Selin (vardiya), Kerem öncelik sırası: manşonlu kulak, kaçık çatal, Ø16 + P8, Ayşe §2.3 + BOM (Y-3), pençe girdisi.
 - Yaptıklarım (el hesabı + çerçeve; test 6/FEA bekliyor):
