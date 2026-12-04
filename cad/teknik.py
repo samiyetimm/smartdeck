@@ -97,7 +97,7 @@ def gorunus(aglar, yon, px=5.0, kesit=None, aci=20.0, eps=0.35):
     gor, giz = [], []
     for a in aglar:
         E, n1, n2 = _kenarlar(a)
-        oz = (np.einsum("ij,ij->i", n1, n2) < cos_e) | ((n1 @ d) * (n2 @ d) < -1e-9)
+        oz = (np.einsum("ij,ij->i", n1, n2) < cos_e) | (((n1 @ d) > 1e-6) != ((n2 @ d) > 1e-6))
         # düz görünen yüz (bakışa dik) kenarları: iki yüz de bakışa paralel ve aynı düzlemde değil -> oz zaten
         E = E[oz]
         A3, B3 = a.V[E[:, 0]], a.V[E[:, 1]]

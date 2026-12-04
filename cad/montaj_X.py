@@ -113,11 +113,12 @@ def renderler():
     # yakın plan: A altı (kol-1 alt ucu, kaçık burç, SD-BK-03-2 çatalı)
     g = unite_kisa("H1000")
     ag_ = [v for d in g.values() for v in d.values()]
-    RN.sahne(pal + ag_, os.path.join(CIKTI, "SD-X_detay_alt_uc.png"), elev=20, azim=-20,
+    RN.sahne(pal + ag_, os.path.join(CIKTI, "SD-X_detay_alt_uc.png"), elev=22, azim=35,
              sinir=((-20, 40, -10), (140, 200, 160)),
              baslik="SD-XC-01 alt ucu — A dikmesi X çatalı (SD-BK-03-2 × 2, iç 52): burç Ø16 boru ekseninden 8 mm kaçık, R17 uç",
-             alt_yazi=ALT, etiketler=[("SD-BK-01-1 burç Ø16×2,75 + SD-PM-10 uç pimi", (35, 92, 50), (60, 40)),
-                                      ("uç plakası t2,5", (35, 80, 35), (-60, -30)),
+             alt_yazi=ALT, etiketler=[("SD-BK-01-1 burç Ø16×2,75 + SD-PM-10 uç pimi", (65, 92, 50), (60, 40)),
+                                      ("SD-BK-03-2 X çatalı (iç 52)", (65, 100, 75), (40, 60)),
+                                      ("R17 uç (dikme tarafı), uç plakası t2,5", (35, 78, 40), (-80, -30)),
                                       ("kademe 1 □50×2,5 (renk bantlı H delikleri)", (35, 140, 120), (40, 30))],
              olcek=((100, 40, 0), 50.0, "y", "50 mm"))
     RN.sahne(ag_, os.path.join(CIKTI, "SD-X_detay_kademe_pim.png"), elev=10, azim=-75,

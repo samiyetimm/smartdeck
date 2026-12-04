@@ -12,9 +12,21 @@ NO = "SD-XC-00"
 XC1, XC2, XC3 = yukle("SD-XC-01"), yukle("SD-XC-02"), yukle("SD-XC-03")
 
 
+def kur_yerel(durum="H1000", pimli=True):
+    """Kol yerel çerçevede (a = x, n = y, s = z; boru ekseni z ekseni, alt pim (0, −8, 0), üst pim (0, 0, L))."""
+    L = TL.x_delikler()[durum]["L"]
+    cf = {"L": L, "p0": np.array([0.0, -P.BK1_KACIK, 0.0]), "p1": np.array([0.0, 0.0, L])}
+    return _yer(cf, durum, pimli)
+
+
 def kur(P0, P1, uzak, durum="H1000", pimli=True):
-    d = TL.x_delikler()[durum]
     cf = TL.cerceve(P0, P1, P.BK1_KACIK, uzak)
+    yer = _yer(cf, durum, pimli)
+    return {k: TL.yerlestir(v, cf) for k, v in yer.items()}, cf
+
+
+def _yer(cf, durum, pimli):
+    d = TL.x_delikler()[durum]
     L = cf["L"]; L1, L2, L3 = P.XC_L; e = P.XC_E_SABIT; b2 = d["b2"]
     yer = {}
     for k, v in XC1.kur().items():
@@ -34,7 +46,7 @@ def kur(P0, P1, uzak, durum="H1000", pimli=True):
                 # pim b (n) ekseninde kurulur → a (x) eksenine çevir
                 mm = m.dondur(AG.Rz(-np.pi / 2)).tasi(pp)
                 yer[m.ad + ("" if j == 0 else f" #{j}")] = mm
-    return {k: TL.yerlestir(v, cf) for k, v in yer.items()}, cf
+    return yer
 
 
 def kol1(H, durum=None, yB=None):
