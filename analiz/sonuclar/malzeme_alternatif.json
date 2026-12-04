@@ -1,0 +1,2715 @@
+{
+ "eleman": [
+  {
+   "grup": "dikme",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    65.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.972,
+   "boru_kg": 15.28,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 28.3,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    65.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.972,
+   "boru_kg": 15.28,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 28.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    65.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.972,
+   "boru_kg": 15.28,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 28.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    64.4
+   ],
+   "t1": 2.3,
+   "t2": 2.3,
+   "kutle_oran": 1.162,
+   "boru_kg": 18.26,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 42.0,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    64.4
+   ],
+   "t1": 2.3,
+   "t2": 2.3,
+   "kutle_oran": 1.162,
+   "boru_kg": 18.26,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 42.0,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    70.0,
+    64.4
+   ],
+   "t1": 2.3,
+   "t2": 2.3,
+   "kutle_oran": 1.162,
+   "boru_kg": 18.26,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 42.0,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    70.0,
+    63.8
+   ],
+   "t1": 2.6,
+   "t2": 2.6,
+   "kutle_oran": 1.301,
+   "boru_kg": 20.45,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 57.3,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    70.0,
+    63.8
+   ],
+   "t1": 2.6,
+   "t2": 2.6,
+   "kutle_oran": 1.301,
+   "boru_kg": 20.45,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 57.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    70.0,
+    63.8
+   ],
+   "t1": 2.6,
+   "t2": 2.6,
+   "kutle_oran": 1.301,
+   "boru_kg": 20.45,
+   "b_artis": 0.0,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 57.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.839,
+   "boru_kg": 13.19,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 59.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 50.7,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.839,
+   "boru_kg": 13.19,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 59.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 50.7,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.839,
+   "boru_kg": 13.19,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 59.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 50.7,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.839,
+   "boru_kg": 13.19,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 59.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 50.7,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    86.0,
+    76.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.885,
+   "boru_kg": 13.91,
+   "b_artis": 0.229,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 69.5,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 56.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    86.0,
+    76.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.885,
+   "boru_kg": 13.91,
+   "b_artis": 0.229,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 69.5,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 56.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    86.0,
+    76.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.885,
+   "boru_kg": 13.91,
+   "b_artis": 0.229,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 69.5,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 56.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    86.0,
+    76.4
+   ],
+   "t1": 4.3,
+   "t2": 4.3,
+   "kutle_oran": 0.885,
+   "boru_kg": 13.91,
+   "b_artis": 0.229,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 69.5,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    76.0
+   ],
+   "t1": 3.5,
+   "t2": 3.5,
+   "kutle_oran": 0.717,
+   "boru_kg": 11.27,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 56.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.2
+   ],
+   "t1": 4.4,
+   "t2": 4.4,
+   "kutle_oran": 0.881,
+   "boru_kg": 13.85,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 83.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    75.4
+   ],
+   "t1": 3.8,
+   "t2": 3.8,
+   "kutle_oran": 0.795,
+   "boru_kg": 12.49,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 75.0,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.2
+   ],
+   "t1": 4.4,
+   "t2": 4.4,
+   "kutle_oran": 0.881,
+   "boru_kg": 13.85,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 83.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    75.4
+   ],
+   "t1": 3.8,
+   "t2": 3.8,
+   "kutle_oran": 0.795,
+   "boru_kg": 12.49,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 75.0,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.2
+   ],
+   "t1": 4.4,
+   "t2": 4.4,
+   "kutle_oran": 0.881,
+   "boru_kg": 13.85,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.0,
+   "eur": 83.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    75.4
+   ],
+   "t1": 3.8,
+   "t2": 3.8,
+   "kutle_oran": 0.795,
+   "boru_kg": 12.49,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 75.0,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    82.0,
+    72.2
+   ],
+   "t1": 4.4,
+   "t2": 4.4,
+   "kutle_oran": 0.881,
+   "boru_kg": 13.85,
+   "b_artis": 0.171,
+   "haz": true,
+   "burc": 1.6,
+   "eur": 83.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    84.0,
+    75.4
+   ],
+   "t1": 3.8,
+   "t2": 3.8,
+   "kutle_oran": 0.795,
+   "boru_kg": 12.49,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 75.0,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    80.0,
+    69.6
+   ],
+   "t1": 4.7,
+   "t2": 4.7,
+   "kutle_oran": 0.917,
+   "boru_kg": 14.42,
+   "b_artis": 0.143,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 129.8,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    80.0,
+    69.6
+   ],
+   "t1": 4.7,
+   "t2": 4.7,
+   "kutle_oran": 0.917,
+   "boru_kg": 14.42,
+   "b_artis": 0.143,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 129.8,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    80.0,
+    69.6
+   ],
+   "t1": 4.7,
+   "t2": 4.7,
+   "kutle_oran": 0.917,
+   "boru_kg": 14.42,
+   "b_artis": 0.143,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 129.8,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    80.0,
+    69.6
+   ],
+   "t1": 4.7,
+   "t2": 4.7,
+   "kutle_oran": 0.917,
+   "boru_kg": 14.42,
+   "b_artis": 0.143,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 129.8,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": true,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": true,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "dikme",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    44.2,
+    38.4
+   ],
+   "t1": 2.4,
+   "t2": 2.4,
+   "kutle_oran": 0.959,
+   "boru_kg": 12.47,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.1,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    44.2,
+    38.4
+   ],
+   "t1": 2.4,
+   "t2": 2.4,
+   "kutle_oran": 0.959,
+   "boru_kg": 12.47,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    44.2,
+    38.4
+   ],
+   "t1": 2.4,
+   "t2": 2.4,
+   "kutle_oran": 0.959,
+   "boru_kg": 12.47,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    44.6,
+    39.2
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.891,
+   "boru_kg": 11.6,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 26.7,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    52.0,
+    47.4,
+    42.8
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.784,
+   "boru_kg": 10.2,
+   "b_artis": 0.04,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.5,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    52.0,
+    47.4,
+    42.8
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.784,
+   "boru_kg": 10.2,
+   "b_artis": 0.04,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.5,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    50.0,
+    44.6,
+    39.2
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.891,
+   "boru_kg": 11.6,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 32.5,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    52.0,
+    47.0,
+    42.0
+   ],
+   "t1": 2.0,
+   "t2": 2.0,
+   "kutle_oran": 0.86,
+   "boru_kg": 11.19,
+   "b_artis": 0.04,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 31.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    52.0,
+    47.0,
+    42.0
+   ],
+   "t1": 2.0,
+   "t2": 2.0,
+   "kutle_oran": 0.86,
+   "boru_kg": 11.19,
+   "b_artis": 0.04,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 31.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    58.2,
+    50.4
+   ],
+   "t1": 3.4,
+   "t2": 3.1,
+   "kutle_oran": 0.587,
+   "boru_kg": 7.64,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 34.4,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    59.4,
+    52.8
+   ],
+   "t1": 2.8,
+   "t2": 2.8,
+   "kutle_oran": 0.521,
+   "boru_kg": 6.78,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 30.5,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    68.0,
+    60.0,
+    52.0
+   ],
+   "t1": 3.5,
+   "t2": 2.8,
+   "kutle_oran": 0.589,
+   "boru_kg": 7.66,
+   "b_artis": 0.36,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 38.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    59.6,
+    53.2
+   ],
+   "t1": 2.7,
+   "t2": 2.7,
+   "kutle_oran": 0.505,
+   "boru_kg": 6.57,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 32.8,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    59.0,
+    52.0
+   ],
+   "t1": 3.0,
+   "t2": 3.0,
+   "kutle_oran": 0.569,
+   "boru_kg": 7.4,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 44.4,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    59.0,
+    52.0
+   ],
+   "t1": 3.0,
+   "t2": 3.0,
+   "kutle_oran": 0.569,
+   "boru_kg": 7.4,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 44.4,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    57.6,
+    49.2
+   ],
+   "t1": 3.7,
+   "t2": 3.7,
+   "kutle_oran": 0.682,
+   "boru_kg": 8.88,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 79.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    66.0,
+    57.6,
+    49.2
+   ],
+   "t1": 3.7,
+   "t2": 3.7,
+   "kutle_oran": 0.682,
+   "boru_kg": 8.88,
+   "b_artis": 0.32,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 79.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "X",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.4,
+    40.8
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.75,
+   "boru_kg": 9.18,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 17.0,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.4,
+    40.8
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.75,
+   "boru_kg": 9.18,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 17.0,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.4,
+    40.8
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.75,
+   "boru_kg": 9.18,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 17.0,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.6,
+    41.2
+   ],
+   "t1": 1.7,
+   "t2": 1.7,
+   "kutle_oran": 0.713,
+   "boru_kg": 8.73,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 20.1,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.6,
+    41.2
+   ],
+   "t1": 1.7,
+   "t2": 1.7,
+   "kutle_oran": 0.713,
+   "boru_kg": 8.73,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 20.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.6,
+    41.2
+   ],
+   "t1": 1.7,
+   "t2": 1.7,
+   "kutle_oran": 0.713,
+   "boru_kg": 8.73,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 20.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.2,
+    40.4
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.786,
+   "boru_kg": 9.62,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 26.9,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.2,
+    40.4
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.786,
+   "boru_kg": 9.62,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 26.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    50.0,
+    45.2,
+    40.4
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.786,
+   "boru_kg": 9.62,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 26.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 23.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 23.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 23.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 25.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 25.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 25.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    54.0,
+    48.0
+   ],
+   "t1": 2.5,
+   "t2": 2.5,
+   "kutle_oran": 0.423,
+   "boru_kg": 5.18,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 25.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    53.6,
+    47.2
+   ],
+   "t1": 2.7,
+   "t2": 2.7,
+   "kutle_oran": 0.465,
+   "boru_kg": 5.69,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 34.2,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    53.6,
+    47.2
+   ],
+   "t1": 2.7,
+   "t2": 2.7,
+   "kutle_oran": 0.465,
+   "boru_kg": 5.69,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 34.2,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    53.6,
+    47.2
+   ],
+   "t1": 2.7,
+   "t2": 2.7,
+   "kutle_oran": 0.465,
+   "boru_kg": 5.69,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 34.2,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    53.6,
+    47.2
+   ],
+   "t1": 2.7,
+   "t2": 2.7,
+   "kutle_oran": 0.465,
+   "boru_kg": 5.69,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 34.2,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    52.4,
+    44.8
+   ],
+   "t1": 3.3,
+   "t2": 3.3,
+   "kutle_oran": 0.554,
+   "boru_kg": 6.78,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 61.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    52.4,
+    44.8
+   ],
+   "t1": 3.3,
+   "t2": 3.3,
+   "kutle_oran": 0.554,
+   "boru_kg": 6.78,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 61.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    52.4,
+    44.8
+   ],
+   "t1": 3.3,
+   "t2": 3.3,
+   "kutle_oran": 0.554,
+   "boru_kg": 6.78,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 61.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    60.0,
+    52.4,
+    44.8
+   ],
+   "t1": 3.3,
+   "t2": 3.3,
+   "kutle_oran": 0.554,
+   "boru_kg": 6.78,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 61.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "bacak",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.4
+   ],
+   "t1": 1.3,
+   "t2": 1.3,
+   "kutle_oran": 0.912,
+   "boru_kg": 1.8,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.3,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.4
+   ],
+   "t1": 1.3,
+   "t2": 1.3,
+   "kutle_oran": 0.912,
+   "boru_kg": 1.8,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S350GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.4
+   ],
+   "t1": 1.3,
+   "t2": 1.3,
+   "kutle_oran": 0.912,
+   "boru_kg": 1.8,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.2
+   ],
+   "t1": 1.4,
+   "t2": 1.4,
+   "kutle_oran": 0.976,
+   "boru_kg": 1.92,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.4,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.2
+   ],
+   "t1": 1.4,
+   "t2": 1.4,
+   "kutle_oran": 0.976,
+   "boru_kg": 1.92,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.4,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S550GD",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.2
+   ],
+   "t1": 1.4,
+   "t2": 1.4,
+   "kutle_oran": 0.976,
+   "boru_kg": 1.92,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.4,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.0
+   ],
+   "t1": 1.5,
+   "t2": 1.5,
+   "kutle_oran": 1.041,
+   "boru_kg": 2.05,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.7,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.0
+   ],
+   "t1": 1.5,
+   "t2": 1.5,
+   "kutle_oran": 1.041,
+   "boru_kg": 2.05,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.7,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "S700MC",
+   "uygun": true,
+   "b": [
+    40.0,
+    36.0
+   ],
+   "t1": 1.5,
+   "t2": 1.5,
+   "kutle_oran": 1.041,
+   "boru_kg": 2.05,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.7,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.9,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 3.9,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 3.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 3.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6082-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.2
+   ],
+   "t1": 1.9,
+   "t2": 1.9,
+   "kutle_oran": 0.443,
+   "boru_kg": 0.87,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 3.9,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.0
+   ],
+   "t1": 2.0,
+   "t2": 2.0,
+   "kutle_oran": 0.464,
+   "boru_kg": 0.91,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.6,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.0
+   ],
+   "t1": 2.0,
+   "t2": 2.0,
+   "kutle_oran": 0.464,
+   "boru_kg": 0.91,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 4.6,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    42.0,
+    37.2
+   ],
+   "t1": 1.9,
+   "t2": 1.8,
+   "kutle_oran": 0.457,
+   "boru_kg": 0.9,
+   "b_artis": 0.05,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.5,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    42.0,
+    37.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.446,
+   "boru_kg": 0.88,
+   "b_artis": 0.05,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 4.4,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    42.0,
+    37.2
+   ],
+   "t1": 1.9,
+   "t2": 1.8,
+   "kutle_oran": 0.457,
+   "boru_kg": 0.9,
+   "b_artis": 0.05,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 4.5,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "6061-T6",
+   "uygun": true,
+   "b": [
+    42.0,
+    37.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.446,
+   "boru_kg": 0.88,
+   "b_artis": 0.05,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 4.4,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.1,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 5.1,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 5.1,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 5.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7020-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    35.4
+   ],
+   "t1": 1.8,
+   "t2": 1.8,
+   "kutle_oran": 0.435,
+   "boru_kg": 0.86,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 5.1,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 9.3,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 9.3,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 9.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 9.3,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.0,
+   "eur": 9.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "7075-T6",
+   "uygun": true,
+   "b": [
+    40.0,
+    34.6
+   ],
+   "t1": 2.2,
+   "t2": 2.2,
+   "kutle_oran": 0.525,
+   "boru_kg": 1.03,
+   "b_artis": 0.0,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 9.3,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.6,
+   "haz": false,
+   "b_serbest": 1.0
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": true,
+   "b": [
+    48.0,
+    39.4
+   ],
+   "t1": 3.8,
+   "t2": 3.0,
+   "kutle_oran": 0.631,
+   "boru_kg": 1.24,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 9.9,
+   "b_serbest": 1.25
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": false,
+   "burc": 1.0,
+   "haz": false,
+   "b_serbest": 1.5
+  },
+  {
+   "grup": "yatay_kol",
+   "malzeme": "GFRP-E23",
+   "uygun": true,
+   "b": [
+    48.0,
+    39.4
+   ],
+   "t1": 3.8,
+   "t2": 3.0,
+   "kutle_oran": 0.631,
+   "boru_kg": 1.24,
+   "b_artis": 0.2,
+   "haz": false,
+   "burc": 1.6,
+   "eur": 9.9,
+   "b_serbest": 1.5
+  }
+ ],
+ "senaryo": [
+  {
+   "senaryo": "S0 çelik referans (V2 rev B)",
+   "unite_kg": 55.5,
+   "boru_eur_TAHMIN": 93.0,
+   "grup": {
+    "dikme": "S350GD ref 15.72",
+    "X": "S350GD ref 13.01",
+    "bacak": "S350GD ref 12.24",
+    "yatay_kol": "S350GD ref 1.97"
+   }
+  },
+  {
+   "senaryo": "S0' çelik, mevcut paylar kullanılmış (aynı zarf)",
+   "unite_kg": 51.3,
+   "boru_eur_TAHMIN": 85.0,
+   "grup": {
+    "dikme": "S350GD 15.28 (b 70.0, t 1.9/1.9)",
+    "X": "S350GD 12.47 (b 50.0, t 2.4/2.4)",
+    "bacak": "S350GD 9.18 (b 50.0, t 1.8/1.8)",
+    "yatay_kol": "S350GD 1.80 (b 40.0, t 1.3/1.3)"
+   }
+  },
+  {
+   "senaryo": "S1 S550GD tüm borular (aynı zarf)",
+   "unite_kg": 53.1,
+   "boru_eur_TAHMIN": 107.0,
+   "grup": {
+    "dikme": "S550GD 18.26 (b 70.0, t 2.3/2.3)",
+    "X": "S550GD 11.60 (b 50.0, t 2.2/2.2)",
+    "bacak": "S550GD 8.73 (b 50.0, t 1.7/1.7)",
+    "yatay_kol": "S550GD 1.92 (b 40.0, t 1.4/1.4)"
+   }
+  },
+  {
+   "senaryo": "A melez: Al 6082 bacak + yatay kol, çelik X + dikme",
+   "unite_kg": 46.4,
+   "boru_eur_TAHMIN": 92.0,
+   "grup": {
+    "dikme": "S350GD 15.28 (b 70.0, t 1.9/1.9)",
+    "X": "S350GD 12.47 (b 50.0, t 2.4/2.4)",
+    "bacak": "6082-T6 5.18 (b 60.0, t 2.5/2.5)",
+    "yatay_kol": "6082-T6 0.87 (b 40.0, t 1.9/1.9)"
+   }
+  },
+  {
+   "senaryo": "B melez: Al 6082 X + bacak + yatay kol, çelik dikme",
+   "unite_kg": 40.8,
+   "boru_eur_TAHMIN": 100.0,
+   "grup": {
+    "dikme": "S350GD 15.28 (b 70.0, t 1.9/1.9)",
+    "X": "6082-T6 6.78 (b 66.0, t 2.8/2.8)",
+    "bacak": "6082-T6 5.18 (b 60.0, t 2.5/2.5)",
+    "yatay_kol": "6082-T6 0.87 (b 40.0, t 1.9/1.9)"
+   }
+  },
+  {
+   "senaryo": "C tam Al 6082 (dikme mekanik birleşimli, kaynaksız)",
+   "unite_kg": 37.4,
+   "boru_eur_TAHMIN": 124.0,
+   "grup": {
+    "dikme": "6082-T6 11.27 (b 84.0, t 3.5/3.5)",
+    "X": "6082-T6 6.78 (b 66.0, t 2.8/2.8)",
+    "bacak": "6082-T6 5.18 (b 60.0, t 2.5/2.5)",
+    "yatay_kol": "6082-T6 0.87 (b 40.0, t 1.9/1.9)"
+   }
+  },
+  {
+   "senaryo": "C' tam Al 6082, dikme kaynaklı (HAZ)",
+   "unite_kg": 39.4,
+   "boru_eur_TAHMIN": 132.0,
+   "grup": {
+    "dikme": "6082-T6 13.19 (b 82.0, t 4.3/4.3)",
+    "X": "6082-T6 6.78 (b 66.0, t 2.8/2.8)",
+    "bacak": "6082-T6 5.18 (b 60.0, t 2.5/2.5)",
+    "yatay_kol": "6082-T6 0.87 (b 40.0, t 1.9/1.9)"
+   }
+  }
+ ],
+ "darbe_ozgul": {
+  "S350GD": 1.0,
+  "S550GD": 2.47,
+  "S700MC": 4.0,
+  "6082-T6": 4.45,
+  "6061-T6": 4.1,
+  "7020-T6": 5.82,
+  "7075-T6": 14.27,
+  "GFRP-E23": 5.78
+ }
+}
