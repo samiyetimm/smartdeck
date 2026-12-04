@@ -74,7 +74,7 @@ def sayfa_xc01(pdf, n, top):
     S.olcu(GA(0, -25, -R1), GA(0, -kc, -R1), 18, f"{R1:.0f}", "dusey")
     S.cap(GA(0, -kc, 0), R1, f"R{R1:.0f}", aci=225, uzun=10)
     S.kilavuz(GA(0, -kc + 5, 5), GA(0, -kc, 0) + [44, -34], "SD-BK-01-1 burç Ø16×2,75\n(Ø10,5 +0,2/0), L50")
-    S.kilavuz(GA(0, 10, -R1 + 1), GA(0, 10, -R1) + [-22, -40], "uç plakası t2,5")
+    S.kilavuz(GA(0, 10, -R1 + 1), GA(0, 10, -R1) + [4, -52], "uç plakası t2,5")
     kaynak_sembol(S, GA(0, -kc, 8), GA(0, -kc, 8) + [60, 40], "a1,5", "burç çevresi, 2 yüz")
     # Kesit B–B 1:1 (s = k1 H1000 deliği, −s'den)
     sB = d["H1000"]["k1_delik"] - R1
@@ -112,7 +112,8 @@ def sayfa_xc01(pdf, n, top):
         "   alt uçtan s = L_X/2 − 280; her deliğin çevresinde 20 mm RAL bant",
         "   (dikme kademe rengi), katlı taşıma deliği RAL 7004 (gri).",
         "4. Pim 1: SD-XC-02 alt deliği (uçtan 40) ↔ bu delik; orada 3. kademe yok.",
-        "5. Kaynak ISO 2553: burç–boru a1,5 (2 yüz), uç plakası a1,5 çevre (≤ 0,7·t = 1,75); burç Ø10,5 kaynak sonrası raybalanır.",
+        "5. Kaynak ISO 2553: burç–boru a1,5 (2 yüz), uç plakası a1,5 çevre (≤ 0,7·t = 1,75);",
+        "   burç Ø10,5 kaynak sonrası raybalanır.",
         "6. Genel tolerans ISO 2768-mK; boru dış ölçü ±0,25, doğrusallık 1/1000",
         "   (EN 10305-5 TAHMİN); teleskop boşluğu 0,5/taraf (□45 iç ↔ □44).",
         "7. Yüzey: Zn-zengin boya rötuşu (TAHMİN, Ç-7 açık).",
