@@ -4,7 +4,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
-## 2026-12-05 03:40 — R-15 gerçek pim geometrisi + t_cor yeniden koşusu, rev C doğrulaması
+## 2026-12-05 00:52 — R-15 gerçek pim geometrisi + t_cor yeniden koşusu, rev C doğrulaması
 - Görev: Selin (vardiya): R-15 yeniden koşusu, rev C halka z3 doğrulaması, kısa detaylar (dil t8, R-18, R-17, R-20, R-21), Elif'e eleman kriter tablosu.
 - Yaptıklarım:
   - `revC_R15.py`: §17.1 kurallarını uyguladım. X pimleri rijit bağla 57 mm içeride, kol-2 x 55 kaçık iki uçta, bacak alt pimi x 92, kol pimleri 92↔1108, t_cor, b0 76. Eksen modeliyle karşılaştırdım.
