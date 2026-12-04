@@ -416,3 +416,4 @@ KL_DUGUM_ACIKLIK = 18.0     # bacak dilleri için çatal iç açıklığı (a1.9
 BC_L = (660.0, 645.0, 637.0)   # bacak kademeleri: Σ = L_B(H1750) 1624,5 + 300 + 17
 BC_KATLI = 700.0            # katlı bacak pim–dil deliği (tepe 150 + 700 + 12,5 = 862,5 ≤ 880)
 BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 25.0, 5.0
+BC_DIL_BOY = 72.0          # pim → bacak borusu ucu: H1750'de iki bacak (yarı açı 18°) uç plakaları çakışmasın (19/sin18° + pay)

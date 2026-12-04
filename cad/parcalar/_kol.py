@@ -80,20 +80,21 @@ def bacak(durum="H1000", tip="A", pimli=True):
                                   renkli=[(d["k1_delik"] - R1, d["renk"])])}
     p.update({k.replace("SD-XC-01", "SD-KL-11"): v for k, v in TL.alt_uc(b1, t1, P.BK1_KACIK, "SD-KL-11 alt uç", BC_RENK).items()})
     p["SD-KL-12"] = TL.boru(b2_, t2, b2, b2 + L2, delik_n=[b2 + e, b2 + L2 - e], ad="SD-KL-12", renk=(0.34, 0.55, 0.40))
-    z3 = L - L3; ust = L - 45.0
+    z3 = L - L3; ust = L - P.BC_DIL_BOY
     p["SD-KL-13 boru"] = TL.boru(b3, t3, z3, ust, delik_n=[z3 + d["k3_delik"]], ad="SD-KL-13", renk=(0.30, 0.50, 0.36),
                                  renkli=[(z3 + d["k3_delik"], d["renk"])])
     p["SD-KL-13 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + 3.0, 8.0, "SD-KL-13-2", (0.30, 0.50, 0.36))
     sgn = -1.0 if tip == "A" else 1.0
     r = P.BC_DIL_B / 2
-    poly = [(-42.0 + 0.0, -r)] + [(r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)] + [(-42.0, r)]
+    dl = P.BC_DIL_BOY - 3.0
+    poly = [(-dl, -r)] + [(r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)] + [(-dl, r)]
     a0 = sgn * P.BC_DIL_KACIK - P.BC_DIL_T / 2
     dil = TL._x_plaka(poly, (0, 0), P.XC_DELIK_D / 2, a0, P.BC_DIL_T, "SD-KL-13-3 dil", (0.30, 0.50, 0.36))
     p["SD-KL-13-3 dil"] = dil.tasi((0, 0, L))
     if pimli:
         for i, s in enumerate((b2 + e, b2 + L2 - e)):
             for j, m in enumerate(TL.pim(ks[i][0] + 6.0, f"SD-PM-10 bacak kademe {i+1}")):
-                p[m.ad + ("" if j == 0 else f" #{j}")] = m.dondur(AG.Rx(np.pi)).tasi((0, 0, s))
+                p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))   # baş +n (dikmeden uzak; katlıda dikmeye çarpmasın)
     return p, d
 
 
