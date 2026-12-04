@@ -409,10 +409,14 @@ B_KATLI_Y = 210.0           # katlı: B ekseni y 210 (yüzler arası 105)
 BK5_REV = _os.environ.get("SD_BK5_REV", "C")   # SD-BK-05 rev C: sırt kaldırıldı (X arayüzü, Kerem KARAR 2026-12-04)
 # Yatay kol SD-KL-01/02 (a1.9-6: iki ucu pimli, sökülebilir; pimler x 92 / 1108) ve bacak SD-KL-11/12/13 (a1.9-7) — Emre 2026-12-04 TAHMİN
 KL_L = (590.0, 576.0)       # dış kademe pimden açık uca, iç kademe pimden iç uca (bindirme 150 açıkta)
-KL_KATLI = 620.0            # katlı (kısaltılmış) pim–pim
+KL_KATLI = 645.0            # katlı pim–pim. 2026-12-05 Emre: 620'de SD-KL-02 uç kovanı (s 570–600) dış boru ucuyla (s 590) 20 mm girişim → 645 (5 mm boşluk)
 KL_KILIT_E = 40.0           # kilit pimi dış kademenin açık ucundan 40 (eksen y)
 KL_DUGUM_X = 600.0          # düğüm braketi x (dış kademede, kol altında); düğüm pimi z H − 57
 KL_DUGUM_ACIKLIK = 18.0     # bacak dilleri için çatal iç açıklığı (a1.9-7)
+KL_DUGUM_N = -(57.0 + DK3_KOL_PIM_Z)   # −40: düğüm pimi kol ekseninin 40 altında (z H − 57 ↔ kol ekseni z H − 17)
+KL_DUGUM_R, KL_DUGUM_T = 20.0, 4.0     # düğüm plakası: 40 geniş, alt ucu R20 (delik merkezli), t4 — 2026-12-05 delik modellendi
+KL_UC_PIM_L = DK3_KOL_ACIKLIK + 2 * DK3_KOL_KULAK[2] + 6.0   # 58: kol uç pimi (başlık kol kulağı iç 44 + 2×4 + 6)
+KL_DUGUM_PIM_L = KL_DUGUM_ACIKLIK + 2 * KL_DUGUM_T + 6.0     # 32
 BC_L = (660.0, 645.0, 637.0)   # bacak kademeleri: Σ = L_B(H1750) 1624,5 + 300 + 17
 BC_KATLI = 700.0            # katlı bacak pim–dil deliği (tepe 150 + 700 + 12,5 = 862,5 ≤ 880)
 BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 25.0, 5.0

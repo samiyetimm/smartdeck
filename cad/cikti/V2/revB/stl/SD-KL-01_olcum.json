@@ -1,0 +1,17 @@
+{
+ "parca": "SD-KL-01",
+ "hacim_mm3": 149114.0,
+ "kutle_kg": 1.1705,
+ "sinir_kutusu_mm": [
+  40.0,
+  80.0,
+  610.0
+ ],
+ "min": [
+  -20.0,
+  -60.0,
+  -20.0
+ ],
+ "ucgen": 7200,
+ "su_gecirmez": true
+}

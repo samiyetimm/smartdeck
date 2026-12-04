@@ -42,58 +42,131 @@ def _uc_ters(b, t, ad, renk):
     return {k: v.dondur(AG.Rx(np.pi)) for k, v in TL.ust_uc(b, t, ad, renk).items()}
 
 
-def yatay_kol(L, pimli=True):
-    """Yerel: pim A s = 0, pim B s = L. L = 1016 (açık) ya da P.KL_KATLI."""
-    (Lo, Li) = P.KL_L; bo, to = P.KL_B0, P.KL_T; bi = bo - P.KL_ADIM
-    so = Lo - P.KL_KILIT_E                       # kilit deliği (dış)
-    si_ac = P.KL_PIM_ARA - so                    # iç kademe deliği, pim B'den (açık)
-    si_kt = P.KL_KATLI - so                      # katlı deliği
-    p = {"SD-KL-01 boru": TL.boru(bo, to, bo / 2, Lo, delik_x=[so], ad="SD-KL-01", renk=KL_RENK)}
-    p.update({k.replace("SD-XC-03 üst uç", "SD-KL-01 uç"): v for k, v in _uc_ters(bo, to, "SD-KL-01 uç", KL_RENK).items()})
-    p = {k.replace("burç (üst)", "burç (A)"): v for k, v in p.items()}
-    # düğüm braketi (kol altı): plakalar a = ±(9…13), s 580…620 → yerel s = 600 − 92; n (aşağı) −20…−53
-    sd = P.KL_DUGUM_X - (P.DK1_B + 22.0)
-    for i, a0 in enumerate((-P.KL_DUGUM_ACIKLIK / 2 - 4.0, P.KL_DUGUM_ACIKLIK / 2)):
-        pl = AG.kutu(a0, a0 + 4.0, -bo / 2 - 33.0, -bo / 2, sd - 20.0, sd + 20.0, 6.0, "SD-KL-01-3 düğüm plakası", KL_RENK)
-        p[f"SD-KL-01-3 düğüm plakası #{i+1}"] = pl
-    # iç kademe (pim B ucundan −s yönünde)
-    ic = {"SD-KL-02 boru": TL.boru(bi, to, -(Li), -bo / 2, delik_x=[-si_ac, -si_kt], ad="SD-KL-02", renk=(0.30, 0.44, 0.62))}
-    ic["SD-KL-02 uç kovanı □40×2,5"] = TL.boru(bo, 2.5, -bo / 2 - 30.0, -bo / 2, ad="SD-KL-02-2", renk=(0.30, 0.44, 0.62))
-    for k, v in TL.ust_uc(bo, 2.5, "SD-KL-02 uç", (0.30, 0.44, 0.62)).items():
-        ic[k.replace("burç (üst)", "burç (B)")] = v
-    for k, v in ic.items():
-        p[k] = v.tasi((0, 0, L))
-    if pimli:
-        Ry = AG.Rz(-np.pi / 2)
-        for j, m in enumerate(TL.pim(bo + 6.0, "SD-PM-10 kol kilidi")):
-            p[m.ad + ("" if j == 0 else f" #{j}")] = m.dondur(Ry).tasi((0, 0, so))
+def _dugum_plakasi(sd, a0, ad, renk):
+    """Düğüm plakası (s, n düzleminde): s sd ± R, üstü kol alt yüzünde (n −20), alt ucu R20 yarım daire, delik merkezi
+    (sd, KL_DUGUM_N), Ø10,5; kalınlık a ∈ [a0, a0 + t]."""
+    R = P.KL_DUGUM_R; n0 = -P.KL_B0 / 2; nc = P.KL_DUGUM_N
+    arc = [(sd + R * np.cos(f), nc + R * np.sin(f)) for f in np.linspace(0.0, -np.pi, 17)]
+    poly = [(sd - R, n0), (sd + R, n0)] + arc
+    return TL._x_plaka(poly, (sd, nc), P.XC_DELIK_D / 2, a0, P.KL_DUGUM_T, ad, renk)
+
+
+def KL_SD():
+    """düğüm pimi s (pim A'dan) = 600 − 92 = 508."""
+    return P.KL_DUGUM_X - (P.DK1_B + 22.0)
+
+
+def kl01(renk=KL_RENK):
+    """SD-KL-01 dış kademe kaynaklı (yerel: pim A s = 0, boru s 20…590, kilit delikleri ±a yüzlerinde s 550,
+    düğüm plakaları a ±(9…13), s 488…528, delik (508, n −40))."""
+    Lo = P.KL_L[0]; bo, to = P.KL_B0, P.KL_T
+    so = Lo - P.KL_KILIT_E
+    p = {"SD-KL-01 boru": TL.boru(bo, to, bo / 2, Lo, delik_x=[so], ad="SD-KL-01", renk=renk)}
+    for k, v in _uc_ters(bo, to, "SD-KL-01 uç", renk).items():
+        p[k.replace("burç (üst)", "burç (A)")] = v
+    sd = KL_SD(); h = P.KL_DUGUM_ACIKLIK / 2
+    for i, a0 in enumerate((-h - P.KL_DUGUM_T, h)):
+        p[f"SD-KL-01-3 düğüm plakası #{i+1}"] = _dugum_plakasi(sd, a0, "SD-KL-01-3", renk)
     return p
 
 
-def bacak(durum="H1000", tip="A", pimli=True):
-    """Yerel: alt pim (0, −8, 0), boru ekseni z, üst (dil) pimi (0, 0, L). Dil a yönünde ±5 kaçık (A: −, B: +)."""
-    d = bacak_delikler()[durum]; L = d["L"]; b2 = d["b2"]
-    L1, L2, L3 = P.BC_L; e = P.XC_E_SABIT
-    ks = TL.x_kademeler(); R1 = P.XC_B0 / 2 - P.BK1_KACIK
-    (b1, t1), (b2_, t2), (b3, t3) = ks
-    p = {"SD-KL-11 boru": TL.boru(b1, t1, R1, L1 - R1, delik_n=[d["k1_delik"] - R1], ad="SD-KL-11", renk=BC_RENK,
-                                  renkli=[(d["k1_delik"] - R1, d["renk"])])}
-    p.update({k.replace("SD-XC-01", "SD-KL-11"): v for k, v in TL.alt_uc(b1, t1, P.BK1_KACIK, "SD-KL-11 alt uç", BC_RENK).items()})
-    p["SD-KL-12"] = TL.boru(b2_, t2, b2, b2 + L2, delik_n=[b2 + e, b2 + L2 - e], ad="SD-KL-12", renk=(0.34, 0.55, 0.40))
-    z3 = L - L3; ust = L - P.BC_DIL_BOY
-    p["SD-KL-13 boru"] = TL.boru(b3, t3, z3, ust, delik_n=[z3 + d["k3_delik"]], ad="SD-KL-13", renk=(0.30, 0.50, 0.36),
-                                 renkli=[(z3 + d["k3_delik"], d["renk"])])
-    p["SD-KL-13 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + 3.0, 8.0, "SD-KL-13-2", (0.30, 0.50, 0.36))
-    sgn = -1.0 if tip == "A" else 1.0
+KL2_RENK = (0.30, 0.44, 0.62)
+
+
+def kl02(renk=KL2_RENK):
+    """SD-KL-02 iç kademe kaynaklı (yerel: pim B s = 0, boru s −576…−20 → iç uç s = −576; uç kovanı □40×2,5 s −50…−20,
+    delikler ±a yüzlerinde: açık −466 (= −(1016 − 550)), katlı −95 (= −(645 − 550)))."""
+    Li = P.KL_L[1]; bo, to = P.KL_B0, P.KL_T; bi = bo - P.KL_ADIM
+    so = P.KL_L[0] - P.KL_KILIT_E
+    p = {"SD-KL-02 boru": TL.boru(bi, to, -Li, -bo / 2, delik_x=[-(P.KL_PIM_ARA - so), -(P.KL_KATLI - so)],
+                                  ad="SD-KL-02", renk=renk)}
+    p["SD-KL-02-2 uç kovanı □40×2,5"] = TL.boru(bo, 2.5, -bo / 2 - 30.0, -bo / 2, ad="SD-KL-02-2", renk=renk)
+    for k, v in TL.ust_uc(bo, 2.5, "SD-KL-02 uç", renk).items():
+        p[k.replace("burç (üst)", "burç (B)")] = v
+    return p
+
+
+def _pim_a(L, ad, isaret=1.0):
+    """SD-PM-10 eksen a (isaret +1: baş +a; −1: baş −a)."""
+    Ry = AG.Rz(-np.pi / 2 if isaret > 0 else np.pi / 2)
+    return [m.dondur(Ry) for m in TL.pim(L, ad)]
+
+
+def yatay_kol(L, pimli=True, uc_pim=True):
+    """Yerel: pim A s = 0, pim B s = L. L = 1016 (açık) ya da P.KL_KATLI (645)."""
+    p = dict(kl01())
+    for k, v in kl02().items():
+        p[k] = v.tasi((0, 0, L))
+    if pimli:
+        so = P.KL_L[0] - P.KL_KILIT_E
+        for j, m in enumerate(_pim_a(P.KL_B0 + 6.0, "SD-PM-10 kol kilidi")):
+            p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, so))
+        for j, m in enumerate(_pim_a(P.KL_DUGUM_PIM_L, "SD-PM-10 düğüm")):
+            p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, P.KL_DUGUM_N, KL_SD()))
+    if uc_pim:
+        for s, ad in ((0.0, "SD-PM-10 kol uç A"), (L, "SD-PM-10 kol uç B")):
+            # baş −a (palet dışı, kullanıcı tarafı): +a'da halka başlıktaki SD-DK-03-7 sırt / X çatalına çarpıyordu (2026-12-05)
+            for j, m in enumerate(_pim_a(P.KL_UC_PIM_L, ad, -1.0)):
+                p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))
+    return p
+
+
+def _dil(sgn, renk):
     r = P.BC_DIL_B / 2
     dl = P.BC_DIL_BOY - 3.0
     poly = [(-dl, -r)] + [(r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)] + [(-dl, r)]
     a0 = sgn * P.BC_DIL_KACIK - P.BC_DIL_T / 2
-    dil = TL._x_plaka(poly, (0, 0), P.XC_DELIK_D / 2, a0, P.BC_DIL_T, "SD-KL-13-3 dil", (0.30, 0.50, 0.36))
-    p["SD-KL-13-3 dil"] = dil.tasi((0, 0, L))
+    return TL._x_plaka(poly, (0, 0), P.XC_DELIK_D / 2, a0, P.BC_DIL_T, "SD-KL-13-3 dil", renk)
+
+
+BC2_RENK, BC3_RENK = (0.34, 0.55, 0.40), (0.30, 0.50, 0.36)
+
+
+def kl11(renk=BC_RENK):
+    """SD-KL-11 bacak dış kademe (yerel: alt pim s 0, n −8; boru s 17…643): tüm H + katlı delikleri, RAL bantları."""
+    (b1, t1) = TL.x_kademeler()[0]; L1 = P.BC_L[0]; R1 = P.XC_B0 / 2 - P.BK1_KACIK
+    bd = bacak_delikler()
+    dl = [(v["k1_delik"], v["renk"]) for v in bd.values()]
+    # katlı: pim 2 (SD-KL-12 üst deliği ↔ SD-KL-13 katlı deliği) SD-KL-11 içinde kalır → SD-KL-11'de 2. katlı deliği
+    # (2026-12-05 Emre, cakisma_KL.json: önce 220 nokta girişim). Katlıda pim 2 üç borudan geçer (yük yok, taşıma kilidi).
+    kt = bd["katlı"]; dl.append((kt["b2"] + P.BC_L[1] - P.XC_E_SABIT + R1, kt["renk"]))   # alt uçtan (pim + R1)
+    p = {"SD-KL-11 boru": TL.boru(b1, t1, R1, L1 - R1, delik_n=[s - R1 for s, _ in dl], ad="SD-KL-11", renk=renk,
+                                  renkli=[(s - R1, h) for s, h in dl])}
+    for k, v in TL.alt_uc(b1, t1, P.BK1_KACIK, "SD-KL-11 alt uç", renk).items():
+        p[k] = v
+    return p
+
+
+def kl12(renk=BC2_RENK):
+    """SD-KL-12 orta kademe □44×2,5 L645, 2 sabit delik uçlardan 40 (yerel s 0…645)."""
+    (b2, t2) = TL.x_kademeler()[1]; L2 = P.BC_L[1]; e = P.XC_E_SABIT
+    return {"SD-KL-12": TL.boru(b2, t2, 0.0, L2, delik_n=[e, L2 - e], ad="SD-KL-12", renk=renk)}
+
+
+def kl13(renk=BC3_RENK, sgn=-1.0):
+    """SD-KL-13 iç kademe kaynaklı (yerel: alt uç s 0, dil pimi s 637): □38×2,5 s 0…565, uç plakası t3 s 565…568,
+    dil t8 × b25 (a kaçık −5: −9…−1), H delikleri alt uçtan k3_delik."""
+    (b3, t3) = TL.x_kademeler()[2]; L3 = P.BC_L[2]; ust = L3 - P.BC_DIL_BOY
+    dl = [(v["k3_delik"], v["renk"]) for v in bacak_delikler().values()]
+    p = {"SD-KL-13 boru": TL.boru(b3, t3, 0.0, ust, delik_n=[s for s, _ in dl], ad="SD-KL-13", renk=renk, renkli=dl)}
+    p["SD-KL-13-2 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + 3.0, 8.0, "SD-KL-13-2", renk)
+    p["SD-KL-13-3 dil"] = _dil(sgn, renk).tasi((0, 0, L3))
+    return p
+
+
+def bacak(durum="H1000", tip="A", pimli=True):
+    """Yerel: alt pim (0, −8, 0), boru ekseni z, üst (dil) pimi (0, 0, L). Dil a yönünde −5 kaçık (tek parça; ünite 2'de
+    180° döndürülünce +5 → düğümde iki dil −9…−1 / +1…+9, çatal iç 18)."""
+    d = bacak_delikler()[durum]; L = d["L"]; b2 = d["b2"]
+    L1, L2, L3 = P.BC_L; e = P.XC_E_SABIT
+    ks = TL.x_kademeler()
+    sgn = -1.0 if tip == "A" else 1.0
+    p = dict(kl11())
+    p.update({k: v.tasi((0, 0, b2)) for k, v in kl12().items()})
+    p.update({k: v.tasi((0, 0, L - L3)) for k, v in kl13(sgn=sgn).items()})
     if pimli:
         for i, s in enumerate((b2 + e, b2 + L2 - e)):
-            for j, m in enumerate(TL.pim(ks[i][0] + 6.0, f"SD-PM-10 bacak kademe {i+1}")):
+            for j, m in enumerate(TL.pim(ks[0][0] + 6.0, f"SD-PM-10 bacak kademe {i+1}")):   # iki pim aynı: L56
                 p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))   # baş +n (dikmeden uzak; katlıda dikmeye çarpmasın)
     return p, d
 
