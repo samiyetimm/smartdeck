@@ -112,7 +112,7 @@ def renderler(sadece=None):
     yy = yat(pu)
     lo, hi = (sL - 130, -30, -30), (sL + 20, 0.0, 30)
     RN.sahne(yy, os.path.join(CIKTI, "SD-KL-13_detay_dil.png"), elev=18, azim=-50, kirp=(lo, hi), sinir=(lo, (sL + 20, 30, 30)),
-             baslik="Detay: SD-KL-13 üst ucu — uç plakası t3, dil t8 × b25 R12,5 Ø10,5, a'da −5 kaçık (yarım kesit a 0)",
+             baslik="Detay: SD-KL-13 üst ucu — uç plakası t3, dil t8 × b28 R14 Ø10,5 e1 16, a'da −5 kaçık (yarım kesit a 0)",
              alt_yazi=ALT, dpi=170,
              etiketler=[("SD-KL-13-3 dil t8", (sL, -1, 12), (20, 30)), ("SD-KL-13-2 uç plakası t3", (sL - 70, -10, 19), (-40, 40)),
                         ("□38×2,5", (sL - 110, -19, 0), (-40, -30))],

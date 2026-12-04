@@ -419,5 +419,6 @@ KL_UC_PIM_L = DK3_KOL_ACIKLIK + 2 * DK3_KOL_KULAK[2] + 6.0   # 58: kol uç pimi 
 KL_DUGUM_PIM_L = KL_DUGUM_ACIKLIK + 2 * KL_DUGUM_T + 6.0     # 32
 BC_L = (660.0, 645.0, 637.0)   # bacak kademeleri: Σ = L_B(H1750) 1624,5 + 300 + 17
 BC_KATLI = 700.0            # katlı bacak pim–dil deliği (tepe 150 + 700 + 12,5 = 862,5 ≤ 880)
-BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 25.0, 5.0
+BC_DIL_T, BC_DIL_B, BC_DIL_KACIK = 8.0, 28.0, 5.0   # 2026-12-05 Deniz (revC_detay.json): b25/e1 12,5 RED (EN 1993-1-8 e ≥ 1,2 d0, Tablo 3.9 a 0,77) → b28
+BC_DIL_E1 = 16.0           # delik merkezi → dil ucu (uç yayı R14, merkezi pimden 2 mm ileride); e2 = 14
 BC_DIL_BOY = 72.0          # pim → bacak borusu ucu: H1750'de iki bacak (yarı açı 18°) uç plakaları çakışmasın (19/sin18° + pay)

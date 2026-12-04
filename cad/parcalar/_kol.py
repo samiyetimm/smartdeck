@@ -114,7 +114,8 @@ def yatay_kol(L, pimli=True, uc_pim=True):
 def _dil(sgn, renk):
     r = P.BC_DIL_B / 2
     dl = P.BC_DIL_BOY - 3.0
-    poly = [(-dl, -r)] + [(r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)] + [(-dl, r)]
+    c = P.BC_DIL_E1 - r          # uç yayı merkezi pimden c ileride (e1 = 16, e2 = 14)
+    poly = [(-dl, -r), (c, -r)] + [(c + r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)][1:] + [(-dl, r)]
     a0 = sgn * P.BC_DIL_KACIK - P.BC_DIL_T / 2
     return TL._x_plaka(poly, (0, 0), P.XC_DELIK_D / 2, a0, P.BC_DIL_T, "SD-KL-13-3 dil", renk)
 
@@ -145,7 +146,7 @@ def kl12(renk=BC2_RENK):
 
 def kl13(renk=BC3_RENK, sgn=-1.0):
     """SD-KL-13 iç kademe kaynaklı (yerel: alt uç s 0, dil pimi s 637): □38×2,5 s 0…565, uç plakası t3 s 565…568,
-    dil t8 × b25 (a kaçık −5: −9…−1), H delikleri alt uçtan k3_delik."""
+    dil t8 × b28, e1 16 (a kaçık −5: −9…−1), H delikleri alt uçtan k3_delik."""
     (b3, t3) = TL.x_kademeler()[2]; L3 = P.BC_L[2]; ust = L3 - P.BC_DIL_BOY
     dl = [(v["k3_delik"], v["renk"]) for v in bacak_delikler().values()]
     p = {"SD-KL-13 boru": TL.boru(b3, t3, 0.0, ust, delik_n=[s for s, _ in dl], ad="SD-KL-13", renk=renk, renkli=dl)}

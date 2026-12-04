@@ -1,4 +1,4 @@
-"""SD-KL-13 Bacak iç kademe (kaynaklı alt grup) — □38×2,5 L565 + uç plakası SD-KL-13-2 t3 + dil SD-KL-13-3 t8×b25 (R12,5, Ø10,5),
+"""SD-KL-13 Bacak iç kademe (kaynaklı alt grup) — □38×2,5 L565 + uç plakası SD-KL-13-2 t3 + dil SD-KL-13-3 t8×b28 (R14, e1 16, Ø10,5; Deniz 2026-12-05),
 dil a'da −5 kaçık (ünite 2'de 180° → +5; düğüm çatalı iç 18'de iki dil yan yana). Dil pimi alt uçtan 637. H delikleri (pim 2)
 alt uçtan k3. Tek parça çeşidi (A = B).
 Yedek yol (numpy katı ağ, STEP YOK). Kurucu: _kol.kl13()."""
