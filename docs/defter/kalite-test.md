@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 01:40 — SD-KL x4 + rev C x2 + SD-XC x3 sayfa denetimi, EN 1999 kontrolü, revD yöntem ön denetimi
+- Görev: Selin Aydın — birikmiş SD-KL-01/02/11/12-13, SD-DK-02 rev C, SD-BK-03 rev C, SD-XC-00/01/02/03 denetimi; Elif'in EN 1999-1-1 değerleri; zaman kalırsa Deniz revD_H1750 yöntemi.
+- Yaptıklarım:
+  - 9 sayfa görsel incelendi; `resim_KL.py`, `resim_X.py` (SET_REV=B), `resim_revC.py`, `montaj_KL.py` kopyada koşuldu: PDF metinleri ve `cakisma_KL.json` birebir; 11 parça kütlesi json = antet. Ölçü zincirleri bağımsız: kol 1016/645/150/521/5 ✓, bacak L_B ve b2 ✓, X delik formülleri ✓, DK-02 el kütlesi 3,814 ✓.
+  - Hükümler: 9 ŞARTLI, 1 RED (SD-KL-13), 0 GEÇER. Kritik: KL-2 düğüm plakası → t1,5 kol duvarı hesapsız; KL-3 dil → t3 uç plakası (a5 > 2,1) hesapsız; KL-4 dil–çatal nominal 0 boşluk; KL-5 KL-13 katlı deliği e1 11 < 15 (K-28); KL-1 a3/a2 t1,5 boruda. X seti ve DK-02 K-26/28/29 ile rev B/D zorunlu.
+  - EN 1999-1-1 Tablo 3.2a/3.2b ve §3.2.5 ikincil kaynaktan (ДСТУ-Н Б EN 1999-1-1:2010 metni) okundu: Elif'in 6082/6061/7020 f_o, f_u, ρ_o,haz, E 70 000, ρ 2700 değerleri ✓. Eksik: ρ_u,haz, HAZ MIG t ≤ 15 koşulu, DT ↔ EP farkı. Tablo 6.2 ve Ek D doğrulanamadı.
+  - revD_H1750: baz koşu revC ile birebir; Y-1 yatay kol yapay basınç sınıfı (N −50 N → 3,0 eşiği, oran 0,926) izinli() bisection'ını 0 kg'a kilitleyebilir. Yöntem ŞARTLI.
+- Ürettiğim dosyalar: `docs/denetim-2026-12-06.md`, bu kayıt.
+- Ofis görüşmeleri: Deniz'e SORU (KL-2/KL-3 hesap var mı) → Deniz: ikisi de HESAPSIZ, bu gece ana işten sonra el hesabı deneyecek; a5'in t3'e oturmadığını teyit etti. Deniz'e BİLGİ (Y-1, P8 ayrı şart) → Deniz: basınç sınıfını |N| < %1 N_pl göreli eşikle düzeltiyor, P8'i izin json'una ayrı şart yazıyor. Emre'ye BİLGİ (KL-1…8, RC-1…7, X-6…11, antet kuralı) → cevap bu kayıt anında gelmedi.
+- Varsayımlar / TAHMİN'ler: t8 sac kalınlık toleransı ±0,4 (KL-4); EN 10143 toleranslarının simetrik olduğu (RC-5) bellekten; EN 1999 Tablo 6.2 (22ε/18ε) ve TIG HAZ kuralı bellekten, DOĞRULANAMADI; EN 1999 değerleri resmî CEN metninden değil.
+- Açık sorular ve riskler: KL-2/KL-3 hesapları (Deniz); R-21 buton kilidi hâlâ hesapsız; SD-PM-10 / Ø12 pim resmi yok; D-5 açık; BK-03 t3 −0/+0,2 tedarik edilebilirliği (Burak/Elif); `docs/standartlar.md` hâlâ yok; test planı t1.2 (bileşen testi KL-2/KL-3) yazılmadı.
+- Sonraki adım: Emre rev B (KL-11/12/13, XC) ve DK-02 rev D sayfalarının denetimi; Deniz revD izinli yük tablosunun sayısal denetimi; test planı t1.2; standartlar analizi.
+
 ## 2026-12-04 01:30 — rev B dikme seti 8 sayfa denetimi + rev B el hesabı yöntem denetimi
 - Görev: Selin Aydın — birikmiş rev B denetimi (SD-DA-00, SD-DB-00, SD-DK-01/02, SD-DA-01 rev B, SD-BK-03, SD-BK-03-1, SD-BK-05), revB_detay el hesaplarının örnekleme ile tekrarı, test planı güncellemesi.
 - Yaptıklarım:
