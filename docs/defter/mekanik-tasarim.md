@@ -4,6 +4,34 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 00:21 vardiyası — Rev D (K-26/28/29) modele işlendi, SD-KL rev B (4 s.) + SD-DK-02 rev D resmi, K-33 kaçıklık seçenekleri (STEP YOK)
+- Görev: Selin Aydın. (1) K-33: X üst pim kaçıklığını ≤ 30'a indiren iki köşe geometrisi, erken Deniz'e. (2) K-26/28/29 modele; SD-KL-11/13 rev B; SD-KL antet + Kerem İ-1…İ-7. (3) Kütle, katlı zarf, çakışma, render, skor tablosu. (4) Ayşe'nin sorularına cevap.
+- Yaptıklarım:
+  - Araç: build123d-mcp CONNECTION_CLOSED, yedek yol kullanıldı. **STEP YOK.**
+  - **K-33 (kaçıklık), geometrik bulgu:** başlıkta □70 kesit y 0–70 bandını tamamen dolduruyor. Dikmenin dışındaki bir pimde e_y en az 35 + uç yarıçapı + boşluk olur: □38 R19 ile 56–57, dil R14 ile 51. **Dışarıdaki pimle e_y ≤ 30 geometrik olarak mümkün değil.** Kol-2'yi dikmenin yanına almak momenti e_x'e taşıyor. Seçenekler (Deniz'e ilk saatte gönderildi): **D-1** dil uç + yakın çatal → üst e_y 51 (A, B), kütle ≈ 0. **D-2** "cep başlık" (yalnız B, kol-1): pim başlığın içinde y 60 → e_y 25; kovan L92, iç boru tepesinde yarık; katlıda X üst pimi sökülür (+2 kurulum adımı), +0,5 kg TAHMİN. **D-3** (Deniz'in sorusu üzerine, A tepe kol-2): x 90 düzleminde dil, pim y 77 → e_y 42, e_x 55 (en küçük: 25 + 5 + 25). **Modele girmedi:** Deniz'in sonucu bekleniyor.
+  - Deniz'in tarama dosyaları (`analiz/sonuclar/revD/kos_1750_250_*`, H1750, 250 kg; ben okudum, hüküm Deniz'in): dikme α üst 57 → 2,76 · 51 → 2,76 · 42 (B 25/51) → 2,77 · 30/30 → 3,23 · 20/20 → 3,09. Kaçıklık azaltımının dikmeye etkisi küçük. S_b'yi ayrıca yatay kol α 2,79 (LC-K1b) sınırlıyor; kaçıklıktan bağımsız.
+  - **Rev D seti (`cad/parametreler.py` SET_REV "D" varsayılan; SD_SET_REV=C ile rev C üretilebilir):**
+    - K-26: SD-DK-02 □64,5×2,5, R_dış 5, 4,659 kg/adet (rev C 3,811 → +0,85). Tapa □55×3.
+    - K-28: X/bacak kademe deliği Ø12,5, pim SD-PM-13 Ø12. Delik adımı min 52,9 (X) / 53,7 (bacak) ≥ 28. e1 min 106 / 110 ≥ 15.
+    - K-29: X alt burcu ortalı. **Pim y 92'de kalınca 44 girişim çıktı (açık pozlarda da; "6 mm" değil):** R25 uç ile boru manşon, SD-DK-01 ve BK-05 kanadına çarpıyor. Çözüm: **X alt pimi +8 (A y 100, B y 700)**, yeni kulak **SD-BK-03-3 45×60×4**, BK-05 plakaları y 73–118. X dış kademesi 720 → 728 (H1750 bindirme 146 → 151). Alt e_y 57 → 65 (Deniz: dikme α 2,76 → 2,72). Bacak kaçık 8 kalıyor (İ-7).
+    - Ayşe A2–A4: KL-13 uç plakası t3 → t8; düğüm çatalı iç 18 → 19; bacak katlı 700 → 709 (KL-13 katlı deliği uç plakasına 20).
+  - Çakışma (rev D): `cakisma_X.json` 0 (H1000/H1750/katlı; X ucu ↔ manşon 2,0 mm modelden), `cakisma_KL.json` 0, `cakisma_urun.json` 0 (açık + katlı, pençe hariç).
+  - Tolerans zinciri: dikme □70×2 (iç 66) ↔ □64,5×2,5, çap boşluğu nom. 1,5 / min 0,52 / maks 2,4 (±0,25, t ±%10, Z275). Tapa □55 ↔ iç 59,5: min 3,5. Kol: rev C'deki gibi (min 0,87).
+  - **Ünite 57,25 kg (CAD)**, rev C 55,4'e göre +1,85 (iç borular +1,70). **Katlı 232 × 261 × 1117 = 67,6 L, en uzun 1117** (pençe hariç 64,4 L / 1063); değişmedi. Skor tablosuna satır eklendi.
+  - Resimler: `cad/cikti/V2/revD/resim/SD-KL_teknik_resim.pdf` rev B, 4 sayfa. Değişenler: K-28 Ø12,5 ve SD-PM-13; İ-1 delik tablosu; İ-2 R_dış KL-01/02/12; İ-3 a 1,14; İ-4 yerleşim; İ-5 ref v1.7·a2.0; İ-7 bacak kaçık notu; Ayşe A1 (a1), A2 (t8), A3 (19), A4 (709), B1 (b2 = (L_B − 639)/2), B2 (kovan iç 35,5), B3 (40×40, "kg (satır)"). Antet: "K. Yıldız (rev A); rev B bekliyor", durum "rev B denetim bekliyor". Ayrıca `SD-DK-02_revD_teknik_resim.pdf`, 1 sayfa: □64,5×2,5, rev A–D tablosu, B4 "8 çift".
+  - Renderler (`cad/cikti/V2/revD/`): `SD-URUN_H1750/H1000/kurulum/katli_TASLAK.png`, `SD-X_H1000/H1750/katlı.png`, **`SD-X_revD_detay_alt_uc.png` + `_katli.png`** (rev D köşe yakın plan), `SD-X_detay_kademe_pim.png`.
+- Self-check (CLAUDE.md standardı):
+  - SD-KL-01/02/11/12/13 rev B: A ✔ (gerçek kesit, Ø12,5 delik, Ø12 pim, t8 plaka, çatal 19, render, çakışma 0, kütle). B ✔ (A3, ISO 5457/7200, rev tablosu, ≥ 3 görünüş + kesit, delik tabloları, ISO 2768-mK). → **ÇİZİM adayı; Kerem rev B kontrolü ve Ayşe rev B denetimi bekliyor.**
+  - SD-DK-02 rev D: A ✔, B ✔ → Kerem kontrolü bekliyor (Ayşe'ye göre rev C'de kontrol yoktu).
+  - **Taslak — eksik:** SD-BK-03-3 (yeni X alt kulağı), SD-BK-05 rev D, SD-XC-00/01 rev B (K-28/K-29: Ø12,5, ortalı burç, L728, alt pim y 100), SD-DK-03A/B rev D (tapa □55) resimleri yok. Ürün montaj resmi SD-URUN-00 yok. SD-PM-13 pim resmi yok. Rev D üst pim geometrisi (K-33) modelde yok.
+- Ürettiğim dosyalar: `cad/parametreler.py` (rev D bloğu), `cad/parcalar/_ortak.py` (revD klasörü), `_teleskop.py`, `_kol.py`, `SD-XC-00.py`, `SD-XC-01.py`, `SD-DK-02.py`, `SD-BK-03.py`, `SD-BK-05.py`, `cad/montaj_X.py`, `cad/montaj_urun.py`, `cad/resim_KL.py`, `cad/resim_revC.py` (rev D sayfası); `cad/cikti/V2/revD/**` (STL, json, PNG, PDF); `docs/skor-tablosu.md` (1 satır).
+- Ofis görüşmeleri:
+  - Deniz: (1) Deniz sordu: 30/20/0 mümkün mü, alt pim ve e_x değişiyor mu, kütle? Cevabım: ≤ 30 dışarıdaki pimle mümkün değil; D-1 51, D-2 B 25, alt 57, e_x 55, kütleler yukarıda. (2) Deniz BİLGİ: belirleyici dikme A2 (e_x 55 + e_y 57). Sordu: e_x azalır mı? Cevabım: 55 en küçük değer; D-3 ile A'da e_y 42. (3) Benim BİLGİ'm: K-29 → alt e_y 65, pim açıklığı 608. Deniz bunu taramaya ekledi.
+  - Ayşe: denetim bulgularını gönderdi (KL-13 RED, diğerleri ŞARTLI). A1–A4 ve B1–B3 bu gece uygulandı, B4 DK-02 rev D'de. B5–B6 (BK-03 rev tablosu, XC rev etiketi/datum, SD-PM-10 resmi) yapılmadı.
+- Varsayımlar / TAHMİN'ler: SD-PM-13 baş Ø20; EN 10305-5 □64,5×2,5 özel ölçü ve ±0,25; D-2 kütlesi +0,5; çatal 19 +0,5/0; KL-13 t8 plaka (Deniz doğrulamadı); kaynak a1 (t1,5) yeterliliği Deniz'de.
+- Açık sorular ve riskler: (1) **K-33:** dış pimle e_y ≤ 30 mümkün değil; Deniz'in taramasında kaçıklık azaltımının etkisi küçük (2,76 → 2,77). Yatay kol α 2,79 RED (LC-K1b) ayrı bir sorun. Kerem KARAR gerekiyor: D-1/D-2/D-3 mü, kesit mi, kol mu? (2) K-29 alt pim +8 → dikme α 2,76 → 2,72. Kaçık burç (X α 2,84–2,99) ile hangisinin seçileceği Kerem'in kararı. (3) Ünite 57,3 kg. (4) Katlı en uzun 1117 > 1000.
+- Sonraki adım: Kerem KARAR'ına göre rev D üst köşe modeli; SD-XC-00/01 rev B + SD-BK-03-3 + BK-05 rev D + DK-03A/B rev D resimleri; SD-PM-13/SD-PM-10 pim resmi; Ayşe B5/B6; SD-URUN-00 montaj resmi.
+
 ## 2026-12-05 00:21 vardiyası — Kol/bacak SD-KL-01/02/11/12/13 parça resimleri (4 s.) + rev C (halka z 3, X-4) + SD-DK-02/SD-BK-03 rev C resmi (STEP YOK)
 - Görev: Selin Aydın — (1) rev C seti (halka z 3 + taban, X-4 kol-2 +3, SD-DK-02 rev C resmi, D-düzeltmeleri, çakışma), (2) ana hedef SD-KL-01/02 + SD-KL-11/12/13 parça resimleri tam standart, (3) zaman kalırsa SD-URUN-00 montaj resmi.
 - Yaptıklarım:
