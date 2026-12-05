@@ -11,11 +11,11 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste: Deniz Arslan (yapisal-analiz), Emre Kaya (mekanik-tasarim), Elif Demir (malzeme-metalurji) — aynı anda başlatıldı. Gece sonunda kısa entegrasyon: Kerem Yıldız (bas-muhendis). Ayşe, Zeynep, Burak, Can bu gece başlatılmadı (tasarruf). build123d-mcp yine CONNECTION_CLOSED → yedek yol.
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti (rapor yazıldı) |
 | yapisal-analiz | Deniz Arslan | a9fc35539e4411edc | bitti |
 | mekanik-tasarim | Emre Kaya | a7d210fb4c906b91e | bitti |
 | malzeme-metalurji | Elif Demir | a190d53f9d985c705 | bitti |
-| bas-muhendis | Kerem Yıldız | (başlatılıyor) | çalışıyor |
+| bas-muhendis | Kerem Yıldız | ad9dd02bcb614741f | bitti (entegrasyon yazıldı) |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-04: Kerem ad1c2937f0b1b0558, Emre aa235a0bbddb2b501, Ayşe a56fd244c8953d100

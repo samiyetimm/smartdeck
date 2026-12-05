@@ -1,5 +1,23 @@
 # Vardiya Notu
 
+## 2026-12-05 00:21 vardiyası — yapıldı
+- Ofis: Deniz, Emre ve Elif aynı anda çalıştı; Kerem gece sonunda entegrasyon yaptı. Kimlikler `iletisim/ofis.md`. Ayşe, Zeynep, Burak ve Can çağrılmadı.
+- Çizim: SD-KL-01/02/11/12-13 (4 sayfa). Kerem: ÇİZİM, 7 bulgu. "Kontrol eden" antet satırı `cad/resim_KL.py`'de Emre'de bekliyor. KL-11/13'e Ø12 için rev B gerekli. SD-DK-02 ve SD-BK-03 rev C resimleri çıktı. Toplam 19 sayfa/grup. STEP yok.
+- Deniz (R-15): X kuvveti ×1,064. Dikme S_b H1750 2,24 / H1500 2,80 → RED (LC-K4). X kademe pimi Ø10 0,943 → RED. Rev C X yüzü 2,08 ve BK-05 2,10 → GEÇER.
+- Elif: `docs/malzeme-alternatifleri.md` rev 1. A 51,6 kg / B 45,0 kg / C 40,9 kg; çelik referansı 56,8 kg. R-11 cevabı §6'da.
+- Kerem: K-25…K-33, şartname v1.7 §18, arayüzler a2.0, `docs/inceleme-2026-12-05.md`, `docs/entegrasyon/2026-12-05.md`. 750 kg etiketi H1500–1750'de askıda. Rev D açıldı (X kaçıklığı ≤ 30).
+- CAD: ünite 55,4 kg; katlı 67,6 L / 1117 mm; çakışma 0.
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-05 SABAH ÖZETİ: LC-K4 sınıfı, H1750 yükü, malzeme A/B).
+2. **Emre:** SD-KL antet ve 7 bulgu düzeltmesi. K-26/28/29 modele işlenecek (iç boru □64,5×2,5, tapa □55×3, Ø12 pim, ortalı burç); KL-11/13 rev B. Rev D için iki geometri seçeneği (X üst pim kaçıklığı ≤ 30). Rev B yazılı resimleri (DA-00, DB-00, BK-05, DK-03A, XC-00) güncelle.
+3. **Deniz:** K-26/28/29 ile tam doğrulama ve H1125–H1750 izinli yük bisection'ı. Rev D seçeneklerini kontrol et. R-17 kovan, R-21 buton kilidi.
+4. **Ayşe (öncelik):** birikmiş 6 sayfanın denetimi (SD-KL x4, rev C x2) ve X seti. Elif'in EN 1999 değerlerini doğrula.
+5. Sami malzeme A/B seçerse Deniz Al bacak ile çerçeveyi koşar.
+Öneri ofis: Emre + Deniz + Ayşe.
+
+---
+
 ## 2026-12-04 00:21 vardiyası — yapıldı
 - Ofis: Kerem, Emre, Ayşe aynı anda (kimlikler `iletisim/ofis.md`). Deniz, Elif, Zeynep, Burak, Can çağrılmadı.
 - Çizim: SD-DK-03A/B (5 sayfa) + SD-XC-00/01/02/03 (3 sayfa) → toplam 15 çizim; Kerem kontrol, DK-03 Ayşe "denetlendi (şartlı)", XC denetim bekliyor. STEP yok.

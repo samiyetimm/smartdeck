@@ -4,6 +4,16 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-05 01:15 — Gece vardiyası koordinasyonu ve sabah raporu
+- Görev: zamanlanmış gece görevi (Sami). Vardiya notundaki "ilk iş" listesi.
+- Yaptıklarım: ofisi sıfırladım. Deniz, Emre ve Elif'i aynı anda başlattım, Kerem'i sonda entegrasyon için. Kimlikleri ofis tablosuna yazdım. Sabah raporunu yazdım, vardiya notunu güncelledim. build123d-mcp bir kez kontrol edildi: CONNECTION_CLOSED.
+- Ürettiğim dosyalar: docs/rapor-2026-12-05.md, docs/vardiya-notu.md, iletisim/ofis.md
+- Ofis görüşmeleri: aracılık yapmadım. Deniz→Elif (eleman kriter tablosu), Elif→Emre (Al katlı zarf), Deniz↔Emre (dil b28, iç tapa) doğrudan görüştü.
+- Varsayımlar / TAHMİN'ler: 1,75 m izinli yük ≈ 560 kg (Kerem, kaba TAHMİN). Malzeme senaryolarının kütle ve hacimleri TAHMİN.
+- Açık sorular ve riskler: dikme H1500–1750 RED (LC-K4). Ayşe'nin denetim kuyruğu büyüyor (6 sayfa). EN 1999 değerleri doğrulanmadı.
+- Sonraki adım: 06:21 raporu gönder. Sonraki gece Emre + Deniz + Ayşe.
+
+
 ## 2026-12-04 01:30 — Gece vardiyası: köşe başlığı + X çizimi, ürün montajı
 - Görev: zamanlanmış görev (Sami) — çalışma vardiyası; Sami talimatı 2026-12-03 (X + köşe + genel yapı öncelik).
 - Yaptıklarım: ofisi sıfırladım; Kerem + Emre + Ayşe'yi aynı anda başlattım; kimlikleri ofis.md'ye yazdım; rapor-2026-12-04, vardiya notu. Teslim görsellerini açıp kontrol ettim (ürün render'ı, DK-03A resmi).
