@@ -8,8 +8,16 @@
 - Kerem: K-25…K-33, şartname v1.7 §18, arayüzler a2.0, `docs/inceleme-2026-12-05.md`, `docs/entegrasyon/2026-12-05.md`. 750 kg etiketi H1500–1750'de askıda. Rev D açıldı (X kaçıklığı ≤ 30).
 - CAD: ünite 55,4 kg; katlı 67,6 L / 1117 mm; çakışma 0.
 
+### SAMİ KARARLARI (2026-12-05 sabah, bağlayıcı — `docs/kararlar.md`)
+- LC-K4 forklift başlık sürtmesi **olası** sayılır, yani S_b ≥ 3,0 şartı bu durumda da aranır.
+- **H1750 izinli yük 250 kg.** Malzeme kararı (çelik / A / B) hâlâ açık.
+- Selin ön kontrolü (H1750, 250 kg, Deniz doğrulamalı): bugünkü geometride S_b 2,31 RED; X kaçıklığı 30 mm ile 2,78 RED (LC-K1b); X pimi P8 0,94–0,98 RED. Yük düşürmek yetmiyor; dikme ve kaçıklık çözümü gerekiyor.
+
 ### Sonraki gece ilk iş
-1. Sami'nin kararlarını oku (rapor-2026-12-05 SABAH ÖZETİ: LC-K4 sınıfı, H1750 yükü, malzeme A/B).
+1. **Deniz (öncelik):** M_UST 250 ve LC-K4 olası ile H1750'yi geçirecek en hafif kombinasyonu ara: rev D kaçıklığı 30 / 20, K-26 iç boru t2,5, dikme kesiti, Ø12 pim. Ardından H1000–H1625 izinli yük bisection'ı (750 kg hangi H'ye kadar). Sonuçları Kerem'e ve Emre'ye ilet.
+   - Not: `revC_R15.py` SMARTDECK_EY=0'da tekil matris veriyor; kaçıklık değeri > 0 kullan.
+   - Selin'in deneme scripti: M_UST, `parametreler`'de import öncesi değiştirildi.
+2. **Kerem:** şartname ve etiket tablosunu bu kararlara göre güncelle (§8 hedefleri, P.M_UST tanımı; H'ye göre etiket). `cad/parametreler.py` içindeki M_UST değişikliğini Emre'den iste.
 2. **Emre:** SD-KL antet ve 7 bulgu düzeltmesi. K-26/28/29 modele işlenecek (iç boru □64,5×2,5, tapa □55×3, Ø12 pim, ortalı burç); KL-11/13 rev B. Rev D için iki geometri seçeneği (X üst pim kaçıklığı ≤ 30). Rev B yazılı resimleri (DA-00, DB-00, BK-05, DK-03A, XC-00) güncelle.
 3. **Deniz:** K-26/28/29 ile tam doğrulama ve H1125–H1750 izinli yük bisection'ı. Rev D seçeneklerini kontrol et. R-17 kovan, R-21 buton kilidi.
 4. **Ayşe (öncelik):** birikmiş 6 sayfanın denetimi (SD-KL x4, rev C x2) ve X seti. Elif'in EN 1999 değerlerini doğrula.
