@@ -1,4 +1,4 @@
-# SmartDeck Teknik Şartname — v1.6
+# SmartDeck Teknik Şartname — v1.7
 
 | Alan | Değer |
 |---|---|
@@ -801,9 +801,18 @@ Kaynak: `docs/arayuzler.md` a1.9 §5.6, `docs/genel-yapi.md` g1.0, Ayşe denetim
 ### 17.3 Katlı ölçü (bilgi, TAHMİN)
 Ünite katlı zarfı ≈ 235 × 261 × 1063 mm ≈ 65 L (pençe çevrilmezse en uzun 1117). §8 seçenek A (≤ 1000) bu konseptte sağlanmıyor → **[SAMİ KARARI]** (öneri: 1063 kabul).
 
+## 18. § v1.7 — R-15 yeniden koşusu sonrası şartlar (2026-12-05)
+- **Dikme:** iç boru SD-DK-02 □64,5×2,5 (EN 10305-5, ±0,25), dış □70×2,0 aynı. Teleskop min çap boşluğu ≥ 0,5 mm (çinko–çinko kayma, buz, beyaz pas; Elif §6). Başlık iç tapası □55×3.
+- **Yük etiketi (geçici, K-27):** 750 kg yalnız H1000'de doğrulandı (S_b 4,31). H1125–H1375 doğrulama bekliyor (TAHMİN geçer). **H1500–H1750'de 750 kg etiketi askıda** (S_b 2,80 / 2,24 < 3,0, LC-K4 olası) — izinli yük Deniz bisection'ı ve [SAMİ KARARI] (LC-K4 sınıfı, H1750 hedefi) ile belirlenir.
+- **Pimler:** X ve bacak kademe pimi Ø12 (delik Ø12,5 +0,2/0, adım ≥ 28, e1 ≥ 1,2·d0). Ø10 pimler (kol, düğüm, U-1) tutsaktır; Ø12 pim ayrı renktedir (yanlış pim poka-yoke).
+- **X alt ucu:** burç ortalı (kaçıklık 0).
+- **Pençe:** çekme ≥ 19,2 kN korunur (R-15 hesabı 18,4).
+- **Hesap kuralı ek:** dikme eğilmeli basınçta X pim kaçıklığı momenti modelde yer alır (§17.1); kesitle değil geometriyle azaltılması tercih edilir (rev D, R-22).
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.7 | 2026-12-05 | Bölüm 18: iç boru □64,5×2,5 (min boşluk ≥ 0,5), H1500–H1750 750 kg etiketi askıda, X/bacak pimi Ø12, X alt burcu ortalı, pençe 19,2 kN korunur, R-22. Kerem Yıldız. |
 | v1.6 | 2026-12-04 | Bölüm 17: gerçek pim geometrisiyle hesap (R-15), t_cor kuralı, b0 = 76; sökülebilir kol, H'ye özgü X/bacak delikleri, başlık duvarı −5/−8, rev C halka z 3, teleskop mastarı; katlı ölçü ≈ 1063 (§8 Sami kararı). Kerem Yıldız. |
 | v1.5 | 2026-12-03 | Bölüm 16: pençe ≥ 19,2 kN (Deniz rev B), T-14.6/7 pençe çekme testi, test 6 kapsamına SD-BK-05; rev C halka z 3 koşulu. Kerem Yıldız. |
 | v1 | 2026-11-29 | İlk sürüm: V1 topolojisi, yük durumları, tutma şartı, kamyon yüksekliği, katlanmış ölçü seçenekleri, kullanım koşulları |

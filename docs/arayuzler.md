@@ -193,9 +193,23 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | X-4 | X kesişim aralığı | 2 → **5 mm**: kol-2 düzlemi +3 (x 65–115); BK-05 plakaları x 60–64 / 116–120 (rev C), DK-03A X çatalı +3 (rev B); **R-8 ≥ 128**. Rev C setinde uygulanır (bu gece değil) | Ayşe §9: çatal oynaması ±1 mm/uç ve doğrusallık 1,1–1,8 mm toplamda > 2 → temas ve boya aşınması |
 | X-1/X-2 | X kaynak ve not | Burç–boru a1,7 (≤ 0,7·2,5); kaçık burç momenti ≈ 90 N·m (R-15 ile) | Ayşe §9 |
 
+  
+### 5.7 a2.0 (2026-12-05) — R-15 yeniden koşusu sonrası (KARAR; mesaj yok, Emre/Deniz bir sonraki gece `docs/kararlar.md` K-25…K-33'ten okur)
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| I-01 (rev) | Dikme teleskop | Dış □70×2,0 / **iç □64,5×2,5** (EN 10305-5 özel, ±0,25). Çap boşluğu nom. 1,5, min ≈ 0,5, maks ≈ 2,4 (TAHMİN, Elif §6) — δ_max ve S_b Deniz kontrol eder. İç ölçü 59,5 | K-26; Elif R-11; Deniz revC_R15 §5 |
+| C-10 | Başlık iç tapası | SD-DK-03-2 tapa □55×3 (iç 59,5'te 2,25/taraf); Ø10,5 başlık deliği konumu aynı; SD-PM-12 grip boyu +0,5 kontrolü (Emre) | K-26 |
+| X-5 | X / bacak kademe pimi | Ø12 (delik Ø12,5 +0,2/0), adım ≥ 28, e1 ≥ 15; X: SD-XC-01/02/03, bacak: SD-KL-11/12/13. Kol, düğüm, başlık, U-1 bağlantı pimleri Ø10 | K-28 |
+| X-6 | X alt ucu burcu | Ortalı (kaçıklık 0); katlı pozdaki 6 mm manşon çakışması manşon/halka kesilmeden çözülür (Emre önerir) | K-29; Deniz R-18 |
+| K-7 | Kol katlı | Pim–pim 645, kovan ↔ dış boru ucu 5; SD-KL-02 D3 pim B'den 95; kol uç pimi başı −a (≤ 8 mm çıkıntı bütçesi) | K-25, K-30 |
+| B-10 | Bacak düğüm dili | t8 × b28, e1 16 / e2 14, Ø10,5 | K-25; Deniz Tablo 3.9 a 1,14 |
+| R-15 (kapandı) | X pim kaçıklığı | Gerçek oran ×1,064 (H1750) / ×1,025 (H1000); asıl etki dikmede (57 mm × F_z) → R-22 | Deniz revC_R15 |
+| R-22 (yeni) | Dikme eğilmeli basınç | X üst pim kaçıklığı 57 mm → dikmeye M ≈ 0,55 kN·m. Rev D: kaçıklık ≤ 30 hedefli geometri (Emre) + Deniz koşusu | K-33 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.0 | 2026-12-05 | §5.7: I-01 iç boru □64,5×2,5 (R-11 + dikme S_b), tapa □55×3, X/bacak kademe pimi Ø12, X alt burcu ortalı, kol katlı 645, dil b28/e1 16, R-15 kapandı → R-22 (dikme kaçıklık momenti, rev D). Kerem Yıldız. |
 | a1.9 | 2026-12-04 | §5.6: SD-DK-03A/03B (kovan □72×3, kapak t3, duvar t3 iç yüzü −5, iç tapa SD-DK-03-2, SD-DK-02 rev C Ø10,5 üstten 21 mm); X ve bacak □50/44/38×2,5, kol □40/35×1,5; X/bacak alt ucunda 8 mm kaçık burç; sürekli perforasyon iptal → H'ye özgü delikler (L_X, L_B tabloları); X orta pimi iptal; yatay kol sökülebilir, simetrik; bacak düğümünde tek pim + t8 dil; ünite bağlantısı (U-1); katlı poz F-1; R-15 X pim kaçıklığı; rev C halka z 3 öne alındı; Ayşe K-1…K-4. |
 | a1.8 | 2026-12-03 | §5.5: Deniz rev B doğrulaması → M-7 X yüzü 2,15 (GEÇER), K-2 bileşen düzeltmesi (T 0,32 / M_y 0,46 kN·m), pençe P-3 ≥ 19,2 kN, P8 1,109; halka z 3 + taban kaynağı rev C adayı (M-4b sıra); SD-BK-04 iptal → SD-BK-03-1 ortak (M-3b), BK-05 iç plaka = BK-03-2 (K-6); pençe P-2 (bacak t8, dış yüz 8) + P-6 (2 × t8 köşe lamı zorunlu). |
 | a1.7 | 2026-12-02 | §5.4: manşonlu kulak (L 73×73×3 halka, z 10–190, SD-BK-03/04; SD-DA-01 rev B L 73×73×3), kulak plakası 60×37×4, kol-2 kaçık kutu çatal SD-BK-05 (krank ve konsol pim RED), X orta pul, R-8 ≥ 120 mm, dikme pimi Ø16 (P8). Emre'ye KARAR 00:40. Deniz doğrulaması bekliyor. |

@@ -4,6 +4,18 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-05 01:00 — SD-KL kalite kapısı (4 sayfa ÇİZİM), K-25…K-33, a2.0, şartname v1.7, entegrasyon
+- Görev: Selin Aydın (Ar-Ge Lideri). İstenenler: Emre'nin SD-KL resimlerinin incelemesi; Deniz, Emre ve Elif önerilerine geçici kararlar; entegrasyon raporu.
+- Yaptıklarım:
+  - SD-KL-01/02/11/12-13 (4 A3) standarda göre madde madde incelendi. 7 bulgu çıktı (İ-1…İ-5 yazı/ölçü, İ-6 Ø12,5 rev B zorunlu, İ-7 koşullu); hiçbiri standardı düşürmüyor → 4 sayfa **ÇİZİM** (KL-11/-13 rev B bekliyor). Toplam 19 çizim sayfası/grubu.
+  - Kararlar: K-25 (kol katlı 645, KL-11 2. katlı deliği, dil b28/e1 16), K-26 (iç boru □64,5×2,5 + tapa □55×3; Deniz dayanım ↔ Elif R-11 çelişkisi), K-27 (750 kg etiketi H1500–1750 askıda), K-28 (X/bacak Ø12, adım ≥ 28), K-29 (X burcu ortalı), K-30 (kol pim başı −a), K-31 (kol uçları açık), K-32 (pençe 19,2 korunur), K-33 (rev D: X pim kaçıklığı 57 → ≤ 30).
+  - Sayılar: ünite 55,4 kg (CAD), kararlarla ≈ 57,3 kg TAHMİN; katlı 67,6 L / 1117; min SF: dikme S_b 2,24 RED (H1750), 2,80 RED (H1500); X pimi 0,943 RED → Ø12; X yüzü 2,08; BK-05 2,10.
+- Ürettiğim dosyalar: `docs/inceleme-2026-12-05.md`, `docs/kararlar.md` (+9), `docs/arayuzler.md` (a2.0 §5.7), `docs/sartname.md` (v1.7 §18), `docs/entegrasyon/2026-12-05.md`.
+- Ofis görüşmeleri: Kimse uyandırılmadı (üçü işini bitirmişti; kullanım tutumu). Kararlar ve antet isteği (Emre) dosyalar üzerinden iletildi. Defterlerden: Emre↔Deniz (dil, tapa), Elif↔Deniz (kriter tablosu), Elif↔Emre (Al zarfı).
+- Varsayımlar / TAHMİN'ler: □64,5 kesit kaybı S_b −%2 (H1750 ≈ 2,67/2,95, H1500 ≈ 3,33); H1125–H1375 doğrusal ara değer (H1375 ≈ 3,18); H1750 izinli yük ≈ 560 kg (doğrusal, tutucu değil); K-29 katlı etkisi ≤ +1,6 L; K-26/28 kütle +1,9 kg.
+- Açık sorular ve riskler: H1500–1750 izinli yük (bisection yok); LC-K4 sınıfı (Sami); rev D geometrisi; Ø10/Ø12 iki pim çeşidi (poka-yoke tutsaklıkla); X yüzü 2,08 payı az; Ayşe denetimi 6 sayfa birikti; R-17/R-20/R-21.
+- Sonraki adım: Emre rev B/rev D resimlerinin kalite kapısı; Deniz bisection'ıyla etiket tablosu (v1.8); Sami'nin 3 kararı.
+
 ## 2026-12-04 01:20 — a1.9 (DK-03, X, kollar, katlı poz), genel yapı, R-15, kalite kapısı (6 çizim), şartname v1.6
 - Görev: Selin Aydın (Ar-Ge Lideri). Sami talimatı 2026-12-03'e göre: Emre'ye X/kol/köşe arayüz KARAR'ları, `docs/genel-yapi.md`, Emre'nin resimlerinin incelemesi, Ayşe bulgularının çözümü, entegrasyon raporu.
 - Yaptıklarım:
