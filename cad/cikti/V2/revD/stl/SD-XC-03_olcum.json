@@ -1,0 +1,19 @@
+{
+ "parca": "SD-XC-03",
+ "hacim_mm3": 230561.0,
+ "kutle_kg": 1.8099,
+ "sinir_kutusu_mm": [
+  38.0,
+  38.0,
+  696.0
+ ],
+ "min": [
+  -19.0,
+  -19.0,
+  0.0
+ ],
+ "ucgen": 8624,
+ "su_gecirmez": true,
+ "bom_kg": 1.857966101694915,
+ "fark_yuzde": -2.6
+}

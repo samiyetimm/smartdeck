@@ -17,7 +17,7 @@ def delik_z():
 
 def ag(renk=GALV, renkli=True):
     b = P.DK2_B
-    pr, S, sab, yuz = AG.kare_profil(b, P.DK_RO, b / 2, b / 2)
+    pr, S, sab, yuz = AG.kare_profil(b, P.DK2_RO, b / 2, b / 2)
     dl = []
     for z in delik_z():
         dl += [(yuz["-x"], z, P.DK1_DELIK_D, 10.0), (yuz["+x"], z, P.DK1_DELIK_D, 10.0)]

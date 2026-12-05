@@ -7,6 +7,7 @@ import numpy as np
 from _ortak import P, AG
 import _teleskop as TL
 
+KPIM = "SD-PM-13" if P.PM13_D != P.PM10_D else "SD-PM-10"
 KL_RENK = (0.36, 0.52, 0.70)
 BC_RENK = (0.40, 0.62, 0.45)
 
@@ -113,7 +114,7 @@ def yatay_kol(L, pimli=True, uc_pim=True):
 
 def _dil(sgn, renk):
     r = P.BC_DIL_B / 2
-    dl = P.BC_DIL_BOY - 3.0
+    dl = P.BC_DIL_BOY - P.BC_UC_T
     c = P.BC_DIL_E1 - r          # uç yayı merkezi pimden c ileride (e1 = 16, e2 = 14)
     poly = [(-dl, -r), (c, -r)] + [(c + r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 13)][1:] + [(-dl, r)]
     a0 = sgn * P.BC_DIL_KACIK - P.BC_DIL_T / 2
@@ -150,7 +151,7 @@ def kl13(renk=BC3_RENK, sgn=-1.0):
     (b3, t3) = TL.x_kademeler()[2]; L3 = P.BC_L[2]; ust = L3 - P.BC_DIL_BOY
     dl = [(v["k3_delik"], v["renk"]) for v in bacak_delikler().values()]
     p = {"SD-KL-13 boru": TL.boru(b3, t3, 0.0, ust, delik_n=[s for s, _ in dl], ad="SD-KL-13", renk=renk, renkli=dl)}
-    p["SD-KL-13-2 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + 3.0, 8.0, "SD-KL-13-2", renk)
+    p["SD-KL-13-2 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + P.BC_UC_T, 8.0, "SD-KL-13-2", renk)
     p["SD-KL-13-3 dil"] = _dil(sgn, renk).tasi((0, 0, L3))
     return p
 
@@ -167,7 +168,7 @@ def bacak(durum="H1000", tip="A", pimli=True):
     p.update({k: v.tasi((0, 0, L - L3)) for k, v in kl13(sgn=sgn).items()})
     if pimli:
         for i, s in enumerate((b2 + e, b2 + L2 - e)):
-            for j, m in enumerate(TL.pim(ks[0][0] + 6.0, f"SD-PM-10 bacak kademe {i+1}")):   # iki pim aynı: L56
+            for j, m in enumerate(TL.pim(ks[0][0] + 6.0, f"{KPIM} bacak kademe {i+1}", d=P.PM13_D, bas_d=P.PM13_BAS_D)):   # iki pim aynı: L56
                 p[m.ad + ("" if j == 0 else f" #{j}")] = m.tasi((0, 0, s))   # baş +n (dikmeden uzak; katlıda dikmeye çarpmasın)
     return p, d
 

@@ -21,11 +21,11 @@ def delikler():
 
 def kur(renk=RENK):
     (b, t), L1 = TL.x_kademeler()[0], P.XC_L[0]
-    R1 = b / 2 - P.BK1_KACIK
+    R1 = b / 2 - P.XC_KACIK
     dl = delikler()
     p = {"SD-XC-01 boru": TL.boru(b, t, R1, L1 - R1, delik_n=[s - R1 for s, _ in dl], ad=NO, renk=renk,
                                   renkli=[(s - R1, h) for s, h in dl])}
-    p.update(TL.alt_uc(b, t, P.BK1_KACIK, "SD-XC-01 alt uç", renk))
+    p.update(TL.alt_uc(b, t, P.XC_KACIK, "SD-XC-01 alt uç", renk))
     return p
 
 

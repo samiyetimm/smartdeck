@@ -428,9 +428,50 @@ BC_DIL_BOY = 72.0          # pim → bacak borusu ucu: H1750'de iki bacak (yarı
 # SD-AY-01 üst yüzüne (z 3) oturur ve kaynaklanır; boy 180 (z 3–183; bacak kulağı plakası z 120–180 içinde), sac t 3,0 −0/+0,2.
 # (2) X-4: kol-1 × kol-2 kesişim aralığı 2 → 5 mm: kol-2 düzlemi +3 (eksen x 87 → 90, x 65–115); SD-BK-05 plakaları
 # x 60–64 / 116–120 (iç 52), SD-DK-03A kol-2 çatalı x 66–70 / 110–114 (iç 40). R-8: x_max 117 → 120 (alt yük ≥ 128 geri).
-SET_REV = _os.environ.get("SD_SET_REV", "C")
+SET_REV = _os.environ.get("SD_SET_REV", "D")
 X_KOL2_X = 87.0
-if SET_REV == "C" and DIKME_REV == "B":
+if SET_REV in ("C", "D") and DIKME_REV == "B":
     BK3_Z0 = 3.0
     X_KOL2_X = 90.0
     BK5_X = [(60.0, 64.0), (116.0, 120.0)]
+
+# --- Rev D seti (2026-12-06, E. Kaya) — Kerem KARAR K-26/K-28/K-29 (kararlar.md 2026-12-05) ----------------------------
+# SD_SET_REV=C ile rev C geometrisi yeniden üretilir. Rev D: (1) K-26 SD-DK-02 iç boru □64,5×2,5 (EN 10305-5 özel, ±0,25),
+# R_dış 2t = 5; başlık iç tapası □60×3 → □55×3 (iç boru içi 59,5 → 2,25/taraf). (2) K-28 X ve bacak kademe pimi Ø12
+# (SD-PM-13, delik Ø12,5 +0,2/0, adım ≥ 28, e1 ≥ 15); kol, düğüm, başlık, uç pimleri Ø10 (Ø10,5) kalır. (3) K-29 X alt ucu
+# burcu ortalı (XC_KACIK 0); bacak (SD-KL-11) kaçık 8 kalır (İ-7: K-29 bacakta koşullu; bacak oranı 1,71).
+XC_KACIK = BK1_KACIK          # X alt uç burç kaçıklığı (rev ≤ C: 8)
+XC_KADEME_D = XC_DELIK_D      # X/bacak kademe deliği (rev ≤ C: Ø10,5)
+PM13_D, PM13_BAS_D = PM10_D, PM10_BAS_D   # kademe pimi (rev ≤ C: SD-PM-10 Ø10)
+DK2_T_REV = DK2_T
+DK2_RO = DK_RO
+if SET_REV == "D" and DIKME_REV == "B":
+    BK3_Z0 = 3.0
+    X_KOL2_X = 90.0
+    BK5_X = [(60.0, 64.0), (116.0, 120.0)]
+    DK2_B, DK2_T = 64.5, 2.5
+    DK2_RO = 2.0 * DK2_T
+    DK3_TAPA_B = 55.0
+    XC_KACIK = 0.0
+    XC_KADEME_D = 12.5
+    PM13_D, PM13_BAS_D = 12.0, 20.0
+BC_UC_T = 3.0                 # SD-KL-13-2 uç plakası kalınlığı (rev ≤ C: t3)
+if SET_REV == "D" and DIKME_REV == "B":
+    # K-29 ile X alt ucu R1 17 → 25: H1750 bindirme 150 → 146 olurdu → dış kademe 720 → 728 (üst ucu s 703 aynı, katlı aynı)
+    XC_L = (728.0, 700.0, 677.0)
+    # Ayşe 2026-12-06 A4: SD-KL-13 katlı deliği uç plakasına 11 (Ø12,5 ile kenar bağı 4,75) → katlı pim–dil 700 → 709
+    # (delik uçtan 20 ≥ e1 15 + kaynak payı; tepe 150 + 709 + 12,5 = 871,5 ≤ 880)
+    BC_KATLI = 709.0
+    # Ayşe A3: iki dil ±(1…9), çatal iç 18 → nominal 0 boşluk → 19 +0,5/0 (0,5/taraf)
+    KL_DUGUM_ACIKLIK = 19.0
+    KL_DUGUM_PIM_L = KL_DUGUM_ACIKLIK + 2 * KL_DUGUM_T + 6.0
+    # Ayşe A2: dil–uç plakası a5 ↔ plaka t3 (a ≤ 2,1); 6,9 kN dil kuvveti plakadan geçer → uç plakası t8 (a ≤ 5,6)
+    BC_UC_T = 8.0
+# K-29 (X alt burcu ortalı) → □50 alt ucu dikme tarafında R17 yerine R25: pim y 92'de uç ve boru manşon (y 73) / SD-DK-01 /
+# SD-BK-05 kanadıyla çakışıyor (montaj_X rev D ilk koşu: 44 girişim, açık pozlarda da). Halka/manşon kesilmez (K-29) →
+# X ALT pimi 8 mm dışarı: y 92 → 100 (B: 708 → 700); X alt kulağı SD-BK-03-3 45 × 60 × 4 (delik manşon yüzünden 27),
+# SD-BK-05 plakaları y 73–118. Üst pim (y 92 / 708) değişmez. Alt pim kaçıklığı e_y 57 → 65 (Deniz'e bildirildi).
+X_ALT_KAYMA = 0.0
+if SET_REV == "D" and DIKME_REV == "B":
+    X_ALT_KAYMA = 8.0
+X_PIM_Y_ALT = X_PIM_Y0 + X_ALT_KAYMA

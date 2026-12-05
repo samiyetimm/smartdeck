@@ -24,10 +24,12 @@ def yarim_manson(L=None, renk=MANSON_RENK, ad="SD-BK-03-1"):
     return a.dondur(AG.Rz(np.pi)).tasi((P.BK3_A, P.BK3_A, 0.0))
 
 
-def kulak(renk=KAYNAKLI):
-    """plaka yerel: x = çıkıntı [0,37], y = yükseklik [0,60], z = kalınlık [0,4]; delik (19, 30)."""
-    return AG.plaka(P.BK3_KULAK_C, P.BK3_KULAK_H, P.BK2_T, [(P.BK2_E - P.BK3_T, P.BK3_KULAK_H / 2, P.BK2_D, 8.0)],
-                    6.0, 6.0, "SD-BK-03-2", renk)
+def kulak(renk=KAYNAKLI, kayma=0.0):
+    """plaka yerel: x = çıkıntı [0,37], y = yükseklik [0,60], z = kalınlık [0,4]; delik (19, 30).
+    kayma > 0: rev D X alt kulağı SD-BK-03-3 (çıkıntı 37 + kayma, delik 19 + kayma)."""
+    ad = "SD-BK-03-2" if kayma == 0 else "SD-BK-03-3"
+    return AG.plaka(P.BK3_KULAK_C + kayma, P.BK3_KULAK_H, P.BK2_T,
+                    [(P.BK2_E - P.BK3_T + kayma, P.BK3_KULAK_H / 2, P.BK2_D, 8.0)], 6.0, 6.0, ad, renk)
 
 
 def kulak_x():
@@ -43,7 +45,8 @@ RBK = np.array([[1.0, 0, 0], [0, 0, 1], [0, 1, 0]])   # bacak kulağı: (cx, hy,
 def x_kulaklari():
     """A dikmesi X alt çatalı: 2 × SD-BK-03-2, +y manşon yüzünde (y = 73), pim z 50."""
     zk = P.Z_KULAK_X - P.BK3_KULAK_H / 2
-    return {f"SD-BK-03-2 X#{i+1}": kulak().dondur(RXK).tasi((x0, P.BK3_A, zk)) for i, (x0, x1) in enumerate(kulak_x())}
+    ad = "SD-BK-03-2" if P.X_ALT_KAYMA == 0 else "SD-BK-03-3"
+    return {f"{ad} X#{i+1}": kulak(kayma=P.X_ALT_KAYMA).dondur(RXK).tasi((x0, P.BK3_A, zk)) for i, (x0, x1) in enumerate(kulak_x())}
 
 
 def gruplar():

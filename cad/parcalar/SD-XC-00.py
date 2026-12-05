@@ -9,18 +9,19 @@ from _ortak import P, AG, PIM, olc, yukle
 import _teleskop as TL
 
 NO = "SD-XC-00"
+KPIM = "SD-PM-13" if P.PM13_D != P.PM10_D else "SD-PM-10"
 XC1, XC2, XC3 = yukle("SD-XC-01"), yukle("SD-XC-02"), yukle("SD-XC-03")
 
 
 def kur_yerel(durum="H1000", pimli=True):
     """Kol yerel çerçevede (a = x, n = y, s = z; boru ekseni z ekseni, alt pim (0, −8, 0), üst pim (0, 0, L))."""
     L = TL.x_delikler()[durum]["L"]
-    cf = {"L": L, "p0": np.array([0.0, -P.BK1_KACIK, 0.0]), "p1": np.array([0.0, 0.0, L])}
+    cf = {"L": L, "p0": np.array([0.0, -P.XC_KACIK, 0.0]), "p1": np.array([0.0, 0.0, L])}
     return _yer(cf, durum, pimli)
 
 
 def kur(P0, P1, uzak, durum="H1000", pimli=True):
-    cf = TL.cerceve(P0, P1, P.BK1_KACIK, uzak)
+    cf = TL.cerceve(P0, P1, P.XC_KACIK, uzak)
     yer = _yer(cf, durum, pimli)
     return {k: TL.yerlestir(v, cf) for k, v in yer.items()}, cf
 
@@ -38,7 +39,7 @@ def _yer(cf, durum, pimli):
     if pimli:
         b = [bb for bb, _ in TL.x_kademeler()]
         for i, (s, bw) in enumerate(((b2 + e, b[0]), (b2 + L2 - e, b[1]))):
-            for j, m in enumerate(TL.pim(bw + 6.0, f"SD-PM-10 kademe {i+1}")):
+            for j, m in enumerate(TL.pim(bw + 6.0, f"{KPIM} kademe {i+1}", d=P.PM13_D, bas_d=P.PM13_BAS_D)):
                 yer[m.ad + ("" if j == 0 else f" #{j}")] = m.dondur(AG.Rx(np.pi)).tasi((0, 0, s))   # baş −n (alt dikme) tarafında
         Ry = AG.Ry(np.pi / 2)
         for i, (pp, n) in enumerate(((cf["p0"], "alt"), (cf["p1"], "üst"))):
@@ -50,13 +51,13 @@ def _yer(cf, durum, pimli):
 
 
 def kol1(H, durum=None, yB=None):
-    yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0   # B ekseni → B X pimi 57
-    P0 = (P.DK1_B / 2, P.X_PIM_Y0, P.X_PIM_Z0); P1 = (P.DK1_B / 2, yb, H + P.DK3_X_PIM_Z)
+    yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0   # B ekseni → B X üst pimi 57
+    P0 = (P.DK1_B / 2, P.X_PIM_Y_ALT, P.X_PIM_Z0); P1 = (P.DK1_B / 2, yb, H + P.DK3_X_PIM_Z)
     return kur(P0, P1, np.array([0, 1.0, 0]), durum or f"H{H:.0f}")
 
 
 def kol2(H, durum=None, yB=None):
-    yb = P.PALET_W - P.X_PIM_Y0 if yB is None else yB - 57.0
+    yb = P.PALET_W - P.X_PIM_Y_ALT if yB is None else yB - (P.X_PIM_Y_ALT - P.DK1_B / 2)   # B alt pimi (rev D 65)
     P0 = (P.X_KOL2_X, yb, P.X_PIM_Z0); P1 = (P.X_KOL2_X, P.X_PIM_Y0, H + P.DK3_X_PIM_Z)   # rev C X-4: x 90
     return kur(P0, P1, np.array([0, -1.0, 0]), durum or f"H{H:.0f}")
 

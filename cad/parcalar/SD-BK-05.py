@@ -18,7 +18,8 @@ from _ortak import P, AG, KAYNAKLI, olc
 NO = "SD-BK-05"
 RENK = (0.60, 0.64, 0.70)
 Z0, Z1 = P.Z_KULAK_X - 30.0, P.Z_KULAK_X + 30.0
-Y_PIM = P.DK1_B + P.BK2_E      # 92
+Y_PIM = P.DK1_B + P.BK2_E + P.X_ALT_KAYMA      # 92 (rev D: 100)
+CK = P.BK3_KULAK_C + P.X_ALT_KAYMA
 
 
 def _plaka_x(x0, y0, y1, ad, delik=True):
@@ -31,8 +32,8 @@ def _plaka_x(x0, y0, y1, ad, delik=True):
 def gruplar():
     (a0, a1), (b0, b1) = P.BK5_X
     yk = P.BK5_KANAT_Y0; ym = P.BK3_A; kt = P.BK5_KAPAK_T
-    p = {"SD-BK-05-1 iç plaka": _plaka_x(a0, ym, ym + P.BK3_KULAK_C, "SD-BK-05-1"),
-         "SD-BK-05-2 dış plaka": _plaka_x(b0, yk, ym + P.BK3_KULAK_C, "SD-BK-05-2"),
+    p = {"SD-BK-05-1 iç plaka": _plaka_x(a0, ym, ym + CK, "SD-BK-05-1"),
+         "SD-BK-05-2 dış plaka": _plaka_x(b0, yk, ym + CK, "SD-BK-05-2"),
          "SD-BK-05-4 kanat": AG.kutu(ym, ym + P.BK2_T, yk, ym, Z0, Z1, 8.0, "SD-BK-05-4", RENK),
          "SD-BK-05-5 kapak alt": AG.kutu(ym + P.BK2_T, b0, yk, ym, Z0 - kt, Z0, 8.0, "SD-BK-05-5", RENK),
          "SD-BK-05-5 kapak üst": AG.kutu(ym + P.BK2_T, b0, yk, ym, Z1, Z1 + kt, 8.0, "SD-BK-05-5", RENK),

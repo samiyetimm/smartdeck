@@ -10,6 +10,8 @@ import ag as AG           # noqa: E402
 
 VARYANT = "V2"
 CIKTI = os.path.join(CAD, "cikti", VARYANT) if P.DIKME_REV == "A" else os.path.join(CAD, "cikti", VARYANT, "rev" + P.DIKME_REV)
+if P.DIKME_REV == "B" and P.SET_REV == "D":     # rev D seti (2026-12-06): ayrı klasör, rev B/C çıktıları korunur
+    CIKTI = os.path.join(CAD, "cikti", VARYANT, "revD")
 RESIM = os.path.join(CIKTI, "resim")
 STL = os.path.join(CIKTI, "stl")
 for d in (CIKTI, RESIM, STL):

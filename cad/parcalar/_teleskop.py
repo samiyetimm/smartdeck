@@ -49,10 +49,11 @@ def yildiz_plaka(poly, c, r, t, n=64, ad="", renk=(0.7, 0.72, 0.75)):
 def boru(b, t, s0, s1, delik_n=(), delik_x=(), ad="", renk=(0.74, 0.77, 0.80), renkli=None, d=None):
     """□b×t boru, eksen c (s0…s1), merkez (0, 0). delik_n: ±n (b) yüzlerinde s konumları; delik_x: ±a yüzlerinde.
     renkli: [(s, renk_hex)] → deliğin çevresinde 20 mm renk bandı (dış yüz)."""
-    d = P.XC_DELIK_D if d is None else d
+    dn = P.XC_KADEME_D if d is None else d      # ±n: X/bacak kademe delikleri (rev D K-28: Ø12,5)
+    dx = P.XC_DELIK_D if d is None else d       # ±a: kol kilit delikleri Ø10,5
     pr, S, sab, yuz = AG.kare_profil(b, P.XC_RO_K * t, 0.0, 0.0)
-    dl = [(yuz[f], s - s0, d, d / 2 + 3.0) for s in delik_n for f in ("-y", "+y")]
-    dl += [(yuz[f], s - s0, d, d / 2 + 3.0) for s in delik_x for f in ("-x", "+x")]
+    dl = [(yuz[f], s - s0, dn, dn / 2 + 3.0) for s in delik_n for f in ("-y", "+y")]
+    dl += [(yuz[f], s - s0, dx, dx / 2 + 3.0) for s in delik_x for f in ("-x", "+x")]
     a = AG.kalin_sac(pr, S, sab, 0.0, s1 - s0, [], t, dl, True, hs=8.0, hz=25.0, ad=ad, renk=renk).tasi((0, 0, s0))
     if renkli:
         C = np.tile(renk, (len(a.T), 1)); cc = a.V[a.T].mean(1)
@@ -79,10 +80,12 @@ def burc(L, ad="SD-BK-01-1", renk=(0.55, 0.57, 0.60)):
     return g.dondur(AG.Ry(np.pi / 2)).tasi((-L / 2, 0, 0))
 
 
-def pim(L, ad="SD-PM-10", renk=(0.45, 0.47, 0.50)):
-    """Ø10 bilyeli tutsak pim, eksen b (n), gövde b ∈ [−L/2, L/2], baş +b ucunda, halka."""
-    g = AG.silindir(P.PM10_D / 2, L, 20, ad, renk).tasi((0, 0, -L / 2))
-    b = AG.silindir(P.PM10_BAS_D / 2, P.PM10_BAS_L, 20, ad + " baş", renk).tasi((0, 0, L / 2))
+def pim(L, ad="SD-PM-10", renk=(0.45, 0.47, 0.50), d=None, bas_d=None):
+    """Ø10 bilyeli tutsak pim (kademe pimi rev D: SD-PM-13 Ø12, d=P.PM13_D), eksen b (n), gövde b ∈ [−L/2, L/2],
+    baş +b ucunda, halka."""
+    d = P.PM10_D if d is None else d; bas_d = P.PM10_BAS_D if bas_d is None else bas_d
+    g = AG.silindir(d / 2, L, 20, ad, renk).tasi((0, 0, -L / 2))
+    b = AG.silindir(bas_d / 2, P.PM10_BAS_L, 20, ad + " baş", renk).tasi((0, 0, L / 2))
     Rh = P.PM10_HALKA_D / 2
     h = AG.simit(Rh, 1.5, 30, 8, ad + " halka", (0.80, 0.16, 0.12)).tasi((0, 0, L / 2 + P.PM10_BAS_L + 1.5))  # düz (eksene dik)
     R = AG.Rx(-np.pi / 2)   # z -> y (n)
@@ -159,9 +162,9 @@ def L_X(H=None):
     """X pimden pime boy. H None → katlı (H1000, B ekseni y 210)."""
     if H is None:
         ic = (P.PALET_W - P.DK1_B / 2) - (P.PALET_W - P.X_PIM_Y0)   # B ekseni → B X pimi: 765 − 708 = 57
-        dy = (P.B_KATLI_Y - ic) - P.X_PIM_Y0                       # 153 − 92 = 61
+        dy = (P.B_KATLI_Y - ic) - P.X_PIM_Y_ALT                    # 153 − 92 = 61 (rev D: 153 − 100 = 53)
         return float(np.hypot(dy, 1000.0 + P.DK3_X_PIM_Z - P.X_PIM_Z0))
-    return float(np.hypot(P.PALET_W - 2 * P.X_PIM_Y0, H + P.DK3_X_PIM_Z - P.X_PIM_Z0))
+    return float(np.hypot(P.PALET_W - P.X_PIM_Y0 - P.X_PIM_Y_ALT, H + P.DK3_X_PIM_Z - P.X_PIM_Z0))
 
 
 def x_kademeler():
@@ -172,7 +175,7 @@ def x_kademeler():
 def x_delikler():
     """Her H (ve 'katlı') için: L, b2 (kademe 2 alt ucu, s), kademe 1 deliği (alt uçtan), kademe 3 deliği (alt uçtan),
     bindirmeler. s: alt pim ekseni (kol yerel, boru ekseni doğrultusu)."""
-    L1, L2, L3 = P.XC_L; R1 = P.XC_B0 / 2 - P.BK1_KACIK; e = P.XC_E_SABIT
+    L1, L2, L3 = P.XC_L; R1 = P.XC_B0 / 2 - P.XC_KACIK; e = P.XC_E_SABIT
     out = {}
     for k, H in enumerate(list(P.H_KADEMELER) + [None]):
         L = L_X(H)
