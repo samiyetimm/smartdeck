@@ -14,6 +14,8 @@ import montaj_revB as MB
 
 A3 = yukle("SD-DK-03A"); XC0 = yukle("SD-XC-00")
 ALT = "Kısa uç düzlemi (A + B + X) · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-04 · Kerem KARAR a1.9 · denetim bekliyor"
+if P.SET_REV == "D":
+    ALT = "Rev D (K-26/28/29) · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-06 · Deniz/Kerem kontrolü bekliyor · denetim bekliyor"
 POZ = {"H1000": (1000.0, P.PALET_W), "H1750": (1750.0, P.PALET_W), "katlı": (1000.0, P.B_KATLI_Y + P.DK1_B / 2)}
 
 
@@ -97,6 +99,7 @@ def kontroller():
 
 def renderler():
     pal = M.palet(kes=(330, 820))
+    k2 = f"x {P.X_KOL2_X - 25:.0f}–{P.X_KOL2_X + 25:.0f}"
     for poz, el, az in (("H1000", 18, -35), ("H1750", 16, -35), ("katlı", 20, -40)):
         g = unite_kisa(poz)
         ag_ = [v for d in g.values() for v in d.values()]
@@ -106,13 +109,30 @@ def renderler():
                  baslik=f"Ünite kısa uç düzlemi — A + B dikmeleri, SD-DK-03A/B, X çaprazı (2 × SD-XC-00), {poz}",
                  alt_yazi=ALT, etiketler=[
                      ("X kol-1 (x 10–60): A alt → B üst", tuple(np.mean([v.V.mean(0) for v in g["X kol-1"].values()], 0)), (-80, 40)),
-                     ("X kol-2 (x 62–112): B alt → A üst", tuple(np.mean([v.V.mean(0) for v in g["X kol-2"].values()], 0) + [0, 80, 0]), (60, -30)),
+                     (f"X kol-2 ({k2}): B alt → A üst", tuple(np.mean([v.V.mean(0) for v in g["X kol-2"].values()], 0) + [0, 80, 0]), (60, -30)),
                      ("SD-DK-03A", (35, 35, H + 40), (-50, 25)),
                      ("SD-DK-03B", (35, POZ[poz][1] - 35, H + 40), (40, 25))],
                  olcek=((300, 0, -100), 200.0, "y", "200 mm"))
     # yakın plan: A altı (kol-1 alt ucu, kaçık burç, SD-BK-03-2 çatalı)
     g = unite_kisa("H1000")
     ag_ = [v for d in g.values() for v in d.values()]
+    if P.SET_REV == "D":
+        ya = P.X_PIM_Y_ALT
+        for poz, ad in (("H1000", "SD-X_revD_detay_alt_uc.png"), ("katlı", "SD-X_revD_detay_alt_uc_katli.png")):
+            g = unite_kisa(poz); ag_ = [v for d in g.values() for v in d.values()]
+            RN.sahne(pal + ag_, os.path.join(CIKTI, ad), elev=22, azim=35, sinir=((-20, 40, -10), (150, 210, 170)),
+                     baslik=f"Rev D köşe ({poz}): X alt burcu ORTALI (K-29), uç R25, pim y {ya:.0f} (+8), SD-BK-03-3 kulak 45×60×4",
+                     alt_yazi=ALT, etiketler=[("SD-BK-01-1 burç Ø16×2,75 (eksende) + SD-PM-10 uç pimi", (65, ya, 50), (60, 40)),
+                                              ("SD-BK-03-3 X kulağı 45×60×4 (rev D, delik manşondan 27)", (65, ya + 8, 75), (40, 60)),
+                                              ("R25 uç ↔ manşon y 73: 2 mm", (35, 76, 40), (-80, -30)),
+                                              ("kademe 1 □50×2,5 L728 (Ø12,5 H delikleri)", (35, 150, 130), (40, 30))],
+                     olcek=((100, 40, 0), 50.0, "y", "50 mm"))
+        g = unite_kisa("H1000"); ag_ = [v for d in g.values() for v in d.values()]
+        RN.sahne(ag_, os.path.join(CIKTI, "SD-X_detay_kademe_pim.png"), elev=10, azim=-75,
+                 sinir=((-10, 160, 260), (130, 420, 560)),
+                 baslik="Rev D X kademe pimleri (H1000): SD-PM-13 Ø12 (K-28), delik Ø12,5; RAL renk bantları",
+                 alt_yazi=ALT, olcek=((0, 200, 270), 50.0, "z", "50 mm"))
+        return
     RN.sahne(pal + ag_, os.path.join(CIKTI, "SD-X_detay_alt_uc.png"), elev=22, azim=35,
              sinir=((-20, 40, -10), (140, 200, 160)),
              baslik="SD-XC-01 alt ucu — A dikmesi X çatalı (SD-BK-03-2 × 2, iç 52): burç Ø16 boru ekseninden 8 mm kaçık, R17 uç",
