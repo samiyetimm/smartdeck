@@ -8,7 +8,8 @@ import numpy as np
 CAD = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, CAD); sys.path.insert(0, os.path.join(CAD, "parcalar"))
 import parametreler as P
-assert P.SET_REV == "C" and P.DIKME_REV == "B"
+assert P.SET_REV in ("C", "D") and P.DIKME_REV == "B"
+REVD = P.SET_REV == "D"   # rev D (2026-12-06): yalnız SD-DK-02 sayfası (K-26 □64,5×2,5)
 import ag as AG
 from resim import Sayfa, donustur, PdfPages
 from _ortak import yukle, RESIM
@@ -16,9 +17,10 @@ import resim_revB as RB
 from resim_DK03 import Gor, ciz_gor, ciz_kesit, notlar as notlar2, fmt, gorsel_ekle, STEP_NOTU
 from resim_KL import iso
 
-TARIH = "2026-12-05"
+TARIH = "2026-12-06" if REVD else "2026-12-05"
 KONTROL = os.environ.get("SD_KONTROL_REVC", "(Kerem bekliyor)")
-REF = "V2 · şartname v1.6 · a1.9"
+BS = fmt(P.DK2_B, 1) + " ±0,25"   # dış ölçü etiketi
+REF = "V2 · şartname v1.7 · a2.0" if REVD else "V2 · şartname v1.6 · a1.9"
 DK2 = yukle("SD-DK-02")
 
 
@@ -65,16 +67,16 @@ def sayfa_DK02(pdf, n, top):
     ga = _kesit_parca(zp)[0]
     ciz_kesit(S, [ga], GA, VL, (0, 0, zp), (0, 0, -1), px=8.0)
     S.gorunus_adi((GA(c, c, zp)[0], 202), "Kesit A–A  1:1 (üstten 21)", 3.2)
-    S.olcu(GA(0, 0, zp), GA(b, 0, zp), -5, "65 ±0,25", "yatay", h=2.8)
-    S.olcu(GA(0, 0, zp), GA(0, b, zp), -5, "65 ±0,25", "dusey", h=2.8)
+    S.olcu(GA(0, 0, zp), GA(b, 0, zp), -5, BS, "yatay", h=2.8)
+    S.olcu(GA(0, 0, zp), GA(0, b, zp), -5, BS, "dusey", h=2.8)
     S.kilavuz(GA(c, b, zp), GA(c, b, zp) + [8, 16], "2× Ø10,5 +0,2/0 (±y)", h=2.6)
-    S.kilavuz(GA(b, 4, zp), GA(b, 4, zp) + [6, -18], "t2,0; R_dış 4", h=2.6)
+    S.kilavuz(GA(b, 4, zp), GA(b, 4, zp) + [6, -18], "t" + fmt(P.DK2_T, 1) + "; R_dış " + fmt(P.DK2_RO, 0), h=2.6)
     # Kesit B–B 1:1 (H1000 deliği): Ø16,5 ±x
     GB = Gor(VL, (165 + c, 165 - c), 1.0)
     gb = _kesit_parca(zs[0])[0]
     ciz_kesit(S, [gb], GB, VL, (0, 0, zs[0]), (0, 0, -1), px=8.0)
     S.gorunus_adi((GB(c, c, zs[0])[0], 202), "Kesit B–B  1:1 (H1000 deliği)", 3.2)
-    S.olcu(GB(0, 0, zs[0]), GB(b, 0, zs[0]), -5, "65 ±0,25", "yatay", h=2.8)
+    S.olcu(GB(0, 0, zs[0]), GB(b, 0, zs[0]), -5, BS, "yatay", h=2.8)
     S.kilavuz(GB(0, c - 12, zs[0]), GB(0, c - 12, zs[0]) + [10, -36], "2× Ø16,5 +0,2/0 (±x), eş eksen Ø0,2", h=2.6)
     # delik tablosu
     rows = [[f"D{k+1}", "16,5 +0,2/0", "±x", f"{P.DK2_DELIK_UST[k]:.0f} ±0,3", f"{z:.0f}", f"H{1000 + 125 * k}",
@@ -84,31 +86,50 @@ def sayfa_DK02(pdf, n, top):
                       ("Kademe", 30), ("RAL bant", 16)], rows, h=2.2, sh=4.4,
             baslik="Delik tablosu (her satır 2 delik, eş eksen Ø0,2; 20 mm RAL bant)")
     S.tablo(232, 244, [("No", 8), ("Kalem", 78), ("Ad.", 8), ("Malzeme", 54), ("kg", 18)],
-            [["1", "Boru □65×2 L997 (9 çift delik, RAL bant)", "1", "S350GD+Z275 EN 10346", fmt(kg)]],
+            [["1", "Boru □" + fmt(P.DK2_B, 1) + "×" + fmt(P.DK2_T, 1) + " L997, 8 çift delik", "1",
+              "S350GD+Z275 EN 10346" if not REVD else "EN 10305-5 özel, S355 (TAHMİN)", fmt(kg)]],
             h=2.3, sh=5.0, baslik="Kalem listesi")
-    notlar2(S, 232, 223, [
-        "1. Rev C (Kerem KARAR a1.9-2c, 2026-12-04): üst uçtan 21'de 2× Ø10,5 (±y) — SD-DK-03",
-        "   başlığı SD-PM-12 V-yaylı buton kilidiyle iç boruya bağlanır (başlık iç boruya kaynaklı DEĞİL).",
-        "2. Kademe delikleri Ø16,5 +0,2/0 (pim SD-PM-01 Ø16 h11; boşluk 0,50…0,81), üst uçtan",
-        "   92 + k·125, k = 0 (H1000, RAL 9016) … 6 (H1750, RAL 9005); konum ±0,3 birikimsiz.",
-        "3. Teleskop (Ç-1, K-1 KARAR): dış □70×2 iç 66 ↔ □65 → 0,5/taraf nominal; boru dış ölçü",
-        "   ±0,25 (EN 10305-5 özel, TAHMİN), doğrusallık ≤ 0,3/1000; 'min 0,02' notu yerine",
-        "   kaynak sonrası dış boruda □65,3 tam boy mastar geçmeli (SD-DA-00/DB-00 notu).",
-        "4. Alt uç H1000'de taban plakasına oturur (z 3, sert dayama).",
-        "5. Genel tolerans ISO 2768-mK; kenarlar ISO 13715 −0,3 (çapaksız); delikler",
-        "   delme/lazer sonrası çapak alınır, Z275 kesik kenarı rötuş gerekmez (TAHMİN).",
-        "6. D-1: teknik referans v1.6 · a1.9 (rev B antetinde v1.4 · a1.7 idi).",
-        "7. " + STEP_NOTU[:64], "   " + STEP_NOTU[64:],
-    ], h=2.1, baslik="Notlar", ara=3.3)
-    gorsel_ekle(S, iso({"a": DK2.ag()}, "SD-DK-02_revC", elev=26, azim=-55), 160, 14, 68, 50)
+    if REVD:
+        notlar2(S, 232, 223, [
+            "1. Rev D (Kerem KARAR K-26, 2026-12-05): kesit □65×2 → □64,5×2,5 (EN 10305-5 özel ölçü,",
+            "   ±0,25, R_dış 2t = 5); dikme S_b H1750 2,24 → ≈ 2,73 (Deniz, yeniden koşuluyor). Delik",
+            "   konumları rev C ile aynı. Başlık iç tapası □60×3 → □55×3 (SD-DK-03A/B rev D).",
+            "2. Kademe delikleri Ø16,5 +0,2/0 (pim SD-PM-01 Ø16 h11; boşluk 0,50…0,81), üst uçtan",
+            "   92 + k·125, k = 0 (H1000, RAL 9016) … 6 (H1750, RAL 9005); konum ±0,3 birikimsiz.",
+            "3. Teleskop: dış □70×2 iç 66 ↔ □64,5 → çap boşluğu nom. 1,5, min 0,52 (dış ±0,25, t ±%10,",
+            "   Z275), maks 2,4; Elif R-11 (Zn–Zn ≥ 0,5) sağlanır. Doğrusallık ≤ 0,3/1000; kaynak",
+            "   sonrası dış boruda □65,3 tam boy mastar geçmeli (SD-DA-00/DB-00 notu, Ç-1).",
+            "4. Başlık pimi delikleri üst uçtan 21'de 2× Ø10,5 (±y), SD-PM-12 buton kilidi (rev C).",
+            "5. Alt uç H1000'de taban plakasına oturur (z 3, sert dayama).",
+            "6. Genel tolerans ISO 2768-mK; kenarlar ISO 13715 −0,3 (çapaksız).",
+            "7. Ayşe B4 (2026-12-06): '9 çift delik' → 8 çift (7× Ø16,5 + 1× Ø10,5) düzeltildi.",
+            *["8. " + w if k == 0 else "   " + w for k, w in enumerate(__import__("textwrap").wrap(STEP_NOTU, 80))],], h=2.1, baslik="Notlar", ara=3.3)
+    else:
+        notlar2(S, 232, 223, [
+            "1. Rev C (Kerem KARAR a1.9-2c, 2026-12-04): üst uçtan 21'de 2× Ø10,5 (±y) — SD-DK-03",
+            "   başlığı SD-PM-12 V-yaylı buton kilidiyle iç boruya bağlanır (başlık iç boruya kaynaklı DEĞİL).",
+            "2. Kademe delikleri Ø16,5 +0,2/0 (pim SD-PM-01 Ø16 h11; boşluk 0,50…0,81), üst uçtan",
+            "   92 + k·125, k = 0 (H1000, RAL 9016) … 6 (H1750, RAL 9005); konum ±0,3 birikimsiz.",
+            "3. Teleskop (Ç-1, K-1 KARAR): dış □70×2 iç 66 ↔ □65 → 0,5/taraf nominal; boru dış ölçü",
+            "   ±0,25 (EN 10305-5 özel, TAHMİN), doğrusallık ≤ 0,3/1000; 'min 0,02' notu yerine",
+            "   kaynak sonrası dış boruda □65,3 tam boy mastar geçmeli (SD-DA-00/DB-00 notu).",
+            "4. Alt uç H1000'de taban plakasına oturur (z 3, sert dayama).",
+            "5. Genel tolerans ISO 2768-mK; kenarlar ISO 13715 −0,3 (çapaksız); delikler",
+            "   delme/lazer sonrası çapak alınır, Z275 kesik kenarı rötuş gerekmez (TAHMİN).",
+            "6. D-1: teknik referans v1.6 · a1.9 (rev B antetinde v1.4 · a1.7 idi).",
+            "7. " + STEP_NOTU[:64], "   " + STEP_NOTU[64:],], h=2.1, baslik="Notlar", ara=3.3)
+    gorsel_ekle(S, iso({"a": DK2.ag()}, "SD-DK-02_rev" + P.SET_REV, elev=26, azim=-55), 160, 14, 68, 50)
     S.yazi((160, 66), "Bilgi görünüşü (ölçeksiz)", 2.4)
-    antet(S, {"no": "SD-DK-02", "ad": "Dikme iç boru", "ek": "□65×2 L997 · 7× Ø16,5 + 2× Ø10,5 · A/B ortak",
-              "malzeme": "S350GD+Z275 (EN 10346)", "yuzey": "Sendzimir Z275", "kutle": fmt(kg) + " kg",
-              "olcek": "1:5 / 1:1", "tip": "Parça resmi"}, n, top,
-          [("A", "2026-11-30", "İlk yayın □55×2, Ø14,5", "E. Kaya"),
-           ("B", "2026-12-02", "□65×2, Ø16,5 (v1.3 kararları)", "E. Kaya"),
-           ("C", TARIH, "Başlık pimi 2× Ø10,5 üstten 21; Ç-1 mastar/doğrusallık; ref v1.6·a1.9", "E. Kaya")])
-    S.kaydet(pdf, os.path.join(RESIM, "SD-DK-02_revC.png"))
+    revs = [("A", "2026-11-30", "İlk yayın □55×2, Ø14,5", "E. Kaya"),
+            ("B", "2026-12-02", "□65×2, Ø16,5 (v1.3 kararları)", "E. Kaya"),
+            ("C", "2026-12-05", "Başlık pimi 2× Ø10,5 üstten 21; Ç-1 mastar/doğrusallık; ref v1.6·a1.9", "E. Kaya")]
+    if REVD:
+        revs.append(("D", TARIH, "K-26: □64,5×2,5 (EN 10305-5 özel); B4 metin; ref v1.7·a2.0", "E. Kaya"))
+    antet(S, {"no": "SD-DK-02", "ad": "Dikme iç boru", "ek": "□" + fmt(P.DK2_B, 1) + "×" + fmt(P.DK2_T, 1) + " L997 · 7× Ø16,5 + 2× Ø10,5 · A/B ortak",
+              "malzeme": "S355 EN 10305-5 özel (TAHMİN)" if REVD else "S350GD+Z275 (EN 10346)",
+              "yuzey": "Zn kaplama (Ç-7 açık, TAHMİN)" if REVD else "Sendzimir Z275", "kutle": fmt(kg) + " kg",
+              "olcek": "1:5 / 1:1", "tip": "Parça resmi"}, n, top, revs)
+    S.kaydet(pdf, os.path.join(RESIM, "SD-DK-02_revD.png" if REVD else "SD-DK-02_revC.png"))
     return kg
 
 
@@ -171,6 +192,12 @@ def sayfa_BK03(pdf, n, top):
 
 
 def main():
+    if REVD:
+        yol = os.path.join(RESIM, "SD-DK-02_revD_teknik_resim.pdf")
+        with PdfPages(yol) as pdf:
+            kg = sayfa_DK02(pdf, 1, 1)
+        print(yol, round(kg, 3))
+        return
     yol = os.path.join(RESIM, "SD-revC_teknik_resim.pdf")
     with PdfPages(yol) as pdf:
         kg = sayfa_DK02(pdf, 1, 2)
