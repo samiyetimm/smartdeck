@@ -7,17 +7,18 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 2. **Bu gece daha önce çalışmış meslektaşlar:** aşağıdaki tablo (Selin her ajan işini bitirince kimliğini yazar). İşini bitirmiş meslektaşa mesaj atınca uyanır ve cevap verir.
 3. **Sana gelen mesaja cevap:** mesajın `from` adresine yaz.
 
-## Bu gecenin kimlikleri (2026-12-05 gecesi, 00:21 vardiyası)
-Bu gece ofiste: Deniz Arslan (yapisal-analiz), Emre Kaya (mekanik-tasarim), Elif Demir (malzeme-metalurji) — aynı anda başlatıldı. Gece sonunda kısa entegrasyon: Kerem Yıldız (bas-muhendis). Ayşe, Zeynep, Burak, Can bu gece başlatılmadı (tasarruf). build123d-mcp yine CONNECTION_CLOSED → yedek yol.
+## Bu gecenin kimlikleri (2026-12-06 gecesi, 00:21 vardiyası)
+Bu gece ofiste: Deniz Arslan (yapisal-analiz), Emre Kaya (mekanik-tasarim), Ayşe Koç (kalite-test) — aynı anda başlatıldı. Gece sonunda entegrasyon: Kerem Yıldız (bas-muhendis). Elif, Zeynep, Burak, Can bu gece başlatılmadı (tasarruf). build123d-mcp yine CONNECTION_CLOSED → yedek yol.
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | bitti (rapor yazıldı) |
-| yapisal-analiz | Deniz Arslan | a9fc35539e4411edc | bitti |
-| mekanik-tasarim | Emre Kaya | a7d210fb4c906b91e | bitti |
-| malzeme-metalurji | Elif Demir | a190d53f9d985c705 | bitti |
-| bas-muhendis | Kerem Yıldız | ad9dd02bcb614741f | bitti (entegrasyon yazıldı) |
+| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
+| yapisal-analiz | Deniz Arslan | (başlatılınca ListAgents) | çalışıyor |
+| mekanik-tasarim | Emre Kaya | (başlatılınca ListAgents) | çalışıyor |
+| kalite-test | Ayşe Koç | (başlatılınca ListAgents) | çalışıyor |
+| bas-muhendis | Kerem Yıldız | — | gece sonunda |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
+- 2026-12-05: Kerem ad9dd02bcb614741f, Emre a7d210fb4c906b91e, Deniz a9fc35539e4411edc, Elif a190d53f9d985c705
 - 2026-12-04: Kerem ad1c2937f0b1b0558, Emre aa235a0bbddb2b501, Ayşe a56fd244c8953d100
 - 2026-12-03: Kerem a12443efb227bc09d, Emre acb62e6194d889fa3, Deniz a50e266d71d34b8e7
 - 2026-12-02: Kerem ac2c65e51d7eceaf8, Emre aa6d03172d154931d, Ayşe a4f2fb0d5263db9a6
