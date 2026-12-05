@@ -17,6 +17,8 @@ import _kol as K
 
 AY2 = yukle("SD-AY-02")
 ALT = "Ürün montajı TASLAK · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-04 · Kerem KARAR a1.9 · denetim bekliyor"
+if P.SET_REV == "D":
+    ALT = "Ürün montajı TASLAK · rev D (K-26/28/29) · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-06 · denetim bekliyor"
 KUL_X = P.DK1_B + 22.0     # 92: bacak/kol pim x (A köşesi yerel)
 
 
