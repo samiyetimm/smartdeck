@@ -1,0 +1,112 @@
+{
+ "aciklama": "Takım içi parça çiftleri: sınır kutusu süzgeci + AG.girisim (3000 nokta). Pim–delik geçmeleri dahil.",
+ "kol": {
+  "açık L1016": {},
+  "katlı L645": {}
+ },
+ "bacak": {
+  "H1000": {},
+  "H1125": {},
+  "H1250": {},
+  "H1375": {},
+  "H1500": {},
+  "H1625": {},
+  "H1750": {},
+  "katlı": {}
+ },
+ "toplam_girisim": 0,
+ "zincir_kol": {
+  "dis_ic_nom": 37.0,
+  "ic_dis_nom": 35.0,
+  "cap_boslugu_nom": 2.0,
+  "cap_boslugu_min": 0.874,
+  "cap_boslugu_max": 3.05,
+  "not": "dış ölçü ±0,25, t ±%10, Z275 iki yüz; kilit pimi Ø10 h11 / delik Ø10,5 +0,2/0 → 0,5…0,79",
+  "bindirme_acik": 150.0,
+  "bindirme_katli": 521.0,
+  "kovan_dis_boru_boslugu_katli": 5.0
+ },
+ "zincir_bacak": {
+  "H1000": {
+   "L": 941.76,
+   "b2": 151.38,
+   "k1_delik": 208.38,
+   "k3_delik": 451.62,
+   "bindirme12": 491.62,
+   "bindirme23": 491.62,
+   "k3_alt_ust_pim1": 113.38
+  },
+  "H1125": {
+   "L": 1049.18,
+   "b2": 205.09,
+   "k1_delik": 262.09,
+   "k3_delik": 397.91,
+   "bindirme12": 437.91,
+   "bindirme23": 437.91,
+   "k3_alt_ust_pim1": 167.09
+  },
+  "H1250": {
+   "L": 1160.13,
+   "b2": 260.57,
+   "k1_delik": 317.57,
+   "k3_delik": 342.43,
+   "bindirme12": 382.43,
+   "bindirme23": 382.43,
+   "k3_alt_ust_pim1": 222.57
+  },
+  "H1375": {
+   "L": 1273.69,
+   "b2": 317.35,
+   "k1_delik": 374.35,
+   "k3_delik": 285.65,
+   "bindirme12": 325.65,
+   "bindirme23": 325.65,
+   "k3_alt_ust_pim1": 279.35
+  },
+  "H1500": {
+   "L": 1389.21,
+   "b2": 375.11,
+   "k1_delik": 432.11,
+   "k3_delik": 227.89,
+   "bindirme12": 267.89,
+   "bindirme23": 267.89,
+   "k3_alt_ust_pim1": 337.11
+  },
+  "H1625": {
+   "L": 1506.25,
+   "b2": 433.62,
+   "k1_delik": 490.62,
+   "k3_delik": 169.38,
+   "bindirme12": 209.38,
+   "bindirme23": 209.38,
+   "k3_alt_ust_pim1": 395.62
+  },
+  "H1750": {
+   "L": 1624.47,
+   "b2": 492.74,
+   "k1_delik": 549.74,
+   "k3_delik": 110.26,
+   "bindirme12": 150.26,
+   "bindirme23": 150.26,
+   "k3_alt_ust_pim1": 454.74
+  },
+  "katlı": {
+   "L": 709.0,
+   "b2": 12.0,
+   "k1_delik": 69.0,
+   "k3_delik": 545.0,
+   "bindirme12": 631.0,
+   "bindirme23": 585.0,
+   "k3_alt_ust_pim1": 20.0
+  }
+ },
+ "kutle_kg": {
+  "SD-KL-01": 1.171,
+  "SD-KL-02": 1.042,
+  "SD-KL-11": 2.382,
+  "SD-KL-12": 2.007,
+  "SD-KL-13": 1.682,
+  "kol takımı (4 pimle)": 2.396,
+  "bacak takımı H1000 (2 pimle)": 6.206
+ }
+}
