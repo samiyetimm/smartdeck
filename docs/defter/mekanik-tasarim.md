@@ -4,6 +4,24 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 00:21 vardiyası — Paket B v0 dondurma adayı modelde; SD-KL-01 rev C resmi (STEP YOK)
+- Görev: Selin. Paket B (K-34/36/37/39/42) parametreler + model, değerleri Deniz'e iletmek, kütle/zarf/çakışma, render, KL-01 rev C (Deniz GEÇER verirse).
+- Yaptıklarım:
+  - `parametreler.py` PAKET B (SD_PAKET=D ile rev D): DK-01 □70×2,5 R5, DK-02 □63,4×2,5, X □50/44 ×2,5 + □38×3,0 (bacak 2,5), M_ETIKET (H1000–H1625 750, H1750 250).
+  - X üst dil t8×b28 (pimden boru ucuna 85). Çatal SD-DK-03-8A (D-3: x 90, y 77, e_y 42, kulak #2'ye bağlı, çentikli) ve -8B (D-1).
+  - Kovan □72×3 L42 (R-17 RED → K-37 yedeği). Bu yüzden B e_y 51 → **52** (dil–kovan 1 → 2 mm).
+  - Bulgu: A 42 / B 52 ile iki X kolu eşit değil (Δy 613/623; L farkı 3,4–5,6) → SD-XC-01/03 kol başına iki varyant. X dış kademe 728 → 731 (kol-2 bindirme ≥ 150). Katlı B y 210 → 224 (kol-2 □50 ↔ A köşesi 2,4 mm), katlı b2 30.
+  - Sonuç: **ünite 59,56 kg (CAD), set 119,1**. **Katlı 232 × 275 × 1117 = 71,3 L, en uzun 1117** (pençe hariç 67,8 L / 1063).
+  - **Çakışma 0** 4 pozda: H1750, H1000, katlı, kurulum (üst palet +300 / +0,5).
+  - SD-KL-01 rev C: kapalı manşon üst palete çarptı → **U t2,5 iç 40,5 L60** (Deniz S 2,55). A3 resim: İ-8, İ-10 düzeltildi; kontrol eden boş; durum "denetim bekliyor".
+- Ürettiğim dosyalar: `cad/parametreler.py`, `cad/parcalar/{_ortak,_teleskop,_kol,SD-XC-00,SD-XC-01,SD-XC-03,SD-DK-03A}.py`, `cad/montaj_urun.py`, `cad/render_paketB.py`, `cad/resim_KL.py`, `cad/cikti/V2/paketB/**` (ozet_paketB.md, cakisma_*.json, 4 PNG, STL, `resim/SD-KL-01_revC_teknik_resim.pdf`), `docs/skor-tablosu.md`.
+- Ofis görüşmeleri (Deniz):
+  - Benden: çatal geometrisi, pim koordinatları ve L tablosu, kesitler, kütle ve zarf, kovan/e_y 52/U manşon.
+  - Deniz'den: A 51 RED (A2 2,854); A42/B51 S_b 3,015 / A2 3,112. R-17 □70×2,5 RED 1,78 → □72×3 2,41. Dikişler onaylı, çatal plakası S235. KL-01 U t2 RED 1,72, U t2,5 GEÇER 2,55.
+- TAHMİN: dil serbest boyu ≈ 77 (burkulma Deniz'de), U manşon büküm R_i, pençe 2,44 kg.
+- Açık / risk: (1) iki X varyantı → Kerem KARAR (etiket, poka-yoke); (2) katlı +3,7 L; (3) yatay kol R20 ucu ↔ kovan □72 yüzü 1 mm (eski rev C ile aynı); (4) kademe 2 → 3 X geçmesi değişmedi; (5) paket B parça resimleri yok (DK-01/02 rev E, DK-03A/B, XC A/B, -8A/B) → **taslak**.
+- Sonraki adım: Kerem kapısı; paket B parça resimleri (DK-03A/B önce), SD-URUN-00 montaj resmi.
+
 ## 2026-12-06 00:21 vardiyası — Rev D (K-26/28/29) modele işlendi, SD-KL rev B (4 s.) + SD-DK-02 rev D resmi, K-33 kaçıklık seçenekleri (STEP YOK)
 - Görev: Selin Aydın. (1) K-33: X üst pim kaçıklığını ≤ 30'a indiren iki köşe geometrisi, erken Deniz'e. (2) K-26/28/29 modele; SD-KL-11/13 rev B; SD-KL antet + Kerem İ-1…İ-7. (3) Kütle, katlı zarf, çakışma, render, skor tablosu. (4) Ayşe'nin sorularına cevap.
 - Yaptıklarım:
