@@ -17,7 +17,10 @@ import _kol as K
 
 AY2 = yukle("SD-AY-02")
 ALT = "Ürün montajı TASLAK · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-04 · Kerem KARAR a1.9 · denetim bekliyor"
-if P.SET_REV == "D":
+if P.PAKET == "B":
+    ALT = ("Ürün montajı · paket B (K-34…K-42) · TASLAK — v0 dondurma adayı · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-07 · "
+           "Deniz/Kerem kontrolü bekliyor · denetim bekliyor")
+elif P.SET_REV == "D":
     ALT = "Ürün montajı TASLAK · rev D (K-26/28/29) · STEP YOK (numpy katı ağ) · E. Kaya 2026-12-06 · denetim bekliyor"
 KUL_X = P.DK1_B + 22.0     # 92: bacak/kol pim x (A köşesi yerel)
 
@@ -110,6 +113,18 @@ def kontroller():
                         v = _g(a, b)
                         if v:
                             c[f"{poz} {ka}/{na} × {kb}/{nb}"] = v
+    # kurulum anı (paket B 2026-12-07): üst palet iniyor (300) ve oturuyor (0,5 mm yukarıda) — hiçbir parça kapak üstünü geçmemeli
+    for poz in ("H1000", "H1750"):
+        g = urun(poz); H = MX.POZ[poz][0]
+        for ek in (300.0, 0.5):
+            up = M.palet(z_ust=H + P.DK3_KAPAK_T + P.PALET_H + ek)
+            for t in up:
+                for ka, d in g.items():
+                    for na, a in d.items():
+                        v = _g(a, t)
+                        if v:
+                            c[f"kurulum {poz} üst palet +{ek:g} {t.ad} × {ka}/{na}"] = v
+            r.setdefault("kurulum_kontrol", []).append(f"{poz} üst palet alt yüzü kapak +{ek:g} mm")
     g = unite("katlı")
     ks = list(g)
     for i, ka in enumerate(ks):

@@ -1,0 +1,57 @@
+{
+ "aciklama": "Grup çiftleri arasında sınır kutusu süzgeci + AG.girisim (1500 nokta). Kol/bacak/X/başlık/dikme/pençe. Katlı: tek ünite, tüm grup çiftleri. TASLAK: kol uç pimleri ve düğüm pimi modellenmedi.",
+ "cakisma": {},
+ "zarf": {
+  "katlı tek ünite (pençe dahil)": {
+   "min": [
+    -8.0,
+    -8.0,
+    -54.0
+   ],
+   "max": [
+    224.0,
+    267.0,
+    1063.0
+   ],
+   "boyut_mm": [
+    232.0,
+    275.0,
+    1117.0
+   ],
+   "hacim_L": 71.3,
+   "en_uzun_mm": 1117.0
+  },
+  "katlı tek ünite (pençe hariç)": {
+   "boyut_mm": [
+    232.0,
+    275.0,
+    1063.0
+   ],
+   "hacim_L": 67.8,
+   "en_uzun_mm": 1063.0
+  }
+ },
+ "kurulum_kontrol": [
+  "H1000 üst palet alt yüzü kapak +300 mm",
+  "H1000 üst palet alt yüzü kapak +0.5 mm",
+  "H1750 üst palet alt yüzü kapak +300 mm",
+  "H1750 üst palet alt yüzü kapak +0.5 mm"
+ ],
+ "kutle_unite_kg": {
+  "A": 7.166,
+  "B": 7.188,
+  "iç boru A": 4.573,
+  "iç boru B": 4.573,
+  "pim A": 0.349,
+  "pim B": 0.349,
+  "başlık A": 1.853,
+  "başlık B": 1.858,
+  "X kol-1": 7.131,
+  "X kol-2": 7.131,
+  "pençe": 2.442,
+  "yatay kol": 2.396,
+  "bacak A": 6.206,
+  "bacak B": 6.206
+ },
+ "toplam_girisim": 0
+}
