@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 — Çalışma yöntemi analizi (gece başına tek teslim, Prototip v0 takvimi)
+- Görev: Sami (Selin üzerinden): döngünün teşhisi, v0 iş envanteri, yöntem seçenekleri, takvim, % takibi, riskler. Yalnız öneri.
+- Yaptıklarım: 6 gecede 30 parça-resmi ÇİZİM → bugün 7 geçerli (%23), net 1,2/gece; DK-02 5 revizyon. Kök neden: sıra ters (çizim analizden önce), dondurma yok (6 şartname sürümü, 2 gecede 18 karar), dağınık kapsam (koordinasyon ≈ %32, geçersizleşen iş ≈ %14 TAHMİN). v0 envanteri 37 kalem / 7 İP, bugün %38,6 (katı %24,1). Öneri B "Dondur → Çiz → Denetle" + v0/v1 kuralı; v0 bitiş 12-13 (P80 12-16) araç kapalı, 12-18 (P80 12-21) ağ izniyle.
+- Ürettiğim dosyalar: `docs/calisma-yontemi-oneri.md`.
+- Ofis görüşmeleri: yok (talimat gereği mesaj atılmadı).
+- Varsayımlar / TAHMİN'ler: token payları, gece başına çizim kapasitesi (7–8 sayfa revizyon), DA-01/BK-03-1 geçerliliği, P80 tamponu.
+- Açık sorular ve riskler: Sami S-1…S-4 (12-07 00:21 / 12-09); R-17 ve pençe dondurma RED riski (önceden tanımlı yedek).
+- Sonraki adım: Sami B'yi seçerse 12-07 gece kartı + gorevler.md İLERLEME bloğu + K-43 dondurma.
+
 ## 2026-12-06 02:00 — Paket B KARAR'ı (K-34…K-42), etiket tablosu, şartname v1.8, a2.1, kalite kapısı, entegrasyon
 - Görev: Selin Aydın (Ar-Ge Lideri). İstenenler: Deniz, Emre ve Ayşe'nin bulgularına KARAR; Emre'nin yeni resimlerinin incelemesi; §19 etiket tablosu; entegrasyon raporu.
 - Yaptıklarım:
