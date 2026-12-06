@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 01:45 — Gece vardiyası koordinasyonu ve sabah raporu
+- Görev: zamanlanmış gece görevi (Sami). Vardiya notundaki "ilk iş" listesi; Sami kararları 12-05 (LC-K4 olası, H1750 250 kg).
+- Yaptıklarım: ofisi sıfırladım; Deniz, Emre, Ayşe'yi aynı anda başlattım; bitince Kerem'i entegrasyon için. Kimlikleri ofis tablosuna yazdım. Sabah raporu, vardiya notu. build123d-mcp bir kez kontrol: CONNECTION_CLOSED. Render PNG'lerini açıp gölgeli katı olduğunu kontrol ettim.
+- Ürettiğim dosyalar: docs/rapor-2026-12-06.md, docs/vardiya-notu.md, iletisim/ofis.md
+- Ofis görüşmeleri: aracılık yapmadım. Emre↔Deniz (kaçıklık D-1/2/3, alt dil, paket B geometri), Ayşe↔Emre (KL bulguları A1–A4 aynı gece uygulandı), Ayşe↔Deniz (basınç eşiği, KL düğümü), Kerem→Emre/Deniz (KARAR K-34…K-42).
+- Varsayımlar / TAHMİN'ler: paket B kütlesi ≈ 59,9 kg ve kaçıklık değerleri TAHMİN (CAD'de değil). H1125/H1250 koşulmadı.
+- Açık sorular ve riskler: X payı H1750'de %0,4; R-17/20/21 hesapsız; özel boru ölçüleri tedarik.
+- Sonraki adım: 06:21 rapor gönderimi; ertesi gece Emre + Deniz + Ayşe.
+
 ## 2026-12-05 01:15 — Gece vardiyası koordinasyonu ve sabah raporu
 - Görev: zamanlanmış gece görevi (Sami). Vardiya notundaki "ilk iş" listesi.
 - Yaptıklarım: ofisi sıfırladım. Deniz, Emre ve Elif'i aynı anda başlattım, Kerem'i sonda entegrasyon için. Kimlikleri ofis tablosuna yazdım. Sabah raporunu yazdım, vardiya notunu güncelledim. build123d-mcp bir kez kontrol edildi: CONNECTION_CLOSED.

@@ -1,5 +1,23 @@
 # Vardiya Notu
 
+## 2026-12-06 00:21 vardiyası — yapıldı
+- Ofis: Deniz, Emre, Ayşe aynı anda; Kerem gece sonunda entegrasyon (kimlikler `iletisim/ofis.md`). Elif, Zeynep, Burak, Can çağrılmadı. build123d-mcp yine CONNECTION_CLOSED → yedek yol, STEP yok.
+- Deniz: H1750/250 kg rev D seçenekleriyle RED (2,76–2,78, belirleyici B dikme alt ucu, alt e_y 65). **Paket B GEÇER** (S_b 3,12, X α 3,015). İki model hatası (X □50/45/40 → gerçek 50/44/38; basınç eşiği). `analiz/sonuclar/revD_H1750.md`.
+- Emre: rev D modeli 57,25 kg, katlı 67,6 L / 1117, çakışma 0; SD-KL rev B x4 + SD-DK-02 rev D resimleri; paket B modele işlenmedi.
+- Ayşe: `docs/denetim-2026-12-06.md` 8 ŞARTLI / 2 RED (KL-01 düğüm, KL-13 eski rev); Elif EN 1999 değerleri doğru.
+- Kerem: K-34…K-42 (paket B geçici kabul, □63,4 iç boru, kovan □70×2,5 L42 şartlı, KL-01 manşon, etiket H1000–1625 750 / H1750 250), şartname v1.8 §19, arayüzler a2.1, inceleme + entegrasyon 2026-12-06. KL-02/11/12/13 rev B ÇİZİM.
+- Sami'ye 3 karar: paket B + etiket; ≈ 60 kg ünite (iki kişi / Al); doğrulama yolu (FEA izni / test 5).
+
+### Sonraki gece ilk iş
+1. Sami'nin kararlarını oku (rapor-2026-12-06 SABAH ÖZETİ).
+2. **Emre:** `cad/parametreler.py` paket B (+ M_ETIKET sözlüğü) ve model; SD-KL-01 rev C (t2 L60 manşon), SD-DK-02 rev E (□63,4), antet malzeme satırı İ-8, KL-11 not 1 (İ-11); sonra SD-XC rev B, SD-BK-03-3, SD-PM-13 resimleri.
+3. **Deniz:** R-17 kovan yüzü (□70×2,5 L42; < 2,0 ise □72×3), KL-01 manşon hesabı, paket B CAD kaçıklıklarıyla tek koşu, H1125/H1250. Sonra R-20, R-21.
+4. **Ayşe:** SD-KL rev B + şartname v1.8 denetimi, test planı t1.2.
+5. Burak (ihtiyaçta): □63,4×2,5 ve □38×3 EN 10305-5 özel ölçü tedarik kontrolü.
+Öneri ofis: Emre + Deniz + Ayşe (Kerem sonda kısa).
+
+---
+
 ## 2026-12-05 00:21 vardiyası — yapıldı
 - Ofis: Deniz, Emre ve Elif aynı anda çalıştı; Kerem gece sonunda entegrasyon yaptı. Kimlikler `iletisim/ofis.md`. Ayşe, Zeynep, Burak ve Can çağrılmadı.
 - Çizim: SD-KL-01/02/11/12-13 (4 sayfa). Kerem: ÇİZİM, 7 bulgu. "Kontrol eden" antet satırı `cad/resim_KL.py`'de Emre'de bekliyor. KL-11/13'e Ø12 için rev B gerekli. SD-DK-02 ve SD-BK-03 rev C resimleri çıktı. Toplam 19 sayfa/grup. STEP yok.
