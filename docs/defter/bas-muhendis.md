@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 01:30 — v0 şartlı dondurma (K-43…K-47), SD-KL-01 rev C kapısı, şartname v1.9, a2.2, entegrasyon
+- Görev: Selin. KL-01 rev C kalite kapısı; teleskop boşluğu, X A/B, kovan/manşon, v0 dondurma KARAR'ları; şartname/arayüz; entegrasyon; skor tablosu kontrolü.
+- Yaptıklarım: SD-KL-01 rev C **ÇİZİM** (İ-16 antet ref v1.7·a2.0 → v1.9·a2.2, İ-17 kontrol eden, İ-18 H1750 render kovan □72×3 / H1750 yasak). K-43 geçici etiket H1000–H1500 750 kg, H1625/H1750 KULLANILMAZ; yol A sınırlayıcı SD-XC-05/DK-05 (X min boşluk ≈ 0 → rijit şim olamaz, esnek). K-44 X A/B iki varyant. K-45 kovan □72×3, KL-01 U t2,5. K-46 v0 şartlı dondu. K-47 δ_max kuralı. Skor tablosuna DÜZELTME satırı. Envanter %38,6 → ≈ %46 (TAHMİN).
+- Ürettiğim dosyalar: `docs/kararlar.md` (+5), `docs/sartname.md` (v1.9 §20), `docs/arayuzler.md` (a2.2 §5.9), `docs/inceleme-2026-12-07.md`, `docs/entegrasyon/2026-12-07.md`, `docs/skor-tablosu.md` (+1 satır).
+- Ofis görüşmeleri: kimse uyandırılmadı (Emre/Deniz bitirmişti, girdiler defterlerde tam). **Emre'ye not (12-08 ilk iş):** KL-01 rev C antet "Kontrol eden: K. Yıldız 2026-12-07", İ-16, İ-18. Deniz: K-43 sınırlayıcı koşusu.
+- TAHMİN: X min boşluk ≈ 0 (dış iç 38,25 ↔ □38 +0,25, el hesabı); envanter yüzdesi; S-5 (1) takvim +1 gece.
+- Açık / risk: sınırlayıcı −25 °C ve aşınma; düğüm pimi pay %3; Sami S-1…S-3, S-5, S-6.
+- Sonraki adım: 12-08 Emre dikme seti kapısı; Elif + Deniz sınırlayıcı sonucu ile K-43 kapanışı.
+
 ## 2026-12-06 — Çalışma yöntemi analizi (gece başına tek teslim, Prototip v0 takvimi)
 - Görev: Sami (Selin üzerinden): döngünün teşhisi, v0 iş envanteri, yöntem seçenekleri, takvim, % takibi, riskler. Yalnız öneri.
 - Yaptıklarım: 6 gecede 30 parça-resmi ÇİZİM → bugün 7 geçerli (%23), net 1,2/gece; DK-02 5 revizyon. Kök neden: sıra ters (çizim analizden önce), dondurma yok (6 şartname sürümü, 2 gecede 18 karar), dağınık kapsam (koordinasyon ≈ %32, geçersizleşen iş ≈ %14 TAHMİN). v0 envanteri 37 kalem / 7 İP, bugün %38,6 (katı %24,1). Öneri B "Dondur → Çiz → Denetle" + v0/v1 kuralı; v0 bitiş 12-13 (P80 12-16) araç kapalı, 12-18 (P80 12-21) ağ izniyle.

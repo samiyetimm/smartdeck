@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.8
+# SmartDeck Teknik Şartname — v1.9
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -851,9 +851,34 @@ LC-K4 "olası" (Sami 2026-12-05) → S_b ≥ 3,0. Paket B. Yük = üst palet + y
 - Kapandı: K-27 (askı → §19.2 tablosu), K-33 (kısmen, K-40), Ayşe Y-1 (K-35), Y-5 (K-41), KL-3 (t8, kaba hesap; bileşen testi kalır).
 - Açık: R-17 kovan yüzü (K-37 şartı), R-21 buton kilidi, R-20 BK-05 açık kesit, KL-2 düğüm (K-38 hesabı), ünite kütlesi ≈ 59,8 kg (TAHMİN) ↔ hedef 12 kg ([SAMİ KARARI], entegrasyon 2026-12-06 karar 2).
 
+## 20. § v1.9 — v0 şartlı dondurma, gerçek teleskop boşluğu, geçici etiket (2026-12-07)
+Kaynak: Deniz `analiz/sonuclar/paketB_v0.md`, Emre `cad/cikti/V2/paketB/ozet_paketB.md`, K-43…K-47. Çelişkide §20 > §19. Durum: taslak, ONAYSIZ. **v0'ın son sürümü** (K-46); sonraki değişiklik yalnız güvenlik RED'iyle.
+
+### 20.1 §19.1'e göre değişenler
+| Parça | v1.8 | **v1.9** |
+|---|---|---|
+| SD-DK-03A/B kovan | □70×2,5 L42 (şartlı) | **□72×3 L42** R6, iç 66 (K-45; R-17 2,41) |
+| X üst ucu B (D-1) | e_y 51 | **e_y 52** (dil–kovan 2 mm) |
+| SD-XC-01/03 | tek parça | **A/B varyantı** (kol-1/kol-2 delik konumları; damga + renk, K-44). SD-XC-01 L731 |
+| SD-KL-01 düğüm | manşon t2 L60 | **U büküm t2,5 L60**, iç 40,5 +0,3/0, üst açık (K-45) |
+| Katlı B ekseni | y 210 | **y 224** (katlı 71,3 L / 1117) |
+| Yeni (açık) | — | **SD-XC-05, SD-DK-05 bindirme boşluk sınırlayıcı** (K-43): X δ ≤ 1,0, dikme δ ≤ 2,0; esnek/ön gerilmeli, boruya yeni işlem yok |
+
+### 20.2 Yük etiketi (geçici; §19.2 tablosunun yerine) — K-43
+| Kademe | H | Etiket | S_b min (gerçek δ_max) |
+|---|---|---|---|
+| 0–4 | 1000 / 1125 / 1250 / 1375 / 1500 | **750 kg** | 4,81 / 4,53 / 4,13 / 3,72 / 3,32 |
+| 5 | 1625 | **KULLANILMAZ** | X 2,96 RED |
+| 6 | 1750 | **KULLANILMAZ** | X 2,65, dikme 2,97 RED |
+H1625/H1750 belirleyicisi LC-K4 sürtme (yükten bağımsız): yüksüz kullanım da yasaktır. Prototipte bu deliklerin RAL bandı üstüne "KULLANMA" etiketi. Sınırlayıcı GEÇER olunca §19.2 değerleri (750 / 250) yeniden koşuyla gelir. "Geçici" damgası §19.2'deki şartlarla sürer.
+
+### 20.3 Hesap kuralı — K-47
+δ_max gerçek kesit ve §13.8 toleranslarıyla (dış ±0,25, t ±%10, Z275) hesaplanır: dikme maks 2,6 / min 0,52; X maks 2,0 / min ≈ 0. Sabit adım varsayımı yasak.
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.9 | 2026-12-07 | Bölüm 20: v0 şartlı dondurma, kovan □72×3, B e_y 52, X A/B varyantı, KL-01 U t2,5, katlı y 224; gerçek δ_max kuralı; geçici etiket H1000–H1500 750 kg, H1625/H1750 kullanılmaz; bindirme sınırlayıcı (açık). Kerem Yıldız. |
 | v1.8 | 2026-12-06 | Bölüm 19: paket B (dış □70×2,5, iç □63,4×2,5, kovan □70×2,5 L42 şartlı, X iç □38×3,0, X üst dil uç A 42 / B 51, alt e_y 65, X uç pimi yatak kuralı, KL-01 düğüm manşonu); yük etiketi tablosu (H1000–H1625 750 kg, H1750 250 kg, geçici); basınç sınıfı göreli eşik; analiz kesit kaynağı kuralı; malzeme yazımı. §9.4-1 → §19.2. Kerem Yıldız. |
 | v1.7 | 2026-12-05 | Bölüm 18: iç boru □64,5×2,5 (min boşluk ≥ 0,5), H1500–H1750 750 kg etiketi askıda, X/bacak pimi Ø12, X alt burcu ortalı, pençe 19,2 kN korunur, R-22. Kerem Yıldız. |
 | v1.6 | 2026-12-04 | Bölüm 17: gerçek pim geometrisiyle hesap (R-15), t_cor kuralı, b0 = 76; sökülebilir kol, H'ye özgü X/bacak delikleri, başlık duvarı −5/−8, rev C halka z 3, teleskop mastarı; katlı ölçü ≈ 1063 (§8 Sami kararı). Kerem Yıldız. |

@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -218,9 +218,18 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | KL-3 | Kol düğümü | SD-KL-01 kolu saran **manşon t2 L60** (□44×2 ya da t2 büküm); 2 × t4 düğüm plakası manşona; manşon–kol çevre dikişi a ≤ 1,0; pim kaçıklığı 40 kalır; çatal iç 19 +0,5/0 | K-38; Ayşe KL-2 |
 | B-11 | Bacak iç kademe | SD-KL-13 □38×2,5 kalır (X'ten farklı et → stok etiketi/renk ayrımı, poka-yoke) | Deniz: bacak α ≥ 4,4 |
 
+### 5.9 a2.2 (2026-12-07) — v0 şartlı dondurma (K-43…K-46; mesaj yok, Emre/Deniz sonraki gece okur)
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| C-11 (rev 2) | Başlık kovanı | **□72×3 L42** R6, iç 66 ↔ iç boru 63,4 (çap boşluğu nom 2,6). B üst pim e_y 52 | K-45 |
+| X-11 | X kolu varyantı | SD-XC-01A/B, -03A/B: delik konumu kol başına; fabrika montajı, damga + renk | K-44 |
+| KL-3 (rev 2) | Kol düğümü | SD-KL-01-4 U t2,5 L60, iç 40,5 +0,3/0, üst açık; plakalar a1,4; manşon–kol 2 × L60 a1 | K-45 |
+| I-01 / X-12 | Bindirme boşluğu | Bindirme iki ucunda sınırlayıcı (SD-DK-05, SD-XC-05): etkin δ dikme ≤ 2,0, X ≤ 1,0; min boşluk dikme 0,52 / X ≈ 0 → esnek; boruya yeni işlem yok. AÇIK | K-43 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.2 | 2026-12-07 | §5.9: kovan □72×3, X A/B varyantı, KL-01 U t2,5, bindirme sınırlayıcı (açık). Kerem Yıldız. |
 | a2.1 | 2026-12-06 | §5.8: paket B: dikme □70×2,5 / □63,4×2,5 (min boşluk 0,52), kovan □70×2,5 L42 (R-17 şartlı), X iç kademe □38×3,0, X üst dil uç (A 42 / B 51), alt e_y 65 (y 100/700, SD-BK-03-3), X uç pimi yatak kuralı, KL-01 düğüm manşonu t2 L60, bacak iç □38×2,5 kalır. Kerem Yıldız. |
 | a2.0 | 2026-12-05 | §5.7: I-01 iç boru □64,5×2,5 (R-11 + dikme S_b), tapa □55×3, X/bacak kademe pimi Ø12, X alt burcu ortalı, kol katlı 645, dil b28/e1 16, R-15 kapandı → R-22 (dikme kaçıklık momenti, rev D). Kerem Yıldız. |
 | a1.9 | 2026-12-04 | §5.6: SD-DK-03A/03B (kovan □72×3, kapak t3, duvar t3 iç yüzü −5, iç tapa SD-DK-03-2, SD-DK-02 rev C Ø10,5 üstten 21 mm); X ve bacak □50/44/38×2,5, kol □40/35×1,5; X/bacak alt ucunda 8 mm kaçık burç; sürekli perforasyon iptal → H'ye özgü delikler (L_X, L_B tabloları); X orta pimi iptal; yatay kol sökülebilir, simetrik; bacak düğümünde tek pim + t8 dil; ünite bağlantısı (U-1); katlı poz F-1; R-15 X pim kaçıklığı; rev C halka z 3 öne alındı; Ayşe K-1…K-4. |
