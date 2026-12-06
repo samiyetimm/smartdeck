@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 02:00 — Paket B KARAR'ı (K-34…K-42), etiket tablosu, şartname v1.8, a2.1, kalite kapısı, entegrasyon
+- Görev: Selin Aydın (Ar-Ge Lideri). İstenenler: Deniz, Emre ve Ayşe'nin bulgularına KARAR; Emre'nin yeni resimlerinin incelemesi; §19 etiket tablosu; entegrasyon raporu.
+- Yaptıklarım:
+  - Kararlar: K-34 paket B kabul (dış □70×2,5, iç □63,4×2,5, X iç □38×3,0, üst dil A 42 / B 51, alt e_y 65); K-35 göreli basınç eşiği (yalnız ikincil üyeler; dikme/X/bacak her zaman basınç); K-36 iç boru □63,4 (min boşluk 0,52); K-37 kovan □70×2,5 L42, R-17 şartlı; K-38 KL-01 düğüm manşonu t2 L60; K-39 X uç pimi Ø10, boru duvarı yatak olamaz; K-40 K-33 kısmen kapandı; K-41 analiz kesitleri parametreler.py'den; K-42 etiket H1000–H1625 750 / H1750 250 kg (geçici).
+  - Sayılar (Deniz paket B): H1750 S_b 3,12, X α 3,015 (yükten bağımsız, pay %0,4), H1625 3,39, H1500 3,83, H1375 4,28, H1000 5,08; ünite ≈ 59,8 kg (TAHMİN; CAD rev D 57,25); katlı 67,6 L / 1117.
+  - İnceleme (6 parça no, 5 sayfa): KL-02/11/12/13 rev B **ÇİZİM**; KL-01 rev B **taslak** (düğüm RED); DK-02 rev D **taslak** (K-34 ile kesit geçersiz). Yeni bulgular İ-8…İ-15 (malzeme yazımı tutarsız, KL-11 notu, kovan kalibre, bacak/X stok ayrımı). Önceki İ-1…İ-7 hepsi kapandı.
+  - Şartname v1.8 §19 (kesitler, etiket tablosu §19.2, hesap kuralları), §9.4-1 yönlendirmesi; arayüzler a2.1 §5.8 (başlık a1.9 → a2.1 düzeltildi).
+- Ürettiğim dosyalar: `docs/kararlar.md` (+9), `docs/sartname.md` (v1.8), `docs/arayuzler.md` (a2.1), `docs/inceleme-2026-12-06.md`, `docs/entegrasyon/2026-12-06.md`.
+- Ofis görüşmeleri: Gece sonunda Emre'ye KARAR (parametreler.py paket B + M_ETIKET, KL-01 rev C, antetler) ve Deniz'e KARAR (K-35 onayı, □63,4, iş sırası R-17 → KL-01 → paket B koşusu + H1125/1250) gönderildi. İkisi de defterine not düştü (commit 9d05405, bbf74e7), uygulama sonraki gece. Soru sorulmadı; bütün girdiler defterlerde vardı. Ayşe uyandırılmadı.
+- Varsayımlar / TAHMİN'ler: □63,4 ile S_b −%0,5; kovan t2,5 yüz kapasitesi ×0,69; KL-01 manşon yeterli (hesap yok); kol t2 alternatifi SF ≈ 1,25; özel ölçülerde ek maliyet yok (Burak teyit etmedi); X iç □38×3 R_dış 6.
+- Açık sorular ve riskler: H1750 X payı %0,4 (FEA + test 5); R-17/R-20/R-21 üç gecedir hesapsız; KL-01 düğüm; paket B CAD'de yok (kaçıklıklar TAHMİN); kütle ≈ 60 kg ↔ 12 kg hedefi; Sami'nin 3 kararı (paket B/etiket, kütle, doğrulama yolu).
+- Sonraki adım: paket B modelinin kalite kapısı; Deniz CAD koşusu ve H1125/H1250 ile etiket tablosu; Sami kararlarını işlemek.
+
 ## 2026-12-05 01:00 — SD-KL kalite kapısı (4 sayfa ÇİZİM), K-25…K-33, a2.0, şartname v1.7, entegrasyon
 - Görev: Selin Aydın (Ar-Ge Lideri). İstenenler: Emre'nin SD-KL resimlerinin incelemesi; Deniz, Emre ve Elif önerilerine geçici kararlar; entegrasyon raporu.
 - Yaptıklarım:

@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.7
+# SmartDeck Teknik Şartname — v1.8
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -365,7 +365,7 @@ Diyagonal kol ilk modelde katlanmış boyu belirleyen elemandır. K1 alternatifi
 | Kademeden fazla yükleme | Her kademede "max. kg" etiketi bulunur (HESAP-BEKLİYOR). |
 
 ### 9.4 Etiket (her ünitede, darbeye ve soğuğa dayanıklı)
-1. Kademe tablosu: numara, renk, H, max. yük (kg), tenteli ve mega için max. üst yük yüksekliği (Bölüm 7).
+1. Kademe tablosu: numara, renk, H, max. yük (kg), tenteli ve mega için max. üst yük yüksekliği (Bölüm 7). **Güncel max. yük değerleri: §19.2 (v1.8, geçici).**
 2. "Üst palet durdurucu takozlara oturtulmalı ve kayışla bağlanmalıdır."
 3. "İstif tek başına devrilmeye karşı güvenli değildir. Araçta form kapalı yükleme ya da bağlama zorunludur."
 4. Tie-down bağlama sınırı ya da yasağı (LC8, **[SAMİ KARARI]**).
@@ -809,9 +809,52 @@ Kaynak: `docs/arayuzler.md` a1.9 §5.6, `docs/genel-yapi.md` g1.0, Ayşe denetim
 - **Pençe:** çekme ≥ 19,2 kN korunur (R-15 hesabı 18,4).
 - **Hesap kuralı ek:** dikme eğilmeli basınçta X pim kaçıklığı momenti modelde yer alır (§17.1); kesitle değil geometriyle azaltılması tercih edilir (rev D, R-22).
 
+## 19. § v1.8 — Paket B, yük etiketi tablosu ve hesap kuralları (2026-12-06)
+Kaynak: Deniz `analiz/sonuclar/revD_H1750.md` (paket B), Ayşe `docs/denetim-2026-12-06.md`, kararlar K-34…K-42. Çelişkide sıra: Bölüm 19 > 18 > 17 > … Durum: taslak, ONAYSIZ (CLAUDE.md kural 2). Paket B modeli CAD'de henüz yok; kaçıklık değerleri Emre TAHMİN'i.
+
+### 19.1 Kesitler ve geçmeler (K-34, K-36, K-37, K-39)
+| Parça | v1.7 | **v1.8** | Not |
+|---|---|---|---|
+| SD-DK-01 dikme dış boru | □70×2,0 | **□70×2,5** (iç 65) | Dış ölçü aynı → manşon, halka, L kılıf, BK-05, pim delikleri, katlı zarf değişmez |
+| SD-DK-02 dikme iç boru | □64,5×2,5 | **□63,4×2,5 ±0,25** (EN 10305-5 özel, iç 58,4) | Çap boşluğu nom 1,6 / **min 0,52 (≥ 0,5 şartı)** / maks ≈ 2,6. Deniz maks boşluğu δ_max'a katar |
+| SD-DK-03A/B başlık kovanı | □72×3 | **□70×2,5 L42** (dış boru stoğu) | Şartlı: R-17 kovan yüzü ≥ 2,0 (Deniz). Sağlamazsa □72×3 |
+| Başlık iç tapası | □55×3 | □55×3 | İç 58,4'te 1,7/taraf |
+| SD-XC-03 X iç kademe | □38×2,5 | **□38×3,0** (iç 32) | X orta □44×2,5 ↔ □38: geçme aynı (dış ölçü 38). Bacak iç kademesi SD-KL-13 □38×2,5 kalır |
+| X üst ucu | kaçıklık 57 | **dil t8 uç: B e_y 51 (D-1), A e_y 42 / e_x 55 (D-3)** | Dış pimle e_y ≤ 30 geometrik olarak alınamaz (K-40) |
+| X alt ucu | ortalı burç, e_y 57 | ortalı burç, **alt pim y 100 / 700, e_y 65**, kulak SD-BK-03-3 45×60×4 | K-29'un çakışma çözümü (Emre) |
+| X uç pimi | Ø10 | Ø10, **yatak t2,5 boru duvarı olamaz** (P8 0,93): üst dil t8 (1,64), alt burç ≥ 50 mm | K-39 |
+| SD-KL-01 düğüm | 2 × t4 plaka, kol duvarına | **manşon t2 L60** üzerine 2 × t4 plaka; çevre dikişi a ≤ 0,7·t_min | K-38; Deniz hesap + bileşen testi |
+
+Malzeme ve yüzey yazımı (bütün resimlerde aynı, §13.7-2/3): **S350GD+Z275 (EN 10346, Sendzimir), boyut toleransı EN 10305-5; kesim/kaynak yerinde Zn-zengin boya rötuşu.** Plakalar S355MC (EN 10149-2), burçlar EN 10305-1 (inceleme İ-8).
+
+### 19.2 Yük etiketi tablosu (geçici; §9.4-1 ve §13.7'nin uygulaması) — K-42
+LC-K4 "olası" (Sami 2026-12-05) → S_b ≥ 3,0. Paket B. Yük = üst palet + yük.
+| Kademe | H (mm) | RAL | Etiket max. üst yük | Dikme S_b | X α | Doğrulama |
+|---|---|---|---|---|---|---|
+| 0 | 1000 | 9016 | **750 kg** | 5,08 | 5,85 | Deniz koşusu ✔ |
+| 1 | 1125 | 1023 | **750 kg** | — | — | Ara değer; **tek koşu zorunlu** (Deniz) |
+| 2 | 1250 | 2004 | **750 kg** | — | — | Ara değer; **tek koşu zorunlu** (Deniz) |
+| 3 | 1375 | 3020 | **750 kg** | 4,28 | 4,30 | ✔ |
+| 4 | 1500 | 5015 | **750 kg** | 3,83 | 3,83 | ✔ |
+| 5 | 1625 | 6024 | **750 kg** | 3,39 | 3,39 | ✔ (X uç pimi yatağı dil/□38×3 şartıyla) |
+| 6 | 1750 | 9005 | **250 kg** | 3,12 | 3,015 | ✔ (model 750 kg'ı da geçiriyor: X payı %0,4 → etiket 250 kg, Sami) |
+- Etiket "geçici" damgalıdır: (a) H1125/H1250 koşuları, (b) paket B'nin CAD kaçıklıklarıyla tek koşusu, (c) FEA (Ø12,5 delikli X iç kademesi), (d) test 5 (X tam boy eksenel basınç ≥ 31,5 kN; dikmeye eğilmeli basınç N 2 kN + M 1,0 kN·m × 3), (e) ankraj B4 tamamlanınca kalkar.
+- Etiket yerleşimi: her dikme deliğinin RAL bandında kademe no + max. kg; ünite etiketinde tam tablo (§9.4). H1750'nin 250 kg'ı kırmızı çerçeveyle ayrıca vurgulanır (TAHMİN; Zeynep etiket tasarımı).
+- `cad/parametreler.py`: `M_UST = 750` en yüksek etiket olarak kalır; kademe etiketi `M_ETIKET = {1000: 750, …, 1625: 750, 1750: 250}` olarak eklenir (Emre, sonraki gece). Analiz her H'de `M_ETIKET[H]` kullanır, `M_UST`'u değil.
+
+### 19.3 Hesap kuralları (bağlayıcı) — K-35, K-41
+1. **Basınç sınıfı:** \|N\| < %1 N_pl olan ikincil üye (kol, plaka, kulak) eğilme üyesidir (S ≥ 2,0). Dikme, X ve bacak her durumda basınç üyesidir (S_b ≥ 3,0, §13.2). Sınıflamaya duyarlı sonuç iki sınıfla raporlanır.
+2. **Kesit kaynağı:** analiz bütün kesitleri `cad/parametreler.py`'den okur, kendi kesit kuralı türetmez. 2026-12-04…05 X sonuçları iyimser sayılır (□50/45/40 hatası).
+3. **P8–P10 (servis) pim şartları** izinli yük bisection'ında ayrı şart olarak yer alır (Ayşe Y-2).
+
+### 19.4 Bu sürümde kapananlar / açık kalanlar
+- Kapandı: K-27 (askı → §19.2 tablosu), K-33 (kısmen, K-40), Ayşe Y-1 (K-35), Y-5 (K-41), KL-3 (t8, kaba hesap; bileşen testi kalır).
+- Açık: R-17 kovan yüzü (K-37 şartı), R-21 buton kilidi, R-20 BK-05 açık kesit, KL-2 düğüm (K-38 hesabı), ünite kütlesi ≈ 59,8 kg (TAHMİN) ↔ hedef 12 kg ([SAMİ KARARI], entegrasyon 2026-12-06 karar 2).
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.8 | 2026-12-06 | Bölüm 19: paket B (dış □70×2,5, iç □63,4×2,5, kovan □70×2,5 L42 şartlı, X iç □38×3,0, X üst dil uç A 42 / B 51, alt e_y 65, X uç pimi yatak kuralı, KL-01 düğüm manşonu); yük etiketi tablosu (H1000–H1625 750 kg, H1750 250 kg, geçici); basınç sınıfı göreli eşik; analiz kesit kaynağı kuralı; malzeme yazımı. §9.4-1 → §19.2. Kerem Yıldız. |
 | v1.7 | 2026-12-05 | Bölüm 18: iç boru □64,5×2,5 (min boşluk ≥ 0,5), H1500–H1750 750 kg etiketi askıda, X/bacak pimi Ø12, X alt burcu ortalı, pençe 19,2 kN korunur, R-22. Kerem Yıldız. |
 | v1.6 | 2026-12-04 | Bölüm 17: gerçek pim geometrisiyle hesap (R-15), t_cor kuralı, b0 = 76; sökülebilir kol, H'ye özgü X/bacak delikleri, başlık duvarı −5/−8, rev C halka z 3, teleskop mastarı; katlı ölçü ≈ 1063 (§8 Sami kararı). Kerem Yıldız. |
 | v1.5 | 2026-12-03 | Bölüm 16: pençe ≥ 19,2 kN (Deniz rev B), T-14.6/7 pençe çekme testi, test 6 kapsamına SD-BK-05; rev C halka z 3 koşulu. Kerem Yıldız. |
