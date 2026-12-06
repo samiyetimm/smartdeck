@@ -1,0 +1,129 @@
+{
+ "kaynak": [
+  "kuvvet_1000_750.json",
+  "kuvvet_1125_750.json",
+  "kuvvet_1250_750.json",
+  "kuvvet_1375_750.json",
+  "kuvvet_1500_750.json",
+  "kuvvet_1625_750.json",
+  "kuvvet_1750_250.json",
+  "kuvvet_1750_750.json"
+ ],
+ "R17_70x2.5": {
+  "kovan": "□70×2.5",
+  "N_yuz_B": 13800.458455553277,
+  "M_ip_B": 289809.6275666188,
+  "N_kulak_A": 12243.793741773226,
+  "M_ip_A": 287729.15293167083,
+  "M_kapak": 63450.0,
+  "S": {
+   "B_kapakli": [
+    2.955742254336959,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "B_kapaksiz": [
+    0.7196356410412019,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "A": [
+    0.8903947299218059,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ],
+   "A_kulak_yalniz": [
+    0.7295208706909564,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ],
+   "B_dikis_yuz": [
+    2.2847337073895777,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "kapak_dikis": [
+    6.7021440557825995,
+    "H1000/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "A_dikis_kulak": [
+    2.396233229985259,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ]
+  }
+ },
+ "R17_72x3": {
+  "kovan": "□72×3",
+  "N_yuz_B": 19684.20885273224,
+  "M_ip_B": 413368.38590737706,
+  "N_kulak_A": 17556.19617965352,
+  "M_ip_A": 412570.6102218577,
+  "M_kapak": 63450.0,
+  "S": {
+   "B_kapakli": [
+    4.215906887194913,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "B_kapaksiz": [
+    1.0264483822582513,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "A": [
+    1.2069231306511303,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ],
+   "A_kulak_yalniz": [
+    1.046049271420281,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ],
+   "B_dikis_yuz": [
+    2.2847337073895777,
+    "H1750/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "kapak_dikis": [
+    6.7021440557825995,
+    "H1000/750 LC-K4 sürtme 3.7kN B2_H y+ yüklü X çapraz 2a"
+   ],
+   "A_dikis_kulak": [
+    2.396233229985259,
+    "H1750/750 LC-K4 sürtme 3.7kN A1_H y+ yüklü X çapraz 1b"
+   ]
+  }
+ },
+ "KL01": {
+  "manson": "□44×2 L60",
+  "N_yuz": 14979.850101613087,
+  "M_ip": 299597.00203226175,
+  "S": {
+   "manson_yuz": [
+    1.2072949029573958,
+    "H1000/750 LC-K2 tek kol2 1/4-1/2 1.5W+0.1g x+ kol2"
+   ],
+   "plaka_dikis": [
+    1.7912589900471099,
+    "H1000/750 LC-K4 sürtme 3.7kN B1_H x+ yüklü kol2"
+   ],
+   "manson_kol_dikis": [
+    8.732043212963918,
+    "H1000/750 LC-K4 sürtme 3.7kN B1_H x+ yüklü kol2"
+   ],
+   "pim_P6": [
+    0.9960445055316953,
+    "H1750/750 LC-K4 sürtme 3.7kN B1_H x+ yüklü kol2"
+   ],
+   "pim_P1": [
+    2.5273385860163704,
+    "H1625/750 LC-K3a oturtma φK=3.65 ex+ey+ kol2"
+   ],
+   "plaka_ezilme_P3": [
+    2.997555180606987,
+    "H1625/750 LC-K3a oturtma φK=3.65 ex+ey+ kol2"
+   ]
+  }
+ },
+ "X_uc": {
+  "F_X_maks": 10524.292645068606,
+  "pim_P6": 1.0572182242269184,
+  "pim_P1": 1.464924543239015,
+  "catal_P3_S235": 1.1305182365372357,
+  "catal_P8_S235": 1.0718059997396117,
+  "catal_P5_a": 0.8533081524901693,
+  "dil_P8": 1.6191111910960092,
+  "not": "oranlar hedefe bölünmüş (≥ 1 geçer); P8 servis zarfı yerine olası maks (muhafazakâr)"
+ }
+}
