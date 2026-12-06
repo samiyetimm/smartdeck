@@ -12,10 +12,10 @@ Bu gece ofiste: Deniz Arslan (yapisal-analiz), Emre Kaya (mekanik-tasarim), Ayş
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (başlatılınca ListAgents) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (başlatılınca ListAgents) | çalışıyor |
-| kalite-test | Ayşe Koç | (başlatılınca ListAgents) | çalışıyor |
-| bas-muhendis | Kerem Yıldız | — | gece sonunda |
+| yapisal-analiz | Deniz Arslan | a27b440e54c2b8689 | bitti |
+| mekanik-tasarim | Emre Kaya | a5be14b42071a87cf | bitti |
+| kalite-test | Ayşe Koç | a8b870ba57678489e | bitti |
+| bas-muhendis | Kerem Yıldız | — | entegrasyon (çalışıyor) |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-05: Kerem ad9dd02bcb614741f, Emre a7d210fb4c906b91e, Deniz a9fc35539e4411edc, Elif a190d53f9d985c705
