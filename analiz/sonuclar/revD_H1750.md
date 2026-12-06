@@ -58,7 +58,7 @@ Kaçıklık: üst X pimi e_y (A tepesi / B tepesi), alt X pimi e_y. Kol-2 e_x 55
 - Kütle: paket B ≈ **+4,4 kg/ünite** rev C'ye göre (K-26 1,82 + dış t2,5 1,95 − iç 63,5 0,15 + □38×3 0,71 + Ø12 0,13 − D-1 0,05; TAHMİN). CAD rev D 57,3 kg → ≈ **59,8 kg**. Kerem'in K-33 hedefi (< 1 kg) tutmuyor; geometriyle (kaçıklık) kazanılan pay küçük (A2 için +%10), asıl kayıp alt kaçıklıkta.
 
 ## 5. Öneriler (KARAR Kerem / Sami)
-1. **SD-DK-01 dış boru □70×2,5, SD-DK-02 iç boru □63,5×2,5** (EN 10305-5 özel ölçü; dış ölçü 70 aynı → BK-05 manşon, halka, kovan değişmez). Emre: kovan □72×3 (iç 66) ↔ iç 63,5 boşluğu 2,5, tapa □55 kontrolü. Elif: geçme boşluğu teyidi.
+1. **SD-DK-01 dış boru □70×2,5, SD-DK-02 iç boru □63,5×2,5** (EN 10305-5 özel ölçü; dış ölçü 70 aynı → BK-05 manşon, halka, kovan değişmez). Emre cevabı (el hesabı): geçme çap boşluğu nom 1,5 / **min 0,42** (Elif R-11 sınırı 0,5'in altında → iç □63,4 ya da t toleransı −%5; Elif kararı; □63,4 ile A2 α ≈ −%0,5, TAHMİN); kovan □72×3 yerine **dış boru stoğu □70×2,5 L42** (boşluk aynı); tapa □55 1,75/taraf uygun; dış ölçü 70 → manşon, L kılıf, pim deliği, katlı zarf değişmez; kütle ≈ +2,6 kg/ünite → ≈ 59,9 kg (TAHMİN).
 2. **X iç kademe □38×3,0** (iç ölçü 32; uç pim P8 için de gerekli). Bacak 2,5 kalır (α ≥ 4,4).
 3. D-1 + D-3 üst uç (A 42 / B 51), D-2 gereksiz. Alt e_y 65 (K-29) paket B ile kabul.
 4. Basınç sınıfı eşiği (|N| < %1 N_pl → eğilme üyesi) Kerem onayına. Eski X ölçüsü hatası nedeniyle rev C X sonuçlarını iyimser say.
