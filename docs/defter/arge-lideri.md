@@ -4,6 +4,17 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 01:00 — Gece vardiyası: paket B v0 dondurma
+- Görev: zamanlanmış gece görevi (Sami). Vardiya notu ilk iş + Kerem'in yöntem önerisi 12-07 satırı (Sami S-1…S-3 cevapsız).
+- Yaptıklarım: ofis sıfırlandı; Emre + Deniz aynı anda (tek hedef), sonra Kerem kapı + entegrasyon. Rapor `docs/rapor-2026-12-07.md`, vardiya notu.
+- Sonuçlar: ünite 59,56 kg, katlı 71,3 L / 1117; KL-01 rev C ÇİZİM; teleskop boşluğu hatası → H1625/H1750 RED, etiket H1000–H1500 750 kg; v0 şartlı dondu (K-46).
+- Ürettiğim dosyalar: `docs/rapor-2026-12-07.md`, `docs/vardiya-notu.md`, `iletisim/ofis.md`.
+- Ofis görüşmeleri: Emre ↔ Deniz doğrudan (R-17, KL-01 U manşon, CAD kaçıklıkları); aracılık yok.
+- Varsayımlar / TAHMİN'ler: v0 %46; sınırlayıcı konsepti hesapsız.
+- Açık sorular ve riskler: Sami S-1, S-5, S-6 (+ S-4 ağ izni); H1750 şu an kullanılmaz.
+- Sonraki adım: 12-08 Emre (dikme resim seti) + Deniz + Elif (sınırlayıcı).
+- Token (alt ajanlar): Emre 268k, Deniz 203k, Kerem 122k ≈ 593k (dün 868k).
+
 ## 2026-12-06 01:45 — Gece vardiyası koordinasyonu ve sabah raporu
 - Görev: zamanlanmış gece görevi (Sami). Vardiya notundaki "ilk iş" listesi; Sami kararları 12-05 (LC-K4 olası, H1750 250 kg).
 - Yaptıklarım: ofisi sıfırladım; Deniz, Emre, Ayşe'yi aynı anda başlattım; bitince Kerem'i entegrasyon için. Kimlikleri ofis tablosuna yazdım. Sabah raporu, vardiya notu. build123d-mcp bir kez kontrol: CONNECTION_CLOSED. Render PNG'lerini açıp gölgeli katı olduğunu kontrol ettim.

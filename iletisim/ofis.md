@@ -14,7 +14,7 @@ Bu gece ofiste: Emre Kaya (mekanik-tasarim) ve Deniz Arslan (yapisal-analiz) —
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
 | mekanik-tasarim | Emre Kaya | a43976d4904dd2967 | bitti |
 | yapisal-analiz | Deniz Arslan | ab01378078a8d7ef9 | bitti |
-| bas-muhendis | Kerem Yıldız | — | gece sonunda |
+| bas-muhendis | Kerem Yıldız | a82cac5a91e66f381 | bitti |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-06: Deniz a27b440e54c2b8689, Emre a5be14b42071a87cf, Ayşe a8b870ba57678489e

@@ -1,5 +1,21 @@
 # Vardiya Notu
 
+## 2026-12-07 00:21 vardiyası — yapıldı
+- Sami S-1…S-3 (Kerem yöntem önerisi) cevapsızdı → B yönteminin 12-07 satırı uygulandı: tek hedef "paket B v0 dondurma", Emre + Deniz aynı anda, Kerem sonda kapı. Kimlikler `iletisim/ofis.md`. build123d-mcp yine CONNECTION_CLOSED → yedek yol, STEP yok.
+- Emre: parametreler.py paket B + model 59,56 kg, katlı 71,3 L / 1117, çakışma 0; 4 render (TASLAK); SD-KL-01 rev C resmi (U t2,5 manşon).
+- Deniz: R-17 □70×2,5 RED → □72×3 (2,41); KL-01 U t2,5 2,55; **teleskop boşluğu model hatası** → H1625 X 2,96, H1750 X 2,65 / dikme 2,97 RED; H1000–H1500 750 kg GEÇER (H1125/H1250 dahil).
+- Kerem: KL-01 rev C ÇİZİM (İ-16…18), K-43…K-47, v0 ŞARTLI DONDU (K-46), şartname v1.9 §20, a2.2, entegrasyon 2026-12-07. Etiket: H1000–H1500 750, H1625–1750 KULLANILMAZ.
+- Sami'ye 3 karar: S-1 yöntem, S-5 1,75 m (sınırlayıcı / H1500), S-6 Al v1'e.
+
+### Sonraki gece ilk iş
+1. Sami kararlarını oku (rapor-2026-12-07 SABAH ÖZETİ; S-1, S-5, S-6; S-4 ağ izni 12-09'a kadar).
+2. **Emre:** İ-16…18 (antet v1.9·a2.2, K-45, kontrol eden "K. Yıldız 2026-12-07", render kovan □72×3 + "H1750 KULLANILMAZ"); dikme grubu resim seti (DK-01/02 rev E, DA/DB-00, BK-03-3, BK-05, DK-03A/B □72×3).
+3. **Deniz + Elif:** sınırlayıcı SD-XC-05/SD-DK-05 konsepti (Elif 2 konsept + malzeme, −25 °C, Z275, aşınma), temas kuvveti, H1625/H1750 bisection; R-20, R-21. Emre sınırlayıcıyı yalnız Deniz GEÇER dedikten sonra çizer.
+4. Ayşe: 12-09 (KL rev B + KL-01 rev C + v0 analiz yöntemi; düğüm test yükü yeniden tanımı K-47).
+Öneri ofis: Emre + Deniz + Elif (3 ajan), Kerem sonda kısa.
+
+---
+
 ## 2026-12-06 00:21 vardiyası — yapıldı
 - Ofis: Deniz, Emre, Ayşe aynı anda; Kerem gece sonunda entegrasyon (kimlikler `iletisim/ofis.md`). Elif, Zeynep, Burak, Can çağrılmadı. build123d-mcp yine CONNECTION_CLOSED → yedek yol, STEP yok.
 - Deniz: H1750/250 kg rev D seçenekleriyle RED (2,76–2,78, belirleyici B dikme alt ucu, alt e_y 65). **Paket B GEÇER** (S_b 3,12, X α 3,015). İki model hatası (X □50/45/40 → gerçek 50/44/38; basınç eşiği). `analiz/sonuclar/revD_H1750.md`.
