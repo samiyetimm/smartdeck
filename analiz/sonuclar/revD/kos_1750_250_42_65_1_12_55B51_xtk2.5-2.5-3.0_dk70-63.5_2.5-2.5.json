@@ -1,0 +1,89 @@
+{
+ "H": 1750.0,
+ "M_UST": 250.0,
+ "EY_UST": 42.0,
+ "EY_UST_B": 51.0,
+ "EY_ALT": 65.0,
+ "EX2": 55.0,
+ "ic_64.5x2.5": true,
+ "pim_X": 12.0,
+ "S_b": [
+  3.0145308068974974,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "alfa_min": [
+  2.789623966287628,
+  "LC-K1b 1kN kol1_orta y+ boş"
+ ],
+ "lam": [
+  7.204957817477782,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_guv": [
+  1.0048436022991658,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_tum": [
+  0.9312604314083549,
+  "LC1 statik 1,0g"
+ ],
+ "kaza": [
+  1.8625208628167098,
+  "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+ ],
+ "Rz_min": [
+  -9206.639488892493,
+  "LC-K4 sürtme 3.7kN B2_H y- boş"
+ ],
+ "uye_dikme": {
+  "oran": 1.0408624489901102,
+  "uye": "Dikme A2",
+  "alfa": 3.1225873469703305,
+  "N_N": -10215.862011075544,
+  "M_Nmm": 610617.7402619105,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A2_H y+ yüklü"
+ },
+ "uye_x_capraz": {
+  "oran": 1.0048436022991658,
+  "uye": "X çapraz 1b",
+  "alfa": 3.0145308068974974,
+  "N_N": -10510.71235949808,
+  "M_Nmm": 6.958811479154974,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ },
+ "uye_yatay_kol": {
+  "oran": 1.394811983143814,
+  "uye": "Yatay kol 1",
+  "alfa": 2.789623966287628,
+  "N_N": 0.0,
+  "M_Nmm": 257676.34747886469,
+  "basinc": false,
+  "LC": "LC-K1b 1kN kol1_orta y+ boş"
+ },
+ "uye_diyag_kol": {
+  "oran": 1.5638729637020037,
+  "uye": "Diyagonal kol 2A",
+  "alfa": 4.691618891106011,
+  "N_N": -6453.38224370914,
+  "M_Nmm": 0.38958967142389156,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ },
+ "pim_dikme": [
+  1.4925406910106662,
+  "P8",
+  "LC1 statik 1,0g"
+ ],
+ "pim_x_capraz": [
+  1.1100624342388135,
+  "P2",
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "pim_diyag_kol": [
+  1.4735181078978503,
+  "P10",
+  "LC1 statik 1,0g"
+ ]
+}

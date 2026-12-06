@@ -4,6 +4,22 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-06 03:40 — Rev D: H1750 / 250 kg en hafif kombinasyon + izinli yük
+- Görev: Selin (vardiya). Sami kararları: LC-K4 olası (S_b ≥ 3,0), H1750 250 kg. (1) H1750'yi geçiren en hafif kombinasyon (K-26, K-28, K-29, rev D kaçıklığı, gerekirse dikme), (2) H1000–H1625 izinli yük, (3) R-17/R-21.
+- Yaptıklarım:
+  - `revD_H1750.py`: üst/alt (A/B ayrı) X pim kaçıklığı (0 → rijit bağ yok; EY = 0 tekil matris sorunu çözüldü), kademe başına b_k (K-26 □64,5), Ø12 p1 28, göreli basınç eşiği, M_UST argümanla. Baz rev C ile birebir (S_b 2,242, P8 0,943).
+  - **İki model hatası:** (a) X/bacak kademeleri □50/45/40 alınmıştı, gerçek □50/44/38 → H1750 X α 3,02 → 2,70 (güvensiz taraf, 12-04'ten beri); (b) mutlak basınç eşiği yatay kolu 3,0'a bölüyordu (Ayşe bulgusu) → |N| < %1 N_pl eğilme (Kerem onayına).
+  - Tarama (H1750, 250 kg): K-26+Ø12 üst 57/alt 65 2,72; D-1/D-3/D-2 üst seçenekleri 2,76–2,78 (belirleyici B dikmesi ALT ucu: N 1,8 kN, M 0,98 kN·m, alt e_y 65 + e_x 55). Alt 57'de A2 3,16. Gerçek X 2,67–2,70 RED → X iç kademe □38×3,0 ile 3,015–3,05.
+  - **Paket B GEÇER:** dış □70×2,5 + iç □63,5×2,5 + □38×3 + D-1/D-3 + alt 65 → H1750 250 kg S_b 3,12, X 3,015, oran_guv 1,005, λ 7,2, kaza 1,86. Kütle ≈ +4,4 kg/ünite rev C'ye göre (≈ 59,8 kg, TAHMİN).
+  - İzinli (paket B): H1000 (5,08), H1375 (4,28), H1500 (3,83), H1625 (3,39) → 750 kg; H1750 250–750 hepsi geçer (3,12 → 3,03; X 3,011–3,015 yükten bağımsız, K4) → etiket 250 kg önerisi. Paket A (dış t2,0): H1500 750 geçer, H1625 750 RED (2,90), H1750 250 RED.
+  - Alt X dili L150 (Emre): X Ncr t8 −%58 / t10 −%28 / t12 −%9 → önerilmez (TAHMİN). Kaçık burç: X ≈ 2,75–2,90 RED.
+  - X uç pimi Ø10 P8: boru t2,5 0,93 → □38×3 1,12 / dil t8 1,64.
+- Ürettiğim dosyalar: `analiz/revD_H1750.py`, `analiz/revD_tani.py`, `analiz/revD_dil_ncr.py`, `analiz/sonuclar/revD_H1750.md`, `analiz/sonuclar/revD/*.json` (+ `tarama_eski/`), `docs/skor-tablosu.md` (rev D analiz sütunları + D-B satırı).
+- Ofis görüşmeleri: Emre: rev D seçenekleri D-1 (e_y 51), D-2 (B 25, +2 adım), D-3 (A 42). Belirleyicinin A2 olduğunu bildirdim. Sonra alt 65 (K-29) ile B alt ucunun RED olduğunu ilettim. Emre alt dil (e_y 54, L150, t10) önerdi, burkulma bende: RED/önerilmez. D-1+D-3 üzerinde anlaştık, D-2 gereksiz. Ayşe: K1b mutlak eşik bulgusu (düzeltildi), P8 ayrı şart (izin şartına eklendi), alt pim 65 bilgisi; KL soruları → KL-13 t8 GEÇER, KL-01-3 t4/t1,5 düğüm RED ADAYI (kaba).
+- Varsayımlar / TAHMİN'ler: kaçıklık değerleri Emre TAHMİN (CAD'de değil); taban mafsallı; göreli eşik %1 N_pl; kütle farkları el hesabı; dil Ncr çatal tutmasız; KL-01-3 akma çizgisi kaba; H1125–H1250 ara değer (koşulmadı).
+- Açık sorular ve riskler: H1750 X payı %0,4 (K4'e bağlı) → test 5 (X basınç ≥ 31,5 kN) + FEA; paket B kütle +4,4 kg (K-33 hedefi < 1 kg tutmuyor); eşik KARAR Kerem; rev C X sonuçları iyimser; R-17, R-21 yine yapılmadı; KL-01-3 düğüm.
+- Sonraki adım: Kerem kararından sonra paket B'yi CAD kaçıklıklarıyla tek koşu; KL-01-3 detay; R-17/R-21; v13 eşiğini ana koda taşı (Kerem onayıyla).
+
 ## 2026-12-05 00:52 — R-15 gerçek pim geometrisi + t_cor yeniden koşusu, rev C doğrulaması
 - Görev: Selin (vardiya): R-15 yeniden koşusu, rev C halka z3 doğrulaması, kısa detaylar (dil t8, R-18, R-17, R-20, R-21), Elif'e eleman kriter tablosu.
 - Yaptıklarım:
