@@ -4,7 +4,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
-## 2026-12-07 02:40 — Paket B v0 doğrulaması: R-17, KL-01, tek koşu (gerçek δ_max)
+## 2026-12-07 00:52 — Paket B v0 doğrulaması: R-17, KL-01, tek koşu (gerçek δ_max)
 - Görev: Selin (vardiya), Kerem §4.2 12-07 satırı: paket B v0 dondurma doğrulaması.
 - Yaptıklarım: R-17 □70×2,5 **RED** (A tepe D-3, S 1,78) → yedek □72×3 uygulandı (S 2,41). KL-01: kapalı □44×2 2,41, ama geometride sığmadı. Emre U t2 önerdi: RED (1,72). U t2,5 GEÇER (2,55), Emre modele ve resme işledi. Düğüm pimi Ø10 P6 2,07 (pay %3). X uç pimi/çatal GEÇER. **Yeni model hatası:** δ_max adımı 5 sabit alınıyordu; gerçek dikme 2,6, X 2,0 → H1750 X α 3,015 → **2,645**, dikme A2 3,11 → **2,97**, H1625 X **2,96** RED. H1000–H1500 750 kg GEÇER. H1125/H1250 750 kg GEÇER (4,53 / 4,13). B e_y 51/52 etkisiz. A e_y 51: A2 2,85 RED.
 - Ürettiğim dosyalar: `analiz/paketB_v0.py`, `analiz/paketB_v0_detay.py`, `analiz/sonuclar/paketB_v0.md`, `analiz/sonuclar/paketB_v0/*.json`.
