@@ -104,7 +104,7 @@ def _kare_boru(b, t, ro, L, z0, delik_z, ad, renk):
 
 
 def kovan():
-    return _kare_boru(P.DK1_B, P.DK1_T, P.DK_RO, P.DK3_KOVAN_L, Z_ALT, P.DK3_PIM_Z, "SD-DK-03-1", GALV)
+    return _kare_boru(P.DK3_KOVAN_B, P.DK3_KOVAN_T, 2.0 * P.DK3_KOVAN_T, P.DK3_KOVAN_L, Z_ALT, P.DK3_PIM_Z, "SD-DK-03-1", GALV)
 
 
 def tapa():
@@ -126,15 +126,17 @@ def _gruplar(tip):
     xc, xh, xt = P.DK3_XCAT
     zk = P.DK3_KOL_PIM_Z - 30.0             # −47 (delik alttan 30, üstten 17)
     d = P.XC_DELIK_D
+    kd = (P.DK3_KOVAN_B - P.DK1_B) / 2      # paket B □72×3: kovan dış yüzü dikme yüzünden 1 dışarı
+    KY = P.DK1_B + kd                         # kovan +x/+y yüzü (71)
     p = {"SD-DK-03-1 kovan": kovan(), "SD-DK-03-2 iç tapa": tapa(),
          "SD-DK-03-3 kapak": kapak(),
          "SD-DK-03-4 duvar -x": prizma(duvar_kesit(-G_D, X_D0), "y", X_D0, P.DK3_DUVAR_BOY_Y, "SD-DK-03-4",
                                        DUVAR_RENK),
          "SD-DK-03-5 duvar -y": prizma(duvar_kesit(-G_D, X_D0), "x", -G_D, P.DK3_DUVAR_BOY_X, "SD-DK-03-5",
                                        DUVAR_RENK),
-         "SD-DK-03-6 ara lam -x": plaka_x(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
+         "SD-DK-03-6 ara lam -x": plaka_x(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D - kd, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
                                           "SD-DK-03-6", RENK),
-         "SD-DK-03-6 ara lam -y": plaka_y(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
+         "SD-DK-03-6 ara lam -y": plaka_y(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D - kd, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
                                           "SD-DK-03-6", RENK),
          "SD-DK-03-7 sırt": plaka_y(sirt[0], sirt[1], -P.DK3_SIRT_H, 0.0, P.DK1_B, 4.0, (), "SD-DK-03-7", RENK)}
     if P.X_UST_DIL:
@@ -146,7 +148,7 @@ def _gruplar(tip):
                                                    KAYNAKLI)
     a0 = P.DK1_B / 2 - P.DK3_KOL_ACIKLIK / 2
     for i, y0 in enumerate((a0 - t, a0 + P.DK3_KOL_ACIKLIK)):
-        p[f"SD-DK-03-9 kol kulağı #{i+1}"] = plaka_y(P.DK1_B, P.DK1_B + c, zk, zk + h, y0, t,
+        p[f"SD-DK-03-9 kol kulağı #{i+1}"] = plaka_y(KY, P.DK1_B + c, zk, zk + h, y0, t,
                                                      [(P.DK1_B + 22.0, P.DK3_KOL_PIM_Z, d)], "SD-DK-03-9", KAYNAKLI)
     return p
 
@@ -157,7 +159,8 @@ def _xcat_dil(tip, xs, sirt):
     (y 61) + kapak altına kaynaklı, yatay kol uç pimi ucu için çentik (y 61–66, z' −25…−9) → SD-DK-03-8A. B (D-1, kol-1 x 35):
     y 70–100 (pim 86 yerel = 714 global, e_y 51), kovan yüzü + kapak → SD-DK-03-8B. Sırt t4 z' −8…0 plakalar arasında."""
     yp = P.X_UST_Y_A if tip == "A" else P.PALET_W - P.X_UST_Y_B
-    y0 = yp - P.XCAT_PIM_DERIN; y1 = y0 + P.XCAT_DERIN; z0 = P.XCAT_Z0; t = P.XCAT_T; d = P.XC_DELIK_D
+    KY = P.DK1_B + (P.DK3_KOVAN_B - P.DK1_B) / 2
+    y0 = yp - P.XCAT_PIM_DERIN if tip == "A" else KY; y1 = yp - P.XCAT_PIM_DERIN + P.XCAT_DERIN; z0 = P.XCAT_Z0; t = P.XCAT_T; d = P.XC_DELIK_D
     zp = P.DK3_X_PIM_Z; no = "SD-DK-03-8" + tip
     out = {}
     for i, x0 in enumerate(xs):

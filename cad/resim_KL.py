@@ -16,7 +16,7 @@ import _teleskop as TL
 import _kol as K
 from resim_DK03 import Gor, ciz_gor, ciz_kesit, notlar, fmt, gorsel_ekle, STEP_NOTU, kaynak_sembol
 
-TARIH = "2026-12-06"
+TARIH = "2026-12-07" if P.KL01_REV == "C" else "2026-12-06"
 KONTROL = os.environ.get("SD_KONTROL_KL", "K. Yıldız (rev A); rev B bekliyor")
 DURUM = os.environ.get("SD_DURUM_KL", "rev B denetim bekliyor (rev A şartlı)")
 REF = "V2 · şartname v1.7 · a2.0"
@@ -56,6 +56,11 @@ def kirik(S, G, s, n0, n1):
 
 
 # =====================================================================================================
+REV_C = P.KL01_REV == "C"
+MALZ_I8 = "S350GD+Z275 (EN 10346)"     # İ-8 (şartname §13.7-2/3)
+YUZ_I8 = "Sendzimir + Zn-boya rötuşu"
+
+
 def sayfa_kl01(pdf, n, top):
     S = Sayfa(); S.cerceve()
     p = K.kl01(); ag_ = list(p.values())
@@ -99,26 +104,39 @@ def sayfa_kl01(pdf, n, top):
     # Kesit C–C 1:1 (s = 508): düğüm plakaları
     GC = Gor(VL, (262, 165), 1.0)
     gC = [TL.boru(P.KL_B0, P.KL_T, sd - 30, sd + 30, ad="SD-KL-01", renk=K.KL_RENK)] + \
-        [v for k, v in p.items() if "düğüm" in k]
+        [v for k, v in p.items() if "düğüm" in k or "manşon" in k]
     ciz_kesit(S, gC, GC, VL, (0, 0, sd), (0, 0, -1), px=8.0)
-    S.gorunus_adi((GC(0, 0, sd)[0], 189), "Kesit C–C  1:1", 3.2)
+    S.gorunus_adi((GC(0, 0, sd)[0], 189) if not REV_C else (305, 104), "Kesit C–C  1:1", 3.2)   # İ-10: rev C başlık sağda
+    if REV_C:
+        bm, tm = P.KL_MANSON_B, P.KL_MANSON_T
+        S.olcu(GC(-bm / 2, 20, sd), GC(bm / 2, 20, sd), 7, fmt(bm, 1) + " ±0,3 (iç 40,5 +0,3/0)", "yatay", h=2.6)
+        S.olcu(GC(-bm / 2, 20, sd), GC(-bm / 2, -bm / 2, sd), -7, fmt(20 + bm / 2, 2), "dusey", h=2.6)
+        S.kilavuz(GC(bm / 2 - 1, 0, sd), GC(bm / 2, 0, sd) + [10, 6], "manşon U t2,5 (kalem 4)", h=2.6)
     h = P.KL_DUGUM_ACIKLIK / 2; t = P.KL_DUGUM_T
     S.olcu(GC(-h, nc - 20, sd), GC(h, nc - 20, sd), -4, fmt(P.KL_DUGUM_ACIKLIK, 0) + " +0,5/0", "yatay", h=2.8)
     S.olcu(GC(-h - t, nc - 20, sd), GC(h + t, nc - 20, sd), -10, fmt(2 * (h + t), 0), "yatay", h=2.8)
-    S.olcu(GC(h + t, 0, sd), GC(h + t, nc, sd), 8, f"{-nc:.0f} ±0,3", "dusey", h=2.8)
+    S.olcu(GC(h + t, 0, sd), GC(h + t, nc, sd), 8 if not REV_C else 16, f"{-nc:.0f} ±0,3", "dusey", h=2.8)
     S.eksen(GC(-h - t - 4, nc, sd), GC(h + t + 4, nc, sd)); S.eksen(GC(0, 24, sd), GC(0, nc - 24, sd))
-    kaynak_sembol(S, GC(-h - t, -21, sd), GC(-h - t, -21, sd) + [12, -10], "a1", "2 yüz (t1,5)")
+    if REV_C:
+        kaynak_sembol(S, GC(-h - t, -P.KL_MANSON_B / 2 - 1, sd), GC(-h - t, -23, sd) + [-26, -14], "a1,4", "2 yüz (plaka–manşon)")
+    else:
+        kaynak_sembol(S, GC(-h - t, -21, sd), GC(-h - t, -21, sd) + [12, -10], "a1", "2 yüz (t1,5)")
     # Detay D 1:1: düğüm plakası profili (ön)
-    GD = Gor(VF, (168 - sd, 128), 1.0)
-    gD = [v for k, v in p.items() if "düğüm plakası #1" in k] + [TL.boru(P.KL_B0, P.KL_T, sd - 34, sd + 34, ad="SD-KL-01",
+    GD = Gor(VF, (168 - sd, 128 if not REV_C else 116), 1.0)   # İ-10: rev C 12 mm aşağı
+    gD = [v for k, v in p.items() if "düğüm plakası #1" in k or "manşon" in k] + [TL.boru(P.KL_B0, P.KL_T, sd - 34, sd + 34, ad="SD-KL-01",
                                                                          renk=K.KL_RENK)]
     ciz_gor(S, gD, GD, VF, px=8.0)
-    S.gorunus_adi((GD(0, 0, sd)[0] + 2, 151), "Detay D 1:1 (SD-KL-01-3)", 3.2)
+    S.gorunus_adi((GD(0, 0, sd)[0] + 2, 151) if not REV_C else (96, 128), "Detay D 1:1 (SD-KL-01-3/-4)" if REV_C else "Detay D 1:1 (SD-KL-01-3)", 3.2)
     kirik(S, GD, sd - 34, -20, 20); kirik(S, GD, sd + 34, -20, 20)
     S.olcu(GD(0, nc, sd - R), GD(0, nc, sd + R), -(R + 5), "40", "yatay", h=2.8)
     S.cap(GD(0, nc, sd), R, "R20", aci=-35, uzun=5, h=2.8)
     S.cap(GD(0, nc, sd), P.XC_DELIK_D / 2, "Ø10,5 +0,2/0", aci=150, uzun=22, h=2.6)
-    S.olcu(GD(0, -20, sd - R), GD(0, nc - R, sd - R), 6, "40", "dusey", h=2.8)
+    ntop = -P.KL_MANSON_B / 2 if REV_C else -20.0
+    S.olcu(GD(0, ntop, sd - R), GD(0, nc - R, sd - R), 6, fmt(ntop - nc + R, 2), "dusey", h=2.8)
+    if REV_C:
+        L_ = P.KL_MANSON_L
+        S.olcu(GD(0, 20, sd - L_ / 2), GD(0, 20, sd + L_ / 2), 5, fmt(L_, 0) + " ±0,5 (manşon)", "yatay", h=2.6)
+        kaynak_sembol(S, GD(0, 20, sd + L_ / 2), GD(0, 20, sd + L_ / 2) + [6, 10], "a1", "not 5")
     S.eksen(GD(0, nc, sd - R - 4), GD(0, nc, sd + R + 4)); S.eksen(GD(0, nc - R - 4, sd), GD(0, 4, sd))
     S.yazi(GD(0, nc - R - 13, sd - 36), "2 adet ayna, t4; e1 = e2 = 20 (≥ 1,9 d0)", 2.4)
     # delik tablosu
@@ -128,6 +146,8 @@ def sayfa_kl01(pdf, n, top):
              ["D3", "10,5 +0,2/0", f"{sd:.0f} ±0,5", f"{nc:.0f} ±0,3", "plaka", "2"]], h=2.2, sh=4.5,
             baslik="Delik tablosu (eş eksen Ø0,2 her çift)")
     m = lambda *e: fmt(kg_(p, *e))
+    if REV_C:
+        return _kl01_revC_son(S, p, pdf, n, top, so, sd, nc, m)
     S.tablo(232, 285, [("No", 8), ("Kalem", 70), ("Ad.", 8), ("Malzeme", 62), ("kg (satır)", 18)],
             [["1", "Boru □40×1,5 L610, uç R20 lazer kesim", "1", "EN 10305-5 E355 (TAHMİN)",
               fmt(kg_(p, "SD-KL-01 boru", "SD-KL-01 uç"))],
@@ -159,6 +179,55 @@ def sayfa_kl01(pdf, n, top):
               "kutle": fmt(kg_(p)) + " kg", "olcek": "1:5 / 1:1", "tip": "Parça resmi (kaynaklı)"}, n, top, rev=(REV_A, ("B", TARIH, "Rev B: K-28 yok (Ø10 kalır); a1 kaynak, çatal 19, İ-1/2/5, B3", "E. Kaya")))
     S.kaydet(pdf, os.path.join(RESIM, "SD-KL-01.png"))
     return kg_(p)
+
+
+def _kl01_revC_son(S, p, pdf, n, top, so, sd, nc, m):
+    """Rev C (K-38 manşon, İ-8 malzeme, İ-9 düğüm, İ-10 yerleşim): kalem listesi, notlar, bilgi görünüşü, antet."""
+    S.tablo(232, 287, [("No", 8), ("Kalem", 70), ("Ad.", 8), ("Malzeme", 62), ("kg (satır)", 18)],
+            [["1", "Boru □40×1,5 L610, uç R20 lazer kesim", "1", "S350GD+Z275, tol. EN 10305-5",
+              fmt(kg_(p, "SD-KL-01 boru", "SD-KL-01 uç"))],
+             ["2", "SD-BK-01-1 burç Ø16×2,75 L40", "1", "E355 EN 10305-1", m("SD-BK-01-1")],
+             ["3", "SD-KL-01-3 düğüm plakası t4, uç R20", "2", "S355MC EN 10149-2", m("SD-KL-01-3")],
+             ["4", "SD-KL-01-4 manşon U t2,5 45,5×42,75 L60", "1", "S355MC EN 10149-2", m("SD-KL-01-4")],
+             ["", "SD-KL-01 kaynaklı (toplam)", "", "", fmt(kg_(p))]], h=2.3, sh=4.6, baslik="Kalem listesi")
+    notlar(S, 232, 252, NOTLAR_C(), h=2.1, baslik="Notlar", ara=3.3)
+    gorsel_ekle(S, iso(p, "SD-KL-01C", elev=30, azim=-35), 24, 16, 100, 120)
+    S.yazi((26, 72), "Bilgi görünüşü (gölgeli, ölçeksiz)", 2.4)
+    antet(S, {"no": "SD-KL-01", "ad": "Yatay kol dış kademe", "ek": "□40×1,5 L610, R20 uç + burç, kilit deliği, manşonlu düğüm",
+              "malzeme": MALZ_I8, "yuzey": YUZ_I8, "kontrol": "", "durum": "rev C — denetim bekliyor",
+              "kutle": fmt(kg_(p)) + " kg", "olcek": "1:5 / 1:1", "tip": "Parça resmi (kaynaklı)"}, n, top,
+          rev=(REV_A, ("B", "2026-12-06", "K-28 yok (Ø10 kalır); a1 kaynak, çatal 19, İ-1/2/5, B3", "E. Kaya"),
+               ("C", TARIH, "K-38 manşon U t2,5 L60 (kalem 4); İ-8 malzeme; İ-9; İ-10", "E. Kaya")))
+    S.kaydet(pdf, os.path.join(RESIM, "SD-KL-01_revC.png"))
+    return kg_(p)
+
+
+def NOTLAR_C():
+    return [
+        "1. Kesit □40/35×1,5 (a1.9-1), S350GD+Z275 EN 10346, boyut tol. EN 10305-5; pim–pim 1016.",
+        "2. Pim A ucu R20, burç eksende; çatal SD-DK-03-9 iç 44 (burç 40 + 2 × 2).",
+        "3. Kilit deliği D2 açık uçtan 40 (e1 ≥ 3,8 d0); pim SD-PM-10 Ø10 L46, baş +a.",
+        "4. REV C (K-38, İ-9): düğüm yükü manşonla (kalem 4) iki yan duvara ve 60 mm boya yayılır.",
+        "   Manşon t2,5 sac U büküm (alt + 2 yan), iç 40,5 +0,3/0 (0,25/taraf); ÜST AÇIK: kol üstü üst palet",
+        "   oturma düzlemi (z H + 3). Plakalar manşon ALT yüzüne a1,4 (2 yüz); kola doğrudan kaynak YOK.",
+        "5. Manşon–kol a1 (≤ 0,7·1,5): uçlarda 3 kenar + yan üst kenarları 2 × L60. " + DENIZ_KL01,
+        "6. Düğüm D3: bacak dilleri (t8, ±5 kaçık) iç 19 +0,5/0; pim SD-PM-10 L" + fmt(P.KL_DUGUM_PIM_L, 0) + ";",
+        "   pim n −40 (kol ekseninin altında, değişmedi); plaka üstü n −22,75.",
+        "7. Teleskop: dış iç 37 ↔ iç 35, çap boşluğu nom 2,0 / min 0,87; bindirme açık 150.",
+        "8. Genel tolerans ISO 2768-mK; kenarlar ISO 13715 −0,3. Kritik: D1–D3 Ø10,5 +0,2/0,",
+        "   D3 konumu s ±0,5 / n ±0,3; manşon iç 40,5 +0,3/0; çatal 19 +0,5/0.",
+        "9. " + STEP_NOTU.split("; ")[0] + ";", "   " + STEP_NOTU.split("; ")[1]]
+
+
+DENIZ_KL01 = os.environ.get("SD_DENIZ_KL01", "Deniz hesabı: bekliyor.")
+
+
+def main_kl01C():
+    assert REV_C, "SD_KL01_REV=C ile çalıştır"
+    yol = os.path.join(RESIM, "SD-KL-01_revC_teknik_resim.pdf")
+    with PdfPages(yol) as pdf:
+        a = sayfa_kl01(pdf, 1, 1)
+    print(yol, round(a, 3))
 
 
 # =====================================================================================================
@@ -435,4 +504,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_kl01C() if REV_C else main()

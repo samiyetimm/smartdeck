@@ -47,6 +47,8 @@ def _dugum_plakasi(sd, a0, ad, renk):
     """Düğüm plakası (s, n düzleminde): s sd ± R, üstü kol alt yüzünde (n −20), alt ucu R20 yarım daire, delik merkezi
     (sd, KL_DUGUM_N), Ø10,5; kalınlık a ∈ [a0, a0 + t]."""
     R = P.KL_DUGUM_R; n0 = -P.KL_B0 / 2; nc = P.KL_DUGUM_N
+    if P.KL01_REV == "C":
+        n0 = -P.KL_MANSON_B / 2          # rev C: plaka üstü manşon alt yüzünde (n −22,25)
     arc = [(sd + R * np.cos(f), nc + R * np.sin(f)) for f in np.linspace(0.0, -np.pi, 17)]
     poly = [(sd - R, n0), (sd + R, n0)] + arc
     return TL._x_plaka(poly, (sd, nc), P.XC_DELIK_D / 2, a0, P.KL_DUGUM_T, ad, renk)
@@ -68,6 +70,13 @@ def kl01(renk=KL_RENK):
     sd = KL_SD(); h = P.KL_DUGUM_ACIKLIK / 2
     for i, a0 in enumerate((-h - P.KL_DUGUM_T, h)):
         p[f"SD-KL-01-3 düğüm plakası #{i+1}"] = _dugum_plakasi(sd, a0, "SD-KL-01-3", renk)
+    if P.KL01_REV == "C":
+        # U büküm (alt + iki yan), üst AÇIK: kol üst yüzü z H + 3 = kapak üstü = üst palet oturma düzlemi; kapalı □44,5
+        # manşon 2,25 mm taşıyor ve üst palet alt tahtasına çarpıyordu (cakisma_urun kurulum +0,5, 2026-12-07)
+        L = P.KL_MANSON_L; e = P.KL_MANSON_B / 2; t = P.KL_MANSON_T; h = P.KL_B0 / 2; rk = (0.30, 0.42, 0.58)
+        p["SD-KL-01-4 manşon alt"] = AG.kutu(-e, e, -e, -e + t, sd - L / 2, sd + L / 2, 8.0, "SD-KL-01-4", rk)
+        p["SD-KL-01-4 manşon yan -"] = AG.kutu(-e, -e + t, -e + t, h, sd - L / 2, sd + L / 2, 8.0, "SD-KL-01-4", rk)
+        p["SD-KL-01-4 manşon yan +"] = AG.kutu(e - t, e, -e + t, h, sd - L / 2, sd + L / 2, 8.0, "SD-KL-01-4", rk)
     return p
 
 

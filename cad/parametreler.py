@@ -484,6 +484,7 @@ X_PIM_Y_ALT = X_PIM_Y0 + X_ALT_KAYMA
 # B tepe kol-1 D-1 (pim yüzden 16 → e_y 51, x 35), A tepe kol-2 D-3 (x 90, pim y 77 → e_y 42, e_x 55). Çatal plakaları t4
 # 30 (derinlik) × 46 (z' −46…0), iç açıklık 9. A çatalı kol kulağı #2'ye (y 61) ve kapağa kaynaklı (kovana değmez).
 # (6) Alt uç değişmez (K-29: pim y 100 / 700, e_y 65, SD-BK-03-3). (7) K-42 yük etiketi.
+DK3_KOVAN_B, DK3_KOVAN_T = DK1_B, DK1_T   # başlık kovanı (rev ≤ D: dikme stoğu)
 PAKET = _os.environ.get("SD_PAKET", "B") if (SET_REV == "D" and DIKME_REV == "B") else "-"
 XC_T_K = (XC_T, XC_T, XC_T)          # X kademe et kalınlıkları dıştan içe (bacak her zaman XC_T)
 X_UST_Y_A = X_PIM_Y0                  # A tepe X (kol-2) üst pim y (rev D: 92, e_y 57)
@@ -498,7 +499,7 @@ if PAKET == "B":
     XC_T_K = (2.5, 2.5, 3.0)
     X_UST_DIL = True
     X_UST_EY_A = float(_os.environ.get("SD_XUST_A", 42.0))  # K-34 (A 42); öneri A = B 51 → iki X kolu özdeş
-    X_UST_EY_B = 51.0                                       # K-40
+    X_UST_EY_B = 52.0                                       # K-40 51 → 52: kovan □72×3 (yüz 71) ↔ dil R14 2 mm (51'de 1)
     X_UST_Y_A = DK1_B / 2 + X_UST_EY_A                     # 77
     X_UST_Y_B = PALET_W - DK1_B / 2 - X_UST_EY_B           # 714
     XDIL_T, XDIL_B, XDIL_E1 = 8.0, 28.0, 14.0              # dil t8 × b28, uç yayı R14 pim merkezli
@@ -512,4 +513,11 @@ if PAKET == "B":
     XC_L = (731.0, 700.0, 677.0)   # 728 → 731: kol-2 (Δy 623) H1750 bindirme 148,8 → 150,3 ≥ 150 (iki kolda ortak dış kademe)
     XC_KATLI_B2 = float(_os.environ.get("SD_KB2", 30.0))
     B_KATLI_Y = float(_os.environ.get("SD_BKATLI", 224.0))   # 210 → 224: A e_y 42 (K-34) ile kol-2 □50 üst ucu katlıda A dikmesi köşesine 2,4 mm (R5–R5)
+    # K-37 yedeği (Deniz R-17 2026-12-07: □70×2,5 kovan A tepe S 1,78 RED; □72×3 S 2,41 GEÇER): kovan □72×3 L42, R6, iç 66
+    DK3_KOVAN_B, DK3_KOVAN_T = 72.0, 3.0
     M_ETIKET = {1000: 750.0, 1125: 750.0, 1250: 750.0, 1375: 750.0, 1500: 750.0, 1625: 750.0, 1750: 250.0}   # K-42 (geçici)
+# SD-KL-01 rev C (K-38): düğüm manşonu SD-KL-01-4 t2 sac U büküm (alt + 2 yan, üst açık: kol üstü = üst palet oturma
+# düzlemi), iç 40,5 (□40'a 0,25/taraf), dış 44,5, yanlar kol üstüne kadar (n +20), L60 (s 478–538, düğüm ekseni ortada); düğüm plakaları manşon alt yüzüne (n −22,25), çevre dikişi a ≤ 1,0.
+# Yalnız Deniz manşon hesabı GEÇER derse açılır (SD_KL01_REV=C ya da aşağıdaki varsayılan).
+KL01_REV = _os.environ.get("SD_KL01_REV", "C" if PAKET == "B" else "B")   # Deniz 2026-12-07: manşon GEÇER (S 2,41)
+KL_MANSON_B, KL_MANSON_T, KL_MANSON_L = 45.5, 2.5, 60.0   # Deniz 12-07: U t2 RED (1,72), U t2,5 GEÇER (2,55)
