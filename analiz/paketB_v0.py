@@ -26,7 +26,7 @@ SON = os.path.join(KOK, "analiz", "sonuclar", "paketB_v0")
 os.makedirs(SON, exist_ok=True)
 
 # CAD kaçıklıkları (Emre, 2026-12-07 BİLGİ; parametreler.py'ye işlenince oradan okunur)
-EY_UST_A, EY_UST_B, EY_ALT, EX2 = 42.0, 51.0, 65.0, 55.0
+EY_UST_A, EY_UST_B, EY_ALT, EX2 = 42.0, 52.0, 65.0, 55.0   # B 51 → 52 (Emre 12-07, kovan □72×3)
 PARAM_YOK = []
 
 
@@ -77,6 +77,9 @@ _dmax_orj = P.delta_max
 
 
 def dmax_grup(v, g):
+    ov = os.environ.get(f"SMARTDECK_DMAX_{g.upper()}")      # duyarlılık: ör. SMARTDECK_DMAX_X_CAPRAZ=1.0
+    if ov:
+        return float(ov)
     tel = v[g]
     bk = tel.get("b_k"); tk = tel.get("t_k", [tel["t"]] * tel["n"])
     if not bk or len(bk) < 2:
@@ -222,8 +225,13 @@ if __name__ == "__main__":
     kip, H, M = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
     if kip == "kos":
         dm = (sys.argv[4] != "0") if len(sys.argv) > 4 else True
-        o = kos(H, M, dm)
-        _yaz(o, f"kos_{int(H)}_{int(M)}{'' if dm else '_d0'}.json")
+        ek = "".join(f"_{g[:3]}{os.environ[f'SMARTDECK_DMAX_{g.upper()}']}" for g in ("dikme", "x_capraz", "diyag_kol")
+                     if os.environ.get(f"SMARTDECK_DMAX_{g.upper()}"))
+        eb = os.environ.get("SMARTDECK_EYB")
+        if eb:
+            EY_UST_B = float(eb); ek += f"_B{eb}"
+        _yaz(kos(H, M, dm), f"kos_{int(H)}_{int(M)}{'' if dm else '_d0'}{ek}.json")
+        o = json.load(open(os.path.join(SON, f"kos_{int(H)}_{int(M)}{'' if dm else '_d0'}{ek}.json")))
     else:
         o = kuvvet(H, M)
         _yaz(o, f"kuvvet_{int(H)}_{int(M)}.json")

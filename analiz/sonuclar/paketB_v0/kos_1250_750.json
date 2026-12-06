@@ -1,0 +1,146 @@
+{
+ "H": 1250.0,
+ "M_UST": 750.0,
+ "EY_UST": 42.0,
+ "EY_UST_B": 51.0,
+ "EY_ALT": 65.0,
+ "EX2": 55.0,
+ "ic_64.5x2.5": true,
+ "pim_X": 12.0,
+ "S_b": [
+  4.126212568267049,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "alfa_min": [
+  2.81060956284162,
+  "LC-K1b 1kN kol1_orta y+ yüklü"
+ ],
+ "lam": [
+  19.496356267143444,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_guv": [
+  1.333681481822226,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_tum": [
+  1.1042497884662406,
+  "LC1 statik 1,0g"
+ ],
+ "kaza": [
+  2.208499576932481,
+  "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+ ],
+ "Rz_min": [
+  -6658.910138452149,
+  "LC-K4 sürtme 3.7kN B1_H y- boş"
+ ],
+ "uye_dikme": {
+  "oran": 1.4258922058327055,
+  "uye": "Dikme A2",
+  "alfa": 4.277676617498116,
+  "N_N": -8558.473363326351,
+  "M_Nmm": 414661.67978924606,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A2_H y+ yüklü"
+ },
+ "uye_x_capraz": {
+  "oran": 1.3754041894223497,
+  "uye": "X çapraz 1b",
+  "alfa": 4.126212568267049,
+  "N_N": -7979.968970974645,
+  "M_Nmm": 4.1887266002595425,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ },
+ "uye_yatay_kol": {
+  "oran": 1.40530478142081,
+  "uye": "Yatay kol 1",
+  "alfa": 2.81060956284162,
+  "N_N": -0.0,
+  "M_Nmm": 255664.7701320083,
+  "basinc": false,
+  "LC": "LC-K1b 1kN kol1_orta y+ yüklü"
+ },
+ "uye_diyag_kol": {
+  "oran": 1.8676047677715895,
+  "uye": "Diyagonal kol 2A",
+  "alfa": 5.602814303314768,
+  "N_N": -5426.706712020576,
+  "M_Nmm": 0.23284418501134496,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ },
+ "pim_dikme": [
+  1.516041955532423,
+  "P8",
+  "LC1 statik 1,0g"
+ ],
+ "pim_x_capraz": [
+  1.325099746159514,
+  "P10",
+  "LC1 statik 1,0g"
+ ],
+ "pim_diyag_kol": [
+  1.6068709404245607,
+  "P10",
+  "LC1 statik 1,0g"
+ ],
+ "pim_uc_x": [
+  1.1042497884662406,
+  "P10",
+  15.4422668092272,
+  "LC1 statik 1,0g"
+ ],
+ "kesitler": {
+  "dikme": {
+   "b_k": [
+    70.0,
+    63.4
+   ],
+   "t_k": [
+    2.5,
+    2.5
+   ]
+  },
+  "x_capraz": {
+   "b_k": [
+    50.0,
+    44.0,
+    38.0
+   ],
+   "t_k": [
+    2.5,
+    2.5,
+    3.0
+   ]
+  },
+  "diyag_kol": {
+   "b_k": [
+    50.0,
+    44.0,
+    38.0
+   ],
+   "t_k": [
+    2.5,
+    2.5,
+    2.5
+   ]
+  },
+  "yatay_kol": {
+   "b0": 40.0,
+   "t": 1.5,
+   "n": 2,
+   "adim": 5.0
+  }
+ },
+ "PARAM_YOK": [
+  "BC_T_K (yedek None)"
+ ],
+ "dmax_K36": true,
+ "dmax": {
+  "dikme": 2.6000000000000014,
+  "x_capraz": 2.0,
+  "diyag_kol": 2.0
+ }
+}

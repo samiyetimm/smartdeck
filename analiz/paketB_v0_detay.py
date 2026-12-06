@@ -115,6 +115,28 @@ def kl01(K):
     return {"manson": "□44×2 L60", "N_yuz": N, "M_ip": Mip, "S": en}
 
 
+def kl01_U(K, t=2.5):
+    """Emre 2026-12-07: kapalı □ kol üstünü 2,25 taşıyor (üst palet çarpıyor) → U büküm (alt + 2 yan, iç 40,5, L60),
+    yan üst kenarları kola 2 × L60 a1 boyuna dikiş. Çekme tarafı basit mesnetli (köşe ankastre değil → kapasite /2);
+    basınç tarafında kol □40×1,5 alt yüzü de taşır."""
+    b = 40.5 + 2 * t
+    Nm, _ = levha(b, t - TK, 27.0, 40.0)
+    Nk, _ = levha(40.0, 1.5 - TK, 27.0, 40.0)
+    Nt = Nm / 2; Nc = Nk + Nt; Mt = 0.5 * Nt * 40.0
+    en = {"U_yuz": [9e9, ""], "boyuna_dikis": [9e9, ""]}
+    for k in K:
+        for lc in k["lc"]:
+            hedef = 2.0 if lc["sinif"] == "olasi" else 1.0
+            for kol, d in lc["dug"].items():
+                Rz, Rx = d["Rz"], abs(d["Rx"])
+                u = max(Rz, 0) / Nc + max(-Rz, 0) / Nt + Rx * 18.0 / Mt
+                tag = f'H{int(k["H"])}/{int(k["M"])} {lc["ad"]} {kol} Rx {Rx:.0f} Rz {Rz:.0f}'
+                for key, S in (("U_yuz", 1 / max(u, 1e-12) / hedef), ("boyuna_dikis", fvw * 2 * 60 * 1.0 / max(Rx, 1e-9) / hedef)):
+                    if S < en[key][0]:
+                        en[key] = [S, tag]
+    return {"manson": f"U t{t:g} iç 40,5 L60", "N_c": Nc, "N_t": Nt, "M_t": Mt, "S": en}
+
+
 def x_uc(K):
     """X üst uç: Ø10 pim çatal t4 × 2 (iç 9) + dil t8. F = |N_X|."""
     Fmax = max(abs(z) for k in K for x in k["x"].values() for z in x["olasi"][:2])
@@ -133,10 +155,11 @@ def x_uc(K):
 if __name__ == "__main__":
     K = kuvvetler()
     o = {"kaynak": [os.path.basename(f) for f in sorted(glob.glob(os.path.join(SON, "kuvvet_*.json")))],
-         "R17_70x2.5": r17(K, (70.0, 2.5)), "R17_72x3": r17(K, (72.0, 3.0)), "KL01": kl01(K), "X_uc": x_uc(K)}
+         "R17_70x2.5": r17(K, (70.0, 2.5)), "R17_72x3": r17(K, (72.0, 3.0)), "KL01": kl01(K), "KL01_U_t2": kl01_U(K, 2.0),
+         "KL01_U_t2.5": kl01_U(K, 2.5), "X_uc": x_uc(K)}
     with open(os.path.join(SON, "detay.json"), "w") as f:
         json.dump(o, f, ensure_ascii=False, indent=1, default=float)
-    for key in ("R17_70x2.5", "R17_72x3", "KL01"):
+    for key in ("R17_70x2.5", "R17_72x3", "KL01", "KL01_U_t2", "KL01_U_t2.5"):
         print(key, {a: round(b, 1) for a, b in o[key].items() if isinstance(b, float)})
         for a, (S, t) in o[key]["S"].items():
             print(f"   {a:18s} oran {S:6.3f}  {t[:90]}")

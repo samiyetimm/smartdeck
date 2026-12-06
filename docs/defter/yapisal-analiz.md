@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 02:40 — Paket B v0 doğrulaması: R-17, KL-01, tek koşu (gerçek δ_max)
+- Görev: Selin (vardiya), Kerem §4.2 12-07 satırı: paket B v0 dondurma doğrulaması.
+- Yaptıklarım: R-17 □70×2,5 **RED** (A tepe D-3, S 1,78) → yedek □72×3 uygulandı (S 2,41). KL-01: kapalı □44×2 2,41, ama geometride sığmadı. Emre U t2 önerdi: RED (1,72). U t2,5 GEÇER (2,55), Emre modele ve resme işledi. Düğüm pimi Ø10 P6 2,07 (pay %3). X uç pimi/çatal GEÇER. **Yeni model hatası:** δ_max adımı 5 sabit alınıyordu; gerçek dikme 2,6, X 2,0 → H1750 X α 3,015 → **2,645**, dikme A2 3,11 → **2,97**, H1625 X **2,96** RED. H1000–H1500 750 kg GEÇER. H1125/H1250 750 kg GEÇER (4,53 / 4,13). B e_y 51/52 etkisiz. A e_y 51: A2 2,85 RED.
+- Ürettiğim dosyalar: `analiz/paketB_v0.py`, `analiz/paketB_v0_detay.py`, `analiz/sonuclar/paketB_v0.md`, `analiz/sonuclar/paketB_v0/*.json`.
+- Ofis görüşmeleri: Emre ile: çatal geometrisi (D-1/D-3) alındı. A e_y 51 RED (A 42 kalır, iki X varyantı). R-17 ACİL → □72×3 uygulandı (B e_y 52). KL-01 kapalı GEÇER → U zorunlu → U t2 RED / t2,5 GEÇER (acfa896). Dikişler onaylandı. Çatal plakaları S235.
+- Varsayımlar / TAHMİN'ler: T7.11 geçerlilik dışında (β > 0,2); U manşonda köşe mesnetsiz; plaka S235, pim f_y 340; δ_max bütün toleranslar en kötüde; eşik δ değerleri ara değer.
+- Açık sorular ve riskler: **Dondurmaya engel:** H1625/H1750 X ve H1750 dikme, önceden tanımlı yedek yok. Seçenekler A şim (δ_X ≤ 1,0, δ_dik ≤ 2,0 → GEÇER) / B bindirme 300 / C tolerans / D etiket ≤ H1500 → Kerem KARAR. Düğüm 40 kaçıklığı kol modelinde yok. Test 2×6,9 kN model zarfının üstünde. R-20, R-21 yapılmadı.
+- Sonraki adım: Kerem kararına göre A (şim) koşusu, H1625/H1750 bisection; v13'e δ_max ve K-35 kalıcı taşıma; R-20/R-21; FEA İP-9 (A tepe, U manşon).
+
 ## 2026-12-06 03:40 — Rev D: H1750 / 250 kg en hafif kombinasyon + izinli yük
 - Görev: Selin (vardiya). Sami kararları: LC-K4 olası (S_b ≥ 3,0), H1750 250 kg. (1) H1750'yi geçiren en hafif kombinasyon (K-26, K-28, K-29, rev D kaçıklığı, gerekirse dikme), (2) H1000–H1625 izinli yük, (3) R-17/R-21.
 - Yaptıklarım:
