@@ -1,0 +1,19 @@
+{
+ "parca": "SD-DK-03A",
+ "hacim_mm3": 232817.0,
+ "kutle_kg": 1.8276,
+ "sinir_kutusu_mm": [
+  125.0,
+  120.0,
+  133.0
+ ],
+ "min": [
+  -8.0,
+  -8.0,
+  -70.0
+ ],
+ "ucgen": 6084,
+ "su_gecirmez": true,
+ "bom_kg": 0.47,
+ "fark_yuzde": 288.9
+}

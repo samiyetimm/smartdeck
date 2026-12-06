@@ -14,15 +14,15 @@ NO = "SD-XC-01"
 RENK = (0.78, 0.60, 0.30)   # görselde X turuncu-bronz (kademe ayrımı için); gerçek yüzey galvaniz/Zn rötuş
 
 
-def delikler():
+def delikler(kol=1):
     """[(alt uçtan s, renk)]"""
-    return [(v["k1_delik"], v["renk"]) for v in TL.x_delikler().values()]
+    return [(v["k1_delik"], v["renk"]) for v in TL.x_delikler(kol).values()]
 
 
-def kur(renk=RENK):
+def kur(renk=RENK, kol=1):
     (b, t), L1 = TL.x_kademeler()[0], P.XC_L[0]
     R1 = b / 2 - P.XC_KACIK
-    dl = delikler()
+    dl = delikler(kol)
     p = {"SD-XC-01 boru": TL.boru(b, t, R1, L1 - R1, delik_n=[s - R1 for s, _ in dl], ad=NO, renk=renk,
                                   renkli=[(s - R1, h) for s, h in dl])}
     p.update(TL.alt_uc(b, t, P.XC_KACIK, "SD-XC-01 alt uç", renk))

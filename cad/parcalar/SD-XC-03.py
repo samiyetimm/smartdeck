@@ -11,15 +11,18 @@ NO = "SD-XC-03"
 RENK = (0.66, 0.52, 0.26)
 
 
-def delikler():
-    return [(v["k3_delik"], v["renk"]) for v in TL.x_delikler().values()]
+def delikler(kol=1):
+    return [(v["k3_delik"], v["renk"]) for v in TL.x_delikler(kol).values()]
 
 
-def kur(renk=RENK):
+def kur(renk=RENK, kol=1):
+    """kol 1 / 2: paket B'de delik konumları kol başına (iki varyant, K-34 A 42 / B 51)."""
     (b, t), L3 = TL.x_kademeler()[2], P.XC_L[2]
-    dl = delikler()
-    p = {"SD-XC-03 boru": TL.boru(b, t, 0.0, L3 - b / 2, delik_n=[s for s, _ in dl], ad=NO, renk=renk, renkli=dl)}
-    for k, v in TL.ust_uc(b, t, "SD-XC-03 üst uç", renk).items():
+    dl = delikler(kol)
+    ust = L3 - (P.XDIL_BOY if P.X_UST_DIL else b / 2)
+    p = {"SD-XC-03 boru": TL.boru(b, t, 0.0, ust, delik_n=[s for s, _ in dl], ad=NO, renk=renk, renkli=dl)}
+    uc = TL.ust_dil(b, t, "SD-XC-03 üst uç", renk) if P.X_UST_DIL else TL.ust_uc(b, t, "SD-XC-03 üst uç", renk)
+    for k, v in uc.items():
         p[k] = v.tasi((0, 0, L3))
     return p
 

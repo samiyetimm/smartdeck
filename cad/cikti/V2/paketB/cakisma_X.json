@@ -1,0 +1,66 @@
+{
+ "aciklama": "Girişim örneklemesi (AG.girisim, 2500 nokta, sınır kutusu örtüşürse); 0 = çakışma yok. X parçaları (kademeler, uçlar, burçlar, pimler) × dikme grupları, iç borular, başlıklar, palet; kol-1 × kol-2.",
+ "cakisma": {
+  "H1000 X kol-1 × X kol-2": 0,
+  "H1750 X kol-1 × X kol-2": 0,
+  "katlı X kol-1 × X kol-2": 0
+ },
+ "olcu": {
+  "H1000": {
+   "zarf_min": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "zarf_max": [
+    224.0,
+    808.0,
+    1063.0
+   ],
+   "X_x_min_max": [
+    0.0,
+    125.0
+   ],
+   "X_z_min": 15.3,
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
+  },
+  "H1750": {
+   "zarf_min": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "zarf_max": [
+    224.0,
+    808.0,
+    1813.0
+   ],
+   "X_x_min_max": [
+    0.0,
+    125.0
+   ],
+   "X_z_min": 17.8,
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
+  },
+  "katlı": {
+   "zarf_min": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "zarf_max": [
+    224.0,
+    267.0,
+    1063.0
+   ],
+   "X_x_min_max": [
+    0.0,
+    125.0
+   ],
+   "X_z_min": 22.9,
+   "kol-1 × kol-2 x aralığı (mm)": 5.0
+  }
+ },
+ "toplam_girisim": 0,
+ "kontrol_ozet": "3 kayıt (yalnız sıfır olmayanlar + kol-1×kol-2)"
+}

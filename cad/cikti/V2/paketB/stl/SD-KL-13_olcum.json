@@ -1,0 +1,17 @@
+{
+ "parca": "SD-KL-13",
+ "hacim_mm3": 214304.0,
+ "kutle_kg": 1.6823,
+ "sinir_kutusu_mm": [
+  38.0,
+  38.0,
+  653.0
+ ],
+ "min": [
+  -19.0,
+  -19.0,
+  0.0
+ ],
+ "ucgen": 7436,
+ "su_gecirmez": true
+}

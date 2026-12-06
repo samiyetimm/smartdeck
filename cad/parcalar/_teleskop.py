@@ -157,29 +157,45 @@ def ust_uc(b, t, ad="SD-XC-03 üst uç", renk=(0.74, 0.77, 0.80)):
             "SD-BK-01-1 burç (üst)": burc(b)}
 
 
+def ust_dil(b, t, ad="SD-XC-03 üst uç", renk=(0.74, 0.77, 0.80)):
+    """Paket B (K-39/K-40): □b iç kademe üst ucu dil t8 × b28, pim (s' 0) eksende, uç yayı R14 pim merkezli, Ø10,5 delik
+    (Ø10 pim, dil yatak); boru ucu s' −XDIL_BOY, uç plakası □b × t8 (s' −XDIL_BOY … +8), dil boruya XDIL_ICERI girer.
+    Döner dict (yerel s'; çağıran L kadar öteler)."""
+    r = P.XDIL_B / 2; s0 = -P.XDIL_BOY - P.XDIL_ICERI
+    poly = [(s0, -r), (0.0, -r)] + [(r * np.cos(f), r * np.sin(f)) for f in np.linspace(-np.pi / 2, np.pi / 2, 17)][1:] + [(s0, r)]
+    h = b / 2
+    return {ad + " uç plakası": AG.kutu(-h, h, -h, h, -P.XDIL_BOY, -P.XDIL_BOY + P.XDIL_UC_T, 8.0, ad.split()[0] + "-2", renk),
+            ad + " dil": _x_plaka(poly, (0, 0), P.XC_DELIK_D / 2, -P.XDIL_T / 2, P.XDIL_T, ad.split()[0] + "-3", renk)}
+
+
 # ---------------------------------------------------------------- X ölçü zinciri (a1.9-4)
-def L_X(H=None):
-    """X pimden pime boy. H None → katlı (H1000, B ekseni y 210)."""
+def L_X(H=None, kol=1):
+    """X pimden pime boy. H None → katlı (H1000, B ekseni y P.B_KATLI_Y). kol 1: A alt → B üst; kol 2: B alt → A üst.
+    Paket B (K-34): üst pimler A y 77 (e_y 42) / B y 714 (e_y 51) → iki kolun boyu farklı (Δy 614 / 623)."""
+    eB_ust = (P.PALET_W - P.DK1_B / 2) - P.X_UST_Y_B          # B ekseni → B üst pimi (rev D 57, paket B 51)
+    eB_alt = P.X_PIM_Y_ALT - P.DK1_B / 2                      # B ekseni → B alt pimi (65)
     if H is None:
-        ic = (P.PALET_W - P.DK1_B / 2) - (P.PALET_W - P.X_PIM_Y0)   # B ekseni → B X pimi: 765 − 708 = 57
-        dy = (P.B_KATLI_Y - ic) - P.X_PIM_Y_ALT                    # 153 − 92 = 61 (rev D: 153 − 100 = 53)
+        dy = (P.B_KATLI_Y - eB_ust) - P.X_PIM_Y_ALT if kol == 1 else (P.B_KATLI_Y - eB_alt) - P.X_UST_Y_A
         return float(np.hypot(dy, 1000.0 + P.DK3_X_PIM_Z - P.X_PIM_Z0))
-    return float(np.hypot(P.PALET_W - P.X_PIM_Y0 - P.X_PIM_Y_ALT, H + P.DK3_X_PIM_Z - P.X_PIM_Z0))
+    dy = (P.X_UST_Y_B - P.X_PIM_Y_ALT) if kol == 1 else (P.PALET_W - P.X_PIM_Y_ALT - P.X_UST_Y_A)
+    return float(np.hypot(dy, H + P.DK3_X_PIM_Z - P.X_PIM_Z0))
 
 
-def x_kademeler():
-    """Kesitler: [(b, t)] dıştan içe."""
-    return [(P.XC_B0 - k * P.XC_ADIM, P.XC_T) for k in range(P.XC_N)]
+def x_kademeler(bacak=False):
+    """Kesitler: [(b, t)] dıştan içe. X: P.XC_T_K (paket B: 2,5/2,5/3,0); bacak (SD-KL-1x): P.XC_T (K-34: □38×2,5 kalır)."""
+    return [(P.XC_B0 - k * P.XC_ADIM, P.XC_T if bacak else P.XC_T_K[k]) for k in range(P.XC_N)]
 
 
-def x_delikler():
+def x_delikler(kol=1):
     """Her H (ve 'katlı') için: L, b2 (kademe 2 alt ucu, s), kademe 1 deliği (alt uçtan), kademe 3 deliği (alt uçtan),
     bindirmeler. s: alt pim ekseni (kol yerel, boru ekseni doğrultusu)."""
     L1, L2, L3 = P.XC_L; R1 = P.XC_B0 / 2 - P.XC_KACIK; e = P.XC_E_SABIT
     out = {}
     for k, H in enumerate(list(P.H_KADEMELER) + [None]):
-        L = L_X(H)
+        L = L_X(H, kol)
         b2 = (L - (L2 + L3 - L1 + R1)) / 2
+        if H is None and getattr(P, "XC_KATLI_B2", None) is not None:
+            b2 = P.XC_KATLI_B2          # katlı: orta kademe aşağıda (üst ucu B dikme yüzünden uzak)
         h1 = b2 + e + R1
         h3 = b2 + L2 - e - (L - L3)
         out["katlı" if H is None else f"H{H}"] = {

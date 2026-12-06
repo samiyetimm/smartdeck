@@ -113,9 +113,9 @@ def tapa():
 
 
 def xcat_x(tip):
-    """X üst çatal plakaları x0 (iç açıklık 40): A kol-2 ekseni x 87, B kol-1 ekseni x 35. Döner (x0 listesi, sırt x)."""
+    """X üst çatal plakaları x0 (iç açıklık 40; paket B 9): A kol-2 ekseni x 90, B kol-1 ekseni x 35. Döner (x0 listesi, sırt x)."""
     xm = P.X_KOL2_X if tip == "A" else P.DK1_B / 2   # rev C X-4: 87 → 90
-    a = P.DK3_X_ACIKLIK / 2; t = P.DK3_XCAT[2]
+    a = (P.XCAT_ACIKLIK if P.X_UST_DIL else P.DK3_X_ACIKLIK) / 2; t = P.DK3_XCAT[2]
     return [xm - a - t, xm + a], (xm - a, xm + a)
 
 
@@ -137,6 +137,9 @@ def _gruplar(tip):
          "SD-DK-03-6 ara lam -y": plaka_y(0.0, P.DK1_B, Z_ALT, 0.0, -G_D, G_D, [(P.DK1_B / 2, P.DK3_PIM_Z, d)],
                                           "SD-DK-03-6", RENK),
          "SD-DK-03-7 sırt": plaka_y(sirt[0], sirt[1], -P.DK3_SIRT_H, 0.0, P.DK1_B, 4.0, (), "SD-DK-03-7", RENK)}
+    if P.X_UST_DIL:
+        p.update(_xcat_dil(tip, xs, sirt))
+        xs = []
     for i, x0 in enumerate(xs):
         p[f"SD-DK-03-8 X çatalı #{i+1}"] = plaka_x(P.DK1_B, P.DK1_B + xc, P.DK3_X_PIM_Z - 30.0, P.DK3_X_PIM_Z + 30.0,
                                                    x0, xt, [(P.DK3_X_PIM_Y, P.DK3_X_PIM_Z, d)], "SD-DK-03-8",
@@ -146,6 +149,27 @@ def _gruplar(tip):
         p[f"SD-DK-03-9 kol kulağı #{i+1}"] = plaka_y(P.DK1_B, P.DK1_B + c, zk, zk + h, y0, t,
                                                      [(P.DK1_B + 22.0, P.DK3_KOL_PIM_Z, d)], "SD-DK-03-9", KAYNAKLI)
     return p
+
+
+def _xcat_dil(tip, xs, sirt):
+    """Paket B (K-34/K-40) X üst çatalı: dil t8 için iç açıklık 9, plaka t4 × 30 (y) × 46 (z' −46…0), Ø10,5 pim deliği
+    yüzden 16 / ön kenardan 14 / alttan 16 (z' −30). A (D-3, kol-2 x 90): y 61–91 (pim y 77, e_y 42), arka kenar kol kulağı #2
+    (y 61) + kapak altına kaynaklı, yatay kol uç pimi ucu için çentik (y 61–66, z' −25…−9) → SD-DK-03-8A. B (D-1, kol-1 x 35):
+    y 70–100 (pim 86 yerel = 714 global, e_y 51), kovan yüzü + kapak → SD-DK-03-8B. Sırt t4 z' −8…0 plakalar arasında."""
+    yp = P.X_UST_Y_A if tip == "A" else P.PALET_W - P.X_UST_Y_B
+    y0 = yp - P.XCAT_PIM_DERIN; y1 = y0 + P.XCAT_DERIN; z0 = P.XCAT_Z0; t = P.XCAT_T; d = P.XC_DELIK_D
+    zp = P.DK3_X_PIM_Z; no = "SD-DK-03-8" + tip
+    out = {}
+    for i, x0 in enumerate(xs):
+        if tip == "A":
+            yc, za, zb = P.XCAT_CENTIK
+            out[f"{no} X çatalı #{i+1}"] = plaka_x(y0 + yc, y1, z0, 0.0, x0, t, [(yp, zp, d)], no, KAYNAKLI)
+            out[f"{no} X çatalı #{i+1} arka alt"] = plaka_x(y0, y0 + yc, z0, za, x0, t, (), no, KAYNAKLI)
+            out[f"{no} X çatalı #{i+1} arka üst"] = plaka_x(y0, y0 + yc, zb, 0.0, x0, t, (), no, KAYNAKLI)
+        else:
+            out[f"{no} X çatalı #{i+1}"] = plaka_x(y0, y1, z0, 0.0, x0, t, [(yp, zp, d)], no, KAYNAKLI)
+    out["SD-DK-03-7 sırt"] = plaka_y(sirt[0], sirt[1], -P.DK3_SIRT_H, 0.0, y0, 4.0, (), "SD-DK-03-7", RENK)
+    return out
 
 
 def pim():

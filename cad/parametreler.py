@@ -475,3 +475,41 @@ X_ALT_KAYMA = 0.0
 if SET_REV == "D" and DIKME_REV == "B":
     X_ALT_KAYMA = 8.0
 X_PIM_Y_ALT = X_PIM_Y0 + X_ALT_KAYMA
+
+# --- Paket B (2026-12-07, E. Kaya) — Kerem KARAR K-34/K-36/K-37/K-39/K-40/K-42 (kararlar.md 2026-12-06) -------------------
+# SD_PAKET=D ile rev D geometrisi yeniden üretilir (çıktı cad/cikti/V2/revD). Paket B (çıktı cad/cikti/V2/paketB):
+# (1) K-34 dış dikme SD-DK-01 □70×2,5 (iç 65). (2) K-36 iç dikme SD-DK-02 □63,4×2,5 ±0,25 → çap boşluğu nom 1,6 / min 0,52.
+# (3) K-37 başlık kovanı SD-DK-03-1 = SD-DK-01 stoğu □70×2,5 L42 (iç 65 ↔ iç boru 63,4 aynı geçme). (4) K-34 X iç kademe
+# SD-XC-03 □38×3,0 (bacak SD-KL-13 □38×2,5 kalır → XC_T_K yalnız X). (5) K-40 X üst ucu dil t8 × b28 (K-39 Ø10 pim, dil yatak):
+# B tepe kol-1 D-1 (pim yüzden 16 → e_y 51, x 35), A tepe kol-2 D-3 (x 90, pim y 77 → e_y 42, e_x 55). Çatal plakaları t4
+# 30 (derinlik) × 46 (z' −46…0), iç açıklık 9. A çatalı kol kulağı #2'ye (y 61) ve kapağa kaynaklı (kovana değmez).
+# (6) Alt uç değişmez (K-29: pim y 100 / 700, e_y 65, SD-BK-03-3). (7) K-42 yük etiketi.
+PAKET = _os.environ.get("SD_PAKET", "B") if (SET_REV == "D" and DIKME_REV == "B") else "-"
+XC_T_K = (XC_T, XC_T, XC_T)          # X kademe et kalınlıkları dıştan içe (bacak her zaman XC_T)
+X_UST_Y_A = X_PIM_Y0                  # A tepe X (kol-2) üst pim y (rev D: 92, e_y 57)
+X_UST_Y_B = PALET_W - X_PIM_Y0        # B tepe X (kol-1) üst pim y (rev D: 708)
+X_UST_DIL = False
+M_ETIKET = {H: M_UST for H in H_KADEMELER}
+if PAKET == "B":
+    DK1_T = 2.5
+    DK_RO = 2.0 * DK1_T                                   # R_dış 5 (L kılıf ri 4 kalır: R5 köşe ri 4 içine oturur)
+    DK2_B, DK2_T = 63.4, 2.5
+    DK2_RO = 2.0 * DK2_T
+    XC_T_K = (2.5, 2.5, 3.0)
+    X_UST_DIL = True
+    X_UST_EY_A = float(_os.environ.get("SD_XUST_A", 42.0))  # K-34 (A 42); öneri A = B 51 → iki X kolu özdeş
+    X_UST_EY_B = 51.0                                       # K-40
+    X_UST_Y_A = DK1_B / 2 + X_UST_EY_A                     # 77
+    X_UST_Y_B = PALET_W - DK1_B / 2 - X_UST_EY_B           # 714
+    XDIL_T, XDIL_B, XDIL_E1 = 8.0, 28.0, 14.0              # dil t8 × b28, uç yayı R14 pim merkezli
+    XDIL_BOY = 85.0           # pim → □38 boru ucu (katlıda B'de boru yanı dikme yüzünden ≥ 2: θ 3,7°, e_y 51 − 19)
+    XDIL_UC_T = 8.0           # uç plakası □38 × t8 (bacak SD-KL-13-2 ile aynı)
+    XDIL_ICERI = 30.0         # dil boruya 30 girer (kaynak boyu)
+    XCAT_T, XCAT_ACIKLIK, XCAT_DERIN, XCAT_Z0 = 4.0, 9.0, 30.0, -46.0   # üst çatal plakası; pim yüzden 16, ön 14
+    XCAT_PIM_DERIN = 16.0
+    XCAT_CENTIK = (5.0, -25.0, -9.0)   # A plakası: yatay kol uç pimi ucu için çentik (arka kenardan 5, z' −25…−9)
+    # katlı: orta kademe aşağıda (kol-1 pim 2 B dikmesine, kol-2 □44 üst ucu A dikmesi köşesine yakın; b2 124 → 30)
+    XC_L = (731.0, 700.0, 677.0)   # 728 → 731: kol-2 (Δy 623) H1750 bindirme 148,8 → 150,3 ≥ 150 (iki kolda ortak dış kademe)
+    XC_KATLI_B2 = float(_os.environ.get("SD_KB2", 30.0))
+    B_KATLI_Y = float(_os.environ.get("SD_BKATLI", 224.0))   # 210 → 224: A e_y 42 (K-34) ile kol-2 □50 üst ucu katlıda A dikmesi köşesine 2,4 mm (R5–R5)
+    M_ETIKET = {1000: 750.0, 1125: 750.0, 1250: 750.0, 1375: 750.0, 1500: 750.0, 1625: 750.0, 1750: 250.0}   # K-42 (geçici)

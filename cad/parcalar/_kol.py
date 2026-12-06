@@ -126,7 +126,7 @@ BC2_RENK, BC3_RENK = (0.34, 0.55, 0.40), (0.30, 0.50, 0.36)
 
 def kl11(renk=BC_RENK):
     """SD-KL-11 bacak dış kademe (yerel: alt pim s 0, n −8; boru s 17…643): tüm H + katlı delikleri, RAL bantları."""
-    (b1, t1) = TL.x_kademeler()[0]; L1 = P.BC_L[0]; R1 = P.XC_B0 / 2 - P.BK1_KACIK
+    (b1, t1) = TL.x_kademeler(bacak=True)[0]; L1 = P.BC_L[0]; R1 = P.XC_B0 / 2 - P.BK1_KACIK
     bd = bacak_delikler()
     dl = [(v["k1_delik"], v["renk"]) for v in bd.values()]
     # katlı: pim 2 (SD-KL-12 üst deliği ↔ SD-KL-13 katlı deliği) SD-KL-11 içinde kalır → SD-KL-11'de 2. katlı deliği
@@ -141,14 +141,14 @@ def kl11(renk=BC_RENK):
 
 def kl12(renk=BC2_RENK):
     """SD-KL-12 orta kademe □44×2,5 L645, 2 sabit delik uçlardan 40 (yerel s 0…645)."""
-    (b2, t2) = TL.x_kademeler()[1]; L2 = P.BC_L[1]; e = P.XC_E_SABIT
+    (b2, t2) = TL.x_kademeler(bacak=True)[1]; L2 = P.BC_L[1]; e = P.XC_E_SABIT
     return {"SD-KL-12": TL.boru(b2, t2, 0.0, L2, delik_n=[e, L2 - e], ad="SD-KL-12", renk=renk)}
 
 
 def kl13(renk=BC3_RENK, sgn=-1.0):
     """SD-KL-13 iç kademe kaynaklı (yerel: alt uç s 0, dil pimi s 637): □38×2,5 s 0…565, uç plakası t3 s 565…568,
     dil t8 × b28, e1 16 (a kaçık −5: −9…−1), H delikleri alt uçtan k3_delik."""
-    (b3, t3) = TL.x_kademeler()[2]; L3 = P.BC_L[2]; ust = L3 - P.BC_DIL_BOY
+    (b3, t3) = TL.x_kademeler(bacak=True)[2]; L3 = P.BC_L[2]; ust = L3 - P.BC_DIL_BOY
     dl = [(v["k3_delik"], v["renk"]) for v in bacak_delikler().values()]
     p = {"SD-KL-13 boru": TL.boru(b3, t3, 0.0, ust, delik_n=[s for s, _ in dl], ad="SD-KL-13", renk=renk, renkli=dl)}
     p["SD-KL-13-2 uç plakası"] = AG.kutu(-b3 / 2, b3 / 2, -b3 / 2, b3 / 2, ust, ust + P.BC_UC_T, 8.0, "SD-KL-13-2", renk)
@@ -161,7 +161,7 @@ def bacak(durum="H1000", tip="A", pimli=True):
     180° döndürülünce +5 → düğümde iki dil −9…−1 / +1…+9, çatal iç 18)."""
     d = bacak_delikler()[durum]; L = d["L"]; b2 = d["b2"]
     L1, L2, L3 = P.BC_L; e = P.XC_E_SABIT
-    ks = TL.x_kademeler()
+    ks = TL.x_kademeler(bacak=True)
     sgn = -1.0 if tip == "A" else 1.0
     p = dict(kl11())
     p.update({k: v.tasi((0, 0, b2)) for k, v in kl12().items()})
