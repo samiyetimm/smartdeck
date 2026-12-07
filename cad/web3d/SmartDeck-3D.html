@@ -136,9 +136,25 @@ function goster(ad) {
   const bitir = g => { if (aktifAd !== ad) return; if (aktif) sahne.remove(aktif); aktif = g; sahne.add(g); yukle.hidden = true; cercevele(g); };
   if (onbellek[ad]) return bitir(onbellek[ad]);
   yukle.hidden = false; ilerleme.textContent = '0 MB';
-  yukleyici.load(ad + '.json', gltf => { onbellek[ad] = gltf.scene; bitir(gltf.scene); },
-    e => { ilerleme.textContent = (e.loaded / 1048576).toFixed(1) + (e.total ? ' / ' + (e.total / 1048576).toFixed(1) : '') + ' MB'; },
-    () => { yukle.querySelector('b').textContent = 'Model açılamadı'; ilerleme.textContent = ad + ' yüklenemedi. Sayfayı yenile.'; });
+  const mb = x => (x / 1048576).toFixed(1);
+  glbAl(ad + '.json', (n, t) => { ilerleme.textContent = mb(n) + (t ? ' / ' + mb(t) : '') + ' MB'; })
+    .then(glb => new Promise((ok, red) => yukleyici.parse(glb, '', ok, red)))
+    .then(gltf => { onbellek[ad] = gltf.scene; bitir(gltf.scene); })
+    .catch(e => { yukle.querySelector('b').textContent = 'Model açılamadı'; ilerleme.textContent = ad + ': ' + String((e && e.message) || e).slice(0, 120); });
+}
+
+// Sayfa .glb servis etmiyor ve data: adreslerini engelliyor → GLB baytları JSON içinde base64 gelir.
+async function glbAl(yol, ilerle) {
+  const r = await fetch(yol);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = +r.headers.get('content-length') || 0, okuyucu = r.body.getReader(), parca = [];
+  let n = 0;
+  for (;;) { const {done, value} = await okuyucu.read(); if (done) break; parca.push(value); n += value.length; ilerle(n, t); }
+  const j = JSON.parse(await new Blob(parca).text());
+  if (!j.glb) throw new Error('dosyada model yok');
+  const ikili = atob(j.glb), bin = new Uint8Array(ikili.length);
+  for (let i = 0; i < ikili.length; i++) bin[i] = ikili.charCodeAt(i);
+  return bin.buffer;
 }
 
 document.querySelectorAll('.pozlar button').forEach(b => b.addEventListener('click', () => goster(b.dataset.poz)));
@@ -156,8 +172,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   const v = isin.intersectObject(aktif, true)[0];
   if (isaretli) { isaretli.material.emissive.setHex(eskiRenk); isaretli = null; }
   if (!v) { secim.hidden = true; return; }
-  let n = v.object; while (n.parent && n.parent !== aktif && !(n.name || '').includes(' / ')) n = n.parent;
-  const ad = (n.name || v.object.name || 'parça').replace(/_/g, ' ');
+  // three.js adları temizler: "grup / parça" → "grup__parça", boşluk → "_"
+  const ad = (v.object.name || 'parça').replace(/__/g, ' / ').replace(/_/g, ' ').replace(/\s+#\d+$/, '').trim();
   const [grup, parca] = ad.includes(' / ') ? ad.split(' / ') : ['', ad];
   v.object.material = v.object.material.clone(); isaretli = v.object; eskiRenk = isaretli.material.emissive.getHex();
   isaretli.material.emissive.setHex(0xff4f00); isaretli.material.emissiveIntensity = 0.45;

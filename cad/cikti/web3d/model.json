@@ -5,17 +5,17 @@
   "H1000": {
    "ad": "Açık en alçak (H1000)",
    "parca": 380,
-   "kb": 5810
+   "kb": 5860
   },
   "H1750": {
    "ad": "Açık en yüksek (H1750)",
    "parca": 380,
-   "kb": 5810
+   "kb": 5861
   },
   "katli": {
    "ad": "Katlanmış ünite",
    "parca": 190,
-   "kb": 4028
+   "kb": 4052
   }
  },
  "ozet_dosyasi": "cad/cikti/V2/paketB/ozet_paketB.md",

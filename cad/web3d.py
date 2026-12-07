@@ -1,9 +1,9 @@
 """Telefonda döndürülebilir 3B görüntüleyici için GLB üretici (Selin, 2026-12-07).
-Her gece güncel montajdan pozisyon başına bir GLB yazar: cad/cikti/web3d/<poz>.json (glTF, gömülü) + model.json (kütle/özet).
+Her gece güncel montajdan pozisyon başına bir GLB yazar: cad/cikti/web3d/<poz>.json ({"glb": base64}) + model.json (kütle/özet).
 Parça adı = GLB düğüm adı ("grup / parça no"), renk = modeldeki malzeme/kademe rengi. Z yukarı → glTF Y yukarı.
 Çalıştır (repo kökünden): python3 cad/web3d.py
 build123d'ye geçilen parçalar geldiğinde aynı arayüzle (ad, V, T, renk) eklenir; görüntüleyici değişmez."""
-import json, os, sys, datetime
+import base64, json, os, sys, datetime
 import numpy as np
 import trimesh
 
@@ -48,9 +48,10 @@ def main():
         else:
             g = MU.urun(poz); pal = M.palet() + M.palet(z_ust=H + P.DK3_KAPAK_T + P.PALET_H)
         dosya = "katli" if poz == "katlı" else poz
-        # Yapıt sunucusu .glb servis etmiyor → gömülü tamponlu glTF, .json uzantısıyla (GLTFLoader aynı şekilde açar)
-        gl = trimesh.exchange.gltf.export_gltf(sahne(g, pal), embed_buffers=True)
-        open(os.path.join(OUT, f"{dosya}.json"), "wb").write(gl["model.gltf"])
+        # Yapıt sunucusu .glb servis etmiyor ve sayfa data: adreslerini engelliyor →
+        # GLB baytları base64 olarak {"glb": ...} JSON'una konur; sayfa çözüp GLTFLoader.parse ile açar.
+        glb = trimesh.exchange.gltf.export_glb(sahne(g, pal))
+        json.dump({"bicim": "glb-base64", "glb": base64.b64encode(glb).decode()}, open(os.path.join(OUT, f"{dosya}.json"), "w"))
         n = sum(1 for d in g.values() for _ in d)
         pozlar[dosya] = {"ad": ad, "parca": n, "kb": os.path.getsize(os.path.join(OUT, f"{dosya}.json")) // 1024}
         print(poz, pozlar[dosya])
