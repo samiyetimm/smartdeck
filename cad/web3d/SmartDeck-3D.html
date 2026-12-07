@@ -62,16 +62,40 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div class="kart" id="kart"></div>
 <p class="durum" id="durum"></p>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const altYazi = document.getElementById('alt');
+fetch('model.json').then(r => r.json()).then(m => {
+  altYazi.textContent = 'Paket ' + (m.paket || '?') + ' · model tarihi ' + (m.tarih || '?') + ' · ' + ((m.pozlar && m.pozlar.H1750 && m.pozlar.H1750.parca) || '') + ' parça';
+  const kart = document.getElementById('kart'); kart.textContent = '';
+  (m.olcular || []).forEach(([etiket, deger, not]) => {
+    const d = document.createElement('div');
+    const a = document.createElement('span'); a.textContent = etiket;
+    const b = document.createElement('strong'); b.textContent = deger;
+    const c = document.createElement('em'); c.textContent = not || '';
+    d.append(a, b, c); kart.append(d);
+  });
+  const du = document.getElementById('durum'); du.textContent = '';
+  const t = document.createElement('b'); t.textContent = 'Durum: '; du.append(t, document.createTextNode(m.durum || ''));
+  du.append(document.createTextNode(' Hesaplar fiziksel testin yerini tutmaz.'));
+}).catch(() => { altYazi.textContent = 'Özet bilgisi yüklenemedi'; });
+
+}
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/OrbitControls.js"></script>
 <script>
 {
 const kutu = document.getElementById('sahne');
+const hata = (b, s) => { const y = document.getElementById('yukle'); y.hidden = false; y.querySelector('b').textContent = b; document.getElementById('ilerleme').textContent = s; };
+let webgl = false; try { const c = document.createElement('canvas'); webgl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+if (typeof THREE === 'undefined' || !THREE.GLTFLoader || !THREE.OrbitControls) hata('3D kütüphanesi yüklenemedi', 'Sayfayı yenile. Sürerse Claude\'a bildir.');
+else if (!webgl) hata('Bu tarayıcıda 3D (WebGL) kapalı', 'Başka bir tarayıcıda ya da telefonda aç.');
+else {
 const yukle = document.getElementById('yukle');
 const ilerleme = document.getElementById('ilerleme');
 const secim = document.getElementById('secim');
-const altYazi = document.getElementById('alt');
 const ADLAR = {H1750: 'Açık en yüksek (H1750)', H1000: 'Açık en alçak (H1000)', katli: 'Katlanmış ünite'};
 
 const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
@@ -145,21 +169,7 @@ renderer.domElement.addEventListener('pointerup', e => {
 
 (function dongu() { requestAnimationFrame(dongu); kontrol.update(); renderer.render(sahne, kamera); })();
 
-fetch('model.json').then(r => r.json()).then(m => {
-  altYazi.textContent = 'Paket ' + (m.paket || '?') + ' · model tarihi ' + (m.tarih || '?') + ' · ' + ((m.pozlar && m.pozlar.H1750 && m.pozlar.H1750.parca) || '') + ' parça';
-  const kart = document.getElementById('kart'); kart.textContent = '';
-  (m.olcular || []).forEach(([etiket, deger, not]) => {
-    const d = document.createElement('div');
-    const a = document.createElement('span'); a.textContent = etiket;
-    const b = document.createElement('strong'); b.textContent = deger;
-    const c = document.createElement('em'); c.textContent = not || '';
-    d.append(a, b, c); kart.append(d);
-  });
-  const du = document.getElementById('durum'); du.textContent = '';
-  const t = document.createElement('b'); t.textContent = 'Durum: '; du.append(t, document.createTextNode(m.durum || ''));
-  du.append(document.createTextNode(' Hesaplar fiziksel testin yerini tutmaz.'));
-}).catch(() => { altYazi.textContent = 'Özet bilgisi yüklenemedi'; });
-
 boyut(); goster('H1750');
+}
 }
 </script>
