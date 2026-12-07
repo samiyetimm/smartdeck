@@ -1,5 +1,10 @@
 # Vardiya Notu
 
+## 2026-12-07 gündüz (4) — SAMİ CEVAPLARI: §21 hedefleri ONAYLI; ALT YÜK KENARA KADAR (kararlar.md son satır)
+- Kenara kadar yük + iç köşe dikme izi = çakışma. Bu, ürünün asıl kullanımını etkileyen bir konsept sorusu. **Bu gece öncelik sırası:** (1) **Deniz: ince dış dikme kaba fizibilitesi** (köşeyi dıştan saran L ya da benzeri; uçta ≤ 19 mm, uzun kenarda ≤ 10 mm; teleskop/kademe nasıl olur; burkulma S ≥ 3 H1000/H1500/H1750; forklift darbesi açık riski) — ağırlık paketinin bir seçeneği olarak, çünkü kütleyi de kökten değiştirir; (2) ağırlık paketi (Elif + Deniz); (3) kurulum animasyonu (Emre kinematik, Zeynep sahne) mevcut geometriyle sürer — altyapı konsept değişse de yeniden kullanılır.
+- **Kerem:** §21.5'i Sami cevabıyla güncelle (v1.10a), karar maddesi: "iç köşe (bugünkü) / ince dış dikme" — Deniz fizibilitesine göre; X ve kol/bacak da ayak izi dışında ince (halat/lama, V4 halat fikri `docs/v4-halat-ayar.md`) olabilir mi, kısa not.
+- Sami'ye sabah: fizibilite sonucu + seçenek tablosu (kütle, katlı hacim, yük zarfı, dorse kapasitesi, emniyet).
+
 ## 2026-12-07 gündüz (3) — SAMİ SORUSU: DİKMELER PALETİN DIŞINDA / KÖŞEYİ KAVRAYAN? (karar Sami'nin, açık)
 Sami: dikmeler palet üstüne değil, köşeyi dıştan kavrayacak şekilde olsun mu? (kullanılabilir alan ↔ katlanabilirlik). Selin ön analizi (Sami'ye verildi):
 - Dorse uzunluğu 13 620 (şartname §7): 11 × 1200 = 13 200 → palet ucu başına ≤ 19 mm pay. Dıştaki dikme 40 mm/uç → 10 sıra (30 palet yeri), 75 mm/uç → 10 sıra; yani 33 → 30 palet yeri (−%9), çift katta 66 → 60. Yan: 13 mm/yüz (kurulum-senaryosu §1).
