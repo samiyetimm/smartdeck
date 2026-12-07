@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-08 02:10 — EK: karar paketi Deniz emniyet sonuçlarıyla güncellendi
+- Görev: aynı. Deniz'in koşusu bitti (baf8a35, `analiz/sonuclar/agirlik_paketi.md`).
+- Yaptıklarım: Deniz'in kesit şartları uygulandı: bacak dış kademe t 2,7, X burçsuz pim yüzü 3,7 (≥ 3,3), Al'de kaynak yok, X ucu çelik ve kaçıklık aynı. Kütleler: seçenek 1 → 51,7, seçenek 2 → ≈ 46 kg. Öneri metinleri güncellendi: 4a GEÇER ≤ H1500 (0 ile aynı). 4b'de Al X, K-43 X sorununu çözüyor ve H1625 sınırlayıcısız GEÇER (dikme 3,20); H1750 dikme 2,96 RED kalıyor.
+- Ürettiğim dosyalar: `docs/agirlik-karar-paketi.md` (a2b89ac)
+- Ofis görüşmeleri: Deniz → seç. 1 min S_b 3,65 / 3,32 / 2,65; seç. 2 X α 6,98 / 4,48 / 3,48, P3 2,9 mm'de 1,78 RED.
+- Varsayımlar / TAHMİN'ler: önceki kayıttaki gibi.
+- Açık sorular ve riskler: önerim 4a'da kalıyor. Ancak 1,625 m etiketi Sami için önemliyse 4b öne geçer; bu Sami'nin kararı.
+- Sonraki adım: değişmedi.
+
 ## 2026-12-08 01:30 — Ağırlık karar paketi (Sami S-3)
 - Görev: Selin Aydın (ana oturum); Sami 2026-12-07 S-3, v0 dondurmadan önce ağırlık/Al kararı. `docs/agirlik-karar-paketi.md` sahibi benim, emniyet §4 Deniz.
 - Yaptıklarım:
