@@ -1,0 +1,263 @@
+{
+ "H": 1750.0,
+ "M_UST": 250.0,
+ "EY_UST": 51.0,
+ "EY_UST_B": 61.0,
+ "EY_ALT": 74.0,
+ "EX2": 55.0,
+ "ic_64.5x2.5": true,
+ "pim_X": 12.0,
+ "S_b": [
+  2.671658854992879,
+  "LC-K4 sürtme 3.7kN A2_H y+ yüklü"
+ ],
+ "alfa_min": [
+  2.2892374194886713,
+  "LC-K1b 1kN kol1_orta y- boş"
+ ],
+ "lam": [
+  7.4769721386910515,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_guv": [
+  0.8797236822563749,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "oran_tum": [
+  0.8797236822563749,
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "kaza": [
+  1.7670959906368793,
+  "LC-K3b uzun kenar1 düşme 50mm φ=5.58"
+ ],
+ "Rz_min": [
+  -9214.56011809562,
+  "LC-K4 sürtme 3.7kN B1_H y+ boş"
+ ],
+ "uye_dikme": {
+  "oran": 0.890552951664293,
+  "uye": "Dikme A2",
+  "alfa": 2.671658854992879,
+  "N_N": -10403.514579121023,
+  "M_Nmm": 717720.2205928508,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A2_H y+ yüklü"
+ },
+ "uye_x_capraz": {
+  "oran": 1.1448734237823888,
+  "uye": "X çapraz 1b",
+  "alfa": 3.4346202713471663,
+  "N_N": -10646.648283420218,
+  "M_Nmm": 8.403797078877687,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ },
+ "uye_yatay_kol": {
+  "oran": 1.1446187097443357,
+  "uye": "Yatay kol 1",
+  "alfa": 2.2892374194886713,
+  "N_N": 0.0,
+  "M_Nmm": 255418.42593692295,
+  "basinc": false,
+  "LC": "LC-K1b 1kN kol1_orta y- boş"
+ },
+ "uye_diyag_kol": {
+  "oran": 1.3483536015073632,
+  "uye": "Diyagonal kol 2A",
+  "alfa": 4.045060804522089,
+  "N_N": -6445.330167580545,
+  "M_Nmm": 0.7451576645253226,
+  "basinc": true,
+  "LC": "LC-K4 sürtme 3.7kN B1_H x+ yüklü"
+ },
+ "pim_dikme": [
+  1.468643920922489,
+  "P8",
+  "LC1 statik 1,0g"
+ ],
+ "pim_x_capraz": [
+  0.8797236822563749,
+  "P3",
+  "LC-K4 sürtme 3.7kN A1_H y+ yüklü"
+ ],
+ "pim_diyag_kol": [
+  1.053170175098897,
+  "P10",
+  "LC1 statik 1,0g"
+ ],
+ "pim_uc_x": [
+  1.0308059945381374,
+  "P10",
+  6.766064898080062,
+  "LC1 statik 1,0g"
+ ],
+ "kesitler": {
+  "dikme": {
+   "b_k": [
+    70.0,
+    63.4
+   ],
+   "t_k": [
+    2.5,
+    2.5
+   ]
+  },
+  "x_capraz": {
+   "b_k": [
+    50.0,
+    44.0,
+    38.0
+   ],
+   "t_k": [
+    2.5,
+    2.5,
+    3.0
+   ]
+  },
+  "diyag_kol": {
+   "b_k": [
+    50.0,
+    44.0,
+    38.0
+   ],
+   "t_k": [
+    2.5,
+    2.5,
+    2.5
+   ]
+  },
+  "yatay_kol": {
+   "b0": 40.0,
+   "t": 1.5,
+   "n": 2,
+   "adim": 5.0
+  }
+ },
+ "PARAM_YOK": [
+  "BC_T_K (yedek None)"
+ ],
+ "dmax_K36": true,
+ "dmax": {
+  "dikme": 2.6000000000000014,
+  "x_capraz": 2.28,
+  "diyag_kol": 2.2
+ },
+ "secenek": "2y",
+ "secenek_ad": "Al X + bacak + kol, X kaçıklık +9 (TAHMİN)",
+ "al_gruplar": [
+  "x_capraz",
+  "diyag_kol",
+  "yatay_kol"
+ ],
+ "dmax_al": {
+  "x_capraz": 2.2800000000000047,
+  "diyag_kol": 2.2
+ },
+ "boru_kg": {
+  "x_capraz": 7.7514775205302815,
+  "yatay_kol": 0.8483788799999997,
+  "diyag_kol": 5.553178453639699
+ },
+ "haz": {
+  "x_capraz": {
+   "N_max_N": 10646.648283420218,
+   "A_net_min": 424.74279889196663,
+   "S_HAZ": 4.986813544331704
+  },
+  "diyag_kol": {
+   "N_max_N": 6445.330167580545,
+   "A_net_min": 309.20932520775625,
+   "S_HAZ": 5.996770475061396
+  },
+  "yatay_kol": {
+   "N_max_N": 3798.9034176108544,
+   "A_net_min": 147.99953019390597,
+   "S_HAZ": 4.869810900818567
+  }
+ },
+ "sinif": {
+  "x_capraz": {
+   "kaynaksiz": [
+    [
+     21.4,
+     3
+    ],
+    [
+     19.1,
+     3
+    ],
+    [
+     16.8,
+     3
+    ]
+   ],
+   "kaynakli": [
+    [
+     21.4,
+     4
+    ],
+    [
+     19.1,
+     4
+    ],
+    [
+     16.8,
+     3
+    ]
+   ]
+  },
+  "diyag_kol": {
+   "kaynaksiz": [
+    [
+     22.0,
+     3
+    ],
+    [
+     19.6,
+     3
+    ],
+    [
+     17.2,
+     3
+    ]
+   ],
+   "kaynakli": [
+    [
+     22.0,
+     4
+    ],
+    [
+     19.6,
+     4
+    ],
+    [
+     17.2,
+     3
+    ]
+   ]
+  },
+  "yatay_kol": {
+   "kaynaksiz": [
+    [
+     21.5,
+     3
+    ],
+    [
+     18.9,
+     3
+    ]
+   ],
+   "kaynakli": [
+    [
+     21.5,
+     4
+    ],
+    [
+     18.9,
+     4
+    ]
+   ]
+  }
+ }
+}
