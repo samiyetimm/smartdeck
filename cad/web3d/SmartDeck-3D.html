@@ -158,7 +158,14 @@ function goster(ad) {
   fetch('kurulum.json').then(r => { if (!r.ok) throw new Error('kurulum verisi yok (HTTP ' + r.status + ')'); return r.json(); })
     .then(k => sahneAl(k.model || 'H1750').then(g => {
       if (aktifAd !== 'kurulum') return;
-      const kopya = g.clone(true); bitir(kopya); animKur(kopya, k);
+      const kopya = g.clone(true);
+      // kurulum.json kendi sahne nesnelerini getirebilir (yüklü kutular, personel, forklift…): "glb" base64
+      const ek = k.glb ? new Promise((ok, red) => yukleyici.parse(b64Buf(k.glb), '', ok, red)) : Promise.resolve(null);
+      return ek.then(e => {
+        if (aktifAd !== 'kurulum') return;
+        if (e) [...e.scene.children].forEach(c => kopya.add(c));
+        bitir(kopya); animKur(kopya, k);
+      });
     })).catch(kotu);
 }
 
@@ -200,6 +207,8 @@ oyDug.addEventListener('click', () => {
   oynuyor = !oynuyor; oyDug.textContent = oynuyor ? 'Duraklat' : 'Oynat'; onceki = performance.now();
 });
 zaman.addEventListener('input', () => { if (!anim) return; oynuyor = false; oyDug.textContent = 'Oynat'; anim.t = anim.son * zaman.value / 1000; animUygula(); });
+
+function b64Buf(s) { const ikili = atob(s), bin = new Uint8Array(ikili.length); for (let i = 0; i < ikili.length; i++) bin[i] = ikili.charCodeAt(i); return bin.buffer; }
 
 // Sayfa .glb servis etmiyor ve data: adreslerini engelliyor → GLB baytları JSON içinde base64 gelir.
 async function glbAl(yol, ilerle) {
