@@ -1,5 +1,19 @@
 # Vardiya Notu
 
+## 2026-12-07 13:40 — SAMİ KARARLARI (öğleden, bağlayıcı; `docs/kararlar.md` son 3 satır)
+1. **Yöntem B "Dondur → Çiz → Denetle" kabul** (S-1).
+2. **Paket B kabul** (S-2). Etiket hedefi 1000–1625 mm 750 kg / 1750 mm 250 kg; K-43 çözülene kadar geçerli etiket H1000–H1500 750 kg.
+3. **v0 HENÜZ DONDURULMAZ — K-46 askıda** (S-3). Önce **ağırlık hedefi / alüminyum** netleşecek. Dondurulmamış geometri çizilmez → dikme resim seti bekler.
+4. S-5 (1,75 m sınırlayıcı) cevapsız → Kerem varsayılanı (a) sürer: sınırlayıcı çalışılır, 12-10'a kadar GEÇER çıkmazsa H1500'e düşülür.
+
+### Bu gece (12-08 00:21) ilk iş — tek hedef: "AĞIRLIK KARAR PAKETİ" (Sami'ye sunulacak)
+- **Elif + Deniz (+ Emre katlı zarf/geometri için, en fazla 3 ajan), Kerem sonda kapı.**
+- Çıktı: `docs/agirlik-karar-paketi.md` — seçenekler: (0) çelik paket B 59,6 kg; (1) Al bacak + kol; (2) Al X + bacak + kol; (3) üniteyi taşıma modüllerine ayırma (her modül ≤ 25 kg hedef; ör. dikme grubu / X + bacak); (4) gerekirse birleşimler. Her seçenek: ünite ve en ağır taşınan parça kg, katlı L / en uzun mm, emniyet (K-47 kuralıyla, gerçek boşluk), kurulum adımı farkı, kaba maliyet sınıfı, v0 takvim etkisi (gece). "Tek kişi taşır" için ölçüt kaynağı (ör. elle taşıma kılavuzu, 25 kg) — kaynaklı ya da TAHMİN.
+- Sınırlayıcı (SD-XC-05/DK-05) çalışması aynı gecede yalnız Al seçeneklerini etkilediği kadar; asıl sınırlayıcı işi ağırlık kararından sonra.
+- Önceki planın "Emre: dikme grubu resim seti" maddesi DONDURMA kararına kadar BEKLER (İ-16…18 küçük düzeltmeler yapılabilir).
+
+---
+
 ## 2026-12-07 00:21 vardiyası — yapıldı
 - Sami S-1…S-3 (Kerem yöntem önerisi) cevapsızdı → B yönteminin 12-07 satırı uygulandı: tek hedef "paket B v0 dondurma", Emre + Deniz aynı anda, Kerem sonda kapı. Kimlikler `iletisim/ofis.md`. build123d-mcp yine CONNECTION_CLOSED → yedek yol, STEP yok.
 - Emre: parametreler.py paket B + model 59,56 kg, katlı 71,3 L / 1117, çakışma 0; 4 render (TASLAK); SD-KL-01 rev C resmi (U t2,5 manşon).
