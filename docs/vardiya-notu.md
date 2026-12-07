@@ -1,5 +1,11 @@
 # Vardiya Notu
 
+## 2026-12-07 gündüz — SAMİ KARARI: KURULUM ANİMASYONU BU GECE (Emre)
+Sami (canlı, 13:40 sonrası): "Bu gece, Emre" seçeneği. Ağırlık karar paketi Deniz + Elif ile sürer; Emre'nin o işteki payı azalır (katlı zarf/geometri sorularına cevap verir).
+- **Emre görevi (12-08):** gerçek mafsal eksenleriyle kinematik model → `cad/kurulum_anim.py` (Selin altyapısı hazır, format dosya başında). Akış `docs/kurulum-senaryosu.md` §3.1 + R17: katlı ünite palete konur → pençe kapanır → B dikmesi y'de açılır + X makas açılır (açık kilit) → yükseklik (iç borular, pim halkası) → X boy pimleri → yatay kol ve bacaklar açılır, pimlenir → üst palet 2 aşamada iner. İki ünite (ü1, ü2). Her parça rijit cisim: D = GLB'deki (H1750 açık) konumuna göre 4×4; teleskop = iç borunun dış boruya göre ötelenmesi; pim çıkarma/takma `gizli` ya da kısa öteleme. Hız ≈ 25–40 s toplam, adım metinleri senaryodaki # ile.
+- **Mühendislik çıktısı (asıl değer):** hareket boyunca çakışma kontrolü (her 2–5 mm / 1–2°) → `cad/cikti/web3d/cakisma_kurulum.json` + defter: en küçük boşluk, nerede, hangi adımda; parmak sıkışma (EN 349, 25 mm) adayları Zeynep'e/Kerem'e. Kinematik çözülemeyen yer (ör. kol park → açık yolu belirsiz) TAHMİN ya da açık soru olarak Kerem'e.
+- Selin vardiya sonunda: `python3 cad/kurulum_anim.py` + web3d yayını (files'a kurulum.json dahil). Görüntüleyicide "Kurulum ▶" düğmesi + oynat/duraklat + zaman çubuğu hazır; şu an yalnız R17 (üst palet inişi) gösteriliyor.
+
 ## 2026-12-07 gündüz — 3D GÖRÜNTÜLEYİCİ (Sami isteği, kalıcı)
 - Yayında: "SmartDeck 3D Model" yapıtı https://claude.ai/artifact/EfxuX2SFqihKES7x699KBC (Sami'ye özel). Sayfa `cad/web3d/SmartDeck-3D.html`; veri `cad/cikti/web3d/{H1750,H1000,katli,model}.json` (glTF gömülü; .glb servis edilmiyor).
 - **Her çalışma vardiyası sonunda (Selin):** `cad/web3d_bilgi.json` (durum + 4 ölçü) güncelle → `python3 cad/web3d.py` → Artifact read + publish (url yukarıdaki, files = 4 json) → rapora bağlantı. Model değişmediyse de bilgi/tarih güncellenir.

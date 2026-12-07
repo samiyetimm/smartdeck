@@ -1,7 +1,7 @@
 """Telefonda döndürülebilir 3B görüntüleyici için GLB üretici (Selin, 2026-12-07).
 Her gece güncel montajdan pozisyon başına bir GLB yazar: cad/cikti/web3d/<poz>.json ({"glb": base64}) + model.json (kütle/özet).
 Parça adı = GLB düğüm adı ("grup / parça no"), renk = modeldeki malzeme/kademe rengi. Z yukarı → glTF Y yukarı.
-Çalıştır (repo kökünden): python3 cad/web3d.py
+Çalıştır (repo kökünden): python3 cad/web3d.py && python3 cad/kurulum_anim.py
 build123d'ye geçilen parçalar geldiğinde aynı arayüzle (ad, V, T, renk) eklenir; görüntüleyici değişmez."""
 import base64, json, os, sys, datetime
 import numpy as np

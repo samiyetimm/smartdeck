@@ -37,6 +37,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .kart em{font-style:normal;color:var(--mut);font-size:13px}
 .durum{color:var(--mut);font-size:13px;padding-block:10px 18px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));margin:0}
 .durum b{color:var(--acc);font-weight:600}
+.oynat{position:absolute;left:12px;right:12px;bottom:68px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 12px}
+.oynat-ust{display:flex;gap:12px;align-items:center}
+.oynat button{font:500 15px Geist,system-ui,sans-serif;min-height:40px;min-width:96px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.oynat input{flex:1;accent-color:var(--acc);height:32px}
+.oynat p{margin:4px 0 0;font-size:15px}
 @media(max-width:600px){.sahne{height:62svh;min-height:320px}.ipucu{display:none}}
 </style>
 
@@ -49,6 +54,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     <button id="p-H1750" data-poz="H1750" aria-pressed="true">Açık en yüksek</button>
     <button id="p-H1000" data-poz="H1000" aria-pressed="false">Açık en alçak</button>
     <button id="p-katli" data-poz="katli" aria-pressed="false">Katlanmış</button>
+    <button id="p-kurulum" data-poz="kurulum" aria-pressed="false">Kurulum ▶</button>
   </div>
 </header>
 
@@ -57,6 +63,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <div class="secim" id="secim" hidden></div>
   <div class="ipucu">Sürükle: döndür · iki parmak / tekerlek: yakınlaş · parçaya dokun: adı</div>
   <div class="ara"><button id="sifirla" type="button">Görünümü sıfırla</button></div>
+  <div class="oynat" id="oynat" hidden>
+    <div class="oynat-ust"><button id="oy" type="button">Duraklat</button><input id="zaman" type="range" min="0" max="1000" value="0" aria-label="Animasyon zamanı"></div>
+    <p id="adim"></p>
+  </div>
 </div>
 
 <div class="kart" id="kart"></div>
@@ -130,18 +140,66 @@ function cercevele(nesne) {
   ilkGorunum = {p: kamera.position.clone(), t: kontrol.target.clone()};
 }
 
-function goster(ad) {
-  document.querySelectorAll('.pozlar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.poz === ad)));
-  secim.hidden = true; aktifAd = ad;
-  const bitir = g => { if (aktifAd !== ad) return; if (aktif) sahne.remove(aktif); aktif = g; sahne.add(g); yukle.hidden = true; cercevele(g); };
-  if (onbellek[ad]) return bitir(onbellek[ad]);
+function sahneAl(ad) {
+  if (onbellek[ad]) return Promise.resolve(onbellek[ad]);
   yukle.hidden = false; ilerleme.textContent = '0 MB';
   const mb = x => (x / 1048576).toFixed(1);
-  glbAl(ad + '.json', (n, t) => { ilerleme.textContent = mb(n) + (t ? ' / ' + mb(t) : '') + ' MB'; })
+  return glbAl(ad + '.json', (n, t) => { ilerleme.textContent = mb(n) + (t ? ' / ' + mb(t) : '') + ' MB'; })
     .then(glb => new Promise((ok, red) => yukleyici.parse(glb, '', ok, red)))
-    .then(gltf => { onbellek[ad] = gltf.scene; bitir(gltf.scene); })
-    .catch(e => { yukle.querySelector('b').textContent = 'Model açılamadı'; ilerleme.textContent = ad + ': ' + String((e && e.message) || e).slice(0, 120); });
+    .then(gltf => (onbellek[ad] = gltf.scene));
 }
+
+function goster(ad) {
+  document.querySelectorAll('.pozlar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.poz === ad)));
+  secim.hidden = true; aktifAd = ad; anim = null; oynatKutu.hidden = true;
+  const bitir = g => { if (aktifAd !== ad) return; if (aktif) sahne.remove(aktif); aktif = g; sahne.add(g); yukle.hidden = true; cercevele(g); };
+  const kotu = e => { yukle.hidden = false; yukle.querySelector('b').textContent = 'Model açılamadı'; ilerleme.textContent = ad + ': ' + String((e && e.message) || e).slice(0, 120); };
+  if (ad !== 'kurulum') return sahneAl(ad).then(bitir).catch(kotu);
+  fetch('kurulum.json').then(r => { if (!r.ok) throw new Error('kurulum verisi yok (HTTP ' + r.status + ')'); return r.json(); })
+    .then(k => sahneAl(k.model || 'H1750').then(g => {
+      if (aktifAd !== 'kurulum') return;
+      const kopya = g.clone(true); bitir(kopya); animKur(kopya, k);
+    })).catch(kotu);
+}
+
+// --- Kurulum animasyonu: kurulum.json kareleri (D = Z-yukarı mm, satır öncelikli 4×4; yeni = M0 · D) ---
+const oynatKutu = document.getElementById('oynat'), oyDug = document.getElementById('oy'), zaman = document.getElementById('zaman'), adimYazi = document.getElementById('adim');
+let anim = null, oynuyor = true, onceki = 0;
+function animKur(g, k) {
+  const kareler = (k.kareler || []).slice().sort((a, b) => a.t - b.t);
+  if (kareler.length < 2) { adimYazi.textContent = 'Animasyon verisi eksik'; oynatKutu.hidden = false; return; }
+  const adlar = new Set(); kareler.forEach(f => { Object.keys(f.D || {}).forEach(n => adlar.add(n)); (f.gizli || []).forEach(n => adlar.add(n)); });
+  const nesne = {}; g.traverse(o => { if (o.name) nesne[o.name] = o; });
+  const parcalar = [];
+  adlar.forEach(ad => {
+    const o = nesne[THREE.PropertyBinding.sanitizeNodeName(ad)]; if (!o) return;
+    const m0 = o.matrix.clone(), durum = kareler.map(f => {
+      const D = new THREE.Matrix4(); if (f.D && f.D[ad]) D.set(...f.D[ad]);
+      const m = m0.clone().multiply(D), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+      m.decompose(p, q, s); return {p, q, s, gizli: (f.gizli || []).includes(ad)};
+    });
+    parcalar.push({o, durum});
+  });
+  anim = {kareler, parcalar, t: 0, son: kareler[kareler.length - 1].t};
+  oynuyor = true; oyDug.textContent = 'Duraklat'; oynatKutu.hidden = false; onceki = performance.now(); animUygula();
+}
+function animUygula() {
+  const {kareler, parcalar, t, son} = anim;
+  let i = 0; while (i < kareler.length - 2 && t >= kareler[i + 1].t) i++;
+  const a = Math.min(1, Math.max(0, (t - kareler[i].t) / ((kareler[i + 1].t - kareler[i].t) || 1))), y = a * a * (3 - 2 * a);
+  parcalar.forEach(({o, durum}) => {
+    const d0 = durum[i], d1 = durum[i + 1];
+    o.position.lerpVectors(d0.p, d1.p, y); o.quaternion.slerpQuaternions(d0.q, d1.q, y); o.scale.copy(d0.s);
+    o.visible = !(a < 1 ? d0.gizli : d1.gizli);
+  });
+  adimYazi.textContent = (t >= son ? kareler[kareler.length - 1] : kareler[i]).adim || '';
+  zaman.value = String(Math.round(1000 * t / son));
+}
+oyDug.addEventListener('click', () => {
+  if (!anim) return; if (!oynuyor && anim.t >= anim.son) anim.t = 0;
+  oynuyor = !oynuyor; oyDug.textContent = oynuyor ? 'Duraklat' : 'Oynat'; onceki = performance.now();
+});
+zaman.addEventListener('input', () => { if (!anim) return; oynuyor = false; oyDug.textContent = 'Oynat'; anim.t = anim.son * zaman.value / 1000; animUygula(); });
 
 // Sayfa .glb servis etmiyor ve data: adreslerini engelliyor → GLB baytları JSON içinde base64 gelir.
 async function glbAl(yol, ilerle) {
@@ -183,7 +241,16 @@ renderer.domElement.addEventListener('pointerup', e => {
   secim.hidden = false;
 });
 
-(function dongu() { requestAnimationFrame(dongu); kontrol.update(); renderer.render(sahne, kamera); })();
+(function dongu(simdi) {
+  requestAnimationFrame(dongu);
+  if (anim && oynuyor) {
+    anim.t = Math.min(anim.son, anim.t + ((simdi || 0) - onceki) / 1000);
+    if (anim.t >= anim.son) { oynuyor = false; oyDug.textContent = 'Baştan oynat'; }
+    animUygula();
+  }
+  onceki = simdi || 0;
+  kontrol.update(); renderer.render(sahne, kamera);
+})();
 
 boyut(); goster('H1750');
 }
