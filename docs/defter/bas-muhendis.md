@@ -4,6 +4,18 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 (gündüz) — Şartname v1.10 §21: palet ayak izi ve alt palet yük zarfı (Sami kararı), K-48, a2.3
+- Görev: Selin Aydın (Ar-Ge Lideri). Sami'nin 2026-12-07 canlı kararını (dikmeler ayak izinde, yük zarfı hedefi, ince köşe kavrama fizibilitesi) şartnameye işlemek. Yalnız yazım; analiz/çizim yok.
+- Yaptıklarım:
+  - `docs/sartname.md` v1.10 §21: 21.1 ayak izi ≤ 10 mm bağlayıcı (kaynak kurulum-senaryosu §1 + kararlar 2026-11-30; ≤ 8 mm kalemler korunur); dış dikme kapalı (13 620 − 11 × 1200 = 420 → uç başına ≤ 19,1 mm; ≥ 40 mm → 10 sıra, 33 → 30 palet, çift kat 66 → 60; 20 mm bile sıra kaybettirir). 21.2 yük zarfı tanımı (§2 z 0…H − 20; CAD z 144…H + 124) ve hedefler (öneri, Sami onayına, TAHMİN): köşe izi ≤ 80 × 80; uzun kenar şeridi şu an 67 → v0 ≤ 45 → v1 ≤ 25; kısa uç 125 → v0 ≤ 125 → v1 ≤ 80; serbest dikdörtgen ≈ 950 × 666 (%65,9) → ≥ 950 × 710 (%70,3) → ≥ 1040 × 750 (%81,3). Sapmalar S-21.1 (pim halkası 224 → 80), S-21.2 (+22/kenar), S-21.3 (v1'e 45/uç). 21.3 ölçüm (z adımı ≤ 10 mm kesit birleşimi, en büyük dikdörtgen, `yuk_zarfi.json`), skor tablosu ölçütü önerisi. 21.4 ince köşe kavrama (≥ 19,2 kN, kısa uç ≤ 10, uzun kenar ≤ 8, açık sorular a–e, rol dağılımı). 21.5 açık soru (alt yük kenara kadar mı → ince dış dikme ≤ 19 mm yeniden açılır).
+  - Tespit: kol üst yüzü = H ve kol □40 → kol z H−40…H'de zarfa giriyor; v1 seçeneği yassı kol (yükseklik ≤ 20) (TAHMİN, Deniz).
+  - `docs/arayuzler.md` a2.3: §4 I-12 tek satır. `docs/kararlar.md` K-48.
+- Ürettiğim dosyalar: `docs/sartname.md`, `docs/arayuzler.md`, `docs/kararlar.md`, bu defter.
+- Ofis görüşmeleri: yok (gündüz, ofiste kimse yok; Selin talimatı).
+- Varsayımlar / TAHMİN'ler: köşe izi 72 + 8 pay; kenar 45 (kol 40 + 5) / 25; kısa uç v1 80 (X konsept değişikliği gerekir); paket B ölçümleri Selin'in doğrulanmamış tek ölçümü; kavrama sac σ ≈ 288 MPa (6A.4 doğrusal ölçek).
+- Açık sorular ve riskler: Sami — hedef değerlerin onayı; alt yük kenara kadar mı (21.5). Halka dış yüze alınırsa pim boyu 185 / strok 70 köşe izine sığmayabilir. Kısa uç v1 hedefi X topolojisi değişikliği ister. Skor tablosu ölçütü sahibine (Selin/Deniz) bırakıldı.
+- Sonraki adım (12-08 gecesi, Sami'nin ağırlık kararı ve yöntem B önceliğine göre yer açılırsa): **Emre** — paket B'de yük zarfı z-kesit ölçümü (§21.3, H1000 ve H1500, `yuk_zarfi.json`), Selin ölçümünün doğrulanması; **Deniz** — ince köşe kavrama kaba hesabı (ihtiyaç olursa; 21.5 "kenara kadar" cevabı gelirse ince dış dikme ≤ 19 mm burkulma kaba hesabı da); **Zeynep** — pim halkasının dış yüze alınması ergonomisi (≤ 8 mm, gömme/katlanır, eldiven, T-14.3).
+
 ## 2026-12-07 01:30 — v0 şartlı dondurma (K-43…K-47), SD-KL-01 rev C kapısı, şartname v1.9, a2.2, entegrasyon
 - Görev: Selin. KL-01 rev C kalite kapısı; teleskop boşluğu, X A/B, kovan/manşon, v0 dondurma KARAR'ları; şartname/arayüz; entegrasyon; skor tablosu kontrolü.
 - Yaptıklarım: SD-KL-01 rev C **ÇİZİM** (İ-16 antet ref v1.7·a2.0 → v1.9·a2.2, İ-17 kontrol eden, İ-18 H1750 render kovan □72×3 / H1750 yasak). K-43 geçici etiket H1000–H1500 750 kg, H1625/H1750 KULLANILMAZ; yol A sınırlayıcı SD-XC-05/DK-05 (X min boşluk ≈ 0 → rijit şim olamaz, esnek). K-44 X A/B iki varyant. K-45 kovan □72×3, KL-01 U t2,5. K-46 v0 şartlı dondu. K-47 δ_max kuralı. Skor tablosuna DÜZELTME satırı. Envanter %38,6 → ≈ %46 (TAHMİN).

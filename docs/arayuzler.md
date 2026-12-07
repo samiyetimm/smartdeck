@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -90,6 +90,7 @@ Montaj konumu: dikme ekseni köşeden (30, 30) içeride; boru dış yüzleri pal
 | I-09 | SD-XC / SD-KL kademeleri | Kendi içinde | Teleskop, Ø10 pim, 25 mm sürekli perforasyon | Adım 5 mm (50/45/40) | δ_max = 2,8 mm (t = 1,5) | e1 ≥ 32 mm |
 | I-10 | SD-XC/SD-KL uçları | SD-DK-01/02 kulakları (SD-BK-01) | Ø10 tutsak pim, mafsal | Delik Ø10,5 | +0,2/0 | Kulak ölçüsü CAD'de; v12_ozet yöntem notu 4 |
 | I-11 | Üst palet alt tahtaları | SD-KL yatay kol + SD-DK-03 | Oturma + form kilidi (köşe başlığı) | — | — | Şartname 6.3 |
+| I-12 | Bütün ünite (kullanım konumu) | Alt palet ayak izi ve alt yük | Zarf kuralı | Ayak izinden taşma ≤ 10 mm (≤ 8 mm kalemler korunur); z 0…H − 20 yük zarfına yalnız köşe izi (öneri ≤ 80 × 80) girer, uzun kenar şeridi v0 ≤ 45, kısa uç ≤ 125; elle kullanılan parçalar dış yüzde ya da köşe izinde | Hedefler öneri (TAHMİN), Sami onayına | Şartname §21 (v1.10), K-48 |
 
 ## 5. a1.3 eklemeleri (2026-12-01) — B dikmesi, köşe başlığı, pençe
 Durum: ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor). KARAR'lar Emre Kaya'ya 2026-12-01 00:45 mesajla bildirildi.
@@ -229,6 +230,7 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.3 | 2026-12-07 | §4 I-12: ayak izi ≤ 10 mm ve alt palet yük zarfı arayüz kuralı (şartname §21, Sami kararı, K-48). Kerem Yıldız. |
 | a2.2 | 2026-12-07 | §5.9: kovan □72×3, X A/B varyantı, KL-01 U t2,5, bindirme sınırlayıcı (açık). Kerem Yıldız. |
 | a2.1 | 2026-12-06 | §5.8: paket B: dikme □70×2,5 / □63,4×2,5 (min boşluk 0,52), kovan □70×2,5 L42 (R-17 şartlı), X iç kademe □38×3,0, X üst dil uç (A 42 / B 51), alt e_y 65 (y 100/700, SD-BK-03-3), X uç pimi yatak kuralı, KL-01 düğüm manşonu t2 L60, bacak iç □38×2,5 kalır. Kerem Yıldız. |
 | a2.0 | 2026-12-05 | §5.7: I-01 iç boru □64,5×2,5 (R-11 + dikme S_b), tapa □55×3, X/bacak kademe pimi Ø12, X alt burcu ortalı, kol katlı 645, dil b28/e1 16, R-15 kapandı → R-22 (dikme kaçıklık momenti, rev D). Kerem Yıldız. |

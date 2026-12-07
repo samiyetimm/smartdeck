@@ -1,9 +1,9 @@
-# SmartDeck Teknik Şartname — v1.9
+# SmartDeck Teknik Şartname — v1.10
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
-| Tarih | 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
+| Sürüm | **v1.10** (taslak, ONAYSIZ; 2026-12-07 gündüz): Bölüm 21 (palet ayak izi kuralı bağlayıcı, dış dikme kapalı, alt palet yük zarfı hedefi, ince köşe kavrama fizibilitesi; Sami kararı 2026-12-07). Çelişkide sıra: 21 > 20 > 19 > 18. Önceki: **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Tarih | 2026-12-07 (v1.10); 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
 | Kapsam | İlk model: kamyon içi çift katlı yükleme (karar 2026-11-28) |
@@ -875,9 +875,57 @@ H1625/H1750 belirleyicisi LC-K4 sürtme (yükten bağımsız): yüksüz kullanı
 ### 20.3 Hesap kuralı — K-47
 δ_max gerçek kesit ve §13.8 toleranslarıyla (dış ±0,25, t ±%10, Z275) hesaplanır: dikme maks 2,6 / min 0,52; X maks 2,0 / min ≈ 0. Sabit adım varsayımı yasak.
 
+## 21. § v1.10 — Palet ayak izi ve alt palet yük zarfı (Sami kararı 2026-12-07)
+Kaynak: `docs/kararlar.md` 2026-12-07 Sami satırı ("Dikmeler palet ayak izi içinde kalır …") ve K-48; Selin Aydın ön analizi (aynı gün, canlı görüşme). Çelişkide §21 > §20 > §19. Durum: taslak, ONAYSIZ (CLAUDE.md kural 2). **Bu bölümdeki hedef değerler Baş Mühendis önerisidir, Sami onayına sunulur** (TAHMİN; ürün kararı yalnız 21.1'deki ilke ve "yük zarfı hedef olur" maddesidir).
+
+### 21.1 Kural: ayak izi (bağlayıcı)
+1. **Kullanım konumunda (açık, her H kademesi, kurulum anı dahil) dikme, ayak, pençe ve bütün parçalar EUR palet ayak izinden (x 0…1200, y 0…800; §2) en çok 10 mm taşar.** Bu kural daha önce yalnız `docs/kurulum-senaryosu.md` §1'de (Zeynep, k1.0, 2026-11-30) ve `docs/kararlar.md` 2026-11-30 satırında (köşe başlığı ≤ 10 mm) vardı; bu sürümle şartnamede bağlayıcıdır.
+2. Daha sıkı mevcut sınırlar aynen korunur: pim başı/halkası ve dış yüz çıkıntısı **≤ 8 mm** (§14.3-7, T-14.3), pençe bacağı t8 dış yüz 8 (kararlar 2026-12-03), köşe başlığı duvarı dış yüz −8 (arayüzler C-3 rev). 10 mm, bütün parçaların zarfıdır; 8 mm'lik kalemler bu zarfın içindedir.
+3. **Dış dikme (dikmenin palet ayak izi dışına alınması) seçeneği kapalıdır.** Gerekçe (sayılar §7 ve Selin ön analizi):
+   - Dorse iç boyu 13 620 mm (§7, KAYNAK DSV). Boyuna 11 sıra × 1200 = 13 200 mm → kalan 420 mm, 22 palet ucuna bölününce **uç başına ≤ 19,1 mm** pay.
+   - Dış dikme uç başına ≥ 40 mm ekler (□70 dikmenin yarısından fazlası dışarıda; Selin ön analizi): 11 × (1200 + 2 × 40) = 14 080 > 13 620 → **10 sıra**. Sıra başına 3 palet (§14.3-4: 3 × 800 = 2400 ≤ 2480) → 33 → **30 palet yeri** (çift katta 66 → 60, −%9). Eşik: uç başına 20 mm bile 11 × 1240 = 13 640 > 13 620 ile bir sıra kaybettirir.
+   - Yan yüzde boşluk ≈ (2480 − 2400) / 6 ≈ **13 mm/yüz** (`docs/kurulum-senaryosu.md` §1) → uzun kenarda da dış dikmeye yer yok.
+4. Kısa uçta ≤ 10 mm'lik bir taşma dorse boyunu bozmaz: 11 × (1200 + 2 × 10) = 13 420 ≤ 13 620 (21.4'teki ince kavrama bu paya dayanır).
+
+### 21.2 Alt palet yük zarfı (hedef; değerler öneri, Sami onayına)
+**Tanım.** Yük zarfı, alt palet üst yüzünden (§2 koordinatı **z = 0**; `cad/montaj_urun.py` ürün montajında zemin z = 0 olduğundan CAD'de **z_CAD = 144**) **H − 20**'ye (§7, kol alt boşluğu payı; CAD'de H + 124) kadar uzanan ve aparatın hiçbir parçasının girmediği serbest hacimdir. Aparatın deformasyonlu durumu da bu payın içinde kalır (§14.4 tasarım şartı 1: kol alt yüzü ile H − 20 arasında ≥ 10 mm). Alt yük kutu biçimli kabul edildiğinden zarfın ölçüsü, bu z aralığında **bütün parçaların xy izdüşümlerinin birleşimine değmeyen en büyük eksen-paralel dikdörtgendir** (bir şerit yalnız bir z'de dolu olsa bile o şerit kayıptır).
+
+**Hedef ilkesi (Sami kararı):** aparat, alt paletin yük hacmine **köşelerdeki dikme izi dışında** mümkün olduğunca girmez. Elle kullanılan parçalar (pim halkaları, kam kolları, buton kilitleri, tutamaklar) **ya dış yüzde (21.1-2'deki ≤ 8 mm içinde, gömme/katlanır; T-14.3'ün asıl tarifi) ya da köşe dikme izinin içinde** durur.
+
+| Bölge (her kenar / köşe için) | Şu an: paket B, H1750 | Hedef v0 düzeltmesi (öneri, TAHMİN) | Hedef v1 (öneri, TAHMİN) | Gerekçe |
+|---|---|---|---|---|
+| **Köşe dikme izi** (x ve y, köşeden) | Dikme □70, kovan □72 (K-45); ama ü1'de SD-PM-01 pim/halka **x 224'e**, ü2'de **x 976'ya** (yani uçtan 224) kadar giriyor, z_CAD ≈ 890–930 (Selin ölçümü, doğrulanmadı). Yay gövdesi x_max 173 (§15.4) | **≤ 80 × 80 mm** (her şey: dikme, kovan, yay gövdesi, halka, buton) | ≤ 80 × 80 mm | 72 (kovan □72×3) + 8 montaj/tolerans payı (TAHMİN). Halka/yay gövdesinin bu ize sığması pim boyunun (185, `parametreler.py` PM1) ve strokun (70) değişmesini gerektirir → Emre/Zeynep fizibilite |
+| **Uzun kenar şeridi** (y; x 80…1120 arası) | **67 mm** her uzun kenarda (yatay kol + bacaklar y 0–67 / 733–800; Selin ölçümü, doğrulanmadı) | **≤ 45 mm** | **≤ 25 mm**; ideal 0 (yalnız köşe izi) | v0: kol □40 + 5 boşluk; bacaklar kol şeridine ya da köşe izine çekilir (TAHMİN). Kol üst yüzü = H (§2) ve kol □40 olduğundan kol z H−40…H'de zarfa (≤ H−20) girer → **v1 seçeneği: yükseklikte ≤ 20 mm yassı kol** (ör. lama/yassı kutu) zarfın üstünde kalır; dayanım Deniz, TAHMİN |
+| **Kısa uç şeridi** (x; y 80…720 arası) | **125 mm** her kısa uçta (X kol düzlemleri, R-8 güncel §17: X x_max 122) | **≤ 125 mm** (kötüleşmez) | **≤ 80 mm** (= köşe izi) | İki X kol düzlemi (□50 × 2 + ara) 80 mm'ye sığmaz → v1 için X'in tek düzleme alınması ya da köşe izine çekilmesi gerekir; konsept değişikliği, `docs/konsept-alternatifleri.md`'de değerlendirilir (Kerem) |
+| **Serbest dikdörtgen** (x × y) | ≈ **950 × 666 mm** = 0,633 m², palet alanının **%65,9**'u (TAHMİN: Selin ölçümü + R-8, doğrulanacak) | **≥ 950 × 710** = 0,675 m², **%70,3** | **≥ 1040 × 750** = 0,780 m², **%81,3** | 1200 × 800 = 0,96 m² referans. Sami'nin ideali (yalnız köşeler dolu) L biçimli alan bırakır: 1040 × 800 ya da 1200 × 640 dikdörtgen (%86,7 / %80) |
+
+**Sapmalar (paket B, Selin ölçümü; Emre CAD kesitiyle doğrulanacak):**
+- S-21.1 Köşe: pim halkası uçtan 224 mm içeride, hedef 80 → **144 mm sapma**. Halka a1.2'den beri +x (iç) tarafta (operatör uzun kenardan çeker); T-14.3'ün "halka kısa uç dış yüzünde, gömme/katlanır" tarifine dönüş önerilir (Zeynep ergonomi, Emre geometri).
+- S-21.2 Uzun kenar: 67 mm, hedef v0 45 → **22 mm sapma**/kenar (iki kenarda 44 mm genişlik).
+- S-21.3 Kısa uç: 125 mm, v0 hedefinde; v1 hedefine **45 mm sapma**/uç.
+- Mevcut kullanım kısıtları (R-8 §14.3-8/§15.4/§17: kısa uçta ≥ 125 mm geri, köşelerde x ≤ 230 boş; §6A.2) yük zarfı hedefine ulaşılana kadar **etikette kalır**; hedefe ulaşan varyantta etiket metni yük zarfı ölçüsüyle değiştirilir.
+
+### 21.3 Ölçüm ve doğrulama yöntemi
+1. **Ölçüm (Emre, `cad/`):** ürün montajında (`cad/montaj_urun.py`) her H kademesinde ve kurulum anında, z_CAD 144…H + 124 aralığında **10 mm'yi geçmeyen adımlarla** z-kesiti alınır; kesitlerin xy izdüşümleri birleştirilir; birleşime değmeyen en büyük eksen-paralel dikdörtgen ile dört köşe izi ve dört şerit derinliği (mm) raporlanır. Belirleyici parça ve z'si her şerit için yazılır. Çıktı: `cad/cikti/<varyant>/yuk_zarfi.json` + bir üst görünüş görseli (öneri).
+2. **Doğrulama:** Ayşe (kalite-test) denetiminde bir H için elle kontrol; prototipte gerçek palet üzerinde mastar (kutu) ile deneme (test planına ekleme önerisi, Ayşe).
+3. **Skor tablosu (öneri):** `docs/skor-tablosu.md`'ye her varyant için **"Yük zarfı (mm × mm)"** ölçütü eklenir (serbest dikdörtgen + %; ölçütler sırasında 2. Kompaktlık'ın yanında, kullanım hacmi). Ekleme tablonun sahibine bırakılır (analiz sütunları Deniz; tablo düzeni Ar-Ge Lideri Selin): Baş Mühendis burada yalnız öneri yazar.
+
+### 21.4 İnce köşe kavrama — fizibilite (ankraj için)
+- **Konsept:** EUR palet köşe takozunu (EN 13698-1; takoz 145 × 100 × 78, §2 DOĞRULANMADI) dıştan saran **≤ 10 mm** kalınlıkta sac kavrama. Amacı yalnız **ankraj** (ayak kalkmasına karşı); düşey yük yolu değişmez (dikme → ayak → takoz üstü, §3.2). Pençe SD-AY-02'nin yerine ya da ona ek.
+- **Şart:** ankraj çekme dayanımı **≥ 19,2 kN** / köşe (§16, LC-K4 boş ünite H1750; §18'de korunur). Pençe sırası kuralı (§15.2 T-14.1: ankraj kilitlenmeden iç boru H1000'den kalkamaz) kavrama için de geçerlidir.
+- **Sınırlar:** kısa uçta ≤ 10 mm (21.1-4: dorse boyuna sığar), uzun kenarda ≤ 8 mm (13 mm/yüz; §14.3-7). Çatal açıklıkları (forklift girişi) kapatılmaz. Mevcut pençe zaten dış yüzde t8 bacakla çalışıyor (kararlar 2026-12-03); kavrama bunun köşeyi saran sürümüdür.
+- **Açık sorular:** (a) Kavrama takoza nereden tutunur: alt tahtanın altından mı, çatal açıklığından mı, takozun yan yüzüne sıkma ile mi? (b) 19,2 kN'u ≤ 10 mm sac ve ahşap (çivi, liflere dik ezilme) taşır mı? 6A.4 el hesabı 10 × 80 mm sacda 17 kN için σ ≈ 255 MPa veriyordu; 19,2 kN'a doğrusal ölçekle ≈ 288 MPa < 355 MPa (TAHMİN, 20 mm moment kolu varsayımı; saran geometride kol farklı). (c) Kullanılmış/hasarlı paletlerde takoz ölçü sapması (tolerans DOĞRULANMADI). (d) −25 °C ve Z275 / S355MC (Elif). (e) Kurulum adımı ve eldivenle kilitleme (Zeynep).
+- **Kim:** Deniz (kaba kesit ve ahşap ezilme hesabı, ihtiyaç olursa), Zeynep (kurulum ve ergonomi), Emre (konsept modeli, yalnız Deniz kaba hesabı geçerse), Elif (malzeme), Ayşe (T-14.6/7 pençe çekme testinin kavramaya uyarlanması). Sonuç `docs/konsept-alternatifleri.md`'ye artı/eksiyle girer; seçim Sami'nin.
+
+### 21.5 Açık soru (Sami'ye soruldu, cevap bekleniyor)
+**Alt paletteki yükler sahada kenara kadar (köşeler dahil) istifleniyor mu?** (§6A.2'deki eski soru da budur.)
+- **Hayır / köşelerde pay var:** 21.2 hedefleri yeterlidir; köşe 80 × 80 izi kabul edilir.
+- **Evet, köşeye kadar:** köşe dikme izi bile çakışma yaratır. Bu durumda **ince dış dikme (kısa uçta ≤ 19 mm, 21.1-3 eşiği)** seçeneği burkulma fizibilitesiyle yeniden açılır (Deniz kaba hesap: ≤ 19 mm derinlikte kesitle S_b ≥ 3,0 sağlanabilir mi; şüpheli, kararlar 2026-12-07 Sami satırının alternatifi). Sonuç Sami'ye seçenek olarak yazılır.
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.10 | 2026-12-07 | Bölüm 21 (Sami kararı 2026-12-07, K-48): ayak izi ≤ 10 mm kuralı bağlayıcı (≤ 8 mm kalemler korunur); dış dikme kapalı (uç başına ≤ 19,1 mm, ≥ 40 mm → 33 → 30 palet yeri); alt palet yük zarfı tanımı (z 0…H − 20) ve hedefler (öneri, Sami onayına: köşe izi ≤ 80 × 80, uzun kenar şeridi v0 ≤ 45 / v1 ≤ 25, kısa uç v0 ≤ 125 / v1 ≤ 80; serbest dikdörtgen şu an ≈ 950 × 666 %65,9 → v0 %70,3 → v1 %81,3); ölçüm yöntemi ve skor tablosu ölçütü önerisi; ince köşe kavrama fizibilitesi (≥ 19,2 kN); açık soru: alt yük kenara kadar mı. Kerem Yıldız. |
 | v1.9 | 2026-12-07 | Bölüm 20: v0 şartlı dondurma, kovan □72×3, B e_y 52, X A/B varyantı, KL-01 U t2,5, katlı y 224; gerçek δ_max kuralı; geçici etiket H1000–H1500 750 kg, H1625/H1750 kullanılmaz; bindirme sınırlayıcı (açık). Kerem Yıldız. |
 | v1.8 | 2026-12-06 | Bölüm 19: paket B (dış □70×2,5, iç □63,4×2,5, kovan □70×2,5 L42 şartlı, X iç □38×3,0, X üst dil uç A 42 / B 51, alt e_y 65, X uç pimi yatak kuralı, KL-01 düğüm manşonu); yük etiketi tablosu (H1000–H1625 750 kg, H1750 250 kg, geçici); basınç sınıfı göreli eşik; analiz kesit kaynağı kuralı; malzeme yazımı. §9.4-1 → §19.2. Kerem Yıldız. |
 | v1.7 | 2026-12-05 | Bölüm 18: iç boru □64,5×2,5 (min boşluk ≥ 0,5), H1500–H1750 750 kg etiketi askıda, X/bacak pimi Ø12, X alt burcu ortalı, pençe 19,2 kN korunur, R-22. Kerem Yıldız. |
