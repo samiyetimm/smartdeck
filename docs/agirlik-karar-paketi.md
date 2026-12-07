@@ -28,7 +28,7 @@ Taban: paket B modeli (Emre, `cad/cikti/V2/paketB/ozet_paketB.md`): A dış 7,17
 | 3 | Çelik, **4 taşıma modülü** (mevcut mafsallardan): A dikme grubu ≈ 15,2 · B ≈ 15,2 · X çifti 14,3 · bacak ×2 + kol 15,0 | 59,6 | **≈ 15,2** (A–B arasındaki tek bağ X makası; X sökülünce ek pimsiz ayrılır, Emre/arayüz B-1) | modül başına; en uzun 1117 değişmez (dikme) | **Mevcut mafsallardan ayrılırsa değişmez; yeni ara ek olursa → Deniz §4** | **+6–7 pim/ünite** (X 4 uç SD-PM-10 + bacak alt burç 2 + kol park 1 TAHMİN), ≈ +60–70 s/ünite (Emre TAHMİN); modül-yön poka-yoke gerekir | ≈ 250 (+%5: tutamak, tutsak pim) | 0 ile aynı; sık sökülen pim/delikte Zn aşınması → ZM310 ya da pim burcu | +1 (tutsak pim, taşıma tutamağı, etiket) |
 | 3' | Çelik, 3 modül (Emre önerisi): dış dikmeler + pençe + kovan 17,5 · X 14,3 · bacak+kol 15,0 (+ iç boru/başlık 12,9 ayrı) | 59,6 | 17,5 | ≈ 1010 / 962 / 742 | 3 ile aynı | +6 pim + iç boru çıkarma (SD-PM-01) | ≈ 250 | 3 ile aynı | +1 |
 | 4a | **1 + 3**: Al bacak+kol, çelik dikme+X, 3 modül: A 15,2 · B 15,2 · X+bacak+kol ≈ 21,3 | **51,6** | **≈ 21,3** | ≈ 72 / 1117 | 1'in koşusu + 3 kuralı | +6–7 pim/ünite (3 ile aynı pimler; yalnız torba birleşik) | ≈ 275 | 1 ile aynı | +2 |
-| 4b | 2 + 3: Al X+bacak+kol, 3 modül: A 15,2 · B 15,2 · X+bacak+kol ≈ 14,6 | ≈ 45–46 | ≈ 15,2 | ≈ 76 / 1117 | 2'nin koşusu + 3 kuralı | +6–7 pim/ünite | ≈ 350 | 2 ile aynı | +3–4 |
+| 4b | 2 + 3: Al X+bacak+kol, 3 modül: A 15,2 · B 15,2 · X+bacak+kol ≈ 15,4 | ≈ 45–46 | ≈ 15,4 | ≈ 76 / 1117 | 2'nin koşusu + 3 kuralı | +6–7 pim/ünite | ≈ 350 | 2 ile aynı | +3–4 |
 | 5 | İnce dış dikme DD-L8 (teleskopsuz L80×80×8 + X çekme laması, Deniz 12-07) | ≈ 61 (TAHMİN, CAD yok) | dikme L ≈ 21 (2054 mm boy; orta ekle 2 × ≈ 11) | ≈ 150 / 2054 (orta ekle ≈ 1060) | **Kaba GEÇER (konsept)** S_b 3,70 / 3,95 / 3,74; şartlı: iki yüzde X lama zorunlu, forklift K1a payı %23, orta ek ve lama ucu tasarlanmadı | teleskop pimi yok; bilezik 2/ünite + 4 lama/set; lama takılmadan yükleme yok (sıra kilidi) | ≈ 245 (sıcak haddeli L + parça galvanizi EN ISO 1461) | 8 mm L Sendzimir olmaz → parça sıcak daldırma; dış yüz sürtünme (komşu palet, çatal) Zn aşındırır. −25 °C: **S355J2** (EN 10025-2) t 8 için yeterli (EN 1993-1-10, bellekten). Al L elenir: zarf 9–10 mm'de kanat sınıf 4 (Deniz S3 Al RED) | **+6–10** (yeni konsept, v0 sıfırlanır; "tüm elemanlar teleskopik" ilkesinden sapma = Sami kararı) |
 
 Notlar: €/set yalnız ham malzeme + kaplama/işlem (çelik ≈ 2,0 €/kg ortalama, Al ≈ 5 €/kg, 12-05 tablosu), işçilik ve kalıp hariç: **TAHMİN, eleme amaçlı**. Kalıp ve numune bedeli Sami'ye öneridir (kural 3).
@@ -41,6 +41,7 @@ Notlar: €/set yalnız ham malzeme + kaplama/işlem (çelik ≈ 2,0 €/kg orta
 5. **Dış dikme (5) hafifletmez** (≈ 61 kg, katlı hacim ×2). Bu seçenek yük zarfı (kenara kadar yük) kararıdır, ağırlık kararı değildir. Burada yalnız karşılaştırma için yer alıyor.
 
 ## 4. Emniyet (Deniz Arslan)
+Deniz bu bölümü ve tablodaki seçenek 1/2/4a/4b emniyet hücrelerini doğrudan günceller (Elif ile anlaşma, 2026-12-08).
 _Deniz dolduracak: Al bacak + kol ve Al X + bacak + kol için paket B çerçevesi, K-47 gerçek δ, H1000/H1500/H1750; min S / S_b, belirleyici üye ve LC. Modül ayrımı için yeni ara ek varsa hesap._
 
 ## 5. Açık / doğrulanacak
@@ -52,6 +53,6 @@ _Deniz dolduracak: Al bacak + kol ve Al X + bacak + kol için paket B çerçeves
 **Soru: "tek kişi taşır" nasıl sağlansın?**
 - **(a) Çelik + modül (0 + 3).** 59,6 kg toplam, en ağır parça ≈ 15 kg. Artı: emniyet değişmez, v0 hemen dondurulur (+1 gece tutamak/pim), maliyet ≈ +%5. Eksi: toplam ağır (set 119 kg; dorsede 33 set taşınıyorsa ≈ 3,9 t); kurulum +6–7 pim/ünite (≈ +1 dk/ünite).
 - **(b) Al bacak + kol + modül (4a). Önerim bu.** 51,6 kg, en ağır parça ≈ 21 kg (ya da 4 modülle ≈ 15). Artı: −8 kg/ünite (set −16 kg), katlı zarf ve dikme/X arayüzü aynı, dikme resim seti bu gece başlayabilir. Eksi: 2 Al ekstrüzyon kalıbı (Sami onayı ile fiyat sorulur), Al–çelik yalıtım detayı, bacak darbe testi, Deniz koşusu GEÇER çıkmalı (+2 gece).
-- **(c) Al X + bacak + kol + modül (4b).** ≈ 45–46 kg, en ağır parça ≈ 15 kg. Artı: en hafif. Eksi: X yeniden açılır (K-43 sınırlayıcı, A/B varyantı), katlı +5 L, 3 kalıp, +3–4 gece, maliyet ≈ +%45.
+- **(c) Al X + bacak + kol + modül (4b).** ≈ 45–46 kg, en ağır parça ≈ 15,4 kg. Artı: en hafif. Eksi: X yeniden açılır (K-43 sınırlayıcı, A/B varyantı), katlı +5 L, 3 kalıp, +3–4 gece, maliyet ≈ +%45.
 
 Kaynaklar: `docs/malzeme-alternatifleri.md` rev 1, `analiz/sonuclar/malzeme_alternatif.csv`, `cad/cikti/V2/paketB/ozet_paketB.md`, `analiz/sonuclar/dis_dikme_fizibilite.md`, `analiz/sonuclar/paketB_v0.md`, ofis görüşmeleri 2026-12-08 (Emre: grup kütleleri, modüller, katlı zarf; Deniz: modül kuralı, DD-L8 ifadesi). HSE sayfaları yukarıda bağlantılı. Standart metinleri (EN 1999-1-1, ISO 11228-1, EN 1005-2, EN 1993-1-10, EN 10025-2) bu ortamda okunmadı.
