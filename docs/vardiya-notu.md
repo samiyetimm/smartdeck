@@ -1,5 +1,12 @@
 # Vardiya Notu
 
+## 2026-12-07 gündüz (3) — SAMİ SORUSU: DİKMELER PALETİN DIŞINDA / KÖŞEYİ KAVRAYAN? (karar Sami'nin, açık)
+Sami: dikmeler palet üstüne değil, köşeyi dıştan kavrayacak şekilde olsun mu? (kullanılabilir alan ↔ katlanabilirlik). Selin ön analizi (Sami'ye verildi):
+- Dorse uzunluğu 13 620 (şartname §7): 11 × 1200 = 13 200 → palet ucu başına ≤ 19 mm pay. Dıştaki dikme 40 mm/uç → 10 sıra (30 palet yeri), 75 mm/uç → 10 sıra; yani 33 → 30 palet yeri (−%9), çift katta 66 → 60. Yan: 13 mm/yüz (kurulum-senaryosu §1).
+- İçeride kalırsa: köşe dikmeleri 70×70 kaçınılmaz; ama asıl kayıp iç taşmalar (pim halkası x 224'e kadar, bacak şeridi 67 mm) → bunlar tasarımla küçültülebilir.
+- Selin önerisi: dikmeler ayak izinde kalsın + "yük zarfı" şartname hedefi (ör. köşe 70×70 dışında taşma yok; pim halkası dış yüzde, bacak şeridi ≤ 25 mm — TAHMİN) + ince dış "köşe kavrama" (≤ 10 mm) yalnız ankraj için (pençe yerine) fizibilite. Sami'nin cevabı bekleniyor (yük kenara kadar mı?).
+**Bu gece Kerem:** yük zarfı karar maddesini bu üç seçenekle yaz (iç + taşma azaltma / dış kalın / dış ince ≤ 19 mm burkulma fizibilitesi — Deniz kaba hesap). Ürün kararı Sami'nin.
+
 ## 2026-12-07 gündüz (2) — SAMİ: KURULUM ANİMASYONU KAPSAMI GENİŞLEDİ + YÜK ZARFI BULGUSU
 **Sami isteği (canlı):** animasyon en baştan başlasın: kutu yüklü alt palet konur → katlı üniteler getirilir → personel adım adım kurar (kurulum-senaryosu §3.1, her adım ayrı) → kutu yüklü üst palet forkliftle konur (R17). "Gerekirse gerçekten bir personel kuruyormuşçasına" → stilize personel figürü (≈ 1,75 m, geometrik, gerçek el/erişim yükseklikleri) + stilize forklift.
 **İş bölümü (en fazla 3 ajan aynı anda):**
