@@ -4,6 +4,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-08 01:30 — Ağırlık karar paketi (Sami S-3)
+- Görev: Selin Aydın (ana oturum); Sami 2026-12-07 S-3, v0 dondurmadan önce ağırlık/Al kararı. `docs/agirlik-karar-paketi.md` sahibi benim, emniyet §4 Deniz.
+- Yaptıklarım:
+  - Seçenek tablosu (ünite / en ağır elle taşınan kg): 0 çelik 59,6 / 59,6 · 1 Al bacak+kol 51,6 / 51,6 · 2 Al X+bacak+kol ≈ 45–46 / ≈ 46 · 3 çelik 4 modül 59,6 / ≈ 15,2 (A 15,2, B 15,2, X 14,3, bacak+kol 15,0) · 4a (1+3) 51,6 / ≈ 21,3 · 4b (2+3) ≈ 45–46 / ≈ 15,4 · 5 DD-L8 ≈ 61 / ≈ 21 (2054 mm).
+  - Katlı: 0, 1, 3 ve 4a ≈ 71–72 L; 2 ve 4b ≈ 76 L; en uzun boy 1117 (5'te 150 L / 2054). €/set TAHMİN: 240 / 265 / 340 / 250 / 275 / 350 / 245 + kalıp 2–9 k€.
+  - Ana bulgu: Al tek başına 25 kg'a inemiyor (en iyi ≈ 45 kg). 25 kg'ın altına yalnız modül ayrımı iniyor; ayrım mevcut pimlerden yapıldığı için emniyet değişmiyor ve çelikte de çalışıyor. 5 hariç bütün seçeneklerde dikme grubu çelik ve aynı → dikme resim seti ağırlık kararını beklemek zorunda değil.
+  - "Tek kişi taşır" ölçütü: HSE risk filtresi (şartlar sayfadan doğrulandı; 25/16 kg değerleri bellekten), ISO 11228-1 / EN 1005-2 25 kg, NIOSH 23 kg (bellekten). Öneri hedef: en ağır elle taşınan parça ≤ 25 kg (tercihen ≤ 16).
+  - Öneri: (b) 4a, yani Al bacak + kol ve modül. Alternatifler (a) çelik + modül, (c) 4b.
+- Ürettiğim dosyalar: `docs/agirlik-karar-paketi.md`
+- Ofis görüşmeleri: Emre (mekanik-tasarim) paket B grup kütlelerini verdi. En ağır sökülebilir parça X kolu 7,13 kg. 2 modül ≤ 25 olmuyor (30,4 / 29,2). A–B ek pimsiz ayrılıyor (B-1, tek bağ X). Ek pim +6–7/ünite, ≈ +60 s. Al katlı zarf: A ≈ 71–72 L, B ≈ 76 L, en uzun 1117 değişmez. Deniz (yapisal-analiz) ile: Al kesitleri teyit edildi (bacak □60/54/48×2,5, X □68/61,2/54,4×2,9 burçlu, kol □40/35,6×1,7). Al çerçeve koşusu sürüyor; §4'ü ve emniyet hücrelerini Deniz doğrudan dolduracak. Modül kuralı: mevcut mafsaldan ayrılırsa emniyet değişmez, yeni ek olursa hesap gerekir. DD-L8 "kaba GEÇER (konsept)" olarak yazıldı.
+- Varsayımlar / TAHMİN'ler: Al bağlantı payı ×1,15; Al X kütlesi rev B referansına göre boyutlandı (paket B'de yeniden doğrulanmalı); €/kg (çelik 2,0, Al 5); takvim gece sayıları; HSE, ISO ve NIOSH kg değerleri bellekten; S355J2'nin −25 °C yeterliliği (EN 1993-1-10) bellekten.
+- Açık sorular ve riskler: Deniz Al koşusu (X GEÇMEZSE 2/4b büyür); Al bacak çatal ezilmesi; sık sökülen modül pimlerinde Zn aşınması (ZM310 ya da burç); modül taşımada iç boru kilidi; Ayşe'nin standart doğrulaması.
+- Sonraki adım: Sami kararı. Seçilirse 6082 bacak/kol ekstrüzyon kesit önerisi (darbe pabucu, yalıtım pulu, pim burcu) + modül taşıma kilidi malzemesi.
+
 ## 2026-12-05 00:45 — DÜZELTME: malzeme alternatifleri rev 1 (Deniz'in eleman kriter tablosuyla)
 - Görev: aynı (Sami 2026-12-03). 00:30 kaydından sonra Deniz'in `analiz/sonuclar/eleman_kriter.md` tablosu geldi.
 - Yaptıklarım: scriptteki referans payları Deniz'in R-15 (gerçek pim geometrisi) oranlarıyla değiştirildi: dikme 0,75 RED (2. mertebe burkulma, LC-K4), dikme pimi 1,077, X burkulma 1,05, X kademe pimi 0,94 RED, bacak 1,71 (pim 1,32 TAHMİN), yatay kol 1,39; X/bacak kademeleri 50/44/38. Yeniden koşuldu.
