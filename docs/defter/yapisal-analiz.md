@@ -4,6 +4,22 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-08 01:50 — Ağırlık karar paketi: Al seçenekleri emniyet koşusu, modül, DD-L8
+- Görev: Selin (vardiya), Sami S-3: ağırlık karar paketi emniyet payı (seçenek 0–5), Elif ile ortak `docs/agirlik-karar-paketi.md` §4.
+- Yaptıklarım:
+  - `agirlik_paketi.py`: paket B zincirine kesit başına malzeme (Model._k_yerel E/G kesitten, üye Ncr E_al, α f_o, pim f_o/f_u). Regresyon: seçenek 0 paketB_v0 ile birebir (2,6451 / 2,968 / λ 7,20).
+  - **Seç. 1 (Al bacak □60/54/48×2,5 + kol □40/35,6×1,7):** S_b 3,65 (Al kol basınç) / 3,32 X / 2,65 X (H1000/1500/1750) → 0 ile aynı zarf, GEÇER ≤ H1500. Kol eğilme 2,79 → 2,29; λ H1000 36 → 14; kaza 1,82.
+  - **Seç. 2 (+ Al X □68/61,2/54,4×2,9):** X α 6,98 / 4,48 / 3,48 → **K-43 X sorununu sınırlayıcısız çözer**; H1625/750 üyeler GEÇER (dikme 3,20, X 3,94); H1750 dikme 2,96 RED (çelikle aynı). X kademe pimi P3 1,78 < 2 → pim yüzü ≥ 3,3 (3,7 önerisi). X uç kaçıklığı +9 → dikme 2,67 RED → çelik uç parçası, arayüz aynı.
+  - P10 (Hertz) model çelik E kullanıyordu → Al duvarda E* 105 GPa, × 1,41 (kol 0,91 → 1,28). Script düzeltildi.
+  - HAZ S 4,9–6,0 yeter; ama dış kademe β 21,4–22,0 → kaynaklıda sınıf 4 → Al boruda kaynak yok; bacak dış t 2,7 önerisi.
+  - **Modül (3):** X uç deliği aşınması Δ 1,0 → tepe kayması 5 mm, S 2,645 → 2,644 (etkisiz). Risk: X pimsiz yükleme = portal S ≤ 1,44 → poka-yoke şartı.
+  - DD-L8 (5): 12-07 değerleri, "Kaba GEÇER (konsept)".
+- Ürettiğim dosyalar: `analiz/agirlik_paketi.py`, `analiz/sonuclar/agirlik_paketi.md`, `analiz/sonuclar/agirlik_paketi/*.json` (kos_{0,1,2,2y,3a}_*, modul, ozet), `docs/agirlik-karar-paketi.md` §4 + tablo emniyet hücreleri (Elif'in izniyle).
+- Ofis görüşmeleri: Elif — Al kesitleri aldım (bacak □60/54/48×2,5, X □68/61,2/54,4×2,9, kol □40/35,6×1,7, tolerans ±0,35); modül kuralı ("mevcut mafsallardan → değişmez, yeni ek → hesap") ve DD-L8 "Kaba GEÇER (konsept)" ifadesi tabloya işlendi; Elif çıkarken §4 + 1/2/4a/4b hücrelerini bana bıraktı (doldurdum). Elif'e iletilecek: X pim yüzü ≥ 3,3, bacak dış t 2,7, Al boruda kaynak yok. Emre ile doğrudan görüşme olmadı (modül ayrım noktaları Elif üzerinden Emre teyidi).
+- Varsayımlar / TAHMİN'ler: Al değerleri bellekten; Al kusuru L/200 (çelikle aynı); pim yüzü 3,3/3,7 sonucu P3'ün t ile ölçeklenmesi (koşulmadı); asimetrik et çerçevede yok; X kaçıklığı CAD paket B değerleri; aşınma sınırı Ø11,0.
+- Açık sorular ve riskler: dikme H1750 2,96 her seçenekte (K-43 dikme sınırlayıcı); Al kol düğüm kaçıklığı (40 mm) + KL-01 U manşonu Al kolda kaynaksız tasarlanmadı; Al bacak çatal ezilmesi modelde yok; FEA (Al X pim bölgesi, çelik uç parçası–Al boru) yapılmadı.
+- Sonraki adım: Sami seçerse — seçilen Al kesitlerle (X pim yüzü 3,7, bacak t 2,7) doğrulama koşusu H1000–H1750 + P10 E* ile; İP-9 FEA (Al X pim bölgesi, 2 mesh); Ayşe'ye test önerileri.
+
 ## 2026-12-07 15:40 — İnce dış dikme fizibilitesi (Sami canlı; alt yük kenara kadar)
 - Görev: Selin (gündüz, Sami canlı). Sami: "tır dorsesine de sığmalı, optimal olanı bul". Dikme ayak izi dışında (uçta ≤ 15, yanda ≤ 10 mm). Kesit karşılaştırması, H1000/1500/1750 S, öneri, kütle.
 - Yaptıklarım (kaba; §13.1.4 kapalı form, simetrik olmayan eğilme, EN 1993-1-5 etkin genişlik; PyNite/FEA yok):
