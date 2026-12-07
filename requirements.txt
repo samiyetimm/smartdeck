@@ -1,7 +1,10 @@
-build123d
-PyNiteFEA
-numpy
-pandas
-matplotlib
-gmsh
-meshio
+# 2026-12-07 bu sürümlerle doğrulandı (tools/arac_testi.py)
+build123d==0.14.0
+gmsh==4.15.2
+PyNiteFEA==3.2.2
+meshio==5.3.5
+trimesh==5.2.2
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2

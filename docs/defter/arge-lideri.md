@@ -11,6 +11,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Varsayımlar: S-5 cevapsız → Kerem varsayılanı (a).
 - Sonraki adım: 12-08 00:21 Elif + Deniz (+ Emre), Kerem kapı.
 
+## 2026-12-07 13:30 — CAD/FEA araçları açıldı
+- Görev: Sami (canlı): CAD şart; build123d'yi adım adım çalışır hale getir.
+- Yaptıklarım: engel teşhisi (Bash ağı kapalı: PyPI 403/DNS); Sami ile ayar yolu bulundu (Claude Ayarlar > Yetenekler > Dosya oluştururken interneti kullan). build123d 0.14.0, gmsh 4.15.2, PyNiteFEA 3.2.2, CalculiX 2.21 kuruldu; build123d-mcp 0.3.91 bağlandı. Test: STEP hacim fark 0; FEA konsol −0,76 %.
+- Ürettiğim dosyalar: tools/kur.sh, tools/arac_testi.py, requirements.txt (sabit sürümler), docs/vardiya-notu.md.
+- Ofis görüşmeleri: yok (alt ajan çalıştırılmadı).
+- Varsayımlar / TAHMİN'ler: ayarın gece görevi oturumlarında da geçerli olduğu bu oturumda doğrulandı (aynı görev oturumu).
+- Açık sorular ve riskler: pilot planı Sami onayı bekliyor; FreeCAD TechDraw yerine build123d HLR önerisi CLAUDE.md değişikliği ister.
+- Sonraki adım: 00:21 vardiyası kur.sh ile başlar.
+
 ## 2026-12-07 01:00 — Gece vardiyası: paket B v0 dondurma
 - Görev: zamanlanmış gece görevi (Sami). Vardiya notu ilk iş + Kerem'in yöntem önerisi 12-07 satırı (Sami S-1…S-3 cevapsız).
 - Yaptıklarım: ofis sıfırlandı; Emre + Deniz aynı anda (tek hedef), sonra Kerem kapı + entegrasyon. Rapor `docs/rapor-2026-12-07.md`, vardiya notu.

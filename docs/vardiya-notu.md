@@ -12,6 +12,12 @@
 - Sınırlayıcı (SD-XC-05/DK-05) çalışması aynı gecede yalnız Al seçeneklerini etkilediği kadar; asıl sınırlayıcı işi ağırlık kararından sonra.
 - Önceki planın "Emre: dikme grubu resim seti" maddesi DONDURMA kararına kadar BEKLER (İ-16…18 küçük düzeltmeler yapılabilir).
 
+## 2026-12-07 gündüz — ARAÇLAR AÇILDI (Selin, Sami ile canlı)
+- Sami: Claude Ayarlar > Yetenekler > "Dosya oluştururken interneti kullan" (standart indirme siteleri) AÇIK. pip, apt ve build123d-mcp artık çalışıyor (MCP health_check: PNG/SVG/STEP/STL OK).
+- `tools/kur.sh` + `tools/arac_testi.py` + sürümleri sabit `requirements.txt`. Test: STEP hacim birebir; gmsh + CalculiX 2.21 konsol kiriş −0,76 % (Timoshenko el hesabı).
+- **Her vardiya başında:** `bash tools/kur.sh && python3 tools/arac_testi.py`. Geçmezse yedek yol + raporda yaz.
+- Bu gecenin hedefi yukarıdaki Sami kararı ("ağırlık karar paketi"); araçlar ona hizmet eder: Al/modül seçeneklerinin kütlesi build123d katı modelden (OCC hacmi), kritik düğümler gerekirse CalculiX. Yeni parçalarda STEP üretilir. Mevcut yedek-yol parçalarının build123d'ye toplu geçişi ayrı bir karar (Sami'ye önerilecek), bu gece yapılmaz.
+
 ---
 
 ## 2026-12-07 00:21 vardiyası — yapıldı
