@@ -4,6 +4,13 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 13:40 — Sami görüşmesi: yöntem, paket B, dondurma
+- Görev: Sami (canlı) — çalışma yöntemi analizi (Kerem) ve kararlar.
+- Yaptıklarım: Kerem'e yöntem analizi yaptırdım (`docs/calisma-yontemi-oneri.md`, 12-06). Sami'nin cevapları: S-1 yöntem B, S-2 paket B kabul, S-3 henüz dondurma → önce ağırlık hedefi / Al. Kararlar.md'ye 3 satır; K-46 askıya alındı; 12-08 gecesinin tek hedefi "ağırlık karar paketi" (vardiya notu).
+- Ürettiğim dosyalar: docs/kararlar.md, docs/vardiya-notu.md
+- Varsayımlar: S-5 cevapsız → Kerem varsayılanı (a).
+- Sonraki adım: 12-08 00:21 Elif + Deniz (+ Emre), Kerem kapı.
+
 ## 2026-12-07 01:00 — Gece vardiyası: paket B v0 dondurma
 - Görev: zamanlanmış gece görevi (Sami). Vardiya notu ilk iş + Kerem'in yöntem önerisi 12-07 satırı (Sami S-1…S-3 cevapsız).
 - Yaptıklarım: ofis sıfırlandı; Emre + Deniz aynı anda (tek hedef), sonra Kerem kapı + entegrasyon. Rapor `docs/rapor-2026-12-07.md`, vardiya notu.
