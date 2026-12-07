@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-07 15:40 — İnce dış dikme fizibilitesi (Sami canlı; alt yük kenara kadar)
+- Görev: Selin (gündüz, Sami canlı). Sami: "tır dorsesine de sığmalı, optimal olanı bul". Dikme ayak izi dışında (uçta ≤ 15, yanda ≤ 10 mm). Kesit karşılaştırması, H1000/1500/1750 S, öneri, kütle.
+- Yaptıklarım (kaba; §13.1.4 kapalı form, simetrik olmayan eğilme, EN 1993-1-5 etkin genişlik; PyNite/FEA yok):
+  - **Teleskopik ince dış dikme RED:** yassı boru 15×200 / iç 10×195: S_b 0,26–0,34. 19×200: 0,53 (sığmaz). Lap lama 200×7: 0,32. İç içe çelik L t4–4,5: 1,0–1,75 etkin (brüt 3,2–4,75; yerel burkulma ρ 0,44–0,56). Al 6082 L: 0,51. Neden: iki kat 2t + 1 ≤ 10 → t ≤ 4,5, kanat sınıf 4.
+  - **Portal (çaprazsız, K = 2) bütün seçeneklerde RED** (≤ 1,44). İki yüzde X çekme laması zorunlu. Form kilidi LC-K'da yok, hesaba katılmadı.
+  - **GEÇEN: teleskopsuz köşe L 80×80×8** (x 14 / y 9 mm), kayar oturak bileziği, X lama 40×3 / 30×3, üst köşebent L60×40×4: S_b 3,70 / 3,95 / 3,74 (belirleyici LC-K1a forklift, H1000'de K1b uç konsolu). t7: 3,29 / 3,51 / 3,33. Lama S 3,38 / 3,03, bilezik pimi 3,91, üst basma 7,77, ankraj ≥ 16,7 kN (≤ 19,2 §16). Kaçıklık ×2 duyarlılığı min 3,38.
+  - Ünite ≈ 61,3 kg (t8) / 56,7 (t7), TAHMİN; paket B 59,56. Dorse 13 508 ≤ 13 620, 2454 ≤ 2480. Katlı ≈ 150 L, 1060 (orta ekli) / 2054 mm, TAHMİN.
+- Ürettiğim dosyalar: `analiz/dis_dikme_fizibilite.py`, `analiz/sonuclar/dis_dikme_fizibilite.md`, `analiz/sonuclar/dis_dikme_fizibilite.json`.
+- Ofis görüşmeleri: yok (gündüz işi, ofiste başka ajan yok). Kerem'e sorulacaklar TAHMİN olarak işlendi: x bütçesi 15 mm, dikme ayağının zemine basması, üst palet yalnız köşe oturağında.
+- Varsayımlar / TAHMİN'ler: z = 0 kavrama yanal mesnet, K = 1. Oturak 80×80 pedi, ±7,5 kayma. δ/L_ov S3 2/250, S4 eki 0,5/150. Etkin genişlik düzgün basınçla. Al'da HAZ yok sayıldı. Kütle kalemleri (bilezik, ek, kavrama) el tahmini. Dorse x bütçesi 15 (palet toleransı doğrulanmadı).
+- Açık sorular ve riskler: (1) forklift yüzü: dikme ve lama çatal tarafında, K1a payı %23, LC-K1c korumasız; (2) orta katlanma eki ve lama uçlarının 9 mm'de moment ve bağlantısı tasarlanmadı; (3) teleskopsuz konsept CLAUDE.md "teleskopik" ilkesinden ve §8 katlı hedefinden sapıyor ([SAMİ KARARI]); (4) 8 mm L Sendzimir değil, parça galvanizi gerekir (Elif).
+- Sonraki adım: Sami A/B/C seçerse: PyNite tam çerçeve (lama + dikme + kavrama, H1000–H1750), orta ek ve bilezik detay hesabı + FEA, Ayşe'ye T-DD1…3 test önerisi, Emre konsept modeli.
+
 ## 2026-12-07 00:52 — Paket B v0 doğrulaması: R-17, KL-01, tek koşu (gerçek δ_max)
 - Görev: Selin (vardiya), Kerem §4.2 12-07 satırı: paket B v0 dondurma doğrulaması.
 - Yaptıklarım: R-17 □70×2,5 **RED** (A tepe D-3, S 1,78) → yedek □72×3 uygulandı (S 2,41). KL-01: kapalı □44×2 2,41, ama geometride sığmadı. Emre U t2 önerdi: RED (1,72). U t2,5 GEÇER (2,55), Emre modele ve resme işledi. Düğüm pimi Ø10 P6 2,07 (pay %3). X uç pimi/çatal GEÇER. **Yeni model hatası:** δ_max adımı 5 sabit alınıyordu; gerçek dikme 2,6, X 2,0 → H1750 X α 3,015 → **2,645**, dikme A2 3,11 → **2,97**, H1625 X **2,96** RED. H1000–H1500 750 kg GEÇER. H1125/H1250 750 kg GEÇER (4,53 / 4,13). B e_y 51/52 etkisiz. A e_y 51: A2 2,85 RED.
