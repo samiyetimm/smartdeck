@@ -1,0 +1,9 @@
+{
+ "durum": "TASLAK — paket B, v0 dondurma askıda (ağırlık kararı bekleniyor). Model yedek yolla (numpy katı ağ) üretildi; STEP henüz yok.",
+ "olcular": [
+  ["Ünite kütlesi", "59,56 kg", "CAD ölçümü; set 119,1 kg"],
+  ["Katlanmış", "71,3 L", "en uzun 1117 mm"],
+  ["İzinli yük", "750 kg", "H1000–H1500"],
+  ["H1625–H1750", "kullanılmaz", "burkulma RED, sınırlayıcı çalışılıyor"]
+ ]
+}

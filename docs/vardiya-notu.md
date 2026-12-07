@@ -1,5 +1,10 @@
 # Vardiya Notu
 
+## 2026-12-07 gündüz — 3D GÖRÜNTÜLEYİCİ (Sami isteği, kalıcı)
+- Yayında: "SmartDeck 3D Model" yapıtı https://claude.ai/artifact/EfxuX2SFqihKES7x699KBC (Sami'ye özel). Sayfa `cad/web3d/SmartDeck-3D.html`; veri `cad/cikti/web3d/{H1750,H1000,katli,model}.json` (glTF gömülü; .glb servis edilmiyor).
+- **Her çalışma vardiyası sonunda (Selin):** `cad/web3d_bilgi.json` (durum + 4 ölçü) güncelle → `python3 cad/web3d.py` → Artifact read + publish (url yukarıdaki, files = 4 json) → rapora bağlantı. Model değişmediyse de bilgi/tarih güncellenir.
+- Montaja yeni parça/poz eklenince `cad/web3d.py` içindeki poz listesine eklenir (ör. kurulum anı).
+
 ## 2026-12-07 13:40 — SAMİ KARARLARI (öğleden, bağlayıcı; `docs/kararlar.md` son 3 satır)
 1. **Yöntem B "Dondur → Çiz → Denetle" kabul** (S-1).
 2. **Paket B kabul** (S-2). Etiket hedefi 1000–1625 mm 750 kg / 1750 mm 250 kg; K-43 çözülene kadar geçerli etiket H1000–H1500 750 kg.

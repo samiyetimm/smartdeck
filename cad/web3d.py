@@ -1,0 +1,68 @@
+"""Telefonda döndürülebilir 3B görüntüleyici için GLB üretici (Selin, 2026-12-07).
+Her gece güncel montajdan pozisyon başına bir GLB yazar: cad/cikti/web3d/<poz>.json (glTF, gömülü) + model.json (kütle/özet).
+Parça adı = GLB düğüm adı ("grup / parça no"), renk = modeldeki malzeme/kademe rengi. Z yukarı → glTF Y yukarı.
+Çalıştır (repo kökünden): python3 cad/web3d.py
+build123d'ye geçilen parçalar geldiğinde aynı arayüzle (ad, V, T, renk) eklenir; görüntüleyici değişmez."""
+import json, os, sys, datetime
+import numpy as np
+import trimesh
+
+CAD = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, CAD); sys.path.insert(0, os.path.join(CAD, "parcalar"))
+import parametreler as P
+import montaj as M
+import montaj_X as MX
+import montaj_urun as MU
+
+OUT = os.path.join(CAD, "cikti", "web3d")
+ZUP = trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0])  # z-yukarı → y-yukarı
+
+
+def _mesh(a, ad):
+    m = trimesh.Trimesh(vertices=np.asarray(a.V, float), faces=np.asarray(a.T, np.int64), process=True)
+    rgba = (np.r_[np.clip(a.renk, 0, 1), 1.0] * 255).astype(np.uint8)
+    # tek renkli PBR malzeme (vertex rengi yerine) → küçük dosya
+    m.visual = trimesh.visual.TextureVisuals(
+        material=trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, metallicFactor=0.35, roughnessFactor=0.55))
+    return m
+
+
+def sahne(gruplar, paletler):
+    s = trimesh.Scene()
+    for i, a in enumerate(paletler):
+        s.add_geometry(_mesh(a, a.ad), node_name=f"EUR palet / {a.ad} #{i}", geom_name=f"palet{i}")
+    for g, d in gruplar.items():
+        for k, a in d.items():
+            s.add_geometry(_mesh(a, k), node_name=f"{g} / {k}", geom_name=f"{g}/{k}")
+    s.apply_transform(ZUP)
+    return s
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    pozlar = {}
+    for poz, ad in [("H1000", "Açık en alçak (H1000)"), ("H1750", "Açık en yüksek (H1750)"), ("katlı", "Katlanmış ünite")]:
+        H = MX.POZ[poz][0]
+        if poz == "katlı":
+            g = MU.unite(poz); pal = M.palet()
+        else:
+            g = MU.urun(poz); pal = M.palet() + M.palet(z_ust=H + P.DK3_KAPAK_T + P.PALET_H)
+        dosya = "katli" if poz == "katlı" else poz
+        # Yapıt sunucusu .glb servis etmiyor → gömülü tamponlu glTF, .json uzantısıyla (GLTFLoader aynı şekilde açar)
+        gl = trimesh.exchange.gltf.export_gltf(sahne(g, pal), embed_buffers=True)
+        open(os.path.join(OUT, f"{dosya}.json"), "wb").write(gl["model.gltf"])
+        n = sum(1 for d in g.values() for _ in d)
+        pozlar[dosya] = {"ad": ad, "parca": n, "kb": os.path.getsize(os.path.join(OUT, f"{dosya}.json")) // 1024}
+        print(poz, pozlar[dosya])
+    ozet = {"tarih": datetime.date.today().isoformat(), "paket": P.PAKET, "pozlar": pozlar}
+    yol = os.path.join(CAD, "cikti", "V2", "paketB", "ozet_paketB.md")
+    if os.path.exists(yol):
+        ozet["ozet_dosyasi"] = "cad/cikti/V2/paketB/ozet_paketB.md"
+    b = os.path.join(CAD, "web3d_bilgi.json")   # her gece Selin günceller (durum + temel ölçüler)
+    if os.path.exists(b):
+        ozet.update(json.load(open(b)))
+    json.dump(ozet, open(os.path.join(OUT, "model.json"), "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

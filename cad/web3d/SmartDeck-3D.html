@@ -1,0 +1,165 @@
+<title>SmartDeck 3D Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: mühendislik görüntüleyicisi, sakin ve kesin
+   IDEA bir ölçü aletinin ekranı: model büyük, okuma değerleri kenarda
+   PICTURE döndürülebilir gölgeli katı montaj, EUR palet bağlamıyla
+   COLOUR alüminyum #e9eaec zemin, siyah mürekkep, turuncu #ff4f00 işaretçi; gece #141517
+   TYPE Geist 500 + Geist
+   LAYOUT laptop: üstte başlık + poz düğmeleri, model tüm alan, sağ altta ölçü kartı; telefon: başlık, model (ekranın %62'si), düğmeler, ölçüler */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1e2023);--ink:light-dark(#111214,#ecedef);--mut:light-dark(#55585e,#a3a7ae);--line:light-dark(#c9cbcf,#33363b);--acc:#ff4f00;--sahne:light-dark(#dfe1e4,#1a1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.ust{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;padding-block:18px 12px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.alt{color:var(--mut);font-size:14px;margin:4px 0 0}
+.pozlar{display:flex;flex-wrap:wrap;gap:6px}
+.pozlar button,.ara button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pozlar button:hover,.ara button:hover{border-color:var(--ink)}
+.pozlar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sahne{position:relative;margin-left:max(4vw,16px,env(safe-area-inset-left,0px));margin-right:max(4vw,16px,env(safe-area-inset-right,0px));height:calc(100% - 210px);min-height:360px;border-radius:12px;overflow:hidden;background:var(--sahne);border:1px solid var(--line);touch-action:none}
+.sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yukle{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;text-align:center;padding:16px}
+.yukle b{display:block;color:var(--ink);font-weight:500;font-size:18px}
+.secim{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 12px;font-size:15px}
+.secim small{display:block;color:var(--mut);font-size:13px}
+.ipucu{position:absolute;right:12px;top:12px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 8px;border-radius:6px}
+.ara{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px))}
+.kart div{background:var(--panel);padding:10px 14px}
+.kart span{display:block;color:var(--mut);font-size:13px}
+.kart strong{display:block;font-weight:600;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.kart em{font-style:normal;color:var(--mut);font-size:13px}
+.durum{color:var(--mut);font-size:13px;padding-block:10px 18px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));margin:0}
+.durum b{color:var(--acc);font-weight:600}
+@media(max-width:600px){.sahne{height:62svh;min-height:320px}.ipucu{display:none}}
+</style>
+
+<header class="ust">
+  <div>
+    <h1>SmartDeck 3D model</h1>
+    <p class="alt" id="alt">Model yükleniyor…</p>
+  </div>
+  <div class="pozlar" role="group" aria-label="Pozisyon">
+    <button id="p-H1750" data-poz="H1750" aria-pressed="true">Açık en yüksek</button>
+    <button id="p-H1000" data-poz="H1000" aria-pressed="false">Açık en alçak</button>
+    <button id="p-katli" data-poz="katli" aria-pressed="false">Katlanmış</button>
+  </div>
+</header>
+
+<div class="sahne" id="sahne">
+  <div class="yukle" id="yukle"><div><b>3D model yükleniyor</b><span id="ilerleme">0 MB</span></div></div>
+  <div class="secim" id="secim" hidden></div>
+  <div class="ipucu">Sürükle: döndür · iki parmak / tekerlek: yakınlaş · parçaya dokun: adı</div>
+  <div class="ara"><button id="sifirla" type="button">Görünümü sıfırla</button></div>
+</div>
+
+<div class="kart" id="kart"></div>
+<p class="durum" id="durum"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const kutu = document.getElementById('sahne');
+const yukle = document.getElementById('yukle');
+const ilerleme = document.getElementById('ilerleme');
+const secim = document.getElementById('secim');
+const altYazi = document.getElementById('alt');
+const ADLAR = {H1750: 'Açık en yüksek (H1750)', H1000: 'Açık en alçak (H1000)', katli: 'Katlanmış ünite'};
+
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+kutu.prepend(renderer.domElement);
+
+const sahne = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(35, 1, 10, 50000);
+const kontrol = new THREE.OrbitControls(kamera, renderer.domElement);
+kontrol.enableDamping = true; kontrol.dampingFactor = 0.08;
+sahne.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.75));
+const gunes = new THREE.DirectionalLight(0xffffff, 0.9); gunes.position.set(1, 1.6, 0.8); sahne.add(gunes);
+const arka = new THREE.DirectionalLight(0xffffff, 0.3); arka.position.set(-1, 0.4, -1); sahne.add(arka);
+
+const yukleyici = new THREE.GLTFLoader();
+const onbellek = {};
+let aktif = null, aktifAd = '', ilkGorunum = null;
+
+function boyut() {
+  const w = kutu.clientWidth, h = kutu.clientHeight;
+  renderer.setSize(w, h, false); kamera.aspect = w / Math.max(h, 1); kamera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(boyut); ro.observe(kutu);
+
+function cercevele(nesne) {
+  const b = new THREE.Box3().setFromObject(nesne), m = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+  const r = s.length() / 2, d = r / Math.sin(THREE.MathUtils.degToRad(kamera.fov / 2)) * (kamera.aspect < 1 ? 1.25 : 0.95);
+  kontrol.target.copy(m);
+  kamera.position.copy(m).add(new THREE.Vector3(0.95, 0.55, 1.05).normalize().multiplyScalar(d));
+  kamera.near = d / 100; kamera.far = d * 20; kamera.updateProjectionMatrix(); kontrol.update();
+  ilkGorunum = {p: kamera.position.clone(), t: kontrol.target.clone()};
+}
+
+function goster(ad) {
+  document.querySelectorAll('.pozlar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.poz === ad)));
+  secim.hidden = true; aktifAd = ad;
+  const bitir = g => { if (aktifAd !== ad) return; if (aktif) sahne.remove(aktif); aktif = g; sahne.add(g); yukle.hidden = true; cercevele(g); };
+  if (onbellek[ad]) return bitir(onbellek[ad]);
+  yukle.hidden = false; ilerleme.textContent = '0 MB';
+  yukleyici.load(ad + '.json', gltf => { onbellek[ad] = gltf.scene; bitir(gltf.scene); },
+    e => { ilerleme.textContent = (e.loaded / 1048576).toFixed(1) + (e.total ? ' / ' + (e.total / 1048576).toFixed(1) : '') + ' MB'; },
+    () => { yukle.querySelector('b').textContent = 'Model açılamadı'; ilerleme.textContent = ad + ' yüklenemedi. Sayfayı yenile.'; });
+}
+
+document.querySelectorAll('.pozlar button').forEach(b => b.addEventListener('click', () => goster(b.dataset.poz)));
+document.getElementById('sifirla').addEventListener('click', () => { if (ilkGorunum) { kamera.position.copy(ilkGorunum.p); kontrol.target.copy(ilkGorunum.t); kontrol.update(); } });
+
+// parçaya dokun → adı
+const isin = new THREE.Raycaster(), fare = new THREE.Vector2();
+let basla = null, isaretli = null, eskiRenk = null;
+renderer.domElement.addEventListener('pointerdown', e => { basla = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!basla || !aktif || Math.hypot(e.clientX - basla[0], e.clientY - basla[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  fare.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  isin.setFromCamera(fare, kamera);
+  const v = isin.intersectObject(aktif, true)[0];
+  if (isaretli) { isaretli.material.emissive.setHex(eskiRenk); isaretli = null; }
+  if (!v) { secim.hidden = true; return; }
+  let n = v.object; while (n.parent && n.parent !== aktif && !(n.name || '').includes(' / ')) n = n.parent;
+  const ad = (n.name || v.object.name || 'parça').replace(/_/g, ' ');
+  const [grup, parca] = ad.includes(' / ') ? ad.split(' / ') : ['', ad];
+  v.object.material = v.object.material.clone(); isaretli = v.object; eskiRenk = isaretli.material.emissive.getHex();
+  isaretli.material.emissive.setHex(0xff4f00); isaretli.material.emissiveIntensity = 0.45;
+  secim.textContent = '';
+  const s = document.createElement('strong'); s.textContent = parca; secim.append(s);
+  if (grup) { const k = document.createElement('small'); k.textContent = grup; secim.append(k); }
+  secim.hidden = false;
+});
+
+(function dongu() { requestAnimationFrame(dongu); kontrol.update(); renderer.render(sahne, kamera); })();
+
+fetch('model.json').then(r => r.json()).then(m => {
+  altYazi.textContent = 'Paket ' + (m.paket || '?') + ' · model tarihi ' + (m.tarih || '?') + ' · ' + ((m.pozlar && m.pozlar.H1750 && m.pozlar.H1750.parca) || '') + ' parça';
+  const kart = document.getElementById('kart'); kart.textContent = '';
+  (m.olcular || []).forEach(([etiket, deger, not]) => {
+    const d = document.createElement('div');
+    const a = document.createElement('span'); a.textContent = etiket;
+    const b = document.createElement('strong'); b.textContent = deger;
+    const c = document.createElement('em'); c.textContent = not || '';
+    d.append(a, b, c); kart.append(d);
+  });
+  const du = document.getElementById('durum'); du.textContent = '';
+  const t = document.createElement('b'); t.textContent = 'Durum: '; du.append(t, document.createTextNode(m.durum || ''));
+  du.append(document.createTextNode(' Hesaplar fiziksel testin yerini tutmaz.'));
+}).catch(() => { altYazi.textContent = 'Özet bilgisi yüklenemedi'; });
+
+boyut(); goster('H1750');
+}
+</script>
