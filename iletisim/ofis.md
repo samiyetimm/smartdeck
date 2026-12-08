@@ -12,9 +12,10 @@ Bu gece ofiste (1. dalga, aynı anda): Emre Kaya (mekanik-tasarim) — kurulum a
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (ListAgents) | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (ListAgents) | çalışıyor |
-| malzeme-metalurji | Elif Demir | (ListAgents) | çalışıyor |
+| mekanik-tasarim | Emre Kaya | a2927ce5e41359049 | bitti |
+| yapisal-analiz | Deniz Arslan | a528272a63df57161 | bitti |
+| malzeme-metalurji | Elif Demir | ace4503968ebdab9f | bitti |
+| bas-muhendis | Kerem Yıldız | (ListAgents) | çalışıyor |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-07: Emre a43976d4904dd2967, Deniz ab01378078a8d7ef9, Kerem a82cac5a91e66f381
