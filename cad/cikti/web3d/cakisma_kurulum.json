@@ -1,0 +1,7783 @@
+{
+ "aciklama": "Kurulum hareketi boyunca çakışma (Emre Kaya 2026-12-08). Yöntem: her parça yüzeyinden ≈ 3 mm aralıklı nokta bulutu (köşeler + kenar ortaları dahil), hareketli parça çiftlerinde KD-ağacı ile en küçük mesafe; örnek adımı ≤ 4 mm köşe yer değiştirmesi ve ≤ 1,5° dönme. Örnekleme mesafeyi en çok ≈ 1,5 mm fazla gösterebilir. 'Bilinçli temas' = H1750 açık ya da katlı montajda zaten < 1,6 mm olan çift (pim–delik, teleskop, kulak, oturma). Rijit birlikte hareket eden çiftler atlanır. Kinematik: cad/kurulum_kin.py. STEP YOK (numpy katı ağ).",
+ "kare_sayisi": 136,
+ "sure_s": 66.8,
+ "ozet": {
+  "hareket_boslugu_en_kucuk": [
+   {
+    "a": "X kol-2 (ü1) / SD-XC-03 üst uç uç plakası",
+    "b": "A (ü1) / SD-DK-01",
+    "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 10.61,
+    "min_mm": 1.8,
+    "ilk_mm": 2.2,
+    "son_mm": 16.8,
+    "yer_xyz": [
+     71,
+     67,
+     884
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "X kol-2 (ü2) / SD-XC-03 üst uç uç plakası",
+    "b": "A (ü2) / SD-DK-01",
+    "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 22.15,
+    "min_mm": 1.8,
+    "ilk_mm": 2.2,
+    "son_mm": 16.8,
+    "yer_xyz": [
+     1129,
+     733,
+     884
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak A (ü1) / SD-KL-13-3 dil",
+    "b": "bacak B (ü2) / SD-KL-13-3 dil",
+    "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 39.56,
+    "min_mm": 2.0,
+    "ilk_mm": 30.0,
+    "son_mm": 2.0,
+    "yer_xyz": [
+     600,
+     36,
+     1698
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak A (ü2) / SD-KL-13-3 dil",
+    "b": "bacak B (ü1) / SD-KL-13-3 dil",
+    "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 54.2,
+    "min_mm": 2.0,
+    "ilk_mm": 30.0,
+    "son_mm": 2.0,
+    "yer_xyz": [
+     600,
+     764,
+     1698
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "X kol-2 (ü1) / SD-XC-01 boru",
+    "b": "A (ü1) / SD-DK-01",
+    "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 10.56,
+    "min_mm": 2.8,
+    "ilk_mm": 2.8,
+    "son_mm": 29.6,
+    "yer_xyz": [
+     68,
+     72,
+     751
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "X kol-2 (ü2) / SD-XC-01 boru",
+    "b": "A (ü2) / SD-DK-01",
+    "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 22.12,
+    "min_mm": 2.8,
+    "ilk_mm": 2.8,
+    "son_mm": 29.6,
+    "yer_xyz": [
+     1132,
+     728,
+     751
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü1) / SD-DK-02 A",
+    "b": "palet: üst tahta 1 #0",
+    "adim": "#3 Ünite oturur",
+    "t_s": 9.28,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     67,
+     56,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü1) / SD-DK-02 B",
+    "b": "palet: üst tahta 2 #1",
+    "adim": "#3 Ünite oturur",
+    "t_s": 9.28,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     64,
+     245,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü1) / SD-DK-02 B",
+    "b": "palet: üst tahta 3 #2",
+    "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 11.45,
+    "min_mm": 3.0,
+    "ilk_mm": 3.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     64,
+     435,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü1) / SD-DK-02 A",
+    "b": "palet: üst tahta 1 #0",
+    "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+    "t_s": 14.24,
+    "min_mm": 3.0,
+    "ilk_mm": 3.0,
+    "son_mm": 26.8,
+    "yer_xyz": [
+     67,
+     56,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü1) / SD-DK-02 B",
+    "b": "palet: üst tahta 5 #4",
+    "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+    "t_s": 16.72,
+    "min_mm": 3.0,
+    "ilk_mm": 3.0,
+    "son_mm": 26.8,
+    "yer_xyz": [
+     8,
+     736,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü2) / SD-DK-02 A",
+    "b": "palet: üst tahta 5 #4",
+    "adim": "#9 Ünite oturur",
+    "t_s": 21.48,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     1185,
+     736,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü2) / SD-DK-02 B",
+    "b": "palet: üst tahta 4 #3",
+    "adim": "#9 Ünite oturur",
+    "t_s": 21.48,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     1135,
+     591,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü2) / SD-DK-02 B",
+    "b": "palet: üst tahta 2 #1",
+    "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 22.76,
+    "min_mm": 3.0,
+    "ilk_mm": 3.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     1135,
+     279,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü2) / SD-DK-02 A",
+    "b": "palet: üst tahta 5 #4",
+    "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+    "t_s": 23.96,
+    "min_mm": 3.0,
+    "ilk_mm": 3.0,
+    "son_mm": 26.8,
+    "yer_xyz": [
+     1185,
+     736,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   }
+  ],
+  "cakisma_adaylari_lt_1_6mm": [],
+  "sikisma_adaylari_EN349_25mm": [
+   {
+    "a": "pençe (ü1) / B SD-AY-02 tırnak",
+    "b": "palet: enine tahta 1 #5",
+    "adim": "#5 B pençesi kapanır",
+    "t_s": 13.32,
+    "min_mm": 0.0,
+    "ilk_mm": 5.1,
+    "son_mm": 0.1,
+    "yer_xyz": [
+     4,
+     688,
+     -44
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / B SD-AY-02 bacak",
+    "b": "palet: üst tahta 5 #4",
+    "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 21.24,
+    "min_mm": 0.0,
+    "ilk_mm": 30.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     1200,
+     665,
+     -15
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / A SD-AY-02 tırnak",
+    "b": "palet: enine tahta 3 #7",
+    "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+    "t_s": 21.84,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.1,
+    "yer_xyz": [
+     1146,
+     611,
+     -44
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / B SD-AY-02 tırnak",
+    "b": "palet: enine tahta 3 #7",
+    "adim": "#11 B pençesi kapanır",
+    "t_s": 23.5,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.1,
+    "yer_xyz": [
+     1195,
+     140,
+     -44
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık A (ü1) / SD-DK-03-3 kapak",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     9,
+     12,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık A (ü2) / SD-DK-03-3 kapak",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     1148,
+     763,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık B (ü1) / SD-DK-03-3 kapak",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     33,
+     724,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık B (ü2) / SD-DK-03-3 kapak",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 5.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     1153,
+     17,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü1) / SD-KL-01 boru",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 30.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     200,
+     34,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-KL-01 boru",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 30.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     692,
+     764,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü1) / SD-KL-02-2 uç kovanı □40×2,5",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.0,
+    "ilk_mm": 30.0,
+    "son_mm": 0.0,
+    "yer_xyz": [
+     1085,
+     24,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü1) / B SD-AY-02 bacak",
+    "b": "palet: üst tahta 1 #0",
+    "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 8.8,
+    "min_mm": 0.1,
+    "ilk_mm": 30.0,
+    "son_mm": 0.1,
+    "yer_xyz": [
+     0,
+     129,
+     -4
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-KL-02 uç x-duvar −",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 0.1,
+    "ilk_mm": 30.0,
+    "son_mm": 0.1,
+    "yer_xyz": [
+     100,
+     785,
+     1753
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü1) / A SD-AY-02 bacak",
+    "b": "palet: enine tahta 1 #5",
+    "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 8.8,
+    "min_mm": 0.2,
+    "ilk_mm": 30.0,
+    "son_mm": 0.2,
+    "yer_xyz": [
+     0,
+     128,
+     -32
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / A SD-AY-02 bacak",
+    "b": "palet: enine tahta 3 #7",
+    "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 21.24,
+    "min_mm": 0.2,
+    "ilk_mm": 30.0,
+    "son_mm": 0.2,
+    "yer_xyz": [
+     1200,
+     684,
+     -30
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "bacak A (ü1) / SD-KL-13-3 dil",
+    "b": "yatay kol (ü1) / SD-KL-01-3 düğüm plakası #2",
+    "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 36.68,
+    "min_mm": 0.5,
+    "ilk_mm": 30.0,
+    "son_mm": 0.5,
+    "yer_xyz": [
+     599,
+     44,
+     1688
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "bacak B (ü2) / SD-KL-13-3 dil",
+    "b": "yatay kol (ü1) / SD-KL-01-3 düğüm plakası #1",
+    "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 39.56,
+    "min_mm": 0.5,
+    "ilk_mm": 30.0,
+    "son_mm": 0.5,
+    "yer_xyz": [
+     601,
+     26,
+     1688
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "bacak A (ü2) / SD-KL-13-3 dil",
+    "b": "yatay kol (ü2) / SD-KL-01-3 düğüm plakası #2",
+    "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 51.32,
+    "min_mm": 0.5,
+    "ilk_mm": 30.0,
+    "son_mm": 0.5,
+    "yer_xyz": [
+     601,
+     756,
+     1688
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "bacak B (ü1) / SD-KL-13-3 dil",
+    "b": "yatay kol (ü2) / SD-KL-01-3 düğüm plakası #1",
+    "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 54.2,
+    "min_mm": 0.5,
+    "ilk_mm": 30.0,
+    "son_mm": 0.5,
+    "yer_xyz": [
+     599,
+     774,
+     1688
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü1) / SD-KL-01 uç x-duvar −",
+    "b": "başlık A (ü1) / SD-DK-03-1 kovan",
+    "adim": "#14 Kol ucu A başlık kulağına +x yönünden sokulur",
+    "t_s": 32.44,
+    "min_mm": 1.0,
+    "ilk_mm": 30.0,
+    "son_mm": 1.0,
+    "yer_xyz": [
+     72,
+     16,
+     1733
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-KL-01 uç x-duvar −",
+    "b": "başlık A (ü2) / SD-DK-03-1 kovan",
+    "adim": "#15 Kol ucu A başlık kulağına +x yönünden sokulur",
+    "t_s": 47.08,
+    "min_mm": 1.0,
+    "ilk_mm": 30.0,
+    "son_mm": 1.0,
+    "yer_xyz": [
+     1128,
+     784,
+     1733
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü1) / SD-KL-02 uç x-duvar +",
+    "b": "başlık B (ü2) / SD-DK-03-1 kovan",
+    "adim": "#14 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+    "t_s": 33.64,
+    "min_mm": 1.1,
+    "ilk_mm": 30.0,
+    "son_mm": 1.1,
+    "yer_xyz": [
+     1128,
+     55,
+     1733
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-KL-02 uç x-duvar +",
+    "b": "başlık B (ü1) / SD-DK-03-1 kovan",
+    "adim": "#15 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+    "t_s": 48.28,
+    "min_mm": 1.1,
+    "ilk_mm": 30.0,
+    "son_mm": 1.1,
+    "yer_xyz": [
+     72,
+     745,
+     1733
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "bacak A (ü1) / SD-KL-13-3 dil",
+    "b": "bacak B (ü2) / SD-KL-13-3 dil",
+    "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 39.56,
+    "min_mm": 2.0,
+    "ilk_mm": 30.0,
+    "son_mm": 2.0,
+    "yer_xyz": [
+     600,
+     36,
+     1698
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak A (ü2) / SD-KL-13-3 dil",
+    "b": "bacak B (ü1) / SD-KL-13-3 dil",
+    "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 54.2,
+    "min_mm": 2.0,
+    "ilk_mm": 30.0,
+    "son_mm": 2.0,
+    "yer_xyz": [
+     600,
+     764,
+     1698
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü1) / SD-DK-02 A",
+    "b": "palet: üst tahta 1 #0",
+    "adim": "#3 Ünite oturur",
+    "t_s": 9.28,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     67,
+     56,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü1) / SD-DK-02 B",
+    "b": "palet: üst tahta 2 #1",
+    "adim": "#3 Ünite oturur",
+    "t_s": 9.28,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     64,
+     245,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru A (ü2) / SD-DK-02 A",
+    "b": "palet: üst tahta 5 #4",
+    "adim": "#9 Ünite oturur",
+    "t_s": 21.48,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     1185,
+     736,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "iç boru B (ü2) / SD-DK-02 B",
+    "b": "palet: üst tahta 4 #3",
+    "adim": "#9 Ünite oturur",
+    "t_s": 21.48,
+    "min_mm": 3.0,
+    "ilk_mm": 23.0,
+    "son_mm": 3.0,
+    "yer_xyz": [
+     1135,
+     591,
+     3
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "yatay kol (ü1) / SD-PM-10 kol kilidi halka #2",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 4.7,
+    "ilk_mm": 30.0,
+    "son_mm": 4.7,
+    "yer_xyz": [
+     642,
+     66,
+     1748
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 4.7,
+    "ilk_mm": 30.0,
+    "son_mm": 4.7,
+    "yer_xyz": [
+     558,
+     734,
+     1748
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pençe (ü1) / A SD-AY-02 tırnak",
+    "b": "palet: enine tahta 1 #5",
+    "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 8.8,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     -5,
+     173,
+     -34
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü1) / B SD-AY-02 tırnak",
+    "b": "palet: enine tahta 1 #5",
+    "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 8.8,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     -5,
+     122,
+     -25
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / A SD-AY-02 tırnak",
+    "b": "palet: enine tahta 3 #7",
+    "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 21.24,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     1205,
+     643,
+     -26
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "pençe (ü2) / B SD-AY-02 tırnak",
+    "b": "palet: enine tahta 3 #7",
+    "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 21.24,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     1205,
+     729,
+     -32
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık A (ü1) / SD-DK-03-4 duvar -x",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+    "t_s": 60.76,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     -5,
+     50,
+     1803
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık A (ü2) / SD-DK-03-5 duvar -y",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+    "t_s": 60.76,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     1131,
+     805,
+     1804
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık B (ü1) / SD-DK-03-5 duvar -y",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+    "t_s": 60.76,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     5,
+     805,
+     1805
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "başlık B (ü2) / SD-DK-03-4 duvar -x",
+    "b": "palet: alt tahta 1 #37",
+    "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+    "t_s": 60.76,
+    "min_mm": 5.0,
+    "ilk_mm": 30.0,
+    "son_mm": 5.0,
+    "yer_xyz": [
+     1205,
+     53,
+     1805
+    ],
+    "tur": "bilinçli temas (mafsal/geçme/oturma)"
+   },
+   {
+    "a": "yatay kol (ü2) / SD-PM-10 kol uç B halka #2",
+    "b": "palet: alt tahta 3 #39",
+    "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+    "t_s": 62.76,
+    "min_mm": 5.1,
+    "ilk_mm": 30.0,
+    "son_mm": 5.1,
+    "yer_xyz": [
+     90,
+     801,
+     1748
+    ],
+    "tur": "hareket boşluğu"
+   }
+  ],
+  "alt_yuk_kutusu": {
+   "sartname_21_kutu_mm": {
+    "x": [
+     125.0,
+     1075.0
+    ],
+    "y": [
+     67.0,
+     733.0
+    ]
+   },
+   "kurulum_serbest_x_mm": [
+    224.0,
+    976.0
+   ],
+   "belirleyen": {
+    "x_min": [
+     "pim B (ü1) / SD-PM-01 B 3",
+     "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)"
+    ],
+    "x_max": [
+     "pim B (ü2) / SD-PM-01 B 3",
+     "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)"
+    ]
+   },
+   "cizilen_kutu_mm": {
+    "x": [
+     234,
+     966
+    ],
+    "y": [
+     77.0,
+     723.0
+    ],
+    "z": [
+     0,
+     1000.0
+    ],
+    "pay_mm": 10.0
+   },
+   "boyut_mm": [
+    732,
+    646.0,
+    1000.0
+   ],
+   "not": "Yük yüksekliği 1000 mm TAHMİN (örnek koli istifi). Kurulum sırasında katlı ünite ve hareketli parçalar §21 kullanım zarfından daha fazla yer ister; kutu bu yüzden küçüldü."
+  },
+  "alt_yuke_yaklasma": [
+   {
+    "a": "pim B (ü1) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 12.32,
+    "min_mm": 10.0,
+    "ilk_mm": 10.2,
+    "son_mm": 27.9,
+    "yer_xyz": [
+     224,
+     621,
+     908
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pim B (ü2) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#9 Ünite oturur",
+    "t_s": 21.48,
+    "min_mm": 10.0,
+    "ilk_mm": 10.3,
+    "son_mm": 10.0,
+    "yer_xyz": [
+     976,
+     576,
+     908
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pim B (ü2) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+    "t_s": 22.25,
+    "min_mm": 10.0,
+    "ilk_mm": 10.0,
+    "son_mm": 27.6,
+    "yer_xyz": [
+     976,
+     519,
+     908
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pim B (ü1) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 8.8,
+    "min_mm": 10.1,
+    "ilk_mm": 30.0,
+    "son_mm": 10.1,
+    "yer_xyz": [
+     224,
+     224,
+     928
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pim B (ü1) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#3 Ünite oturur",
+    "t_s": 8.99,
+    "min_mm": 10.1,
+    "ilk_mm": 10.1,
+    "son_mm": 10.2,
+    "yer_xyz": [
+     224,
+     224,
+     920
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "pim B (ü2) / SD-PM-01 B 3",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+    "t_s": 21.24,
+    "min_mm": 10.3,
+    "ilk_mm": 30.0,
+    "son_mm": 10.3,
+    "yer_xyz": [
+     976,
+     576,
+     926
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak A (ü1) / SD-KL-11 boru",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+    "t_s": 35.33,
+    "min_mm": 17.0,
+    "ilk_mm": 30.0,
+    "son_mm": 17.0,
+    "yer_xyz": [
+     293,
+     60,
+     740
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak A (ü1) / SD-KL-11 boru",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 36.22,
+    "min_mm": 17.0,
+    "ilk_mm": 17.0,
+    "son_mm": 17.0,
+    "yer_xyz": [
+     270,
+     60,
+     634
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak B (ü2) / SD-KL-11 boru",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+    "t_s": 38.04,
+    "min_mm": 17.0,
+    "ilk_mm": 30.0,
+    "son_mm": 17.0,
+    "yer_xyz": [
+     947,
+     60,
+     767
+    ],
+    "tur": "hareket boşluğu"
+   },
+   {
+    "a": "bacak B (ü2) / SD-KL-11 boru",
+    "b": "yük / alt palet koli istifi",
+    "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+    "t_s": 39.08,
+    "min_mm": 17.0,
+    "ilk_mm": 17.0,
+    "son_mm": 17.0,
+    "yer_xyz": [
+     952,
+     60,
+     658
+    ],
+    "tur": "hareket boşluğu"
+   }
+  ]
+ },
+ "adim_bazinda_en_kucuk_hareket_boslugu": [
+  {
+   "adim": "#1 Forklift yüklü alt paleti rampada düz zemine getirir",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#1 Alt palet zemine indirilir",
+   "min_mm": 10.0,
+   "cift": [
+    "forklift / taşıyıcı",
+    "forklift / direk 0"
+   ]
+  },
+  {
+   "adim": "#1 Çatal 30 mm daha indirilir",
+   "min_mm": 10.0,
+   "cift": [
+    "forklift / taşıyıcı",
+    "forklift / direk 0"
+   ]
+  },
+  {
+   "adim": "#1 Forklift çatalı çeker ve uzaklaşır (personel 1 m dışında bekler)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#2 Ünite 1 katlı getirilir (teker/elle; 59,6 kg — 25 kg hedefinin üstünde)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#3 Ünite kaldırılır (palet üstü + 20 mm)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "min_mm": 10.1,
+   "cift": [
+    "pim B (ü1) / SD-PM-01 B 3",
+    "yük / alt palet koli istifi"
+   ]
+  },
+  {
+   "adim": "#3 Ünite oturur",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru B (ü1) / SD-DK-02 B",
+    "palet: üst tahta 2 #1"
+   ]
+  },
+  {
+   "adim": "#4 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#5 X katlı kilit pimleri (SD-PM-13) çekilir",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "min_mm": 1.8,
+   "cift": [
+    "X kol-2 (ü1) / SD-XC-03 üst uç uç plakası",
+    "A (ü1) / SD-DK-01"
+   ]
+  },
+  {
+   "adim": "#5 B pençesi kapanır",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#6 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "min_mm": 21.1,
+   "cift": [
+    "pim A (ü1) / SD-PM-01 A 1",
+    "bacak A (ü1) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru A (ü1) / SD-DK-02 A",
+    "palet: üst tahta 1 #0"
+   ]
+  },
+  {
+   "adim": "#6 A: halka bırakılır, yay pimi deliğe yakalar",
+   "min_mm": 21.1,
+   "cift": [
+    "pim A (ü1) / SD-PM-01 A 1",
+    "bacak A (ü1) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#6 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "min_mm": 21.1,
+   "cift": [
+    "pim B (ü1) / SD-PM-01 B 1",
+    "bacak B (ü1) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru B (ü1) / SD-DK-02 B",
+    "palet: üst tahta 5 #4"
+   ]
+  },
+  {
+   "adim": "#6 B: halka bırakılır, yay pimi deliğe yakalar",
+   "min_mm": 21.1,
+   "cift": [
+    "pim B (ü1) / SD-PM-01 B 1",
+    "bacak B (ü1) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#8 Ünite 2 katlı getirilir (teker/elle; 59,6 kg — 25 kg hedefinin üstünde)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#9 Ünite kaldırılır (palet üstü + 20 mm)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "min_mm": 10.3,
+   "cift": [
+    "pim B (ü2) / SD-PM-01 B 3",
+    "yük / alt palet koli istifi"
+   ]
+  },
+  {
+   "adim": "#9 Ünite oturur",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru B (ü2) / SD-DK-02 B",
+    "palet: üst tahta 4 #3"
+   ]
+  },
+  {
+   "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#11 X katlı kilit pimleri (SD-PM-13) çekilir",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "min_mm": 1.8,
+   "cift": [
+    "X kol-2 (ü2) / SD-XC-03 üst uç uç plakası",
+    "A (ü2) / SD-DK-01"
+   ]
+  },
+  {
+   "adim": "#11 B pençesi kapanır",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#12 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "min_mm": 21.1,
+   "cift": [
+    "pim A (ü2) / SD-PM-01 A 1",
+    "bacak A (ü2) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru A (ü2) / SD-DK-02 A",
+    "palet: üst tahta 5 #4"
+   ]
+  },
+  {
+   "adim": "#12 A: halka bırakılır, yay pimi deliğe yakalar",
+   "min_mm": 21.1,
+   "cift": [
+    "pim A (ü2) / SD-PM-01 A 1",
+    "bacak A (ü2) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#12 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "min_mm": 21.1,
+   "cift": [
+    "pim B (ü2) / SD-PM-01 B 1",
+    "bacak B (ü2) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "min_mm": 3.0,
+   "cift": [
+    "iç boru B (ü2) / SD-DK-02 B",
+    "palet: üst tahta 1 #0"
+   ]
+  },
+  {
+   "adim": "#12 B: halka bırakılır, yay pimi deliğe yakalar",
+   "min_mm": 21.1,
+   "cift": [
+    "pim B (ü2) / SD-PM-01 B 1",
+    "bacak B (ü2) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#14 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "min_mm": 17.0,
+   "cift": [
+    "yatay kol (ü1) / SD-KL-02 uç n+ duvar",
+    "X kol-2 (ü1) / SD-XC-03 boru"
+   ]
+  },
+  {
+   "adim": "#14 Kol uzun kenar düzlemine (y 35) alınır",
+   "min_mm": 17.0,
+   "cift": [
+    "yatay kol (ü1) / SD-KL-02-2 uç kovanı □40×2,5",
+    "X kol-2 (ü1) / SD-XC-03 boru"
+   ]
+  },
+  {
+   "adim": "#14 Kol yataya çevrilir (pim yüksekliği z 1733)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#14 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "min_mm": 6.6,
+   "cift": [
+    "X kol-2 (ü1) / SD-PM-10 uç üst halka #2",
+    "yatay kol (ü1) / SD-KL-01 uç x-duvar +"
+   ]
+  },
+  {
+   "adim": "#14 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "min_mm": 25.1,
+   "cift": [
+    "yatay kol (ü1) / SD-KL-02 uç x-duvar +",
+    "X kol-1 (ü2) / SD-PM-10 uç üst halka #2"
+   ]
+  },
+  {
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "min_mm": 4.0,
+   "cift": [
+    "bacak A (ü1) / SD-KL-12",
+    "A (ü1) / SD-BK-03-2 B#1"
+   ]
+  },
+  {
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "min_mm": 3.5,
+   "cift": [
+    "bacak A (ü1) / SD-KL-13 boru",
+    "bacak A (ü1) / SD-KL-11 boru"
+   ]
+  },
+  {
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "min_mm": 4.0,
+   "cift": [
+    "bacak B (ü2) / SD-KL-12",
+    "B (ü2) / SD-BK-03-2 B#2"
+   ]
+  },
+  {
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "min_mm": 2.0,
+   "cift": [
+    "bacak A (ü1) / SD-KL-13-3 dil",
+    "bacak B (ü2) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "#15 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "min_mm": 17.0,
+   "cift": [
+    "yatay kol (ü2) / SD-KL-02 uç n+ duvar",
+    "X kol-2 (ü2) / SD-XC-03 boru"
+   ]
+  },
+  {
+   "adim": "#15 Kol uzun kenar düzlemine (y 35) alınır",
+   "min_mm": 17.0,
+   "cift": [
+    "yatay kol (ü2) / SD-KL-02-2 uç kovanı □40×2,5",
+    "X kol-2 (ü2) / SD-XC-03 boru"
+   ]
+  },
+  {
+   "adim": "#15 Kol yataya çevrilir (pim yüksekliği z 1733)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "#15 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "min_mm": 6.6,
+   "cift": [
+    "X kol-2 (ü2) / SD-PM-10 uç üst halka #2",
+    "yatay kol (ü2) / SD-KL-01 uç x-duvar +"
+   ]
+  },
+  {
+   "adim": "#15 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "min_mm": 25.1,
+   "cift": [
+    "yatay kol (ü2) / SD-KL-02 uç x-duvar +",
+    "X kol-1 (ü1) / SD-PM-10 uç üst halka #2"
+   ]
+  },
+  {
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "min_mm": 4.0,
+   "cift": [
+    "bacak A (ü2) / SD-KL-12",
+    "A (ü2) / SD-BK-03-2 B#1"
+   ]
+  },
+  {
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "min_mm": 3.5,
+   "cift": [
+    "bacak A (ü2) / SD-KL-13 boru",
+    "bacak A (ü2) / SD-KL-11 boru"
+   ]
+  },
+  {
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "min_mm": 4.0,
+   "cift": [
+    "bacak B (ü1) / SD-KL-12",
+    "B (ü1) / SD-BK-03-2 B#2"
+   ]
+  },
+  {
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "min_mm": 2.0,
+   "cift": [
+    "bacak A (ü2) / SD-KL-13-3 dil",
+    "bacak B (ü1) / SD-KL-13-3 dil"
+   ]
+  },
+  {
+   "adim": "R17 Forklift üst paleti getirir",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "R17 Forklift yaklaşır (personel ≥ 1 m dışarıda)",
+   "min_mm": null,
+   "cift": null
+  },
+  {
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "min_mm": 10.0,
+   "cift": [
+    "forklift / taşıyıcı",
+    "forklift / direk 1"
+   ]
+  },
+  {
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "min_mm": 4.7,
+   "cift": [
+    "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+    "palet: alt tahta 3 #39"
+   ]
+  },
+  {
+   "adim": "R17 Çatal 30 mm daha indirilir (palet serbest)",
+   "min_mm": 0.0,
+   "cift": [
+    "forklift / çatal 1",
+    "palet: enine tahta 2 #26"
+   ]
+  },
+  {
+   "adim": "R17 Forklift çatalı çeker",
+   "min_mm": null,
+   "cift": null
+  }
+ ],
+ "tum_ciftler_lt_25mm": [
+  {
+   "a": "forklift / çatal 1",
+   "b": "palet: enine tahta 2 #6",
+   "adim": "#1 Çatal 30 mm daha indirilir",
+   "t_s": 3.36,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    547,
+    614,
+    -44
+   ],
+   "tur": "bilinçli temas (çatal taşıma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "pençe (ü1) / A SD-AY-02 bacak",
+   "adim": "#4 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 10.08,
+   "min_mm": 0.0,
+   "ilk_mm": 0.2,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    0,
+    102,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#4 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 10.08,
+   "min_mm": 0.0,
+   "ilk_mm": 0.4,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    0,
+    122,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "pençe (ü1) / B SD-AY-02 tırnak",
+   "adim": "#4 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 9.28,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -54,
+    151,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 bacak",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.1,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 6.3,
+   "yer_xyz": [
+    -8,
+    180,
+    18
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 6.3,
+   "yer_xyz": [
+    0,
+    122,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "B (ü1) / SD-AY-01",
+   "b": "palet: üst tahta 3 #2",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.23,
+   "min_mm": 0.0,
+   "ilk_mm": 0.1,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    0,
+    400,
+    0
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#5 B pençesi kapanır",
+   "t_s": 13.76,
+   "min_mm": 0.0,
+   "ilk_mm": 0.3,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    0,
+    598,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#5 B pençesi kapanır",
+   "t_s": 13.32,
+   "min_mm": 0.0,
+   "ilk_mm": 5.1,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    4,
+    688,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 bacak",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.24,
+   "min_mm": 0.0,
+   "ilk_mm": 30.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1200,
+    665,
+    -15
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 bacak",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.24,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1200,
+    665,
+    -15
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "pençe (ü2) / A SD-AY-02 bacak",
+   "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 21.88,
+   "min_mm": 0.0,
+   "ilk_mm": 0.2,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1200,
+    598,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 21.88,
+   "min_mm": 0.0,
+   "ilk_mm": 0.4,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1200,
+    678,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "pençe (ü2) / B SD-AY-02 tırnak",
+   "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 21.48,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1254,
+    649,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#10 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 21.84,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1146,
+    611,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 bacak",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.39,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 6.3,
+   "yer_xyz": [
+    1208,
+    620,
+    18
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 6.3,
+   "yer_xyz": [
+    1200,
+    678,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "B (ü2) / SD-AY-01",
+   "b": "palet: üst tahta 3 #2",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.46,
+   "min_mm": 0.0,
+   "ilk_mm": 0.1,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1200,
+    400,
+    0
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#11 B pençesi kapanır",
+   "t_s": 23.72,
+   "min_mm": 0.0,
+   "ilk_mm": 0.3,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1200,
+    102,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#11 B pençesi kapanır",
+   "t_s": 23.5,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1195,
+    140,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık A (ü1) / SD-DK-03-3 kapak",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    9,
+    12,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık A (ü2) / SD-DK-03-3 kapak",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1148,
+    763,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık B (ü1) / SD-DK-03-3 kapak",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    33,
+    724,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık B (ü2) / SD-DK-03-3 kapak",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 5.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1153,
+    17,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-01 boru",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 30.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    200,
+    34,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-01 boru",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 30.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    692,
+    764,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02-2 uç kovanı □40×2,5",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 30.0,
+   "son_mm": 0.0,
+   "yer_xyz": [
+    1085,
+    24,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "forklift / çatal 1",
+   "b": "palet: enine tahta 2 #26",
+   "adim": "R17 Çatal 30 mm daha indirilir (palet serbest)",
+   "t_s": 62.76,
+   "min_mm": 0.0,
+   "ilk_mm": 0.0,
+   "son_mm": 26.3,
+   "yer_xyz": [
+    547,
+    614,
+    1853
+   ],
+   "tur": "bilinçli temas (çatal taşıma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 bacak",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.8,
+   "min_mm": 0.1,
+   "ilk_mm": 30.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    0,
+    129,
+    -4
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 bacak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    0,
+    190,
+    -35
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "B (ü1) / SD-AY-01",
+   "b": "palet: üst tahta 2 #1",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    74,
+    212,
+    0
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#4 A pençesi kapanır (tırnak enine tahta altına) — B pençesi B açılınca (TAHMİN sıra)",
+   "t_s": 10.08,
+   "min_mm": 0.1,
+   "ilk_mm": 5.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    36,
+    103,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç alt",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 22.7,
+   "yer_xyz": [
+    0,
+    104,
+    49
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç alt",
+   "b": "pençe (ü1) / A SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.71,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    0,
+    102,
+    45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "pençe (ü1) / A SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.96,
+   "min_mm": 0.1,
+   "ilk_mm": 0.4,
+   "son_mm": 6.5,
+   "yer_xyz": [
+    -7,
+    168,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "iç boru A (ü1) / SD-DK-02 A",
+   "b": "A (ü1) / SD-AY-01",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.8,
+   "yer_xyz": [
+    8,
+    67,
+    3
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 1",
+   "b": "pim B (ü1) / SD-PM-01 B 4",
+   "adim": "#6 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 16.72,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    144,
+    774,
+    911
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "B (ü1) / SD-AY-01",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.8,
+   "yer_xyz": [
+    49,
+    794,
+    3
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç alt",
+   "b": "pençe (ü1) / A SD-AY-02 bacak",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.92,
+   "min_mm": 0.1,
+   "ilk_mm": 0.3,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    0,
+    102,
+    45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 1",
+   "b": "pim B (ü1) / SD-PM-01 B 4",
+   "adim": "#6 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 18.32,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    144,
+    774,
+    911
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 bacak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1200,
+    612,
+    -43
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç alt",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 22.7,
+   "yer_xyz": [
+    1200,
+    696,
+    49
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç alt",
+   "b": "pençe (ü2) / A SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.19,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1200,
+    698,
+    45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "pençe (ü2) / A SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.32,
+   "min_mm": 0.1,
+   "ilk_mm": 0.4,
+   "son_mm": 6.5,
+   "yer_xyz": [
+    1207,
+    632,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "iç boru A (ü2) / SD-DK-02 A",
+   "b": "A (ü2) / SD-AY-01",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.8,
+   "yer_xyz": [
+    1192,
+    733,
+    3
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 1",
+   "b": "pim B (ü2) / SD-PM-01 B 4",
+   "adim": "#12 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 25.2,
+   "min_mm": 0.1,
+   "ilk_mm": 0.2,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    1056,
+    26,
+    911
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "B (ü2) / SD-AY-01",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.8,
+   "yer_xyz": [
+    1151,
+    6,
+    3
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç alt",
+   "b": "pençe (ü2) / A SD-AY-02 bacak",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.3,
+   "min_mm": 0.1,
+   "ilk_mm": 0.3,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    1200,
+    698,
+    45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 1",
+   "b": "pim B (ü2) / SD-PM-01 B 4",
+   "adim": "#12 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 26.0,
+   "min_mm": 0.1,
+   "ilk_mm": 0.1,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    1056,
+    26,
+    911
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 uç x-duvar −",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 0.1,
+   "ilk_mm": 30.0,
+   "son_mm": 0.1,
+   "yer_xyz": [
+    100,
+    785,
+    1753
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 bacak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.8,
+   "min_mm": 0.2,
+   "ilk_mm": 30.0,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    0,
+    128,
+    -32
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 1",
+   "b": "pim A (ü1) / SD-PM-01 A 4",
+   "adim": "#6 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 14.24,
+   "min_mm": 0.2,
+   "ilk_mm": 0.2,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    144,
+    25,
+    904
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 1",
+   "b": "pim A (ü1) / SD-PM-01 A 4",
+   "adim": "#6 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 16.02,
+   "min_mm": 0.2,
+   "ilk_mm": 0.2,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    113,
+    30,
+    917
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 bacak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.24,
+   "min_mm": 0.2,
+   "ilk_mm": 30.0,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    1200,
+    684,
+    -30
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 1",
+   "b": "pim A (ü2) / SD-PM-01 A 4",
+   "adim": "#12 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 23.96,
+   "min_mm": 0.2,
+   "ilk_mm": 0.2,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    1056,
+    775,
+    904
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 1",
+   "b": "pim A (ü2) / SD-PM-01 A 4",
+   "adim": "#12 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 24.85,
+   "min_mm": 0.2,
+   "ilk_mm": 0.2,
+   "son_mm": 0.2,
+   "yer_xyz": [
+    1087,
+    770,
+    917
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç alt",
+   "b": "B (ü1) / SD-BK-05-2 dış plaka",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.37,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    120,
+    343,
+    54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç üst",
+   "b": "başlık B (ü1) / SD-DK-03-8B X çatalı #1",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.71,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    31,
+    651,
+    971
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç üst",
+   "b": "başlık A (ü1) / SD-DK-03-8A X çatalı #1",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.23,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    86,
+    73,
+    967
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 0",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 14.19,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    64,
+    33,
+    900
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç üst",
+   "b": "başlık A (ü1) / SD-DK-03-8A X çatalı #1",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.12,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    86,
+    73,
+    1379
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç alt",
+   "b": "B (ü1) / SD-BK-05-2 dış plaka",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.92,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    120,
+    702,
+    55
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 0",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 16.02,
+   "min_mm": 0.3,
+   "ilk_mm": 3.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    67,
+    43,
+    906
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 0",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 16.45,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    67,
+    769,
+    901
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç üst",
+   "b": "başlık B (ü1) / SD-DK-03-8B X çatalı #1",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.92,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    31,
+    708,
+    1066
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 0",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 18.68,
+   "min_mm": 0.3,
+   "ilk_mm": 3.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    67,
+    761,
+    901
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç alt",
+   "b": "B (ü2) / SD-BK-05-2 dış plaka",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.52,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1080,
+    457,
+    54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç üst",
+   "b": "başlık B (ü2) / SD-DK-03-8B X çatalı #1",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.19,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1169,
+    149,
+    971
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç üst",
+   "b": "başlık A (ü2) / SD-DK-03-8A X çatalı #1",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.46,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1114,
+    727,
+    967
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 0",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 23.93,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    1136,
+    767,
+    900
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç üst",
+   "b": "başlık A (ü2) / SD-DK-03-8A X çatalı #1",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.4,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1114,
+    727,
+    1379
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç alt",
+   "b": "B (ü2) / SD-BK-05-2 dış plaka",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.3,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1080,
+    98,
+    55
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 0",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 24.85,
+   "min_mm": 0.3,
+   "ilk_mm": 3.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1133,
+    757,
+    906
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 0",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 25.07,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    1133,
+    31,
+    901
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç üst",
+   "b": "başlık B (ü2) / SD-DK-03-8B X çatalı #1",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.3,
+   "min_mm": 0.3,
+   "ilk_mm": 0.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1169,
+    92,
+    1066
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 0",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 26.18,
+   "min_mm": 0.3,
+   "ilk_mm": 3.3,
+   "son_mm": 0.3,
+   "yer_xyz": [
+    1133,
+    39,
+    901
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.96,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    41,
+    225,
+    277
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.96,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    26,
+    576,
+    798
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    94,
+    175,
+    117
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    81,
+    80,
+    726
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    81,
+    531,
+    261
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.84,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    91,
+    295,
+    1190
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    41,
+    225,
+    277
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-02",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    26,
+    576,
+    798
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.32,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1168,
+    536,
+    256
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.32,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1156,
+    193,
+    777
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1106,
+    625,
+    117
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1110,
+    721,
+    729
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1106,
+    225,
+    274
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.76,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1110,
+    545,
+    1188
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1168,
+    536,
+    256
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-02",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1156,
+    193,
+    777
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "bacak A (ü1) / SD-KL-11 boru",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.4,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    133,
+    26,
+    182
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "bacak A (ü1) / SD-KL-12",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.4,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    266,
+    39,
+    737
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü1) / SD-KL-01-3 düğüm plakası #2",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 36.68,
+   "min_mm": 0.5,
+   "ilk_mm": 30.0,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    599,
+    44,
+    1688
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "bacak B (ü2) / SD-KL-11 boru",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.28,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1067,
+    44,
+    182
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "bacak B (ü2) / SD-KL-12",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.28,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    898,
+    36,
+    724
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü1) / SD-KL-01-3 düğüm plakası #1",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 39.56,
+   "min_mm": 0.5,
+   "ilk_mm": 30.0,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    601,
+    26,
+    1688
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "bacak A (ü2) / SD-KL-11 boru",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.04,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    1067,
+    774,
+    182
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "bacak A (ü2) / SD-KL-12",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.04,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    898,
+    766,
+    724
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü2) / SD-KL-01-3 düğüm plakası #2",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 51.32,
+   "min_mm": 0.5,
+   "ilk_mm": 30.0,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    601,
+    756,
+    1688
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "bacak B (ü1) / SD-KL-11 boru",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 52.92,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    133,
+    756,
+    182
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "bacak B (ü1) / SD-KL-12",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 52.92,
+   "min_mm": 0.5,
+   "ilk_mm": 0.5,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    266,
+    769,
+    737
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü2) / SD-KL-01-3 düğüm plakası #1",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 54.2,
+   "min_mm": 0.5,
+   "ilk_mm": 30.0,
+   "son_mm": 0.5,
+   "yer_xyz": [
+    599,
+    774,
+    1688
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-01 uç x-duvar −",
+   "b": "başlık A (ü1) / SD-DK-03-1 kovan",
+   "adim": "#14 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "t_s": 32.44,
+   "min_mm": 1.0,
+   "ilk_mm": 30.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    72,
+    16,
+    1733
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 boru",
+   "b": "yatay kol (ü1) / SD-KL-01 boru",
+   "adim": "#14 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "t_s": 32.44,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    650,
+    52,
+    1741
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü1) / SD-BK-01-1 burç (alt)",
+   "b": "A (ü1) / SD-BK-03-2 B#2",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.99,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    97,
+    60,
+    149
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 alt uç x-duvar −",
+   "b": "A (ü1) / SD-BK-03-2 B#2",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 36.68,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    103,
+    60,
+    143
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü2) / SD-BK-01-1 burç (alt)",
+   "b": "B (ü2) / SD-BK-03-2 B#1",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.87,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    1103,
+    10,
+    149
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 alt uç x-duvar −",
+   "b": "B (ü2) / SD-BK-03-2 B#1",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 39.56,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    1121,
+    10,
+    164
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-01 uç x-duvar −",
+   "b": "başlık A (ü2) / SD-DK-03-1 kovan",
+   "adim": "#15 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "t_s": 47.08,
+   "min_mm": 1.0,
+   "ilk_mm": 30.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    1128,
+    784,
+    1733
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 boru",
+   "b": "yatay kol (ü2) / SD-KL-01 boru",
+   "adim": "#15 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "t_s": 47.08,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    550,
+    782,
+    1725
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü2) / SD-BK-01-1 burç (alt)",
+   "b": "A (ü2) / SD-BK-03-2 B#2",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.63,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    1103,
+    740,
+    149
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 alt uç x-duvar −",
+   "b": "A (ü2) / SD-BK-03-2 B#2",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 51.32,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    1097,
+    740,
+    143
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü1) / SD-BK-01-1 burç (alt)",
+   "b": "B (ü1) / SD-BK-03-2 B#1",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.51,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    97,
+    790,
+    149
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 alt uç x-duvar −",
+   "b": "B (ü1) / SD-BK-03-2 B#1",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 54.2,
+   "min_mm": 1.0,
+   "ilk_mm": 1.0,
+   "son_mm": 1.0,
+   "yer_xyz": [
+    79,
+    790,
+    164
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 uç x-duvar +",
+   "b": "başlık B (ü2) / SD-DK-03-1 kovan",
+   "adim": "#14 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "t_s": 33.64,
+   "min_mm": 1.1,
+   "ilk_mm": 30.0,
+   "son_mm": 1.1,
+   "yer_xyz": [
+    1128,
+    55,
+    1733
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 uç x-duvar +",
+   "b": "başlık B (ü1) / SD-DK-03-1 kovan",
+   "adim": "#15 Teleskop uzatılır: kol ucu karşı ünitenin B başlık kulağına girer (645 → 1016)",
+   "t_s": 48.28,
+   "min_mm": 1.1,
+   "ilk_mm": 30.0,
+   "son_mm": 1.1,
+   "yer_xyz": [
+    72,
+    745,
+    1733
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 üst uç uç plakası",
+   "b": "A (ü1) / SD-DK-01",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.61,
+   "min_mm": 1.8,
+   "ilk_mm": 2.2,
+   "son_mm": 16.8,
+   "yer_xyz": [
+    71,
+    67,
+    884
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 üst uç uç plakası",
+   "b": "A (ü2) / SD-DK-01",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.15,
+   "min_mm": 1.8,
+   "ilk_mm": 2.2,
+   "son_mm": 16.8,
+   "yer_xyz": [
+    1129,
+    733,
+    884
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13-3 dil",
+   "b": "bacak B (ü2) / SD-KL-13-3 dil",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 39.56,
+   "min_mm": 2.0,
+   "ilk_mm": 30.0,
+   "son_mm": 2.0,
+   "yer_xyz": [
+    600,
+    36,
+    1698
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13-3 dil",
+   "b": "bacak B (ü1) / SD-KL-13-3 dil",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 54.2,
+   "min_mm": 2.0,
+   "ilk_mm": 30.0,
+   "son_mm": 2.0,
+   "yer_xyz": [
+    600,
+    764,
+    1698
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 boru",
+   "b": "A (ü1) / SD-DK-01",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 2.8,
+   "ilk_mm": 2.8,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    68,
+    72,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 boru",
+   "b": "A (ü2) / SD-DK-01",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 2.8,
+   "ilk_mm": 2.8,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    1132,
+    728,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü1) / SD-DK-02 A",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 3.0,
+   "ilk_mm": 23.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    67,
+    56,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "palet: üst tahta 2 #1",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 3.0,
+   "ilk_mm": 23.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    64,
+    245,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "palet: üst tahta 3 #2",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.45,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    64,
+    435,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü1) / SD-DK-02 A",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 26.8,
+   "yer_xyz": [
+    67,
+    56,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 26.8,
+   "yer_xyz": [
+    8,
+    736,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü2) / SD-DK-02 A",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 3.0,
+   "ilk_mm": 23.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    1185,
+    736,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "palet: üst tahta 4 #3",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 3.0,
+   "ilk_mm": 23.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    1135,
+    591,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "palet: üst tahta 2 #1",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.76,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 3.0,
+   "yer_xyz": [
+    1135,
+    279,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü2) / SD-DK-02 A",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 26.8,
+   "yer_xyz": [
+    1185,
+    736,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 3.0,
+   "ilk_mm": 3.0,
+   "son_mm": 26.8,
+   "yer_xyz": [
+    1181,
+    3,
+    3
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü1) / SD-DK-02 A",
+   "b": "pençe (ü1) / B SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    3,
+    60,
+    12
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "pençe (ü1) / A SD-AY-02 bacak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    3,
+    200,
+    27
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 0",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.53,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    70,
+    42,
+    905
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 0",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 17.19,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    70,
+    765,
+    916
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "iç boru A (ü2) / SD-DK-02 A",
+   "b": "pençe (ü2) / B SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    1197,
+    740,
+    12
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "pençe (ü2) / A SD-AY-02 bacak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    1197,
+    600,
+    27
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 0",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.6,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    1130,
+    758,
+    905
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 0",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.44,
+   "min_mm": 3.3,
+   "ilk_mm": 3.3,
+   "son_mm": 3.3,
+   "yer_xyz": [
+    1130,
+    35,
+    916
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.76,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 3.5,
+   "yer_xyz": [
+    39,
+    172,
+    461
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.7,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 3.5,
+   "yer_xyz": [
+    99,
+    329,
+    341
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    85,
+    380,
+    557
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 17.05,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.7,
+   "yer_xyz": [
+    16,
+    401,
+    579
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.22,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 3.5,
+   "yer_xyz": [
+    1159,
+    666,
+    468
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.69,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 3.5,
+   "yer_xyz": [
+    1119,
+    646,
+    706
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    1115,
+    420,
+    557
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.37,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.7,
+   "yer_xyz": [
+    1184,
+    399,
+    579
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "bacak A (ü1) / SD-KL-11 boru",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.4,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.3,
+   "yer_xyz": [
+    266,
+    38,
+    736
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "bacak B (ü2) / SD-KL-11 boru",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.28,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.3,
+   "yer_xyz": [
+    898,
+    36,
+    724
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "bacak A (ü2) / SD-KL-11 boru",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.04,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.3,
+   "yer_xyz": [
+    898,
+    766,
+    724
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "bacak B (ü1) / SD-KL-11 boru",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 52.92,
+   "min_mm": 3.5,
+   "ilk_mm": 3.5,
+   "son_mm": 26.3,
+   "yer_xyz": [
+    266,
+    768,
+    736
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "B (ü1) / SD-BK-05-1 iç plaka",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.61,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    68,
+    157,
+    80
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "A (ü1) / SD-BK-03-3 X#2",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.61,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    57,
+    113,
+    80
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "B (ü2) / SD-BK-05-1 iç plaka",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.15,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    1132,
+    643,
+    80
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "A (ü2) / SD-BK-03-3 X#2",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.15,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1143,
+    687,
+    80
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "A (ü1) / SD-BK-03-2 B#1",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 35.35,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 4.0,
+   "yer_xyz": [
+    98,
+    13,
+    163
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "A (ü1) / SD-BK-03-2 B#1",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.41,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    107,
+    13,
+    168
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "B (ü2) / SD-BK-03-2 B#2",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.44,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 4.0,
+   "yer_xyz": [
+    1096,
+    57,
+    175
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "B (ü2) / SD-BK-03-2 B#1",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.29,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1094,
+    13,
+    172
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "A (ü2) / SD-BK-03-2 B#1",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.99,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 4.0,
+   "yer_xyz": [
+    1102,
+    787,
+    163
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "A (ü2) / SD-BK-03-2 B#1",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.05,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    1093,
+    787,
+    168
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "B (ü1) / SD-BK-03-2 B#2",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.08,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 4.0,
+   "yer_xyz": [
+    104,
+    743,
+    175
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "B (ü1) / SD-BK-03-2 B#1",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 52.93,
+   "min_mm": 4.0,
+   "ilk_mm": 4.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    106,
+    787,
+    172
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 üst uç uç plakası",
+   "b": "B (ü1) / SD-DK-01",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 4.2,
+   "ilk_mm": 4.2,
+   "son_mm": 8.9,
+   "yer_xyz": [
+    16,
+    185,
+    892
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 üst uç uç plakası",
+   "b": "B (ü2) / SD-DK-01",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 4.2,
+   "ilk_mm": 4.2,
+   "son_mm": 8.9,
+   "yer_xyz": [
+    1184,
+    615,
+    892
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol kilidi halka #2",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 4.7,
+   "ilk_mm": 30.0,
+   "son_mm": 4.7,
+   "yer_xyz": [
+    642,
+    66,
+    1748
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 4.7,
+   "ilk_mm": 30.0,
+   "son_mm": 4.7,
+   "yer_xyz": [
+    558,
+    734,
+    1748
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.8,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -5,
+    173,
+    -34
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.8,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -5,
+    122,
+    -25
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ünite oturur",
+   "t_s": 8.8,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -5,
+    173,
+    -34
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "palet: enine tahta 1 #5",
+   "adim": "#3 Ünite oturur",
+   "t_s": 8.8,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -5,
+    122,
+    -25
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.05,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    60,
+    288,
+    504
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pençe (ü1) / A SD-AY-02 tırnak",
+   "b": "pençe (ü1) / B SD-AY-02 tırnak",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.83,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 8.1,
+   "yer_xyz": [
+    0,
+    178,
+    -45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü1) / B SD-AY-02 tırnak",
+   "b": "palet: takoz #9",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.04,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.1,
+   "yer_xyz": [
+    -5,
+    450,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.38,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    60,
+    403,
+    508
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.84,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    60,
+    462,
+    651
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.24,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    643,
+    -26
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.24,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    729,
+    -32
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "palet: enine tahta 3 #7",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.24,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    643,
+    -26
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "palet: takoz #16",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    703,
+    -54
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.15,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1140,
+    662,
+    515
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pençe (ü2) / A SD-AY-02 tırnak",
+   "b": "pençe (ü2) / B SD-AY-02 tırnak",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.25,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 8.1,
+   "yer_xyz": [
+    1200,
+    622,
+    -45
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "pençe (ü2) / B SD-AY-02 tırnak",
+   "b": "palet: takoz #15",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.86,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    350,
+    -44
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.03,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1140,
+    397,
+    508
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.26,
+   "min_mm": 5.0,
+   "ilk_mm": 5.0,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    1140,
+    338,
+    651
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "başlık A (ü1) / SD-DK-03-4 duvar -x",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "t_s": 60.76,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    -5,
+    50,
+    1803
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık A (ü2) / SD-DK-03-5 duvar -y",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "t_s": 60.76,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1131,
+    805,
+    1804
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık B (ü1) / SD-DK-03-5 duvar -y",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "t_s": 60.76,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    5,
+    805,
+    1805
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "başlık B (ü2) / SD-DK-03-4 duvar -x",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "t_s": 60.76,
+   "min_mm": 5.0,
+   "ilk_mm": 30.0,
+   "son_mm": 5.0,
+   "yer_xyz": [
+    1205,
+    53,
+    1805
+   ],
+   "tur": "bilinçli temas (mafsal/geçme/oturma)"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol uç B halka #2",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 5.1,
+   "ilk_mm": 30.0,
+   "son_mm": 5.1,
+   "yer_xyz": [
+    90,
+    801,
+    1748
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-PM-13 bacak kademe 1",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.36,
+   "min_mm": 5.3,
+   "ilk_mm": 5.3,
+   "son_mm": 5.3,
+   "yer_xyz": [
+    72,
+    30,
+    198
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-PM-13 bacak kademe 1",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.86,
+   "min_mm": 5.3,
+   "ilk_mm": 5.3,
+   "son_mm": 5.3,
+   "yer_xyz": [
+    72,
+    767,
+    196
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-PM-13 bacak kademe 1",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.02,
+   "min_mm": 5.3,
+   "ilk_mm": 5.3,
+   "son_mm": 5.3,
+   "yer_xyz": [
+    1128,
+    770,
+    198
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-PM-13 bacak kademe 1",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.27,
+   "min_mm": 5.3,
+   "ilk_mm": 5.3,
+   "son_mm": 5.3,
+   "yer_xyz": [
+    1128,
+    33,
+    196
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "A (ü1) / SD-DK-01",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 5.5,
+   "ilk_mm": 5.5,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    70,
+    73,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "A (ü2) / SD-DK-01",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 5.5,
+   "ilk_mm": 5.5,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    1130,
+    727,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol uç B halka #2",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 5.7,
+   "ilk_mm": 30.0,
+   "son_mm": 5.7,
+   "yer_xyz": [
+    1111,
+    -2,
+    1748
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç üst halka #2",
+   "b": "yatay kol (ü1) / SD-KL-01 uç x-duvar +",
+   "adim": "#14 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "t_s": 32.42,
+   "min_mm": 6.6,
+   "ilk_mm": 30.0,
+   "son_mm": 7.0,
+   "yer_xyz": [
+    109,
+    62,
+    1721
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü1) / SD-KL-02 boru",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 39.56,
+   "min_mm": 6.6,
+   "ilk_mm": 30.0,
+   "son_mm": 6.6,
+   "yer_xyz": [
+    599,
+    26,
+    1709
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç üst halka #2",
+   "b": "yatay kol (ü2) / SD-KL-01 uç x-duvar +",
+   "adim": "#15 Kol ucu A başlık kulağına +x yönünden sokulur",
+   "t_s": 47.06,
+   "min_mm": 6.6,
+   "ilk_mm": 30.0,
+   "son_mm": 7.0,
+   "yer_xyz": [
+    1091,
+    738,
+    1721
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü2) / SD-KL-02 boru",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 54.2,
+   "min_mm": 6.6,
+   "ilk_mm": 30.0,
+   "son_mm": 6.6,
+   "yer_xyz": [
+    601,
+    774,
+    1709
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü1) / SD-KL-02 boru",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 36.68,
+   "min_mm": 6.7,
+   "ilk_mm": 30.0,
+   "son_mm": 6.7,
+   "yer_xyz": [
+    601,
+    44,
+    1709
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13-3 dil",
+   "b": "yatay kol (ü2) / SD-KL-02 boru",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 51.32,
+   "min_mm": 6.7,
+   "ilk_mm": 30.0,
+   "son_mm": 6.7,
+   "yer_xyz": [
+    599,
+    756,
+    1709
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 boru",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 7.1,
+   "ilk_mm": 7.1,
+   "son_mm": 29.1,
+   "yer_xyz": [
+    68,
+    72,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 boru",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 7.1,
+   "ilk_mm": 7.1,
+   "son_mm": 29.1,
+   "yer_xyz": [
+    1132,
+    728,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.07,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    68,
+    291,
+    477
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.84,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    57,
+    264,
+    478
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.56,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    57,
+    416,
+    521
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.32,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    68,
+    474,
+    608
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.75,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    68,
+    482,
+    611
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 17.04,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    57,
+    460,
+    664
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.88,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    1132,
+    509,
+    477
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.76,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    1143,
+    536,
+    478
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.12,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    1143,
+    384,
+    521
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.5,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 8.0,
+   "yer_xyz": [
+    1132,
+    326,
+    608
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.21,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    1132,
+    318,
+    611
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.36,
+   "min_mm": 8.0,
+   "ilk_mm": 8.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    1143,
+    340,
+    664
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 alt uç x-duvar −",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.01,
+   "min_mm": 8.3,
+   "ilk_mm": 8.4,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    10,
+    75,
+    50
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 alt uç x-duvar −",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.26,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    12,
+    75,
+    50
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 boru",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.35,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    75,
+    30,
+    194
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 alt uç x-duvar +",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.94,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    75,
+    740,
+    150
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 alt uç x-duvar −",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.35,
+   "min_mm": 8.3,
+   "ilk_mm": 8.4,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    1190,
+    725,
+    50
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 alt uç x-duvar −",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.97,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1188,
+    725,
+    50
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 boru",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.21,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    1125,
+    746,
+    287
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 boru",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.28,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 8.3,
+   "yer_xyz": [
+    1125,
+    19,
+    178
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 boru",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.44,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    75,
+    45,
+    780
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 boru",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.32,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    1125,
+    49,
+    786
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 boru",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.08,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    1125,
+    755,
+    780
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 boru",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 51.96,
+   "min_mm": 8.3,
+   "ilk_mm": 8.3,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    75,
+    751,
+    786
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.78,
+   "min_mm": 8.7,
+   "ilk_mm": 9.2,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    65,
+    725,
+    49
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.23,
+   "min_mm": 8.7,
+   "ilk_mm": 9.2,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1135,
+    75,
+    49
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç üst halka #2",
+   "b": "B (ü1) / SD-DK-01",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 8.9,
+   "ilk_mm": 8.9,
+   "son_mm": 28.8,
+   "yer_xyz": [
+    54,
+    724,
+    959
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç üst halka #2",
+   "b": "B (ü2) / SD-DK-01",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 8.9,
+   "ilk_mm": 8.9,
+   "son_mm": 28.8,
+   "yer_xyz": [
+    1146,
+    76,
+    959
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.42,
+   "min_mm": 9.0,
+   "ilk_mm": 9.0,
+   "son_mm": 9.1,
+   "yer_xyz": [
+    65,
+    377,
+    52
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.78,
+   "min_mm": 9.0,
+   "ilk_mm": 9.1,
+   "son_mm": 9.2,
+   "yer_xyz": [
+    65,
+    725,
+    52
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.55,
+   "min_mm": 9.0,
+   "ilk_mm": 9.0,
+   "son_mm": 9.1,
+   "yer_xyz": [
+    1135,
+    423,
+    52
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç x-duvar +",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.23,
+   "min_mm": 9.0,
+   "ilk_mm": 9.1,
+   "son_mm": 9.2,
+   "yer_xyz": [
+    1135,
+    75,
+    52
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 9.3,
+   "ilk_mm": 9.3,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    70,
+    73,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 9.3,
+   "ilk_mm": 9.3,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    1130,
+    727,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "forklift / taşıyıcı",
+   "b": "forklift / direk 0",
+   "adim": "#1 Alt palet zemine indirilir",
+   "t_s": 3.23,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    -220,
+    139,
+    197
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "forklift / taşıyıcı",
+   "b": "forklift / direk 0",
+   "adim": "#1 Çatal 30 mm daha indirilir",
+   "t_s": 3.61,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    -220,
+    175,
+    10
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.32,
+   "min_mm": 10.0,
+   "ilk_mm": 10.2,
+   "son_mm": 27.9,
+   "yer_xyz": [
+    224,
+    621,
+    908
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 10.0,
+   "ilk_mm": 10.3,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    976,
+    576,
+    908
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.25,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 27.6,
+   "yer_xyz": [
+    976,
+    519,
+    908
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "forklift / taşıyıcı",
+   "b": "forklift / direk 1",
+   "adim": "R17 1. aşama: başlıkların 50 mm üstünde DUR, hizala",
+   "t_s": 60.67,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    -220,
+    621,
+    1934
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "forklift / taşıyıcı",
+   "b": "forklift / direk 0",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 61.93,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    -220,
+    144,
+    1984
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "forklift / taşıyıcı",
+   "b": "forklift / direk 1",
+   "adim": "R17 Çatal 30 mm daha indirilir (palet serbest)",
+   "t_s": 62.96,
+   "min_mm": 10.0,
+   "ilk_mm": 10.0,
+   "son_mm": 10.0,
+   "yer_xyz": [
+    -220,
+    652,
+    2092
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.8,
+   "min_mm": 10.1,
+   "ilk_mm": 30.0,
+   "son_mm": 10.1,
+   "yer_xyz": [
+    224,
+    224,
+    928
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#3 Ünite oturur",
+   "t_s": 8.99,
+   "min_mm": 10.1,
+   "ilk_mm": 10.1,
+   "son_mm": 10.2,
+   "yer_xyz": [
+    224,
+    224,
+    920
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "B (ü1) / SD-DK-01",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 10.2,
+   "ilk_mm": 10.2,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    39,
+    179,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "B (ü2) / SD-DK-01",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 10.2,
+   "ilk_mm": 10.2,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1161,
+    621,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 3",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.24,
+   "min_mm": 10.3,
+   "ilk_mm": 30.0,
+   "son_mm": 10.3,
+   "yer_xyz": [
+    976,
+    576,
+    926
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.59,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    71,
+    124,
+    447
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.37,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    57,
+    213,
+    455
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.26,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    54,
+    208,
+    521
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-01 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.95,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    126,
+    126,
+    639
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.1,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    54,
+    453,
+    593
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.74,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    57,
+    481,
+    651
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-01 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.26,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    71,
+    390,
+    499
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 17.88,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    57,
+    420,
+    785
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.91,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    54,
+    478,
+    656
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.14,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1129,
+    676,
+    447
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.52,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1143,
+    587,
+    455
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.47,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1146,
+    592,
+    521
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-01 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.31,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    1074,
+    674,
+    639
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.39,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1146,
+    347,
+    593
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.71,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1143,
+    319,
+    651
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-01 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.97,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 28.1,
+   "yer_xyz": [
+    1129,
+    410,
+    499
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.78,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 11.0,
+   "yer_xyz": [
+    1143,
+    380,
+    785
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.3,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.2,
+   "yer_xyz": [
+    1146,
+    322,
+    656
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "A (ü1) / SD-DK-01",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.44,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    81,
+    48,
+    466
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "B (ü2) / SD-DK-01",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.32,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1119,
+    23,
+    594
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "A (ü2) / SD-DK-01",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.08,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1119,
+    752,
+    466
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "B (ü1) / SD-DK-01",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 51.96,
+   "min_mm": 11.0,
+   "ilk_mm": 11.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    81,
+    777,
+    594
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.4,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 11.3,
+   "yer_xyz": [
+    78,
+    40,
+    174
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.91,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 11.3,
+   "yer_xyz": [
+    78,
+    757,
+    226
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.04,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 11.3,
+   "yer_xyz": [
+    1122,
+    760,
+    174
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.29,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 11.3,
+   "yer_xyz": [
+    1122,
+    43,
+    226
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.44,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 27.8,
+   "yer_xyz": [
+    78,
+    41,
+    768
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.32,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 27.8,
+   "yer_xyz": [
+    1122,
+    44,
+    784
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.08,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 27.8,
+   "yer_xyz": [
+    1122,
+    759,
+    768
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 51.96,
+   "min_mm": 11.3,
+   "ilk_mm": 11.3,
+   "son_mm": 27.8,
+   "yer_xyz": [
+    78,
+    756,
+    784
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 11.5,
+   "ilk_mm": 11.5,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    96,
+    60,
+    750
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 11.5,
+   "ilk_mm": 11.5,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    1104,
+    740,
+    750
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 boru",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 12.3,
+   "ilk_mm": 12.3,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    50,
+    180,
+    752
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "bacak A (ü1) / SD-KL-11 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 12.3,
+   "ilk_mm": 12.3,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    86,
+    72,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 boru",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 12.3,
+   "ilk_mm": 12.3,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    1150,
+    620,
+    752
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "bacak A (ü2) / SD-KL-11 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 12.3,
+   "ilk_mm": 12.3,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    1114,
+    728,
+    775
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 13.5,
+   "ilk_mm": 13.5,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    39,
+    179,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.98,
+   "min_mm": 13.5,
+   "ilk_mm": 13.5,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    128,
+    125,
+    629
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 13.5,
+   "ilk_mm": 13.5,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    1161,
+    621,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.33,
+   "min_mm": 13.5,
+   "ilk_mm": 13.5,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1072,
+    675,
+    629
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-02",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 13.7,
+   "ilk_mm": 13.7,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    52,
+    80,
+    82
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "bacak A (ü1) / SD-KL-11 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 13.7,
+   "ilk_mm": 13.7,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    82,
+    74,
+    795
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-02",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 13.7,
+   "ilk_mm": 13.7,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1148,
+    720,
+    82
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "bacak A (ü2) / SD-KL-11 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 13.7,
+   "ilk_mm": 13.7,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1118,
+    726,
+    795
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.15,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    71,
+    306,
+    488
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.57,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    54,
+    239,
+    508
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-01 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.81,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    126,
+    119,
+    703
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02-2 uç kovanı □40×2,5",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.85,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    126,
+    111,
+    779
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 15.5,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    54,
+    470,
+    582
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "X kol-1 (ü1) / SD-XC-02",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.49,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    71,
+    418,
+    534
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 17.31,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    54,
+    449,
+    717
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.92,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    1129,
+    494,
+    488
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.62,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    1146,
+    561,
+    508
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-01 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.25,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1074,
+    681,
+    703
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02-2 uç kovanı □40×2,5",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.26,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.6,
+   "yer_xyz": [
+    1074,
+    689,
+    779
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.59,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 14.0,
+   "yer_xyz": [
+    1146,
+    330,
+    582
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "X kol-1 (ü2) / SD-XC-02",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.08,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    1129,
+    382,
+    534
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.5,
+   "min_mm": 14.0,
+   "ilk_mm": 14.0,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    1146,
+    351,
+    717
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.39,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 14.3,
+   "yer_xyz": [
+    81,
+    37,
+    246
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.97,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 14.3,
+   "yer_xyz": [
+    81,
+    772,
+    302
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.04,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 14.3,
+   "yer_xyz": [
+    1119,
+    763,
+    246
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 14.3,
+   "yer_xyz": [
+    1119,
+    35,
+    225
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13-2 uç plakası",
+   "b": "iç boru A (ü1) / SD-DK-02 A",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.44,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    81,
+    46,
+    787
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.32,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    1119,
+    25,
+    769
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13-2 uç plakası",
+   "b": "iç boru A (ü2) / SD-DK-02 A",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.08,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    1119,
+    754,
+    787
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 51.96,
+   "min_mm": 14.3,
+   "ilk_mm": 14.3,
+   "son_mm": 27.5,
+   "yer_xyz": [
+    81,
+    775,
+    769
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 14.5,
+   "ilk_mm": 14.5,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    109,
+    57,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 14.5,
+   "ilk_mm": 14.5,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    1091,
+    743,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.96,
+   "min_mm": 15.3,
+   "ilk_mm": 22.9,
+   "son_mm": 15.3,
+   "yer_xyz": [
+    105,
+    693,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 15.3,
+   "ilk_mm": 15.3,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    100,
+    57,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 15.3,
+   "ilk_mm": 15.3,
+   "son_mm": 17.8,
+   "yer_xyz": [
+    105,
+    693,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.32,
+   "min_mm": 15.3,
+   "ilk_mm": 23.1,
+   "son_mm": 15.3,
+   "yer_xyz": [
+    1188,
+    693,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 23.32,
+   "min_mm": 15.3,
+   "ilk_mm": 22.9,
+   "son_mm": 15.3,
+   "yer_xyz": [
+    1132,
+    107,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 15.3,
+   "ilk_mm": 15.3,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1100,
+    743,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 15.3,
+   "ilk_mm": 15.3,
+   "son_mm": 17.8,
+   "yer_xyz": [
+    1132,
+    107,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#12 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 25.2,
+   "min_mm": 15.3,
+   "ilk_mm": 15.3,
+   "son_mm": 17.9,
+   "yer_xyz": [
+    1188,
+    693,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 12.96,
+   "min_mm": 15.4,
+   "ilk_mm": 23.1,
+   "son_mm": 15.4,
+   "yer_xyz": [
+    20,
+    107,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "bacak A (ü1) / SD-KL-12",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 15.4,
+   "ilk_mm": 15.4,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    97,
+    72,
+    809
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#6 B: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 16.72,
+   "min_mm": 15.4,
+   "ilk_mm": 15.4,
+   "son_mm": 17.9,
+   "yer_xyz": [
+    20,
+    107,
+    15
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "bacak A (ü2) / SD-KL-12",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 15.4,
+   "ilk_mm": 15.4,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1103,
+    728,
+    809
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.21,
+   "min_mm": 15.5,
+   "ilk_mm": 26.0,
+   "son_mm": 29.0,
+   "yer_xyz": [
+    130,
+    150,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.45,
+   "min_mm": 15.5,
+   "ilk_mm": 26.0,
+   "son_mm": 29.0,
+   "yer_xyz": [
+    1070,
+    650,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-02",
+   "b": "iç boru B (ü1) / SD-DK-02 B",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 16.7,
+   "ilk_mm": 16.7,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    70,
+    178,
+    82
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-02",
+   "b": "iç boru B (ü2) / SD-DK-02 B",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 16.7,
+   "ilk_mm": 16.7,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    1130,
+    622,
+    82
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 üst uç dil",
+   "b": "A (ü1) / SD-DK-01",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 16.8,
+   "ilk_mm": 16.8,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    86,
+    70,
+    956
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 üst uç dil",
+   "b": "A (ü2) / SD-DK-01",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 16.8,
+   "ilk_mm": 16.8,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    1114,
+    730,
+    956
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.68,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    54,
+    144,
+    457
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "yatay kol (ü1) / SD-KL-01-4 manşon yan +",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.0,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    109,
+    141,
+    648
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 uç n+ duvar",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.83,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 24.2,
+   "yer_xyz": [
+    126,
+    111,
+    798
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-03 boru",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.41,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.4,
+   "yer_xyz": [
+    54,
+    404,
+    518
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.18,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    1146,
+    656,
+    457
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "yatay kol (ü2) / SD-KL-01-4 manşon yan +",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.34,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    1091,
+    659,
+    648
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 uç n+ duvar",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.25,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 24.2,
+   "yer_xyz": [
+    1074,
+    689,
+    798
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-03 boru",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 24.04,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.4,
+   "yer_xyz": [
+    1146,
+    396,
+    518
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 uç n+ duvar",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#14 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "t_s": 29.38,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    126,
+    115,
+    1603
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "yatay kol (ü1) / SD-KL-01 boru",
+   "adim": "#14 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "t_s": 29.37,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    109,
+    137,
+    1530
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-03 boru",
+   "b": "yatay kol (ü1) / SD-KL-01 boru",
+   "adim": "#14 Kol uzun kenar düzlemine (y 35) alınır",
+   "t_s": 29.49,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.7,
+   "yer_xyz": [
+    109,
+    122,
+    1566
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02-2 uç kovanı □40×2,5",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#14 Kol uzun kenar düzlemine (y 35) alınır",
+   "t_s": 29.43,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.2,
+   "yer_xyz": [
+    126,
+    109,
+    1597
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 35.33,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    293,
+    60,
+    740
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 36.22,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    270,
+    60,
+    634
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 38.04,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    947,
+    60,
+    767
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 39.08,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    952,
+    60,
+    658
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 uç n+ duvar",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#15 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "t_s": 44.02,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    1074,
+    685,
+    1603
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "yatay kol (ü2) / SD-KL-01 boru",
+   "adim": "#15 Kol düşey kaldırılır (alt uç pim halkasının üstüne, TAHMİN yol)",
+   "t_s": 44.01,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    1091,
+    663,
+    1530
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-03 boru",
+   "b": "yatay kol (ü2) / SD-KL-01 boru",
+   "adim": "#15 Kol uzun kenar düzlemine (y 35) alınır",
+   "t_s": 44.13,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.7,
+   "yer_xyz": [
+    1091,
+    678,
+    1566
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02-2 uç kovanı □40×2,5",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#15 Kol uzun kenar düzlemine (y 35) alınır",
+   "t_s": 44.07,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 28.2,
+   "yer_xyz": [
+    1074,
+    691,
+    1597
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.92,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    945,
+    740,
+    728
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.37,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    932,
+    740,
+    638
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.92,
+   "min_mm": 17.0,
+   "ilk_mm": 30.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    276,
+    740,
+    719
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 52.94,
+   "min_mm": 17.0,
+   "ilk_mm": 17.0,
+   "son_mm": 17.0,
+   "yer_xyz": [
+    269,
+    740,
+    643
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 17.4,
+   "ilk_mm": 17.4,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    110,
+    54,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 17.4,
+   "ilk_mm": 17.4,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    1090,
+    746,
+    751
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-PM-10 uç üst halka #2",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 17.5,
+   "ilk_mm": 30.0,
+   "son_mm": 17.5,
+   "yer_xyz": [
+    54,
+    714,
+    1735
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-PM-10 uç üst halka #2",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 17.6,
+   "ilk_mm": 30.0,
+   "son_mm": 17.6,
+   "yer_xyz": [
+    1146,
+    86,
+    1735
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-PM-10 uç üst halka #2",
+   "b": "palet: alt tahta 1 #37",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 17.6,
+   "ilk_mm": 30.0,
+   "son_mm": 17.6,
+   "yer_xyz": [
+    109,
+    76,
+    1735
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-PM-10 uç üst halka #2",
+   "b": "palet: alt tahta 3 #39",
+   "adim": "R17 2. aşama: üst palet köşe başlıklarına oturur",
+   "t_s": 62.76,
+   "min_mm": 17.7,
+   "ilk_mm": 30.0,
+   "son_mm": 17.7,
+   "yer_xyz": [
+    1091,
+    724,
+    1735
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 18.3,
+   "ilk_mm": 18.3,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    107,
+    54,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 18.3,
+   "ilk_mm": 18.3,
+   "son_mm": 29.3,
+   "yer_xyz": [
+    1093,
+    746,
+    776
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü1) / SD-XC-02",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.2,
+   "min_mm": 18.5,
+   "ilk_mm": 29.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    130,
+    150,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü2) / SD-XC-02",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.44,
+   "min_mm": 18.5,
+   "ilk_mm": 29.0,
+   "son_mm": 30.0,
+   "yer_xyz": [
+    1070,
+    650,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13-2 uç plakası",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 19.5,
+   "ilk_mm": 19.5,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    104,
+    54,
+    795
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13-2 uç plakası",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 19.5,
+   "ilk_mm": 19.5,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1096,
+    746,
+    795
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 35.38,
+   "min_mm": 20.0,
+   "ilk_mm": 30.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    278,
+    57,
+    741
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.88,
+   "min_mm": 20.0,
+   "ilk_mm": 20.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    310,
+    57,
+    802
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 38.04,
+   "min_mm": 20.0,
+   "ilk_mm": 30.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    965,
+    57,
+    729
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.81,
+   "min_mm": 20.0,
+   "ilk_mm": 20.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    847,
+    57,
+    954
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.78,
+   "min_mm": 20.0,
+   "ilk_mm": 30.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    964,
+    743,
+    750
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 51.0,
+   "min_mm": 20.0,
+   "ilk_mm": 20.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    903,
+    743,
+    736
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.77,
+   "min_mm": 20.0,
+   "ilk_mm": 30.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    236,
+    743,
+    698
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-12",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 53.27,
+   "min_mm": 20.0,
+   "ilk_mm": 20.0,
+   "son_mm": 20.0,
+   "yer_xyz": [
+    264,
+    743,
+    704
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 1",
+   "b": "bacak A (ü1) / SD-KL-13-3 dil",
+   "adim": "#6 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 13.89,
+   "min_mm": 21.1,
+   "ilk_mm": 25.2,
+   "son_mm": 25.3,
+   "yer_xyz": [
+    99,
+    35,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 1",
+   "b": "bacak A (ü1) / SD-KL-13-3 dil",
+   "adim": "#6 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 16.13,
+   "min_mm": 21.1,
+   "ilk_mm": 25.3,
+   "son_mm": 25.2,
+   "yer_xyz": [
+    99,
+    35,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 1",
+   "b": "bacak B (ü1) / SD-KL-13-3 dil",
+   "adim": "#6 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 16.37,
+   "min_mm": 21.1,
+   "ilk_mm": 25.4,
+   "son_mm": 25.3,
+   "yer_xyz": [
+    99,
+    765,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 1",
+   "b": "bacak B (ü1) / SD-KL-13-3 dil",
+   "adim": "#6 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 18.61,
+   "min_mm": 21.1,
+   "ilk_mm": 25.3,
+   "son_mm": 25.4,
+   "yer_xyz": [
+    99,
+    765,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 1",
+   "b": "bacak A (ü2) / SD-KL-13-3 dil",
+   "adim": "#12 A: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 23.79,
+   "min_mm": 21.1,
+   "ilk_mm": 25.2,
+   "son_mm": 25.3,
+   "yer_xyz": [
+    1101,
+    765,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 1",
+   "b": "bacak A (ü2) / SD-KL-13-3 dil",
+   "adim": "#12 A: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 24.9,
+   "min_mm": 21.1,
+   "ilk_mm": 25.3,
+   "son_mm": 25.2,
+   "yer_xyz": [
+    1101,
+    765,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 1",
+   "b": "bacak B (ü2) / SD-KL-13-3 dil",
+   "adim": "#12 B: pim halkası çekilir (SD-PM-01, strok 70)",
+   "t_s": 25.03,
+   "min_mm": 21.1,
+   "ilk_mm": 25.4,
+   "son_mm": 25.3,
+   "yer_xyz": [
+    1101,
+    35,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 1",
+   "b": "bacak B (ü2) / SD-KL-13-3 dil",
+   "adim": "#12 B: halka bırakılır, yay pimi deliğe yakalar",
+   "t_s": 26.14,
+   "min_mm": 21.1,
+   "ilk_mm": 25.3,
+   "son_mm": 25.4,
+   "yer_xyz": [
+    1101,
+    35,
+    896
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol uç B halka #2",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.71,
+   "min_mm": 21.5,
+   "ilk_mm": 21.5,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    130,
+    84,
+    815
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 11.55,
+   "min_mm": 21.5,
+   "ilk_mm": 30.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    130,
+    150,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol uç B halka #2",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.2,
+   "min_mm": 21.5,
+   "ilk_mm": 21.5,
+   "son_mm": 29.7,
+   "yer_xyz": [
+    1070,
+    716,
+    815
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-PM-10 kol kilidi halka #2",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.62,
+   "min_mm": 21.5,
+   "ilk_mm": 30.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    1070,
+    650,
+    720
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-11 alt uç x-duvar +",
+   "b": "X kol-2 (ü1) / SD-XC-01 boru",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 22.2,
+   "ilk_mm": 22.2,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    99,
+    199,
+    133
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 1",
+   "b": "X kol-2 (ü1) / SD-XC-03 üst uç uç plakası",
+   "adim": "#5 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 10.56,
+   "min_mm": 22.2,
+   "ilk_mm": 22.2,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    80,
+    45,
+    901
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-11 alt uç x-duvar +",
+   "b": "X kol-2 (ü2) / SD-XC-01 boru",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 22.2,
+   "ilk_mm": 22.2,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    1101,
+    601,
+    133
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 1",
+   "b": "X kol-2 (ü2) / SD-XC-03 üst uç uç plakası",
+   "adim": "#11 B dikmesi y'de açılır (y 224 → 765), X makas açılır",
+   "t_s": 22.12,
+   "min_mm": 22.2,
+   "ilk_mm": 22.2,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    1120,
+    755,
+    901
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü1) / SD-PM-01 A 3",
+   "b": "bacak A (ü1) / SD-KL-13-3 dil",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 34.87,
+   "min_mm": 22.5,
+   "ilk_mm": 25.2,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    203,
+    35,
+    889
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü2) / SD-PM-01 B 3",
+   "b": "bacak B (ü2) / SD-KL-13-3 dil",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 37.75,
+   "min_mm": 22.5,
+   "ilk_mm": 25.4,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    997,
+    35,
+    889
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim A (ü2) / SD-PM-01 A 3",
+   "b": "bacak A (ü2) / SD-KL-13-3 dil",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 49.51,
+   "min_mm": 22.5,
+   "ilk_mm": 25.2,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    997,
+    765,
+    889
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "pim B (ü1) / SD-PM-01 B 3",
+   "b": "bacak B (ü1) / SD-KL-13-3 dil",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.39,
+   "min_mm": 22.5,
+   "ilk_mm": 25.4,
+   "son_mm": 29.4,
+   "yer_xyz": [
+    203,
+    765,
+    889
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 22.9,
+   "ilk_mm": 30.0,
+   "son_mm": 22.9,
+   "yer_xyz": [
+    112,
+    136,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-2 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 22.9,
+   "ilk_mm": 30.0,
+   "son_mm": 22.9,
+   "yer_xyz": [
+    1110,
+    664,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü1) / SD-DK-02 A",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.75,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    8,
+    4,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü1) / SD-DK-02 B",
+   "b": "palet: üst tahta 2 #1",
+   "adim": "#3 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 8.75,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    47,
+    208,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru A (ü2) / SD-DK-02 A",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.22,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    1163,
+    733,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "iç boru B (ü2) / SD-DK-02 B",
+   "b": "palet: üst tahta 4 #3",
+   "adim": "#9 Ayaklar kısa uç köşesine sürülür (A köşede, pençe bacağı palet alnında)",
+   "t_s": 21.21,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    1196,
+    546,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 35.21,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    246,
+    54,
+    757
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü1) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak A (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 35.95,
+   "min_mm": 23.0,
+   "ilk_mm": 23.0,
+   "son_mm": 29.9,
+   "yer_xyz": [
+    281,
+    54,
+    670
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 38.21,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    966,
+    54,
+    591
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü2) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#14 bacak B (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 38.52,
+   "min_mm": 23.0,
+   "ilk_mm": 23.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    901,
+    54,
+    779
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 50.02,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    956,
+    746,
+    581
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak A (ü2) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak A (ü2): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 50.95,
+   "min_mm": 23.0,
+   "ilk_mm": 23.0,
+   "son_mm": 29.8,
+   "yer_xyz": [
+    868,
+    746,
+    900
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): alt burç etrafında düğüme doğru çevrilir",
+   "t_s": 52.87,
+   "min_mm": 23.0,
+   "ilk_mm": 30.0,
+   "son_mm": 23.0,
+   "yer_xyz": [
+    245,
+    746,
+    663
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "bacak B (ü1) / SD-KL-13 boru",
+   "b": "yük / alt palet koli istifi",
+   "adim": "#15 bacak B (ü1): teleskop uzatılır, dil kol düğümüne girer",
+   "t_s": 53.48,
+   "min_mm": 23.0,
+   "ilk_mm": 23.0,
+   "son_mm": 29.5,
+   "yer_xyz": [
+    265,
+    746,
+    674
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü1) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 1 #0",
+   "adim": "#3 Ünite oturur",
+   "t_s": 9.28,
+   "min_mm": 23.1,
+   "ilk_mm": 30.0,
+   "son_mm": 23.1,
+   "yer_xyz": [
+    28,
+    123,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "X kol-1 (ü2) / SD-XC-01 alt uç n+ duvar",
+   "b": "palet: üst tahta 5 #4",
+   "adim": "#9 Ünite oturur",
+   "t_s": 21.48,
+   "min_mm": 23.1,
+   "ilk_mm": 30.0,
+   "son_mm": 23.1,
+   "yer_xyz": [
+    1172,
+    677,
+    23
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü1) / SD-KL-02 uç x-duvar +",
+   "b": "X kol-2 (ü1) / SD-XC-03 boru",
+   "adim": "#6 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 14.24,
+   "min_mm": 24.2,
+   "ilk_mm": 24.2,
+   "son_mm": 29.1,
+   "yer_xyz": [
+    128,
+    140,
+    823
+   ],
+   "tur": "hareket boşluğu"
+  },
+  {
+   "a": "yatay kol (ü2) / SD-KL-02 uç x-duvar +",
+   "b": "X kol-2 (ü2) / SD-XC-03 boru",
+   "adim": "#12 A: iç boru başlık üstünden kaldırılır H1000 → H1750 (+750)",
+   "t_s": 23.96,
+   "min_mm": 24.2,
+   "ilk_mm": 24.2,
+   "son_mm": 29.1,
+   "yer_xyz": [
+    1072,
+    660,
+    823
+   ],
+   "tur": "hareket boşluğu"
+  }
+ ],
+ "dosya_MB": 2.97
+}
