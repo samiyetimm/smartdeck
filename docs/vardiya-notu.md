@@ -1,5 +1,16 @@
 # Vardiya Notu
 
+## 2026-12-08 sabah (canlı) — SAMİ KARARLARI (a)(b)(c) GELDİ (kararlar.md son 3 satır, bağlayıcı)
+- **(a)** Ünite ağırlığı hedef değil; **elle taşınan her parça ≤ 25 kg**. Çelik paket B kalır, modüllere ayrılır (≤ 25 kg → 3 modül yeterli mi? Emre/Elif).
+- **(b)** Alt paletten en yüksek verim (yük kenara kadar) + **33 set / 66 palet standart dorse BAĞLAYICI** → dış taşma uçta ≤ 19, yanda ≤ 13 mm. İç köşe elendi → **DD-L8 ince dış dikme konsepti başlar.**
+- **(c)** Kapasite Selin'e devredildi → **750 kg/palet nominal, hedef H1000–H1750**; v0 etiketi H1000–H1500. Analiz: `docs/kapasite-analizi-2026-12-08.md` (66 paletli dorsede ort. ≈ 305 kg brüt/palet; rakip üst kat 350 kg).
+
+### Bu gece (12-09 00:21) ilk iş
+1. **Kerem:** şartnameye (v1.11) S-a/S-b/S-c işle: §21.5 dış dikme zarfı (19/13 mm, 33 set), elle taşınan parça ≤ 25 kg, nominal 750 kg tüm kademe hedefi. K-52 kapanır.
+2. **Emre + Deniz aynı anda: DD-L8 konsept (gece 1/2).** Emre: build123d katı model + STEP (dış L dikme köşeyi saran, pençe/ankraj, X ve kol bağlantısı, katlama yolu; katlı en uzun boyu orta ekle ≤ ≈ 1100 mm hedef; 33 set zarfı kontrolü). Deniz: PyNite tam LC kümesi H1000–H1750 750 kg + 500/750 karşılaştırma (hangi üye üst yükle boyutlanıyor, kapasite analizi §5).
+3. Modül ayrımı ≤ 25 kg (Emre/Elif kısa not) + X pimi poka-yoke (Zeynep, ihtiyaçta).
+4. Ayşe: denetim listesi (12-08 çıktıları) — kullanım hakkı yeterse.
+
 ## 2026-12-08 00:21 vardiyası — yapıldı
 - Ofis: 1. dalga Emre ‖ Deniz + Elif aynı anda; 2. dalga Kerem (kapı + entegrasyon). Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ (build123d, gmsh, CalculiX).
 - Emre: kurulum kinematiği (`cad/kurulum_kin.py`, `kurulum_anim.py`; 136 kare / 66,8 s, personel + forklift + yük). Çakışma: girişim yok, min 1,8 mm (XC-03 ↔ DK-01). Sıkışma adayları P1–P7. Kurulumda alt yük ≤ 752 mm.
