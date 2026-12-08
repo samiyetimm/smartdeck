@@ -521,3 +521,52 @@ if PAKET == "B":
 # Yalnız Deniz manşon hesabı GEÇER derse açılır (SD_KL01_REV=C ya da aşağıdaki varsayılan).
 KL01_REV = _os.environ.get("SD_KL01_REV", "C" if PAKET == "B" else "B")   # Deniz 2026-12-07: manşon GEÇER (S 2,41)
 KL_MANSON_B, KL_MANSON_T, KL_MANSON_L = 45.5, 2.5, 60.0   # Deniz 12-07: U t2 RED (1,72), U t2,5 GEÇER (2,55)
+
+# =====================================================================================================================
+# DD-L8 ince dış dikme konsepti (Emre Kaya 2026-12-09; Kerem K-53…K-58, şartname v1.11 §22, arayüzler a2.5 §6)
+# Koordinat §2: z = 0 alt palet üst yüzü, zemin z = −144. Ünite 1 köşe A = palet köşesi (0, 0). x: 1200 boyunca, y: 800.
+# Kaynak: analiz/sonuclar/dis_dikme_fizibilite.md §5 (Deniz 12-07) + Kerem KARAR mesajları 12-09 (K-58: X üst düğümü dikmede
+# SABİT z 1750, 4 yarım lama + SD-XL-03 düğüm plakası; P düzlemi geometrisi ONAY; pim tek çeşit SD-PM-11).
+# =====================================================================================================================
+DD_ZEMIN = -144.0
+DD_L_A, DD_L_T, DD_L_R1, DD_L_R2 = 80.0, 8.0, 10.0, 5.0     # L80×80×8 EN 10056-1 (r1 kök, r2 uç), S355J2 sıcak haddelenmiş
+DD_L_E = 22.6                                               # ağırlık merkezi topuktan (EN 10056-1 tablo)
+DD_TOPUK = (-11.0, -9.0)        # S-levha x −11…−3 (palete 3 mm), L-levha y −9…−1 (palete 1 mm)
+DD_UST = 1810.0                 # dikme tepesi (Deniz 12-07; Kerem K-58 ek)
+DD_KAPAK_T = 6.0                # tepe kapağı (kısa uç üst lama dilini taşır)
+DD_EK_Z0, DD_EK_Z1 = 680.0, 800.0   # orta ek yarım bindirme (4+4); DL-4: H1000 bilezik altı 815 − ek üstü ≥ 10
+DD_EK_PIM_Z = (700.0, 780.0)
+DD_EK_PIM_Y, DD_EK_PIM_X = 40.0, 30.0   # S-levhada y 40 (eksen x), L-levhada x 30 (eksen y)
+DD_DELIK = 10.5                 # Ø10 pim (SD-PM-11) deliği
+DD_PIM_D, DD_PIM_BAS_D, DD_PIM_BAS_T = 10.0, 14.0, 1.5      # pim başı 1,5 mm dışarıda (gömme TAHMİN → rev'de 0)
+DD_P_KISA = (-7.0, -3.0)        # P düzlemi kısa uç (dil/kiriş dikey kanadı), x
+DD_P_UZUN = (-5.0, -1.0)        # P düzlemi uzun kenar, y
+DD_LAMA_KISA = (-10.0, -7.0)    # lama katmanı kısa uç, x
+DD_LAMA_UZUN = (-8.0, -5.0)     # lama katmanı uzun kenar, y
+DD_DUGUM_ALT_Z, DD_DUGUM_UST_Z = -100.0, 1750.0     # X düğümleri (K-58 ek: üst 1750 §2)
+DD_DUGUM_UC = 125.0             # düğüm: kısa uçta y 125 / 675, uzun kenarda x 125 / 1075
+DD_DIL_UC = 170.0               # alt/üst dil ucu (kısa uç y, uzun kenar x)
+DD_ALT_DIL_Z1 = -50.0           # kısa uç alt dil üstü
+DD_UZ_ALT_DIL_X1, DD_UZ_ALT_DIL_Z1 = 380.0, -8.0    # uzun kenar alt dil (kavrama kılavuzu dahil)
+DD_UST_DIL_Z0 = 1715.0
+DD_UST_DIL_Y0 = 76.0            # kısa uç üst dil y başlangıcı (bilezik gövdesi y ≤ 74,5)
+# Kavrama SD-DD-06: sürgü dil, palet 1. üst tahtasının altına girer (çatal boşluğu x 145…527)
+DD_KAV_X = (300.0, 360.0); DD_KAV_Z = (-31.0, -23.0); DD_KAV_Y1 = 105.0
+DD_KAV_YUVA = (298.0, 362.0, -33.0, -21.0)          # alt dildeki yuva x0, x1, z0, z1
+# Bilezik SD-DD-04 + ped SD-DD-04-1
+DD_BLZ_H = 175.0                # duvar yüksekliği: z H−185…H−10
+DD_BLZ_DIS = (-14.5, -11.5); DD_BLZ_IC = (-2.5, 0.0); DD_BLZ_GOVDE_Y = (71.5, 74.5); DD_BLZ_IC_Y0 = 9.5
+DD_PED_T = 10.0; DD_PED = (-2.5, 77.0, -0.5, 77.0)  # x0, x1, y0, y1
+DD_BLZ_PIM_DZ = (35.0, 160.0); DD_BLZ_PIM_Y = 40.0
+DD_H = [1000.0, 1125.0, 1250.0, 1375.0, 1500.0, 1625.0, 1750.0]
+# Üst bağlar (UB-01 kısa uç kirişi, UB-02 uzun kenar basma çubuğu yarımı): L60×40×4, dikey kanat 60 P düzleminde
+DD_UB_A, DD_UB_B, DD_UB_T = 60.0, 40.0, 4.0
+DD_UB_Z1 = 10.0                 # üst kenar H − 10 (ped altı)
+DD_UB_BAS = 175.0               # dikey kanat dikmeden 175'te başlar (üst lama dili 170'e kadar)
+DD_UB_DIL = 40.0                # ped altına giren yatay dil başlangıcı (UB-02 x / UB-01 y)
+DD_UB_PIM = {"UB-02": (58.0, 18.0), "UB-01": (18.0, 58.0)}
+DD_UB03 = (40.0, 4.0, 160.0)    # orta ek laması 40×4×160, yatay kanatların ÜSTÜNDE z H−10…H−6 (dışta lama katmanıyla çakışıyordu)
+DD_UB03_PIM_X = (540.0, 570.0, 630.0, 660.0)
+# X lamalar (yarım) ve düğüm plakası SD-XL-03
+DD_XL_KISA = (40.0, 3.0); DD_XL_UZUN = (30.0, 3.0)
+DD_XL03_R_UZUN, DD_XL03_R_KISA, DD_XL03_T = 45.0, 75.0, 4.0
