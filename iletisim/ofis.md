@@ -11,11 +11,11 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste (1. dalga, aynı anda): Emre Kaya (mekanik-tasarim) — kurulum animasyonu kinematiği + hareket boyu çakışma; Deniz Arslan (yapisal-analiz) + Elif Demir (malzeme-metalurji) — ağırlık karar paketi (ince dış dikme seçeneği dahil). 2. dalga: Kerem Yıldız (bas-muhendis) kapı + karar maddesi + entegrasyon; gerekirse Zeynep Çelik (endustriyel-tasarim) koreografi. Araçlar kurulu (tools/kur.sh testi GEÇTİ: build123d STEP, gmsh+CalculiX).
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti |
 | mekanik-tasarim | Emre Kaya | a2927ce5e41359049 | bitti |
 | yapisal-analiz | Deniz Arslan | a528272a63df57161 | bitti |
 | malzeme-metalurji | Elif Demir | ace4503968ebdab9f | bitti |
-| bas-muhendis | Kerem Yıldız | (ListAgents) | çalışıyor |
+| bas-muhendis | Kerem Yıldız | a181fc403cd1ff272 | bitti |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-07: Emre a43976d4904dd2967, Deniz ab01378078a8d7ef9, Kerem a82cac5a91e66f381
