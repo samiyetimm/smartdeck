@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-08 02:10 — Kapı (ağırlık paketi + kurulum çakışması), K-49…K-52, şartname v1.10a, a2.4, skor tablosu, entegrasyon
+- Görev: Selin (vardiya 2. dalga). Ağırlık paketi ve Emre çakışma çıktısının incelemesi; Emre soruları için KARAR; §21.5 Sami cevabı; Sami'ye ≤ 3 karar maddesi; skor tablosu; entegrasyon.
+- Yaptıklarım:
+  - İnceleme İ-20…İ-34: paket sayıları el ile tutarlı (modüller 15,16/15,19/14,26/14,96 = 59,57; 4a 21,3); eksikler: Sami'nin 12 kg hedefi anılmıyor (İ-20), "dikme seti beklemez" §21.5 ile geçersiz (İ-21), 4a 4-modül satırı yok (15,2; İ-22), bacak t2,7 kütlede yok (İ-23), Al kol manşonu/kaçıklık şartı tabloda yok (İ-24), modüllü kurulum süresi yok (İ-25), 71,3/67,6 L tanım farkı (İ-26). Kurulum: gerçek boşluk 0,3–1,8 mm (İ-29), senaryo #4 çelişkisi (İ-30), kurulum zarfı 752 mm (İ-31), pençe kam yolu tanımsız (İ-32), kol erişimi ≈ 1,88 m (İ-33), iç boru taban 3 mm (İ-34).
+  - K-49 kurulum sırası A pençe → B açılır → B pençe, T-14.1 dikme başına, T-14.1b; K-50 XC-03 pah 4×45° (düzlem +3 kısa uç şeridini 128 yapıyor → elendi); K-51 iç boru taban pahı 3×45°; K-52 §21.5 dikme konumu Sami'ye (i/ii/iii), dikme resim seti beklemede.
+  - Şartname v1.10a §21.5 (Sami cevabı, seçenekler), §21.6 (S-21.4 kurulum zarfı, sıra, kol erişimi ≤ 1,60 m hedef önerisi, hareket boşluğu ≥ 3 mm). Arayüzler a2.4 §5.10 (B-10, X-13, I-13, I-12 rev 1). Skor tablosu AP-0…AP-5.
+  - Sami'ye 3 karar: (a) ağırlık (önerim 0+3 çelik 4 modül v0, 4a sonra), (b) dikme konumu (önerim iii: 2 gece DD-L8 konsepti), (c) etiket hedefi (önerim v0 H1500).
+- Ürettiğim dosyalar: `docs/inceleme-2026-12-08.md`, `docs/entegrasyon/2026-12-08.md`, `docs/sartname.md` (v1.10a), `docs/arayuzler.md` (a2.4), `docs/kararlar.md` (K-49…K-52), `docs/skor-tablosu.md` (+8 satır), bu defter.
+- Ofis görüşmeleri: kimse uyandırılmadı (Emre/Deniz/Elif bitirmişti; sorularının cevabı ve girdiler defterlerde tamdı). KARAR'lar Emre'ye 12-09 kartıyla (entegrasyon §7) iletilecek. Zeynep'e açık maddeler Z-1…Z-4, Ayşe'ye 12-09 listesi (entegrasyon §5/§6).
+- Varsayımlar / TAHMİN'ler: pah boşluğu ≥ 3 mm'ye yeter (Emre doğrular); plaka kenarı yük yolunda değil; kol tutma ≤ 1,60 m hedefi; DD-L8 +6–10 gece; (iii) melez konsept hesapsız.
+- Açık sorular ve riskler: Sami (a)(b)(c); H1750 dikme 2,96–2,97 her iç köşe seçeneğinde; X pimsiz yükleme poka-yoke; Al kol manşonu; FEA yok; Ayşe denetimi bekliyor.
+- Sonraki adım: Sami kararlarını v1.11'e işlemek; (b)'ye göre 12-09 gece kartı (entegrasyon §7); K-50/51 `--cakisma` kapısı.
+
 ## 2026-12-07 (gündüz) — Şartname v1.10 §21: palet ayak izi ve alt palet yük zarfı (Sami kararı), K-48, a2.3
 - Görev: Selin Aydın (Ar-Ge Lideri). Sami'nin 2026-12-07 canlı kararını (dikmeler ayak izinde, yük zarfı hedefi, ince köşe kavrama fizibilitesi) şartnameye işlemek. Yalnız yazım; analiz/çizim yok.
 - Yaptıklarım:
