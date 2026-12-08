@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.10
+# SmartDeck Teknik Şartname — v1.11
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.10a** (taslak, ONAYSIZ; 2026-12-08): §21.5 Sami cevabı (alt yük kenara kadar) ve dikme konumu karar maddesi, §21.6 kurulum anı zarfı ve kurulum sırası (K-49…K-52). Önceki: **v1.10** (taslak, ONAYSIZ; 2026-12-07 gündüz): Bölüm 21 (palet ayak izi kuralı bağlayıcı, dış dikme kapalı, alt palet yük zarfı hedefi, ince köşe kavrama fizibilitesi; Sami kararı 2026-12-07). Çelişkide sıra: 21 > 20 > 19 > 18. Önceki: **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.11** (taslak, ONAYSIZ; 2026-12-09): Bölüm 22 — Sami kararları S-a/S-b/S-c (elle taşınan parça ≤ 25 kg, dorse zarfı 19/13 mm mutlak · 14/9 tasarım, yük zarfı tam ayak izi, nominal 750 kg), DD-L8 ince dış dikme tanımı, teleskop sapması [SAMİ KARARI]. Çelişkide sıra: 22 > 21 > 20 > 19. Önceki: **v1.10a** (taslak, ONAYSIZ; 2026-12-08): §21.5 Sami cevabı (alt yük kenara kadar) ve dikme konumu karar maddesi, §21.6 kurulum anı zarfı ve kurulum sırası (K-49…K-52). Önceki: **v1.10** (taslak, ONAYSIZ; 2026-12-07 gündüz): Bölüm 21 (palet ayak izi kuralı bağlayıcı, dış dikme kapalı, alt palet yük zarfı hedefi, ince köşe kavrama fizibilitesi; Sami kararı 2026-12-07). Çelişkide sıra: 21 > 20 > 19 > 18. Önceki: **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-07 (v1.10); 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -22,7 +22,7 @@ SmartDeck, bir EUR paletin (1200×800×144 mm) üzerine, alt paletin yüküne de
 
 Pazarlık konusu olmayan şartlar (CLAUDE.md):
 - Akmaya karşı statik emniyet katsayısı **S_y ≥ 2,0**, burkulmaya karşı **S_b ≥ 3,0**. Bu katsayılar, Bölüm 5'teki tasarım yüklerinin (ivmeler ve φ dahil) **üstüne** uygulanır. v1.2: Her iki katsayı da **yük çarpanı** olarak tanımlanır. S_b, kusursuz sistemin elastik özdeğeri değildir; kusurlu ve 2. mertebe bir kontroldür (tanım: Bölüm 13.2).
-- Tek ünite ≤ **12 kg** (karar 2026-11-28).
+- ~~Tek ünite ≤ **12 kg** (karar 2026-11-28).~~ **v1.11 (S-a): kalktı → elle taşınan her parça ≤ 25 kg (§22.3).** Dış taşma ve yük zarfı: §22.2.
 
 ## 2. Koordinat sistemi ve referanslar
 
@@ -375,7 +375,7 @@ Diyagonal kol ilk modelde katlanmış boyu belirleyen elemandır. K1 alternatifi
 ### 9.5 Diğer senaryolar (sonraki revizyonda ayrıntılandırılacak)
 - Eğimli zemin: Rampada yükleme %3 eğimde (yaklaşık 1,7°, TAHMİN), LC1'e eğimden gelen yatay bileşen (0,03 g) eklenir. Karayolu durumlarının yanında küçük kalır.
 - Streç film olmadan: Üst yük, üst palette bağlanmamışsa yükün kendi devrilmesi aparatın kapsamı dışında kalır. Ancak h_G büyüdükçe LC3 momenti artar. Kullanım kılavuzunda belirtilmelidir.
-- Tek kişiyle kurulum: Ünite ≤ 12 kg olmalı. Kurulum sırasında ünite kendi ayakları üzerinde durabilmeli (LC7b).
+- Tek kişiyle kurulum: ~~Ünite ≤ 12 kg olmalı.~~ (v1.11: elle taşınan her parça ≤ 25 kg, §22.3). Kurulum sırasında ünite kendi ayakları üzerinde durabilmeli (LC7b).
 
 ## 10. Açık noktalar ve görev önerileri
 | No | Konu | Sorumlu |
@@ -933,9 +933,69 @@ Kaynak: Emre `cad/cikti/web3d/cakisma_kurulum.json` (12-08), inceleme İ-29…İ
 3. **Yatay kol erişimi:** kol uç kulağa z_CAD 1733'te (zeminden ≈ 1,88 m) +x'ten sokuluyor; 1,75 m personel için omuz üstü. Hedef (öneri, TAHMİN): elle tutma noktaları ≤ 1,60 m (zeminden), ya da kol yerde/omuz altında kulağa takılıp dikmeyle birlikte yükselir. Zeynep değerlendirir (ergonomi açık maddesi E-12/08-1).
 4. **Hareket boşlukları (K-50, K-51):** hareketli parçalar arasında modelde ≥ 3 mm boşluk hedefi (tolerans zinciri + örnekleme hatası 1,5 mm). XC-03 üst uç plakası ↔ DK-01 (1,8 mm) ve iç boru tabanı ↔ palet üst tahtası (3 mm, derz takılması) pah ile çözülür.
 
+## 22. § v1.11 — Sami kararları S-a / S-b / S-c: dorse zarfı, elle taşınan parça ≤ 25 kg, nominal 750 kg; DD-L8 ince dış dikme (2026-12-09)
+Kaynak: `docs/kararlar.md` 2026-12-08 Sami satırları (S-a), (S-b), (S-c) — **bağlayıcı**; `docs/kapasite-analizi-2026-12-08.md`; `analiz/sonuclar/dis_dikme_fizibilite.md` (Deniz 12-07). Çelişkide **§22 > §21 > §20 > §19**. Durum: taslak, ONAYSIZ (CLAUDE.md kural 2). Kararlar K-53…K-57.
+
+### 22.1 Bu sürümle geçersiz olanlar
+| Madde | Eski | Yeni | Gerekçe |
+|---|---|---|---|
+| §1 "Tek ünite ≤ 12 kg" (2026-11-28) ve §9 "Ünite ≤ 12 kg olmalı" | Ünite toplam kütlesi şart | **Kalktı.** Yerine 22.3 (elle taşınan her parça ≤ 25 kg) | S-a |
+| §21.1-1 "her parça ayak izinden ≤ 10 mm" | Dış zarf 10 mm | **22.2 dorse zarfı** (uçta ≤ 19, yanda ≤ 13 mutlak; tasarım 14 / 9) | S-b |
+| §21.1-3 "dış dikme kapalı" | Dış dikme yasak | **Kalktı.** İnce dış dikme (22.2 zarfında) ana konsept | S-b; ≥ 40 mm'lik **kalın** dış dikme ise 21.1-3 hesabıyla hâlâ elenir |
+| §21.2 köşe izi 80 × 80, şerit hedefleri | Yük zarfı ≈ %66–81 | **Yük zarfı = tam ayak izi 1200 × 800 (z 0…H − 20)** | S-b ("yük kenara kadar") |
+| §21.5 (i)/(ii)/(iii), K-52 "dikme seti çizilmez" | Sami kararı bekliyor | **Kapandı:** (i) iç köşe ELENDİ; DD-L8 konsept çalışması başladı | S-b |
+| §20.2 / K-43 geçici etiket | H1000–H1500 750 kg (paket B) | 22.4 (nominal 750 kg, hedef H1000–H1750; v0 etiketi H1000–H1500) | S-c |
+| Paket B dikme/X/kol parçaları (SD-DA, DB, DK, XC, KL, BK; şartname §19–§20) | v0 referansı | **Arşiv (iç köşe konsepti).** Pim, yay, etiket, pençe kam bilgisi ve analiz yöntemi (§13, §19.3) yeniden kullanılır | S-b |
+
+### 22.2 Dorse zarfı ve yük zarfı (bağlayıcı)
+1. **Mutlak sınır (S-b, bağlayıcı):** kullanım ve taşıma konumunda aparatın hiçbir parçası EUR palet ayak izinden **kısa uçta (x) 19 mm'den, uzun kenarda (y) 13 mm'den** fazla dışarı taşmaz. Hesap: boyda (13 620 − 11 × 1200) / 22 = **19,09 mm/uç**; ende (2480 − 3 × 800) / 6 = **13,33 mm/yüz** (§7 dorse iç ölçüsü 13 620 × 2480, KAYNAK DSV). Bu sınırla standart tenteli dorseye **33 set = 66 palet** girer. Sıfır yerleştirme payı içerir → tasarım bu sınıra dayanamaz.
+2. **Tasarım zarfı (Baş Mühendis, K-53): uçta ≤ 14 mm, yanda ≤ 9 mm** (DD-L8). Yerleştirme payı uç başına 5,1 mm, yüz başına 4,3 mm; dorse boyunda 13 620 − 11 × 1228 = **112 mm**, ende 2480 − 3 × 818 = **26 mm** toplam pay. Palet boy/en toleransı (EN 13698-1, DOĞRULANMADI) ve forklift yerleştirme hatası bu paydan karşılanır (yeterliliği TAHMİN; Ayşe test planına "33 set yükleme denemesi" önerilir).
+3. **Elle kullanılan parçalar** (pim başı, halka, mandal, tutamak) tasarım zarfının içinde, gömme ya da katlanır (T-14.3). §21.1-2'deki ≤ 8 mm sınırları iç köşe konsepti içindi; DD-L8'de yerini 22.2-2 alır.
+4. **Yük zarfı (bağlayıcı):** alt palet ayak izi içinde (x 0…1200, y 0…800), **z 0…H − 20 aralığında aparatın hiçbir parçası yoktur** (kurulum anı dahil). Ayak izi içinde yalnız **z ≥ H − 20** bölgesinde parça olabilir (köşe pedi, oturak bileziği üstü, basma çubuğu yatay kanadı; üst palet alt yüzüne z = H'de yalnız köşe pedleri değer, diğerleri ≤ H − 5). Ayak izinin altında (z < 0, palet gövdesi) yalnız köşe kavrama, çatal açıklıklarını kapatmadan.
+5. **Komşu set boşluğu:** yan yana iki sette karşılıklı uzun kenar zarfları arası ≥ 26,7 − 2 × 9 ≈ 8 mm (Deniz 12-07); boyda iki komşu uç arası pay ≥ 2 × 5 mm. LC-F2 (boşluk kapanması, §14.1) bu değerlerle yeniden kontrol edilir (Deniz).
+6. **Ölçüm:** §21.3 yöntemi aynen; çıktı `cad/cikti/DD-L8/yuk_zarfi.json` + dorse zarfı (x_min, y_min dışa taşma, mm) her H ve katlı/kurulum pozunda.
+
+### 22.3 Elle taşıma (bağlayıcı, S-a)
+1. **Elle taşınan her parça ≤ 25 kg.** "Elle taşınan parça" = kurulum, söküm ya da depolamada tek kişinin kaldırdığı, alet gerektirmeden ayrılan her birim (tek parça ya da pimle ayrılan modül). Kaynak: Sami S-a. (Bilgi: ISO 11228-1 genel çalışan nüfusu referans kütlesi 25 kg — DOĞRULANMADI, standart metni okunmadı.)
+2. Ünite toplam kütlesi şart değildir; **skor tablosunda ticari ölçüt olarak kalır** (aparat dorse yasal yükünün ≈ %16'sı, Selin 12-08).
+3. Modül ayrımı kuralı (TAHMİN, Emre/Zeynep doğrular): ayırma ≤ 2 pim/modül, alet yok; modül ayırma noktası yapısal ek ise (ör. SD-DD-03 orta ek) ayrık modül olarak hesaplanır; her modülde kütle etiketi (kg) ve tutma yeri; yanlış takma poka-yoke (asimetrik pim / renk).
+4. DD-L8 ön kontrolü (TAHMİN, el hesabı): L80×80×8 9,55 kg/m (EN 10056-1) × 2,054 m = **19,6 kg** tek parça dikme ≤ 25 ✔; orta ekle iki yarım ≈ 10 kg. Ünite ≈ 61 kg (Deniz 12-07, TAHMİN) → en az 3 taşıma birimi; CAD kütlesiyle Emre doğrular.
+
+### 22.4 Taşıma kapasitesi (bağlayıcı, S-c)
+1. **Nominal üst yük 750 kg/palet; tasarım hedefi bütün kademeler H1000–H1750** (§13 yöntemi, S_y ≥ 2,0, S_b ≥ 3,0, §19.3 ve K-47 kuralları aynen).
+2. **v0 etiketi H1000–H1500 750 kg.** H1625–H1750, DD-L8 PyNite tam çerçeve + kritik detay FEA (bilezik, orta ek, lama uçları) GEÇER çıkınca açılır. Etiket değeri hâlâ bisection ile en çok 750 kg (§13); yük düşürmek H1750'yi açmak için kullanılmaz (kapasite analizi §5: belirleyici LC-K forklift/sürtme yükten bağımsız; Deniz 12-09 500/750 karşılaştırmasıyla doğrular).
+3. 1000 kg kapsam dışı (dorse ağırlık sınırı, kapasite analizi).
+
+### 22.5 DD-L8 konsepti — tanım (ön tasarım, ONAYSIZ)
+Kaynak: Deniz `dis_dikme_fizibilite.md` §5 (S4 öneri). Parça ağacı ve arayüzler: `docs/arayuzler.md` a2.5 §6.
+| Kalem | Değer | Durum |
+|---|---|---|
+| Dikme | Tek parça köşe L 80×80×8 (EN 10056-1, S355 ya da S350GD eşdeğeri; Elif), köşeyi dıştan sarar; kısa uç kanadı x −11…−3, uzun kenar kanadı y −9…−1; ayak zemine basar | Kaba S_b 3,70 / 3,95 / 3,74 (H1000/1500/1750), PyNite tam çerçeve 12-09 (Deniz) |
+| Yükseklik ayarı | SD-DD-04 oturak bileziği L'nin kısa uç kanadında kayar; 2 × Ø10 pim (eksen x), 125 mm adım, renk kodlu delikler (§9.4) | Kademe deliği e1/p1 kuralı §13 (Deniz) |
+| Katlanma | SD-DD-03 orta katlanma eki (yarım bindirme + gömme pim); katlı en uzun hedef **≤ 1100 mm** (TAHMİN ≈ 1060) | Detay ve FEA yok (risk, §22.7) |
+| Stabilite | İki yüzde X çekme laması: kısa uç SD-XL-01 40×3, uzun kenar SD-XL-02 30×3 (iki üniteyi bağlar); H'ye göre renk kodlu lama deliği | Çekme S 3,38 / 3,03 (H1750, kaba) |
+| Üst bağlantı | Kısa uç üst kiriş SD-UB-01; uzun kenar basma çubuğu SD-UB-02 (L60×40×4, 2 × 600 + SD-UB-03 orta ek) | UB-01 15×80×2 x bütçesini (14) aşıyor → açık (Emre) |
+| Ankraj | SD-DD-06 köşe kavrama/ayak; çekme ≥ **19,2 kN**/köşe (§16 korunur; DD-L8 kaba gereksinim 16,7 kN, büyük olan) | Konsept yok |
+| Malzeme/yüzey | L 8 mm Sendzimir değil → parça galvanizi EN ISO 1461 (§13.7-3 yasağı yalnız teleskop borular içindi) | Elif |
+
+### 22.6 "Tüm elemanlar teleskopik" ilkesinden sapma — **[SAMİ KARARI]** (K-57)
+CLAUDE.md ürün tanımı: "Tüm elemanlar teleskopik … perfore kare teleskopik boru". DD-L8'de dikme **teleskopik değildir** (tek parça L + kayar bilezik), X ve kollar **lama**dır (kare boru değil).
+- Gerekçe: 19 / 13 mm (ve tasarım 14 / 9) zarfında iç içe iki kat ≥ 2t + 1 mm yer ister; t ≤ 4,5 → L kanadı sınıf 4 (ρ 0,44–0,56), etkin S_b 1,0–1,4 (Deniz 12-07, 15/10 zarfında). **Deniz 12-09'da 19/13 mutlak zarfında teleskopu yeniden kontrol ediyor** (sonuç bu maddeye işlenecek: HESAP-BEKLİYOR).
+- Seçenekler (Sami): **(1) Sapmayı kabul et** — DD-L8 teleskopsuz; bedeli katlı ≈ 150 L (paket B 71,3 L), katlı boy orta ekle ≈ 1060. **(2) Teleskopu koru** — yalnız 12-09 kontrolü GEÇER çıkarsa ve FEA + test ile; tasarım zarfı 14/9 yerine 19/13 mutlak sınıra yaklaşır (yerleştirme payı ≈ 0). **(3) Melez** — dikme teleskopsuz, X/kol teleskopik olmayan lama; kompaktlık katlama ile kazanılır (orta ek). Baş Mühendis önerisi: (1) ya da (3) (güvenlik > kompaktlık, CLAUDE.md sırası); karar Sami'nin.
+
+### 22.7 Açık riskler ve iş listesi (12-09…)
+1. Forklift yüzü: dikme ve lamalar çatal arabasının önünde (LC-K1a payı %23, kaba); LC-K1c sert çarpma için koruma yok → Deniz/Zeynep.
+2. 14 / 9 mm içinde bağlantılar: orta ek (M ≈ 0,5 kN·m, Deniz), lama uç dilleri, bilezik pimi → CalculiX FEA (Deniz, araçlar kurulu).
+3. Kısa uç üst kiriş zarf ihlali (15 > 14) → Emre seçenek.
+4. LC-F2 komşu boşluk 8 mm ile yeniden (Deniz).
+5. Kavrama konsepti ve ≥ 19,2 kN (Emre/Deniz, sonraki gece).
+6. Galvaniz, −25 °C çentik tokluğu (L 8 mm, S355J2 önerisi TAHMİN) → Elif.
+7. Kurulum adımları, lama yanlış takma poka-yoke, ≤ 25 kg modül tutma yerleri → Zeynep.
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.11 | 2026-12-09 | Bölüm 22 (Sami kararları S-a/S-b/S-c, K-53…K-57): 12 kg ünite şartı kalktı → elle taşınan her parça ≤ 25 kg (ağırlık skor tablosunda ticari ölçüt); dorse zarfı mutlak uçta ≤ 19 / yanda ≤ 13 mm (33 set / 66 palet), tasarım zarfı 14 / 9 (yerleştirme payı 112 / 26 mm); yük zarfı tam ayak izi z 0…H − 20; §21.1-1, 21.1-3, 21.2 hedefleri, 21.5 ve K-52 kapandı; iç köşe elendi, paket B dikme/X/kol arşiv; nominal 750 kg hedef H1000–H1750, v0 etiketi H1000–H1500; DD-L8 tanımı; "tüm elemanlar teleskopik" sapması [SAMİ KARARI]; açık riskler. Kerem Yıldız. |
 | v1.10a | 2026-12-08 | §21.5: Sami cevabı (alt yük kenara kadar) → iç köşe dikme kenara kadar yükle çakışır; karar maddesi (i) iç köşe / (ii) ince dış dikme DD-L8 / (iii) melez; K-52 dikme resim seti Sami kararına kadar çizilmez. §21.6: S-21.4 kurulum anı zarfı 752 mm; kurulum sırası A pençe → B açılır → B pençe (K-49), T-14.1b; kol erişimi ≤ 1,60 m hedefi (öneri); hareket boşluğu ≥ 3 mm, XC-03 ve iç boru taban pahı (K-50, K-51). Kerem Yıldız. |
 | v1.10 | 2026-12-07 | Bölüm 21 (Sami kararı 2026-12-07, K-48): ayak izi ≤ 10 mm kuralı bağlayıcı (≤ 8 mm kalemler korunur); dış dikme kapalı (uç başına ≤ 19,1 mm, ≥ 40 mm → 33 → 30 palet yeri); alt palet yük zarfı tanımı (z 0…H − 20) ve hedefler (öneri, Sami onayına: köşe izi ≤ 80 × 80, uzun kenar şeridi v0 ≤ 45 / v1 ≤ 25, kısa uç v0 ≤ 125 / v1 ≤ 80; serbest dikdörtgen şu an ≈ 950 × 666 %65,9 → v0 %70,3 → v1 %81,3); ölçüm yöntemi ve skor tablosu ölçütü önerisi; ince köşe kavrama fizibilitesi (≥ 19,2 kN); açık soru: alt yük kenara kadar mı. Kerem Yıldız. |
 | v1.9 | 2026-12-07 | Bölüm 20: v0 şartlı dondurma, kovan □72×3, B e_y 52, X A/B varyantı, KL-01 U t2,5, katlı y 224; gerçek δ_max kuralı; geçici etiket H1000–H1500 750 kg, H1625/H1750 kullanılmaz; bindirme sınırlayıcı (açık). Kerem Yıldız. |

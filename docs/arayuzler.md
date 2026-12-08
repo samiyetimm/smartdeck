@@ -2,8 +2,8 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a2.4 (2026-12-08; §5.10), önceki a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
-| Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
+| Sürüm | **a2.5 (2026-12-09; §6 DD-L8 taslağı)**, önceki a2.4 (2026-12-08; §5.10), önceki a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
+| Referans varyant | **v1.11 itibarıyla DD-L8 ince dış dikme (§6, konsept çalışması; iç köşe elendi, Sami S-b).** Arşiv: **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
 
@@ -235,9 +235,54 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | I-13 | SD-DK-02 alt ucu ↔ palet üst tahtası (B kayarken) | 3 × 45° pah, z değişmez (3 mm) | K-51 |
 | I-12 (rev 1) | Kurulum anı zarfı | Kullanım zarfından dar olamaz (hedef); bugün 752 mm (S-21.4): halka dış yüze, kol park köşe izine/dış yüze. Dikme konumu Sami kararında (§21.5) | K-52 |
 
+## 6. a2.5 (2026-12-09) — DD-L8 ince dış dikme: parça ağacı ve arayüz taslağı (KARAR K-56; Emre'ye 12-09 ≈ 00:30 mesajla)
+Kaynak: şartname v1.11 §22 (Sami S-a/S-b/S-c), Deniz `dis_dikme_fizibilite.md` §5. **Taslak:** geometri Emre'nin 12-09 katı modeliyle, kesitler Deniz'in 12-09 PyNite tam çerçevesiyle kesinleşir. §1–§5 (iç köşe, paket B) **arşivdir**; pim/yay/etiket/pençe kam bilgisi yeniden kullanılabilir.
+
+### 6.1 Yeni alt montaj kodları
+| Kod | Alt montaj |
+|---|---|
+| DD | Dış dikme grubu (L dikme, orta ek, oturak bileziği, köşe pedi, kavrama/ayak) |
+| XL | X çekme lamaları |
+| UB | Üst bağlantı (kısa uç üst kiriş, uzun kenar basma çubuğu) |
+| PM | Pimler (mevcut kod, 11'den devam) |
+
+### 6.2 Parça ağacı (DD-L8, ünite başına; set = 2 ünite) — kütle TAHMİN (Deniz 12-07 el hesabı), CAD kütlesi Emre
+| Parça no | Ad | Adet/ünite | Kesit / ölçü (taslak) | kg/adet (TAHMİN) | Elle taşıma birimi |
+|---|---|---|---|---|---|
+| SD-U-00 | Ünite DD-L8 | 1 | — | ≈ 61 | 3+ birim (§22.3) |
+| SD-DD-01 | Dikme alt | 2 | L80×80×8, ≈ 1027 | ≈ 9,8 | dikme modülü |
+| SD-DD-02 | Dikme üst | 2 | L80×80×8, ≈ 1027 | ≈ 9,8 | dikme modülü |
+| SD-DD-03 | Orta katlanma eki | 2 | Yarım bindirme plakası + gömme pim | ≈ 1,0 | DD-01/02 ile |
+| SD-DD-04 | Oturak bileziği | 2 | Kısa uç kanadını saran U/kutu, duvar t3, 2 × Ø10 | ≈ 1,2 | dikme üstünde |
+| SD-DD-05 | Köşe pedi / başlık | 2 | 80 × 80 ped, z ≥ H − 20 | (DD-04 içinde) | DD-04 ile |
+| SD-DD-06 | Köşe kavrama / ayak | 2 | ≤ 14 / 9 mm sac, konsept açık | ≈ 1,5 | dikme altında |
+| SD-XL-01 | Kısa uç X lama | 2 | 40×3, H'ye göre renk kodlu delik | ≈ 1,9 | lama demeti |
+| SD-XL-02 | Uzun kenar X lama | 2 (set başına 4) | 30×3, iki üniteyi bağlar | ≈ 1,55 | lama demeti |
+| SD-UB-01 | Kısa uç üst kiriş | 1 | 15×80×2 → **zarf ihlali, ≤ 12 kalınlık ya da z ≥ H − 20 içeride** (açık) | ≈ 1,7 | — |
+| SD-UB-02 | Uzun kenar basma çubuğu (yarım) | 2 | L60×40×4 × 600 | ≈ 1,8 | lama demeti |
+| SD-UB-03 | Basma çubuğu orta eki | 1 (set başına 2) | 2 pimli ek | (TAHMİN) | — |
+| SD-PM-11 | Bilezik pimi | 4 | Ø10, tutsak, renk kodlu | — | — |
+| SD-PM-12 | Lama pimi | ≈ 8 | Ø10, tutsak | — | — |
+| SD-PM-13 | Orta ek pimi | 2 | gömme | — | — |
+
+### 6.3 Arayüz tablosu (DL-…)
+Koordinat §2 (z = 0 alt palet üst yüzü; zemin z = −144). Dışa taşma palet yüzünden ölçülür: kısa uç x < 0 (ü1), uzun kenar y < 0 ya da y > 800.
+| No | Arayüz | Bağlantı | Ölçü / tolerans / boşluk (taslak) | Kaynak / durum |
+|---|---|---|---|---|
+| DL-0 | Bütün DD-L8 ↔ dorse zarfı / yük zarfı | — | Mutlak uç ≤ 19, yan ≤ 13; **tasarım uç ≤ 14, yan ≤ 9**. Ayak izi içinde z 0…H − 20 boş; içeride yalnız z ≥ H − 20 (ped z = H temas, diğer parçalar ≤ H − 5) | §22.2, K-53 |
+| DL-1 | SD-DD-01/02 L ↔ SD-DD-04 oturak bileziği | Kayar geçme + 2 × Ø10 pim (eksen x), 125 adım, renk kodlu | Kısa uç kanadı x −11…−3; bilezik duvarları x −14…−11 ve −3…0 (iç duvar palet yüzüne değmez, ≥ 0); kayma boşluğu 1,0 mm/taraf (galvaniz + L kanat toleransı, EN 10056-2 DOĞRULANMADI, TAHMİN); delik Ø10,5, pim Ø10 h11; e1, p1 §13 kuralı (Deniz). Bilezik uzun kenar kanadına dokunmaz | Deniz 12-07 §5; açık: bilezik burulma/eksantrik FEA |
+| DL-2 | SD-DD-01 L ↔ SD-DD-06 kavrama/ayak; ayak ↔ zemin/palet köşe takozu | Ayak zemine basar (düşey yük zemine); kavrama yalnız yanal tutma + ankraj | Ankraj ≥ 19,2 kN/köşe (§16 korunur); zarf 14 / 9; çatal açıklıkları açık kalır; pençe kam/sıra kuralı (§15.2 T-14.1: ankraj kilitlenmeden bilezik H1000 üstüne çıkmaz — DD-L8'e uyarlaması Zeynep) | Konsept açık (Emre/Deniz 12-10) |
+| DL-3 | SD-XL-01/02 lama uçları ↔ dikme | Pimli dil (SD-PM-12 Ø10, gömme baş) | **L kanadında yarık açılmaz** (tercih; kesit kaybı). Üst uç SD-DD-04 bilezik dilinde (H ile hareket eder; lamada renk kodlu delik), alt uç SD-DD-06 dilinde. Diller L kanadı ucunun ötesinde (kısa uçta y > 80 / y < 720, yanda x > 80 / x < 1120), L ile aynı düzlem zarfında. Kalınlık bütçesi: yanda 8 mm düzlem (y −9…−1): dil t4 + lama t3 = 7; lama kesişiminde 3 + 3 = 6. Kısa uçta x −14…0 (14) | K-56; Deniz 12-07 risk 2 |
+| DL-4 | SD-DD-01 ↔ SD-DD-02 orta katlanma eki (SD-DD-03) | Yarım bindirme + gömme pim (menteşe ya da sökülür ek, Emre önerir) | Zarf 14 / 9 içinde; **ek üst kenarı en alçak bilezik (H1000) alt kenarından ≥ 10 mm aşağıda**; M_Ed ≈ 0,5 kN·m (Deniz 12-07, TAHMİN); eğilme rijitliği sürekli L'nin ≥ %80'i (TAHMİN, Deniz doğrular); katlı en uzun ≤ 1100 | K-56; FEA (Deniz) |
+| DL-5 | SD-UB-02 basma çubuğu ↔ iki ünite (ü1 ↔ ü2) | Uçlar bilezik/ped düğümüne pimli, ortada SD-UB-03 (2 pim) | İçeride yalnız z ≥ H − 20 ve üst ≤ H − 5 (üst palete değmez); dışarıda y ≥ −9. Örnek: 60 kanat düşey dış düzlemde, 40 kanat yatay içeride z H − 9…H − 5 (Emre doğrular; DL-3 üst dilleriyle çakışma kontrolü). N 3,7 kN, α 7,77 (kaba) | Deniz 12-07 §4 |
+| DL-6 | SD-XL-02 uzun kenar lama ↔ iki ünite | İki ünite yerleşince takılır | Lama takılmadan istif yüklenmez (sıra kilidi şartı, Zeynep); yanlış delik → gevşek lama görünür (poka-yoke, TAHMİN) | §22.7-7 |
+| DL-7 | SD-UB-01 kısa uç üst kiriş ↔ iki bilezik | Pimli | x bütçesi 14 → 15×80×2 **sığmaz**: seçenek (a) ≤ 12 mm yassı kutu dış düzlemde, (b) içeride z H − 20…H − 5 yassı (15 mm yükseklik). Emre seçer, Deniz kontrol | Açık |
+| DL-8 | Komşu set ↔ komşu set | Temas yok (form kilidi temas yüzleri) | Yan: karşılıklı zarflar arası ≈ 8 mm; boy: ≥ 10 mm. LC-F2 yeniden (Deniz) | §22.2-5 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.5 | 2026-12-09 | §6: DD-L8 ince dış dikme parça ağacı (SD-DD-01…06, SD-XL-01/02, SD-UB-01…03, SD-PM-11…13) ve arayüz taslağı DL-0…DL-8 (dorse/yük zarfı, L ↔ bilezik, L ↔ kavrama, lama uçları yarıksız dil, orta ek, basma çubuğu, kısa uç üst kiriş zarf ihlali açık). §1–§5 iç köşe konsepti arşiv (S-b). K-56. Kerem Yıldız. |
 | a2.4 | 2026-12-08 | §5.10: B-10 kurulum sırası, X-13 XC-03 pah, I-13 iç boru taban pahı, I-12 rev 1 kurulum anı zarfı (K-49…K-52). Kerem Yıldız. |
 | a2.3 | 2026-12-07 | §4 I-12: ayak izi ≤ 10 mm ve alt palet yük zarfı arayüz kuralı (şartname §21, Sami kararı, K-48). Kerem Yıldız. |
 | a2.2 | 2026-12-07 | §5.9: kovan □72×3, X A/B varyantı, KL-01 U t2,5, bindirme sınırlayıcı (açık). Kerem Yıldız. |
