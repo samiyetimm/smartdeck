@@ -2,7 +2,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
+| Sürüm | a2.4 (2026-12-08; §5.10), önceki a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
 | Referans varyant | **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
@@ -227,9 +227,18 @@ Durum: ONAYSIZ (Deniz bu gece yok → bütün yük kontrolleri TAHMİN; Ayşe de
 | KL-3 (rev 2) | Kol düğümü | SD-KL-01-4 U t2,5 L60, iç 40,5 +0,3/0, üst açık; plakalar a1,4; manşon–kol 2 × L60 a1 | K-45 |
 | I-01 / X-12 | Bindirme boşluğu | Bindirme iki ucunda sınırlayıcı (SD-DK-05, SD-XC-05): etkin δ dikme ≤ 2,0, X ≤ 1,0; min boşluk dikme 0,52 / X ≈ 0 → esnek; boruya yeni işlem yok. AÇIK | K-43 |
 
+### 5.10 a2.4 (2026-12-08) — kurulum sırası ve hareket boşlukları (K-49…K-52; Emre'ye 12-09 kartıyla)
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| B-10 | Pençe ↔ B açılması | Sıra: A pençe → X katlı pimleri → B açılır → B pençe → iç borular. T-14.1 dikme başına; T-14.1b: A pençesi kilitsizken X katlı pimi çekilemez (mekanizma açık) | K-49 |
+| X-13 | SD-XC-03 üst uç ↔ SD-DK-01 (hareket) | Plaka kenarı 4 × 45° pah, hareket boşluğu ≥ 3 mm (`--cakisma`) | K-50 |
+| I-13 | SD-DK-02 alt ucu ↔ palet üst tahtası (B kayarken) | 3 × 45° pah, z değişmez (3 mm) | K-51 |
+| I-12 (rev 1) | Kurulum anı zarfı | Kullanım zarfından dar olamaz (hedef); bugün 752 mm (S-21.4): halka dış yüze, kol park köşe izine/dış yüze. Dikme konumu Sami kararında (§21.5) | K-52 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.4 | 2026-12-08 | §5.10: B-10 kurulum sırası, X-13 XC-03 pah, I-13 iç boru taban pahı, I-12 rev 1 kurulum anı zarfı (K-49…K-52). Kerem Yıldız. |
 | a2.3 | 2026-12-07 | §4 I-12: ayak izi ≤ 10 mm ve alt palet yük zarfı arayüz kuralı (şartname §21, Sami kararı, K-48). Kerem Yıldız. |
 | a2.2 | 2026-12-07 | §5.9: kovan □72×3, X A/B varyantı, KL-01 U t2,5, bindirme sınırlayıcı (açık). Kerem Yıldız. |
 | a2.1 | 2026-12-06 | §5.8: paket B: dikme □70×2,5 / □63,4×2,5 (min boşluk 0,52), kovan □70×2,5 L42 (R-17 şartlı), X iç kademe □38×3,0, X üst dil uç (A 42 / B 51), alt e_y 65 (y 100/700, SD-BK-03-3), X uç pimi yatak kuralı, KL-01 düğüm manşonu t2 L60, bacak iç □38×2,5 kalır. Kerem Yıldız. |
