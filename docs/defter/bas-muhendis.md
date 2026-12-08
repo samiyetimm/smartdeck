@@ -4,6 +4,18 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-09 00:45 — ARA KAYIT (aşama 1): şartname v1.11 §22, arayüzler a2.5 §6 DD-L8, K-52 kapandı, K-53…K-57
+- Görev: Selin (12-09 vardiya kartı). Sami S-a/S-b/S-c'yi şartnameye işlemek, DD-L8 arayüz taslağı; sonra Emre/Deniz incelemesi + entegrasyon (aşama 2, beklemede).
+- Yaptıklarım:
+  - Şartname v1.11 §22: 22.1 geçersizler tablosu (12 kg, §21.1-1/-3, §21.2 hedefleri, §21.5/K-52, K-43, paket B arşiv); 22.2 dorse zarfı mutlak 19,09 / 13,33 mm (33 set / 66 palet), tasarım 14 / 9 (pay boyda 112, ende 26 mm), yük zarfı tam ayak izi z 0…H − 20; 22.3 elle taşınan parça ≤ 25 kg tanımı ve modül kuralı (DD-L8 tek dikme 19,6 kg); 22.4 nominal 750 kg, hedef H1000–H1750, v0 etiketi H1000–H1500; 22.5 DD-L8 tanımı; 22.6 teleskop sapması [SAMİ KARARI] (1)/(2)/(3); 22.7 açık riskler. §1 ve §9 12 kg satırları üstü çizili.
+  - Arayüzler a2.5 §6: DD/XL/UB kodları, parça ağacı 15 kalem, DL-0…DL-8 (L ↔ bilezik düzlemleri x −14…0, lama ucu yarıksız dil, yan kalınlık bütçesi 8 mm, orta ek konumu, basma çubuğu z ≥ H − 20, kısa uç üst kiriş 15 > 14 zarf ihlali açık).
+  - Kararlar: K-52 KAPANDI, K-53 (zarf), K-54 (≤ 25 kg), K-55 (750 kg), K-56 (parça no + arayüz), K-57 [SAMİ KARARI] teleskop sapması.
+- Ürettiğim dosyalar: `docs/sartname.md`, `docs/arayuzler.md`, `docs/kararlar.md` (commit 7dd005f).
+- Ofis görüşmeleri: Emre'ye KARAR (parça no + zarf düzlemleri + DL-3/DL-4, ≈ 00:30) ve BİLGİ (v1.11 hazır, açıklar DL-4/5/7); Deniz'e BİLGİ (zarf, K-55, lama düğümü DL-3, teleskop sonucu beklendiği, LC-F2 8 mm). Henüz cevap yok.
+- Varsayımlar / TAHMİN'ler: yerleştirme payı 5/4 mm yeterli (palet toleransı DOĞRULANMADI); bilezik kayma boşluğu 1,0 mm/taraf; orta ek rijitlik ≥ %80; ISO 11228-1 25 kg DOĞRULANMADI.
+- Açık sorular ve riskler: Deniz 19/13 teleskop kontrolü (K-57'ye işlenecek); kısa uç üst kiriş zarfı; kavrama konsepti; forklift yüzü.
+- Sonraki adım: Selin uyandırınca Emre DD-L8 model + Deniz PyNite incelemesi, skor tablosu DD-L8 satırı, entegrasyon 2026-12-09.
+
 ## 2026-12-08 02:10 — Kapı (ağırlık paketi + kurulum çakışması), K-49…K-52, şartname v1.10a, a2.4, skor tablosu, entegrasyon
 - Görev: Selin (vardiya 2. dalga). Ağırlık paketi ve Emre çakışma çıktısının incelemesi; Emre soruları için KARAR; §21.5 Sami cevabı; Sami'ye ≤ 3 karar maddesi; skor tablosu; entegrasyon.
 - Yaptıklarım:
