@@ -4,6 +4,16 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-08 01:45 — Çalışma vardiyası: ağırlık paketi + kurulum kinematiği
+- Görev: zamanlanmış gece vardiyası (Sami 12-07 kararları: ağırlık karar paketi, kurulum animasyonu Emre, dış dikme fizibilitesi).
+- Yaptıklarım: araç testi (GEÇTİ); ofis sıfırlandı; 1. dalga Emre ‖ Deniz + Elif, 2. dalga Kerem; web3d_bilgi.json güncellendi, web3d.py + kurulum_anim.py koşuldu, 3D yapıt yayınlandı (sürüm 6); rapor-2026-12-08, vardiya notu.
+- Ürettiğim dosyalar: docs/rapor-2026-12-08.md, docs/vardiya-notu.md, cad/web3d_bilgi.json, iletisim/ofis.md.
+- Ofis görüşmeleri: aracılık yok; Elif–Deniz–Emre doğrudan konuştu (defterlerde).
+- Varsayımlar / TAHMİN'ler: € değerleri ve Al kg kısmen TAHMİN (Elif); HSE kg değerleri doğrulanmadı.
+- Açık sorular ve riskler: Ayşe denetimi bekliyor; animasyonda R17 güvenlik mesafesi görsel hatası; FEA yok.
+- Sonraki adım: vardiya notundaki "sonraki gece ilk iş".
+
+
 ## 2026-12-07 13:40 — Sami görüşmesi: yöntem, paket B, dondurma
 - Görev: Sami (canlı) — çalışma yöntemi analizi (Kerem) ve kararlar.
 - Yaptıklarım: Kerem'e yöntem analizi yaptırdım (`docs/calisma-yontemi-oneri.md`, 12-06). Sami'nin cevapları: S-1 yöntem B, S-2 paket B kabul, S-3 henüz dondurma → önce ağırlık hedefi / Al. Kararlar.md'ye 3 satır; K-46 askıya alındı; 12-08 gecesinin tek hedefi "ağırlık karar paketi" (vardiya notu).

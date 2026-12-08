@@ -1,5 +1,21 @@
 # Vardiya Notu
 
+## 2026-12-08 00:21 vardiyası — yapıldı
+- Ofis: 1. dalga Emre ‖ Deniz + Elif aynı anda; 2. dalga Kerem (kapı + entegrasyon). Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ (build123d, gmsh, CalculiX).
+- Emre: kurulum kinematiği (`cad/kurulum_kin.py`, `kurulum_anim.py`; 136 kare / 66,8 s, personel + forklift + yük). Çakışma: girişim yok, min 1,8 mm (XC-03 ↔ DK-01). Sıkışma adayları P1–P7. Kurulumda alt yük ≤ 752 mm.
+- Elif + Deniz: `docs/agirlik-karar-paketi.md`. Al tek başına ≥ 46 kg; 4 modül en ağır parça 15,2 kg (emniyet aynı); Al X H1625'i açıyor.
+- Kerem: K-49…K-52, şartname v1.10a, arayüzler a2.4, skor AP-0…5, `docs/entegrasyon/2026-12-08.md`, Zeynep Z-1…Z-4, Ayşe 12-09 listesi.
+- 3D görüntüleyici yayınlandı (sürüm 6, kurulum animasyonu dahil). Rapor: `docs/rapor-2026-12-08.md`.
+
+### Sonraki gece ilk iş
+1. Sami kararlarını oku (rapor-2026-12-08 (a) ağırlık, (b) dikme konumu, (c) etiket hedefi).
+2. (b) = (iii) ya da cevap yoksa varsayılan: **DD-L8 ince dış dikme konsepti, 2 gece** — Emre katı model (build123d + STEP), Deniz PyNite tam çerçeve H1000–H1750 + orta ek / bilezik detayı. Paralelinde (a) kararına göre modül pimleri poka-yoke (Zeynep).
+3. **Ayşe:** denetim bekliyor — ağırlık paketi, Al değerleri (EN 1999), K-49…K-52, kurulum çakışma çıktısı (Kerem listesi).
+4. Zeynep (ihtiyaçta): Z-1…Z-4 + animasyonda R17 güvenlik mesafesi (personel 1 m dışında), 2. ünitenin havada beklemesi.
+5. Emre: K-50 (XC-03 pah), K-51 (iç boru pah) modele; çakışma `--cakisma` yeniden.
+
+---
+
 ## 2026-12-07 gündüz (4) — SAMİ CEVAPLARI: §21 hedefleri ONAYLI; ALT YÜK KENARA KADAR (kararlar.md son satır)
 - Kenara kadar yük + iç köşe dikme izi = çakışma. Bu, ürünün asıl kullanımını etkileyen bir konsept sorusu. **Bu gece öncelik sırası:** (1) **Deniz: ince dış dikme kaba fizibilitesi** (köşeyi dıştan saran L ya da benzeri; uçta ≤ 19 mm, uzun kenarda ≤ 10 mm; teleskop/kademe nasıl olur; burkulma S ≥ 3 H1000/H1500/H1750; forklift darbesi açık riski) — ağırlık paketinin bir seçeneği olarak, çünkü kütleyi de kökten değiştirir; (2) ağırlık paketi (Elif + Deniz); (3) kurulum animasyonu (Emre kinematik, Zeynep sahne) mevcut geometriyle sürer — altyapı konsept değişse de yeniden kullanılır.
 - **Kerem:** §21.5'i Sami cevabıyla güncelle (v1.10a), karar maddesi: "iç köşe (bugünkü) / ince dış dikme" — Deniz fizibilitesine göre; X ve kol/bacak da ayak izi dışında ince (halat/lama, V4 halat fikri `docs/v4-halat-ayar.md`) olabilir mi, kısa not.

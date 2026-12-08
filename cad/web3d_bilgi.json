@@ -1,9 +1,9 @@
 {
- "durum": "TASLAK — paket B, v0 dondurma askıda (ağırlık kararı bekleniyor). Model yedek yolla (numpy katı ağ) üretildi; STEP henüz yok.",
+ "durum": "TASLAK (2026-12-08) — paket B çelik; v0 dondurma Sami'nin ağırlık ve dikme konumu kararını bekliyor. Kurulum ▶ animasyonu artık gerçek mafsal eksenleriyle (iki ünite, 66,8 s, hareket boyu çakışma yok, min boşluk 1,8 mm). Model yedek yolla (numpy katı ağ); STEP henüz yok.",
  "olcular": [
-  ["Ünite kütlesi", "59,56 kg", "CAD ölçümü; set 119,1 kg"],
+  ["Ünite kütlesi", "59,56 kg", "CAD; 4 modüle ayrılırsa en ağır parça 15,2 kg"],
   ["Katlanmış", "71,3 L", "en uzun 1117 mm"],
   ["İzinli yük", "750 kg", "H1000–H1500"],
-  ["H1625–H1750", "kullanılmaz", "burkulma RED, sınırlayıcı çalışılıyor"]
+  ["H1625–H1750", "kullanılmaz", "çelikte RED; Al X seçeneği H1625'i açar"]
  ]
 }
