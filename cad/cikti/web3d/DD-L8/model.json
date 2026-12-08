@@ -1,0 +1,45 @@
+{
+ "tarih": "2026-12-09",
+ "varyant": "DD-L8",
+ "pozlar": {
+  "H1000": {
+   "ad": "DD-L8 açık en alçak (H1000)",
+   "parca": 116,
+   "kb": 850
+  },
+  "H1750": {
+   "ad": "DD-L8 açık en yüksek (H1750)",
+   "parca": 116,
+   "kb": 850
+  },
+  "katli": {
+   "ad": "DD-L8 tek ünite katlı (3 modül)",
+   "parca": 22,
+   "kb": 332
+  }
+ },
+ "ozet_dosyasi": "cad/cikti/DD-L8/ozet_DDL8.json",
+ "durum": "TASLAK (2026-12-08) — paket B çelik; v0 dondurma Sami'nin ağırlık ve dikme konumu kararını bekliyor. Kurulum ▶ animasyonu artık gerçek mafsal eksenleriyle (iki ünite, 66,8 s, hareket boyu çakışma yok, min boşluk 1,8 mm). Model yedek yolla (numpy katı ağ); STEP henüz yok.",
+ "olcular": [
+  [
+   "Ünite kütlesi",
+   "59,56 kg",
+   "CAD; 4 modüle ayrılırsa en ağır parça 15,2 kg"
+  ],
+  [
+   "Katlanmış",
+   "71,3 L",
+   "en uzun 1117 mm"
+  ],
+  [
+   "İzinli yük",
+   "750 kg",
+   "H1000–H1500"
+  ],
+  [
+   "H1625–H1750",
+   "kullanılmaz",
+   "çelikte RED; Al X seçeneği H1625'i açar"
+  ]
+ ]
+}

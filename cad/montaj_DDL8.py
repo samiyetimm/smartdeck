@@ -283,7 +283,11 @@ def web3d_gruplar(poz):
         pal = palet(0.0, "alt") + palet(H + P.PALET_H, "üst")
     g = {}
     for e in og:
-        g.setdefault(e.grup + (" (ü2)" if e.ad.endswith("(ü2)") else ""), {})[e.ad] = ag(e)
+        d = g.setdefault(e.grup + (" (ü2)" if e.ad.endswith("(ü2)") else ""), {})
+        ad, k = e.ad, 1
+        while ad in d:
+            k += 1; ad = f"{e.ad} #{k}"
+        d[ad] = ag(e)
     return g, [ag(e) for e in pal]
 
 
@@ -369,43 +373,56 @@ def renderler():
     RN.sahne(Pp + A, os.path.join(CIKTI, "SD-DDL8_H1750_izometrik.png"), elev=20, azim=-55,
              baslik="SmartDeck DD-L8 — set açık en yüksek H1750 (iki ünite + EUR palet alt/üst) — TASLAK",
              alt_yazi=alt, dpi=150,
-             etiketler=[("SD-DD-01/02 dikme L80×80×8 (köşeyi dıştan sarar)", (-11, -9, 1300), (-70, 20)),
-                        ("SD-DD-04 bilezik + ped (H1750, renk kodlu pim)", (-14, 40, 1650), (-90, 40)),
+             etiketler=[("SD-DD-01/02 dikme L80×80×8 (köşeyi dıştan sarar)", (-11, -9, 1300), (-20, 20)),
+                        ("SD-DD-04 bilezik + ped (H1750, renk kodlu pim)", (-14, 40, 1650), (-20, 40)),
                         ("SD-XL-02 uzun kenar X (4 yarım lama + SD-XL-03)", (600, -8, 825), (10, -60)),
                         ("SD-XL-01 kısa uç X", (-10, 400, 500), (-80, -20)),
                         ("SD-UB-02 basma çubuğu L60×40×4", (400, -5, 1700), (20, 40)),
-                        ("orta ek z 680…800 (sökülür)", (-11, -9, 740), (-80, -10))],
+                        ("orta ek z 680…800 (sökülür)", (-11, -9, 740), (-30, -10))],
              olcek=((0, -150, -144), 500.0, "x", "500 mm"))
     u1b, u2b = set_montaj(1000.0)
     pal = palet(0.0, "alt") + palet(1000.0 + P.PALET_H, "üst")
     RN.sahne([ag(e) for e in pal] + [ag(e) for e in u1b + u2b], os.path.join(CIKTI, "SD-DDL8_H1000.png"), elev=20, azim=-55,
              baslik="SmartDeck DD-L8 — set açık en alçak H1000 (X sabit, bilezik + üst bağlar aşağıda) — TASLAK",
              alt_yazi=alt, dpi=130, olcek=((0, -150, -144), 500.0, "x", "500 mm"))
-    # yakın plan: köşe A üst (bilezik, ped, üst X düğümü, UB uçları)
-    yak = [e for e in u1 if "(ü1)" in e.ad]
-    Ay = [ag(e, 0.15) for e in yak]
+    # yakın plan: parçalar kesit kutusuyla gerçekten kesilir (kesit yüzleri kapalı), köşe A dışından bakış
+    from _dd import kutu as _kutu
+    def _kes(ogeler, lo, hi, tol=0.15):
+        K = _kutu(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]); out = []
+        for e in ogeler:
+            b0, b1 = _bb(e.s)
+            if np.any(b1 < np.array(lo)) or np.any(b0 > np.array(hi)):
+                continue
+            k_ = e.s & K
+            if k_.volume > 1.0:
+                out.append(ag(Ogesi(e.ad, e.no, k_, e.renk, e.grup), tol))
+        return out
+    u1, u2 = set_montaj(1750.0)
+    yak = [e for e in u1]
     up = palet(1750.0 + P.PALET_H, "üst")
-    RN.sahne(Ay + [ag(e) for e in up], os.path.join(CIKTI, "SD-DDL8_detay_bilezik.png"), elev=24, azim=-130,
-             kirp=((-40, -40, 1500), (260, 260, 1900)), sinir=((-40, -40, 1520), (240, 240, 1830)),
-             baslik="Detay: köşe A tepe — bilezik SD-DD-04 + ped, Ø10 renk kodlu pim (H1750 = RAL 9005), üst X düğümü z 1750 — TASLAK",
-             alt_yazi=alt.replace("500 mm", "50 mm"),
-             etiketler=[("ped 80×80×10 (üst palet oturur, z = H)", (40, 40, 1750), (40, 30)),
-                        ("bilezik dış duvar t3 (x −14,5)", (-14, 30, 1600), (-60, -30)),
-                        ("2×Ø10 pim, adım 125", (-16, 40, 1715), (-80, 10)),
-                        ("üst X düğüm dili t4 (y −5…−1)", (125, -5, 1760), (40, 10)),
-                        ("UB-02 dili ped altında, düşey pim", (58, 18, 1736), (60, -30)),
-                        ("kapak t6 z 1810", (-11, 60, 1816), (-40, 30))],
-             olcek=((150, -30, 1520), 50.0, "x", "50 mm"))
-    RN.sahne(Ay + [ag(e) for e in palet(0.0, "alt")], os.path.join(CIKTI, "SD-DDL8_detay_ayak.png"), elev=18, azim=-60,
-             kirp=((-40, -40, -150), (420, 220, 120)), sinir=((-40, -40, -150), (420, 220, 100)),
+    lo, hi = (-40, -40, 1520), (230, 230, 1830)
+    RN.sahne(_kes(yak, lo, hi) + _kes(up, (0, 0, 1750), (230, 230, 1800)), os.path.join(CIKTI, "SD-DDL8_detay_bilezik.png"),
+             elev=22, azim=-135, sinir=(lo, hi),
+             baslik="Detay: köşe A tepe — bilezik SD-DD-04 + ped, renk kodlu Ø10 pim (H1750 = RAL 9005), üst X düğümü z 1750 — TASLAK",
+             alt_yazi=alt.replace("500 mm", "50 mm") + " · kesit kutusu x,y ≤ 230, z 1520…1830",
+             etiketler=[("üst palet köşesi pedin üstünde (z = H)", (100, 50, 1790), (40, 40)),
+                        ("bilezik dış duvar t3, 2×Ø10 pim adım 125", (-14.5, 40, 1590), (-40, -40)),
+                        ("üst X düğüm dili t4 + SD-XL-02 lama", (125, -8, 1750), (30, -30)),
+                        ("kısa uç üst dil (kapağa asılı) + SD-XL-01", (-10, 125, 1750), (-50, 30)),
+                        ("SD-UB-02 L60×40×4 (dikey kanat P düzleminde)", (200, -5, 1700), (30, 10)),
+                        ("kapak t6 z 1810…1816", (-11, 60, 1816), (-30, 40))],
+             olcek=((-40, 200, 1525), 50.0, "y", "50 mm"))
+    lo, hi = (-40, -40, -150), (420, 200, 120)
+    RN.sahne(_kes(yak, lo, hi) + _kes(palet(0.0, "alt"), (0, 0, -150), (420, 200, 0)), os.path.join(CIKTI, "SD-DDL8_detay_ayak.png"),
+             elev=18, azim=-120, sinir=(lo, hi),
              baslik="Detay: köşe A ayak — L zemine basar, alt X düğüm dilleri, kavrama sürgüsü SD-DD-06 üst tahta altında — TASLAK",
-             alt_yazi=alt.replace("500 mm", "100 mm"),
-             etiketler=[("kavrama sürgüsü t8 (1. üst tahta altı)", (330, 50, -27), (30, 40)),
-                        ("uzun kenar alt dil t4 + yuva", (250, -5, -60), (40, -30)),
-                        ("alt X düğümü z −100", (125, -8, -100), (-30, -40)),
-                        ("kısa uç alt dil t4", (-7, 120, -100), (-80, 10)),
-                        ("dikme L80×80×8 zemine basar (z −144)", (-11, -9, 0), (-80, 30))],
-             olcek=((150, -30, -144), 100.0, "x", "100 mm"))
+             alt_yazi=alt.replace("500 mm", "100 mm") + " · palet kesitli (x ≤ 420, y ≤ 200)",
+             etiketler=[("kavrama sürgüsü t8 (1. üst tahta altı, kalkma tutucu)", (330, -8, -40), (30, -40)),
+                        ("uzun kenar alt dili t4 + sürgü yuvası", (250, -5, -80), (20, -40)),
+                        ("alt X düğümü z −100 (SD-XL-02)", (125, -8, -100), (-20, -50)),
+                        ("kısa uç alt dili t4 + SD-XL-01", (-10, 125, -100), (-60, 20)),
+                        ("dikme L80×80×8 zemine basar (z −144)", (-11, -9, 60), (-60, 30))],
+             olcek=((0, -40, -150), 100.0, "x", "100 mm"))
     k = katli()
     RN.sahne([ag(e) for e in k], os.path.join(CIKTI, "SD-DDL8_katli.png"), elev=22, azim=-50,
              baslik="DD-L8 tek ünite katlı: M1/M2 dikme (alt + çevrilmiş üst), M3 demet — TASLAK", alt_yazi=alt.replace("500 mm", "200 mm"),

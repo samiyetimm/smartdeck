@@ -2,6 +2,8 @@
 Her gece güncel montajdan pozisyon başına bir GLB yazar: cad/cikti/web3d/<poz>.json ({"glb": base64}) + model.json (kütle/özet).
 Parça adı = GLB düğüm adı ("grup / parça no"), renk = modeldeki malzeme/kademe rengi. Z yukarı → glTF Y yukarı.
 Çalıştır (repo kökünden): python3 cad/web3d.py && python3 cad/kurulum_anim.py
+DD-L8 ince dış dikme (Emre 2026-12-09): python3 cad/web3d.py --varyant DD-L8 → cad/cikti/web3d/DD-L8/{H1750,H1000,katli,model}.json
+(varsayılan davranış değişmez; DD-L8'in kurulum animasyonu henüz yok, kurulum.json paket B'den kalır).
 build123d'ye geçilen parçalar geldiğinde aynı arayüzle (ad, V, T, renk) eklenir; görüntüleyici değişmez."""
 import base64, json, os, sys, datetime
 import numpy as np
@@ -38,7 +40,28 @@ def sahne(gruplar, paletler):
     return s
 
 
+def main_ddl8():
+    import montaj_DDL8 as MD
+    out = os.path.join(OUT, "DD-L8"); os.makedirs(out, exist_ok=True)
+    pozlar = {}
+    for poz, ad in [("H1000", "DD-L8 açık en alçak (H1000)"), ("H1750", "DD-L8 açık en yüksek (H1750)"), ("katlı", "DD-L8 tek ünite katlı (3 modül)")]:
+        g, pal = MD.web3d_gruplar(poz)
+        dosya = "katli" if poz == "katlı" else poz
+        glb = trimesh.exchange.gltf.export_glb(sahne(g, pal))
+        json.dump({"bicim": "glb-base64", "glb": base64.b64encode(glb).decode()}, open(os.path.join(out, f"{dosya}.json"), "w"))
+        pozlar[dosya] = {"ad": ad, "parca": sum(len(d) for d in g.values()), "kb": os.path.getsize(os.path.join(out, f"{dosya}.json")) // 1024}
+        print(poz, pozlar[dosya])
+    ozet = {"tarih": datetime.date.today().isoformat(), "varyant": "DD-L8", "pozlar": pozlar,
+            "ozet_dosyasi": "cad/cikti/DD-L8/ozet_DDL8.json"}
+    b = os.path.join(CAD, "web3d_bilgi.json")
+    if os.path.exists(b):
+        ozet.update(json.load(open(b)))
+    json.dump(ozet, open(os.path.join(out, "model.json"), "w"), ensure_ascii=False, indent=1)
+
+
 def main():
+    if "--varyant" in sys.argv and sys.argv[sys.argv.index("--varyant") + 1].upper() == "DD-L8":
+        return main_ddl8()
     os.makedirs(OUT, exist_ok=True)
     pozlar = {}
     for poz, ad in [("H1000", "Açık en alçak (H1000)"), ("H1750", "Açık en yüksek (H1750)"), ("katlı", "Katlanmış ünite")]:
