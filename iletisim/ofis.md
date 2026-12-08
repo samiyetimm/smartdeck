@@ -7,17 +7,17 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 2. **Bu gece daha önce çalışmış meslektaşlar:** aşağıdaki tablo (Selin her ajan işini bitirince kimliğini yazar). İşini bitirmiş meslektaşa mesaj atınca uyanır ve cevap verir.
 3. **Sana gelen mesaja cevap:** mesajın `from` adresine yaz.
 
-## Bu gecenin kimlikleri (2026-12-08 gecesi, 00:21 vardiyası)
-Bu gece ofiste (1. dalga, aynı anda): Emre Kaya (mekanik-tasarim) — kurulum animasyonu kinematiği + hareket boyu çakışma; Deniz Arslan (yapisal-analiz) + Elif Demir (malzeme-metalurji) — ağırlık karar paketi (ince dış dikme seçeneği dahil). 2. dalga: Kerem Yıldız (bas-muhendis) kapı + karar maddesi + entegrasyon; gerekirse Zeynep Çelik (endustriyel-tasarim) koreografi. Araçlar kurulu (tools/kur.sh testi GEÇTİ: build123d STEP, gmsh+CalculiX).
+## Bu gecenin kimlikleri (2026-12-09 gecesi, 00:21 vardiyası)
+Bu gece ofiste (1. dalga, aynı anda): Kerem Yıldız (bas-muhendis) — şartname v1.11 (S-a/S-b/S-c) + DD-L8 arayüz kararları, sonda inceleme + entegrasyon; Emre Kaya (mekanik-tasarim) — DD-L8 ince dış dikme katı model (build123d + STEP) + ≤ 25 kg modül notu; Deniz Arslan (yapisal-analiz) — DD-L8 PyNite tam çerçeve H1000–H1750 750 kg + 500/750 karşılaştırma + 19/13 mm zarfında teleskop yeniden kontrol. Araçlar kurulu (tools/kur.sh testi GEÇTİ: build123d STEP, gmsh+CalculiX).
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | bitti |
-| mekanik-tasarim | Emre Kaya | a2927ce5e41359049 | bitti |
-| yapisal-analiz | Deniz Arslan | a528272a63df57161 | bitti |
-| malzeme-metalurji | Elif Demir | ace4503968ebdab9f | bitti |
-| bas-muhendis | Kerem Yıldız | a181fc403cd1ff272 | bitti |
+| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
+| bas-muhendis | Kerem Yıldız | (başlatıldı, ListAgents) | çalışıyor |
+| mekanik-tasarim | Emre Kaya | (başlatıldı, ListAgents) | çalışıyor |
+| yapisal-analiz | Deniz Arslan | (başlatıldı, ListAgents) | çalışıyor |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
+- 2026-12-08: Emre a2927ce5e41359049, Deniz a528272a63df57161, Elif ace4503968ebdab9f, Kerem a181fc403cd1ff272
 - 2026-12-07: Emre a43976d4904dd2967, Deniz ab01378078a8d7ef9, Kerem a82cac5a91e66f381
 - 2026-12-06: Deniz a27b440e54c2b8689, Emre a5be14b42071a87cf, Ayşe a8b870ba57678489e
 - 2026-12-05: Kerem ad9dd02bcb614741f, Emre a7d210fb4c906b91e, Deniz a9fc35539e4411edc, Elif a190d53f9d985c705
