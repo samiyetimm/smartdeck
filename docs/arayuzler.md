@@ -292,12 +292,19 @@ Koordinat §2 (z = 0 alt palet üst yüzü; zemin z = −144). Dışa taşma pal
 ### 6.5 a2.5b (2026-12-09, K-60) — K-58 sabit üst düğüm İPTAL
 | No | Arayüz | Karar | Kaynak |
 |---|---|---|---|
-| DL-3 (rev 2) | X lama üst ucu ↔ dikme | **X üst ucu bilezik düğümünde (H ile hareket eder).** Her X = 4 yarım lama + çapraz noktasında SD-XL-03 orta düğüm plakası (K-58'den korunur); **yarım boy H'ye özgü, renk kodlu takım** (uzun kenar ≈ 814–1102, kısa uç ≈ 680–946 mm; hepsi ≤ 1100). Takım sayısı (7 ya da 4 kademe) Sami kararı. Üst dil: kısa uçta bilezik gövdesinde (y ≥ 76, x −7…−3); uzun kenarda bilezik L-levhayı sarmadığından **SD-UB-02 dikey kanadının ucunda (x ≈ 175, P düzlemi)**, yük yolu UB-02 → ped pimi → bilezik (kaçıklık: Deniz kontrol eder; Emre önerisi, geçici ONAY). Yedek: halat Ø6 + gergi | Deniz 12-09: sabit düğümde t8 dikme S_b 1,60 / 1,62 / 1,80 / 2,30 (H1000…H1750, LC-K4y, M 1,85 kN·m) RED; bilezik düğümünde 3,44 / 4,35 / 4,00 / 3,76 GEÇER |
+| DL-3 (rev 2) | X lama üst ucu ↔ dikme | **X üst ucu bilezik düğümünde (H ile hareket eder).** Her X = 4 yarım lama + çapraz noktasında SD-XL-03 orta düğüm plakası (K-58'den korunur); **yarım boy H'ye özgü, renk kodlu takım** (pim-pim kısa uç 520–869, uzun kenar 665–975 mm, en uzun parça 1004,9; Emre `ozet_DDL8.json`, üst düğüm H − 45, alt z −100 — DÜZELTME İ-44: önceki 814–1102 / 680–946 yanlış düğüm varsayımıydı). Takım sayısı (7 ya da 4 kademe) Sami kararı. Üst dil: kısa uçta bilezik gövdesinde (y ≥ 76, x −7…−3); uzun kenarda bilezik L-levhayı sarmadığından **SD-UB-02 dikey kanadının ucunda (x ≈ 175, P düzlemi)**, yük yolu UB-02 → ped pimi → bilezik (kaçıklık: Deniz kontrol eder; Emre önerisi, geçici ONAY). Yedek: halat Ø6 + gergi | Deniz 12-09: sabit düğümde t8 dikme S_b 1,60 / 1,62 / 1,80 / 2,30 (H1000…H1750, LC-K4y, M 1,85 kN·m) RED; bilezik düğümünde 3,44 / 4,35 / 4,00 / 3,76 GEÇER |
 | — | CAD durumu | Emre'nin 12-09 modeli (`cad/montaj_DDL8.py`) **K-58 düzenindedir** (yarım lamalar 994,8 / 890,0 tek takım) → K-60'a revizyon gerekir | Emre 12-09 (9341304) |
+
+
+### 6.6 a2.5c (2026-12-09, K-62) — çatal açıklıkları
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| DL-2 (rev 1) / DL-3 (rev 3) | Alt diller, kavrama ↔ EUR palet | **SD-DD-01 alt X dilleri ve SD-DD-06 kavrama yalnız köşe takozu yüz izinde: kısa uçta y ≤ 100, uzun kenarda x ≤ 145 (takoz 145 × 100), z takoz bandı (−122…−44) ve altı/üstü tahta bölgesi; çatal açıklıkları (kısa uç y 100…350, uzun kenar x 145…527,5, z −122…−44) tamamen açık.** X alt düğümü takoz yüzüne taşınır; lama açısı değişir → Deniz yeniden koşar. Kavrama tutunma yeri takoz/köşe tahtası (ankraj ≥ 22,2 kN) | İnceleme İ-35 |
 
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.5c | 2026-12-09 | §6.6 (K-62): alt diller ve kavrama yalnız köşe takozu izinde, çatal açıklıkları açık; §6.5 lama boyları düzeltildi (İ-44). Kerem Yıldız. |
 | a2.5b | 2026-12-09 | §6.5 (K-60): K-58 sabit üst düğüm iptal (Deniz RED), X üst ucu bilezikte, H'ye özgü yarım lama takımı, uzun kenar üst dili UB-02 ucunda. Kerem Yıldız. |
 | a2.5 | 2026-12-09 | §6.4 (K-58): X üst düğümü sabit, 4 yarım lama + SD-XL-03 orta düğüm plakası, P düzlemi, numara eşlemesi, PM-12 iptal. §6: DD-L8 ince dış dikme parça ağacı (SD-DD-01…06, SD-XL-01/02, SD-UB-01…03, SD-PM-11…13) ve arayüz taslağı DL-0…DL-8 (dorse/yük zarfı, L ↔ bilezik, L ↔ kavrama, lama uçları yarıksız dil, orta ek, basma çubuğu, kısa uç üst kiriş zarf ihlali açık). §1–§5 iç köşe konsepti arşiv (S-b). K-56. Kerem Yıldız. |
 | a2.4 | 2026-12-08 | §5.10: B-10 kurulum sırası, X-13 XC-03 pah, I-13 iç boru taban pahı, I-12 rev 1 kurulum anı zarfı (K-49…K-52). Kerem Yıldız. |
