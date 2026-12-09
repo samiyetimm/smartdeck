@@ -93,3 +93,36 @@ Yöntem 12-07 ile aynı (kapalı form, mod ii, δ 2,0 / L_ov 250 TAHMİN, EN 199
 - **T-DD4:** bilezik + ped, köşeye 3,7 kN × 2 yatay (z H + 60) ve 6,6 kN × 2 düşey. Dikme burulma açısı ve kalıcı şekil değiştirme ölçülür.
 - **T-DD5:** orta ek, 4 nokta eğilme, ≥ 2 × M_maks.
 - **T-DD6:** kavrama çekme ≥ 22,2 kN.
+
+## EK (2026-12-09, Selin görevi; Kerem İ-36 / İ-37 / K-62) — CAD-K60 koşusu
+**Script:** `python3 analiz/ddl8_cad_k60.py` → `analiz/sonuclar/ddl8_cad_k60.json`; sınır koşusu `python3 analiz/ddl8_cad_k60.py 90 1250,1500,1750` → `ddl8_cad_k60_e90.json`.
+
+**Geometri:** Emre CAD v0.1 (ped (37,3; 38,3) + 7,5, zemin z −144, kavrama z −27, UB pimleri, orta ek z 740) + K-60: X üst ucu bilezikte, z H − 40. Üst dil kaçıklığı 35 mm (TAHMİN; bilezik dili K-60 için henüz çizilmedi). Alt X düğümü dikmeye kaynaklı dilde, z −100. Dil kaçıklığı e (dikme ağırlık merkezinden, dil boyunca) parametre. t8, 750 kg, 36 LC. PyNite ile numpy arasında ΔN ≤ %0,16.
+
+| e (mm) | H1000 | H1250 | H1500 | H1750 | min S_vM (burulma dahil) | Lama min | Hüküm |
+|---|---|---|---|---|---|---|---|
+| 35 | 3,44 (K1b) | 4,11 (K1a) | 3,78 (K1a) | 3,55 (K1a) | 3,00 | 2,95 | **GEÇER** |
+| 70 | 3,44 (K1b) | 4,11 (K1a) | 3,78 (K1a) | **3,31 (K4y)** | 2,64 | 2,97 | **GEÇER** |
+| 90 | – | 3,88 (K4y) | 3,31 (K4y) | **2,84 (K4y)** | 2,44 | 2,99 | RED (H1750) |
+| 113 (CAD v0.1) | 3,44 (K1b) | 3,35 (K4y) | **2,84 (K4y)** | **2,44 (K4y)** | 2,22 | 3,00 | **RED** (H1500, H1750) |
+
+- Belirleyici eleman, e ≥ 70'te: dikmenin **z −100…−27 parçası** (alt dil ile kavrama arası). Bu bölgede lama kuvveti × dil kaçıklığı momenti var: M 0,86 kN·m (e 70) / 1,21 kN·m (e 113), H1750, LC-K4y.
+- **Sınır kaçıklık:** H1750'de e 70 → 3,31 ve e 90 → 2,84; doğrusal ara değerle S_b = 3,0 noktası **e ≈ 83 mm** (TAHMİN). **Emre için tasarım sınırı e ≤ 70 mm** (bu değer koşuldu, pay %10).
+  - K-62 izi kısa uçta y ≈ 60–85 (e ≈ 46–71), uzun kenarda x ≈ 60–120 (e ≈ 48–108) veriyor → **uzun kenarda x ≤ 82 seçilmeli** (11,6 + 70).
+- z bandı: dil kavramaya (z −27) yaklaştıkça moment kolu kısalır. K-62'nin −122…−44 bandında −44'e yakın konum lehtedir. Bu gece yalnız −100 koşuldu.
+- 12-07 kaçıklıklı "bilezik" varyantıyla karşılaştırma: e 35'te H1000 aynı (3,44); H1250–H1750'de −%4…−%6. Fark CAD'deki ped kaçıklığından, zemin ve kavrama mesnetlerinden geliyor.
+- Ankraj kalkması değişmedi: en çok 10,75 kN → ≥ 21,5 kN. K-61'in 22,2 kN şartı yeterli.
+
+### İ-37 — UB-02 → ped pimi yük yolu (el hesabı, `analiz/ddl8_i37.py` → `ddl8_i37.json`)
+- N = 3,62 kN (CAD-K60 çerçevesi, e 70, LC-K4x / K2b, H1000 ve H1750'nin büyüğü).
+- Ø10 pim, tek kesme: S 6,25. Yatay kanatta ezilme (e1 20, TAHMİN): S 5,97. İkisi de **GEÇER**.
+- **Pim ile L başlangıcı arasındaki 175 mm'lik yalnız-lama bölgesi (40×4): α 0,43 → RED.** Nedenleri:
+  - L ağırlık merkezi ile lama orta düzlemi arasında düşey kaçıklık 17,5 mm.
+  - Pim (y 18) ile dikey kanat düzlemi (y −3) arasında yatay kaçıklık 21 mm.
+  - Zayıf eksende Ncr 14,0 kN.
+- Bu sonuç "dikey kanat dikmeden 175 mm sonra başlar" ifadesinin yoruma dayanıyor (TAHMİN). **Emre teyit etmeli.**
+- Öneriler:
+  - (a) Dikey kanadı pime kadar uzatmak, çakışmayı lama dilinde çentikle çözmek.
+  - (b) Pimi L ağırlık merkezi hizasına almak: düşey pim yerine yatay pimli bir kulak.
+  - (c) Uç bölgeye ≥ 8 mm takviye plakası.
+- Seçilen çözüm el hesabıyla yeniden kontrol edilecek.

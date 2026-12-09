@@ -158,7 +158,9 @@ def model_tanim(H, g):
         N[f"{ad}_otr"] = gl(c, g["oturak"], H)
         M.append((f"R{ad}_otr", hb, f"{ad}_otr", "rijit", "rijit", "rijit", None))
         for tip, p in (("k", g["lama_kisa"]), ("u", g["lama_uzun"])):
-            N[f"{ad}_l{tip}u"] = gl(c, p, zl_u)
+            # üst lama pimi: ayrı tanımlıysa (lama_kisa_ust / lama_uzun_ust, CAD-K60) onu kullan
+            pu = g.get("lama_kisa_ust" if tip == "k" else "lama_uzun_ust", p)
+            N[f"{ad}_l{tip}u"] = gl(c, pu, zl_u)
             M.append((f"R{ad}_l{tip}u", f"{ad}_z{zl_u:.0f}", f"{ad}_l{tip}u", "rijit", "rijit", "rijit", None))
             # kiriş/basma uç noktası bilezikte (H + dz)
             zb = H + g["dz_lama_ust"]
