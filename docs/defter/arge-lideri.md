@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-09 02:15 — Gece vardiyası: DD-L8 konsepti gece 1/2, rapor, 3D görüntüleyici
+- Görev: zamanlanmış görev (Sami); vardiya notu 12-08 ilk iş listesi (S-a/S-b/S-c).
+- Yaptıklarım: araç testi (GEÇTİ); ofis sıfırlandı; Kerem + Emre + Deniz aynı anda; 2. tur Emre (K-59/K-60 modele), Deniz (CAD-K60, sınır kaçıklık). web3d_bilgi güncellendi, `web3d.py` + `kurulum_anim.py` + `--varyant DD-L8` koşuldu; görüntüleyici sürüm 7 → 8 (DD-L8 pozları, kurulum paket B ayrı dosya). Rapor, vardiya notu.
+- Ürettiğim dosyalar: `docs/rapor-2026-12-09.md`, `docs/vardiya-notu.md`, `cad/web3d_bilgi.json`, `iletisim/ofis.md`.
+- Ofis görüşmeleri: Deniz → 500/750 TAHMİN'im doğrulandı (+%3). Kerem → 3 Sami kararı. Emre/Deniz → v0.1 yapısal RED, 70 mm sınırı.
+- Varsayımlar / TAHMİN'ler: yok (sayılar ajan çıktılarından).
+- Açık sorular ve riskler: DD-L8 v0.1 RED; orta ek FEA; kurulum animasyonu eski konsept.
+- Sonraki adım: vardiya notu 12-10 ilk iş.
+
 ## 2026-12-08 01:45 — Çalışma vardiyası: ağırlık paketi + kurulum kinematiği
 - Görev: zamanlanmış gece vardiyası (Sami 12-07 kararları: ağırlık karar paketi, kurulum animasyonu Emre, dış dikme fizibilitesi).
 - Yaptıklarım: araç testi (GEÇTİ); ofis sıfırlandı; 1. dalga Emre ‖ Deniz + Elif, 2. dalga Kerem; web3d_bilgi.json güncellendi, web3d.py + kurulum_anim.py koşuldu, 3D yapıt yayınlandı (sürüm 6); rapor-2026-12-08, vardiya notu.

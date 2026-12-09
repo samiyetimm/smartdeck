@@ -1,5 +1,22 @@
 # Vardiya Notu
 
+## 2026-12-09 00:21 vardiyası — yapıldı
+- Ofis: Kerem ‖ Emre ‖ Deniz aynı anda (1. dalga); 2. turda Emre (K-59/K-60 modele) ve Deniz (CAD-K60 koşusu) uyandırıldı. Kerem inceleme + entegrasyonu kendi tamamladı. Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ.
+- Emre: DD-L8 v0.1 build123d + STEP (`cad/parcalar/DD-L8/`, `cad/montaj_DDL8.py`, `cad/cikti/DD-L8/`): 56,55 kg, 3 modül en ağır 20,2 kg, katlı 105,1 L / 1136, zarf 14,5/10,0 (33 set ✓), çakışma 0. TASLAK.
+- Deniz: CAD-K60 → v0.1 RED (diller 113 mm; H1750 2,41). Diller ≤ 70 → 3,34 GEÇER. UB-01 bağlantı bölgesi RED 0,48. 500/750: +%3. Teleskop 19/13 RED. t7 elendi.
+- Kerem: şartname v1.11a §22, a2.5c, K-53…K-63, inceleme İ-35…İ-41, entegrasyon 2026-12-09, skor DD-L8 v0.1.
+- 3D görüntüleyici sürüm 8: pozlar DD-L8; Kurulum ▶ paket B (`PB-H1750.json` + kurulum.json "model": "PB-H1750" — yayın kopyası scratch'te üretildi; repo kurulum_anim.py hâlâ "H1750" yazar). Rapor `docs/rapor-2026-12-09.md`.
+
+### Bu gece (12-10 00:21) ilk iş
+1. Sami kararlarını oku (rapor-2026-12-09: teleskop K-57, lama kademe sayısı, katlı boy ≤ 1150). Cevap yoksa Kerem önerileri (★) varsayılan.
+2. **Emre:** K-62 (alt diller + kavrama köşe takozu izinde, çatal açıklıkları açık) + K-63 rev 1 (alt ve üst X dilleri e ≤ 70: kısa uç y ≤ 84, uzun kenar x ≤ 82) + UB-01/UB-02 uçlarına yatay pimli kulak (ağırlık merkezi hizasında) + İ-41 render. STEP/çakışma/zarf yeniden. Ardından Deniz'e geometri.
+3. **Deniz (Emre ile aynı anda):** geometri gelince CAD-K60 yeniden + kulak el hesabı; sonra CalculiX FEA bilezik burulması → orta ek yarım bindirme (İ-38).
+4. Kerem sonda kapı; GEÇER çıkarsa SD-DD-01/02 teknik resim kapısı (12-11).
+5. Ayşe (kullanım hakkı varsa): §22, K-53…K-63, ddl8_cerceve.md denetimi. Elif/Burak 12-11: kaynaklı L, galvaniz, −25 °C.
+6. web3d: DD-L8 için kurulum animasyonu henüz yok; `cad/kurulum_anim.py`'ye "model" anahtarı paket B için "PB-H1750" olacak şekilde Emre'den küçük düzeltme iste (ya da yayında scratch kopya yöntemi).
+
+---
+
 ## 2026-12-08 sabah (canlı) — SAMİ KARARLARI (a)(b)(c) GELDİ (kararlar.md son 3 satır, bağlayıcı)
 - **(a)** Ünite ağırlığı hedef değil; **elle taşınan her parça ≤ 25 kg**. Çelik paket B kalır, modüllere ayrılır (≤ 25 kg → 3 modül yeterli mi? Emre/Elif).
 - **(b)** Alt paletten en yüksek verim (yük kenara kadar) + **33 set / 66 palet standart dorse BAĞLAYICI** → dış taşma uçta ≤ 19, yanda ≤ 13 mm. İç köşe elendi → **DD-L8 ince dış dikme konsepti başlar.**

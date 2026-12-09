@@ -11,10 +11,10 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste (1. dalga, aynı anda): Kerem Yıldız (bas-muhendis) — şartname v1.11 (S-a/S-b/S-c) + DD-L8 arayüz kararları, sonda inceleme + entegrasyon; Emre Kaya (mekanik-tasarim) — DD-L8 ince dış dikme katı model (build123d + STEP) + ≤ 25 kg modül notu; Deniz Arslan (yapisal-analiz) — DD-L8 PyNite tam çerçeve H1000–H1750 750 kg + 500/750 karşılaştırma + 19/13 mm zarfında teleskop yeniden kontrol. Araçlar kurulu (tools/kur.sh testi GEÇTİ: build123d STEP, gmsh+CalculiX).
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (başlatıldı, ListAgents) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (başlatıldı, ListAgents) | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (başlatıldı, ListAgents) | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti |
+| bas-muhendis | Kerem Yıldız | ae40d997651852808 | bitti |
+| mekanik-tasarim | Emre Kaya | a9637182c16a4289c | bitti |
+| yapisal-analiz | Deniz Arslan | aecce21615178c242 | bitti |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-08: Emre a2927ce5e41359049, Deniz a528272a63df57161, Elif ace4503968ebdab9f, Kerem a181fc403cd1ff272
