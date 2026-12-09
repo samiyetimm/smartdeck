@@ -301,9 +301,20 @@ Koordinat §2 (z = 0 alt palet üst yüzü; zemin z = −144). Dışa taşma pal
 |---|---|---|---|
 | DL-2 (rev 1) / DL-3 (rev 3) | Alt diller, kavrama ↔ EUR palet | **SD-DD-01 alt X dilleri ve SD-DD-06 kavrama yalnız köşe takozu yüz izinde: kısa uçta y ≤ 100, uzun kenarda x ≤ 145 (takoz 145 × 100), z takoz bandı (−122…−44) ve altı/üstü tahta bölgesi; çatal açıklıkları (kısa uç y 100…350, uzun kenar x 145…527,5, z −122…−44) tamamen açık.** X alt düğümü takoz yüzüne taşınır; lama açısı değişir → Deniz yeniden koşar. Kavrama tutunma yeri takoz/köşe tahtası (ankraj ≥ 22,2 kN) | İnceleme İ-35 |
 
+### 6.7 a2.6 (2026-12-10, K-64, K-65)
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| DL-0 (rev 1) | Zarf | Tasarım zarfı **uç ≤ 16 / yan ≤ 11** (K-59, §22.2a); mutlak 19 / 13. 12-10 "14/9" yazımı hatalı | K-65 |
+| DL-1 (rev 1) | L ↔ SD-DD-04 bilezik delik kolonu | **Yalnız 4 konum: H1000 / H1250 / H1500 / H1750** (250 adım); ara kademe deliği yok (poka-yoke) | K-64 (varsayılan, Sami onayı bekliyor) |
+| DL-2 (rev 2) | Kavrama / ankraj ↔ EUR palet | **v0.2'de SD-DD-06 yok** (köşe takozu izinde tutunma alanı yok). Ankraj ≥ 22,2 kN (K-61) yolu AÇIK (Deniz). Takoz kelepçesi ve palete delik RED | K-65 |
+| DL-2/3 (düzeltme §6.6) | Çatal açıklıkları | Kısa uç: y 100…350 ve 450…700, z −122…−44 (enine tahta altı). **Uzun kenar: x 145…527,5 ve 672,5…1055, z −122…−22** (enine tahta yalnız blok üstünde; çatal üst tahtaya kaldırır). Bu bölgelerde parça yok | Emre 12-10 |
+| DL-3 (rev 4) | X lama takımı | 4 renk kodlu yarım lama takımı (H1000/1250/1500/1750) | K-64 |
+| DL-4 (rev 1) | Orta ek | Katlı en uzun ≤ 1150 (≤ 1100 kalktı); orta ek kuralı aynen | K-64 |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.6 | 2026-12-10 | §6.7 (K-64, K-65): zarf 16/11 teyit, bilezik delik kolonu 4 konum, SD-DD-06 v0.2'de yok (ankraj yolu açık), uzun kenar çatal açıklığı z −122…−22 düzeltmesi, 4 lama takımı, katlı ≤ 1150. Kerem Yıldız. |
 | a2.5c | 2026-12-09 | §6.6 (K-62): alt diller ve kavrama yalnız köşe takozu izinde, çatal açıklıkları açık; §6.5 lama boyları düzeltildi (İ-44). Kerem Yıldız. |
 | a2.5b | 2026-12-09 | §6.5 (K-60): K-58 sabit üst düğüm iptal (Deniz RED), X üst ucu bilezikte, H'ye özgü yarım lama takımı, uzun kenar üst dili UB-02 ucunda. Kerem Yıldız. |
 | a2.5 | 2026-12-09 | §6.4 (K-58): X üst düğümü sabit, 4 yarım lama + SD-XL-03 orta düğüm plakası, P düzlemi, numara eşlemesi, PM-12 iptal. §6: DD-L8 ince dış dikme parça ağacı (SD-DD-01…06, SD-XL-01/02, SD-UB-01…03, SD-PM-11…13) ve arayüz taslağı DL-0…DL-8 (dorse/yük zarfı, L ↔ bilezik, L ↔ kavrama, lama uçları yarıksız dil, orta ek, basma çubuğu, kısa uç üst kiriş zarf ihlali açık). §1–§5 iç köşe konsepti arşiv (S-b). K-56. Kerem Yıldız. |
