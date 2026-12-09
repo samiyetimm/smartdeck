@@ -4,6 +4,32 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-09 02:30 — DD-L8 PyNite tam çerçeve, K-58 RED → K-60, 500/750, teleskop 19/13
+- Görev: Selin (vardiya, gece 1/2): DD-L8 tam çerçeve H1000–H1750 750 kg t8/t7, 500/750 karşılaştırması, 19/13 zarfında teleskop, kritik detay FEA.
+- Yaptıklarım:
+  - `ddl8_cerceve.py`: 3D set modeli (4 dikme, X yalnız-çekme, kiriş, basma, bilezik rijit gövde, keskin köşe L net kesit, 45° asal eksen). PyNite statiği ile cerceve.py arasındaki ΔN ≤ %0,7. Burkulma cerceve.py ile, 36 LC/koşu.
+  - **Bilezik düzeni (X üst ucu bilezikte, DL-3 alt dil), t8: S_b 3,44 / 4,35 / 4,00 / 3,76** (H1000/1250/1500/1750). Belirleyici LC'ler: H1000'de K1b uç, diğerlerinde K1a y. t7: 3,07 / 3,88 / 3,57 / 3,35. Lama 30×3 min **2,83** (H1750 K4x), basma ≥ 7,4, λ_sis ≥ 13,1, bilezik pimi 13,7.
+  - **Yeni bulgu, burulma:** L açık kesitte oturak kaçıklığı ile K4 kuvveti birlikte S_vM 2,56 (t8) / **2,00 (t7)** veriyor → t7 elendi (Kerem).
+  - **K-58 (X üst düğümü sabit z 1750) RED:** Emre CAD geometrisiyle t8 1,60 / 1,62 / 1,80 / 2,30. Belirleyici LC-K4y; bilezik açıklık ortasında, M 1,85 kN·m. Dil 35'e çekilirse de RED. İki katlı X: H ≥ 1500 RED. → **K-60** (Kerem): X üst ucu bilezikte kalır, yarım lama takımı.
+  - 12-07 el hesabına göre fark: −%7 (H1000) / +%1. Lama 3,03 → 2,83.
+  - **500/750:** dikme +%3 (K1a yükten bağımsız) → Selin'in TAHMİN'i dikme için doğrulandı. Lama, burulma ve ankraj 500'de +%50, ama 750 zaten geçiyor.
+  - **Ankraj kalkması 11,1 kN (H1750) → ≥ 22,1 kN** → K-61 ile 22,2 kN kabul edildi.
+  - **Teleskop 19/13 (`ddl8_teleskop.py`):** tasarım zarfında bütün seçenekler RED (≤ 2,30). Mutlak 13 mm sınırında (pay 0) L100×6 3,71 / 3,32 / 3,09 / 2,94 → H1750 RED, 19,4 kg. Önerim: teleskop yok.
+  - FEA: yapılmadı (topoloji değişti) → FEA bekliyor.
+- Ürettiğim dosyalar: `analiz/ddl8_cerceve.py`, `analiz/ddl8_teleskop.py`, `analiz/sonuclar/ddl8_cerceve.md`, `analiz/sonuclar/ddl8_cerceve.json`, `analiz/sonuclar/ddl8_teleskop.json`.
+- Ofis görüşmeleri:
+  - Emre: kesit önerisi ve geometri isteği gönderdim. Emre CAD değerlerini verdi (ped 37,3/38,3; X dilleri 125; z −100/1750; UB pimleri; zemin −144, kavrama −27; ünite 57,3 kg) → CAD varyantı.
+  - Kerem: DL-3 (lama dili), K-58 sorusu → z referansı KARAR (1750, palet üstü); K-58 RED sonucunu ilettim → K-60 (X bilezikte, yarım lama + orta plaka) ve t7 elendi; teleskop sonucu → §22.6; ankraj 22,1 → K-61 22,2 kN; K-59 keskin köşe → düzeltme gerekmez (kesit zaten keskin); 12-10 FEA önceliği onaylandı.
+- Varsayımlar / TAHMİN'ler: K2b komşu köşe payı %20 × 1,5; yakalama 7,5; bilezik–dikme rijit; lama üst pimi H − 40; gevşek lama rijitliği 1e-4; ek kırığı 0,5/150; orta ek bölgesi tam L kabul edildi; teleskop tablosu kapalı form; bilezik pimi çift kesme.
+- Açık sorular ve riskler:
+  1. Orta ek yarım bindirme S ≈ 1,7–2,2 (TAHMİN, kritik).
+  2. Burulma payı %28.
+  3. K-60 orta plaka koşulmadı (eşdeğer olması beklenir).
+  4. LC-F2 (8 mm) yapılmadı.
+  5. K58 H1250'de λ 0,14 mekanizma artefaktı incelenmedi (RED varyant).
+  6. CAD_X2 doğrulanmadı.
+- Sonraki adım (12-10): CalculiX FEA, 2 mesh: 1) bilezik + burulma, 2) orta ek, 3) orta düğüm plakası. K-60 orta plakalı çerçeve koşusu. LC-F2. Ayşe'ye T-DD4…6.
+
 ## 2026-12-08 01:50 — Ağırlık karar paketi: Al seçenekleri emniyet koşusu, modül, DD-L8
 - Görev: Selin (vardiya), Sami S-3: ağırlık karar paketi emniyet payı (seçenek 0–5), Elif ile ortak `docs/agirlik-karar-paketi.md` §4.
 - Yaptıklarım:

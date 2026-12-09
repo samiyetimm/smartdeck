@@ -1,0 +1,930 @@
+[
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L70×70×4 iç içe",
+  "t": 4.0,
+  "a": 70,
+  "yigin_mm": 9.0,
+  "rho": 0.76,
+  "S_b": [
+   1.11,
+   0.99,
+   0.92,
+   0.87
+  ],
+  "S_b_brut": [
+   1.9,
+   1.69,
+   1.57,
+   1.49
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.87,
+  "gecer": false,
+  "kg_dikme": 9.1
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L80×80×4 iç içe",
+  "t": 4.0,
+  "a": 80,
+  "yigin_mm": 9.0,
+  "rho": 0.68,
+  "S_b": [
+   1.17,
+   1.05,
+   0.98,
+   0.93
+  ],
+  "S_b_brut": [
+   2.53,
+   2.25,
+   2.09,
+   1.98
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.93,
+  "gecer": false,
+  "kg_dikme": 10.4
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L90×90×4 iç içe",
+  "t": 4.0,
+  "a": 90,
+  "yigin_mm": 9.0,
+  "rho": 0.61,
+  "S_b": [
+   1.22,
+   1.09,
+   1.02,
+   0.97
+  ],
+  "S_b_brut": [
+   3.25,
+   2.9,
+   2.69,
+   2.55
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.97,
+  "gecer": false,
+  "kg_dikme": 11.7
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L100×100×4 iç içe",
+  "t": 4.0,
+  "a": 100,
+  "yigin_mm": 9.0,
+  "rho": 0.56,
+  "S_b": [
+   1.26,
+   1.13,
+   1.05,
+   1.0
+  ],
+  "S_b_brut": [
+   4.07,
+   3.62,
+   3.36,
+   3.19
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.0,
+  "gecer": false,
+  "kg_dikme": 13.0
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L70×70×4.5 iç içe",
+  "t": 4.5,
+  "a": 70,
+  "yigin_mm": 10.0,
+  "rho": 0.84,
+  "S_b": [
+   1.49,
+   1.33,
+   1.24,
+   1.18
+  ],
+  "S_b_brut": [
+   2.12,
+   1.89,
+   1.75,
+   1.65
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.18,
+  "gecer": false,
+  "kg_dikme": 10.1
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L80×80×4.5 iç içe",
+  "t": 4.5,
+  "a": 80,
+  "yigin_mm": 10.0,
+  "rho": 0.75,
+  "S_b": [
+   1.59,
+   1.43,
+   1.33,
+   1.26
+  ],
+  "S_b_brut": [
+   2.82,
+   2.51,
+   2.33,
+   2.21
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.26,
+  "gecer": false,
+  "kg_dikme": 11.6
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L90×90×4.5 iç içe",
+  "t": 4.5,
+  "a": 90,
+  "yigin_mm": 10.0,
+  "rho": 0.68,
+  "S_b": [
+   1.67,
+   1.5,
+   1.4,
+   1.33
+  ],
+  "S_b_brut": [
+   3.62,
+   3.23,
+   3.0,
+   2.84
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.33,
+  "gecer": false,
+  "kg_dikme": 13.1
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L100×100×4.5 iç içe",
+  "t": 4.5,
+  "a": 100,
+  "yigin_mm": 10.0,
+  "rho": 0.62,
+  "S_b": [
+   1.74,
+   1.56,
+   1.45,
+   1.38
+  ],
+  "S_b_brut": [
+   4.54,
+   4.04,
+   3.75,
+   3.56
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.38,
+  "gecer": false,
+  "kg_dikme": 14.6
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L70×70×5 iç içe",
+  "t": 5.0,
+  "a": 70,
+  "yigin_mm": 11.0,
+  "rho": 0.91,
+  "S_b": [
+   1.93,
+   1.73,
+   1.6,
+   1.52
+  ],
+  "S_b_brut": [
+   2.32,
+   2.07,
+   1.92,
+   1.82
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.52,
+  "gecer": false,
+  "kg_dikme": 11.2
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L80×80×5 iç içe",
+  "t": 5.0,
+  "a": 80,
+  "yigin_mm": 11.0,
+  "rho": 0.82,
+  "S_b": [
+   2.09,
+   1.87,
+   1.74,
+   1.65
+  ],
+  "S_b_brut": [
+   3.1,
+   2.76,
+   2.56,
+   2.43
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.65,
+  "gecer": false,
+  "kg_dikme": 12.9
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L90×90×5 iç içe",
+  "t": 5.0,
+  "a": 90,
+  "yigin_mm": 11.0,
+  "rho": 0.74,
+  "S_b": [
+   2.21,
+   1.97,
+   1.84,
+   1.75
+  ],
+  "S_b_brut": [
+   3.99,
+   3.55,
+   3.3,
+   3.13
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.75,
+  "gecer": false,
+  "kg_dikme": 14.6
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L100×100×5 iç içe",
+  "t": 5.0,
+  "a": 100,
+  "yigin_mm": 11.0,
+  "rho": 0.68,
+  "S_b": [
+   2.3,
+   2.06,
+   1.92,
+   1.83
+  ],
+  "S_b_brut": [
+   5.0,
+   4.45,
+   4.13,
+   3.92
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.83,
+  "gecer": false,
+  "kg_dikme": 16.2
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L70×70×5.5 iç içe",
+  "t": 5.5,
+  "a": 70,
+  "yigin_mm": 12.0,
+  "rho": 0.98,
+  "S_b": [
+   2.42,
+   2.16,
+   2.01,
+   1.9
+  ],
+  "S_b_brut": [
+   2.53,
+   2.25,
+   2.09,
+   1.98
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.9,
+  "gecer": false,
+  "kg_dikme": 12.3
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L80×80×5.5 iç içe",
+  "t": 5.5,
+  "a": 80,
+  "yigin_mm": 12.0,
+  "rho": 0.88,
+  "S_b": [
+   2.64,
+   2.36,
+   2.2,
+   2.08
+  ],
+  "S_b_brut": [
+   3.37,
+   3.01,
+   2.79,
+   2.64
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.08,
+  "gecer": false,
+  "kg_dikme": 14.1
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L90×90×5.5 iç içe",
+  "t": 5.5,
+  "a": 90,
+  "yigin_mm": 12.0,
+  "rho": 0.8,
+  "S_b": [
+   2.82,
+   2.52,
+   2.35,
+   2.23
+  ],
+  "S_b_brut": [
+   4.34,
+   3.87,
+   3.6,
+   3.41
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.23,
+  "gecer": false,
+  "kg_dikme": 16.0
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L100×100×5.5 iç içe",
+  "t": 5.5,
+  "a": 100,
+  "yigin_mm": 12.0,
+  "rho": 0.74,
+  "S_b": [
+   2.96,
+   2.65,
+   2.47,
+   2.35
+  ],
+  "S_b_brut": [
+   5.45,
+   4.86,
+   4.51,
+   4.27
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.35,
+  "gecer": false,
+  "kg_dikme": 17.8
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L70×70×6 iç içe",
+  "t": 6.0,
+  "a": 70,
+  "yigin_mm": 13.0,
+  "rho": 1.0,
+  "S_b": [
+   2.72,
+   2.43,
+   2.26,
+   2.13
+  ],
+  "S_b_brut": [
+   2.72,
+   2.43,
+   2.26,
+   2.13
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.13,
+  "gecer": false,
+  "kg_dikme": 13.4
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L80×80×6 iç içe",
+  "t": 6.0,
+  "a": 80,
+  "yigin_mm": 13.0,
+  "rho": 0.95,
+  "S_b": [
+   3.26,
+   2.91,
+   2.7,
+   2.56
+  ],
+  "S_b_brut": [
+   3.64,
+   3.25,
+   3.01,
+   2.85
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.56,
+  "gecer": false,
+  "kg_dikme": 15.4
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L90×90×6 iç içe",
+  "t": 6.0,
+  "a": 90,
+  "yigin_mm": 13.0,
+  "rho": 0.86,
+  "S_b": [
+   3.51,
+   3.13,
+   2.92,
+   2.77
+  ],
+  "S_b_brut": [
+   4.69,
+   4.18,
+   3.89,
+   3.68
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.77,
+  "gecer": false,
+  "kg_dikme": 17.4
+ },
+ {
+  "zarf": "mutlak 19/13",
+  "kesit": "L100×100×6 iç içe",
+  "t": 6.0,
+  "a": 100,
+  "yigin_mm": 13.0,
+  "rho": 0.79,
+  "S_b": [
+   3.71,
+   3.32,
+   3.09,
+   2.94
+  ],
+  "S_b_brut": [
+   5.89,
+   5.25,
+   4.88,
+   4.62
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 2.94,
+  "gecer": false,
+  "kg_dikme": 19.4
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L70×70×4 iç içe",
+  "t": 4.0,
+  "a": 70,
+  "yigin_mm": 9.0,
+  "rho": 0.76,
+  "S_b": [
+   1.11,
+   0.99,
+   0.92,
+   0.87
+  ],
+  "S_b_brut": [
+   1.9,
+   1.69,
+   1.57,
+   1.49
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.87,
+  "gecer": false,
+  "kg_dikme": 9.1
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L80×80×4 iç içe",
+  "t": 4.0,
+  "a": 80,
+  "yigin_mm": 9.0,
+  "rho": 0.68,
+  "S_b": [
+   1.17,
+   1.05,
+   0.98,
+   0.93
+  ],
+  "S_b_brut": [
+   2.53,
+   2.25,
+   2.09,
+   1.98
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.93,
+  "gecer": false,
+  "kg_dikme": 10.4
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L90×90×4 iç içe",
+  "t": 4.0,
+  "a": 90,
+  "yigin_mm": 9.0,
+  "rho": 0.61,
+  "S_b": [
+   1.22,
+   1.09,
+   1.02,
+   0.97
+  ],
+  "S_b_brut": [
+   3.25,
+   2.9,
+   2.69,
+   2.55
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 0.97,
+  "gecer": false,
+  "kg_dikme": 11.7
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L100×100×4 iç içe",
+  "t": 4.0,
+  "a": 100,
+  "yigin_mm": 9.0,
+  "rho": 0.56,
+  "S_b": [
+   1.26,
+   1.13,
+   1.05,
+   1.0
+  ],
+  "S_b_brut": [
+   4.07,
+   3.62,
+   3.36,
+   3.19
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.0,
+  "gecer": false,
+  "kg_dikme": 13.0
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L70×70×4.5 iç içe",
+  "t": 4.5,
+  "a": 70,
+  "yigin_mm": 10.0,
+  "rho": 0.84,
+  "S_b": [
+   1.49,
+   1.33,
+   1.24,
+   1.18
+  ],
+  "S_b_brut": [
+   2.12,
+   1.89,
+   1.75,
+   1.65
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.18,
+  "gecer": false,
+  "kg_dikme": 10.1
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L80×80×4.5 iç içe",
+  "t": 4.5,
+  "a": 80,
+  "yigin_mm": 10.0,
+  "rho": 0.75,
+  "S_b": [
+   1.59,
+   1.43,
+   1.33,
+   1.26
+  ],
+  "S_b_brut": [
+   2.82,
+   2.51,
+   2.33,
+   2.21
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.26,
+  "gecer": false,
+  "kg_dikme": 11.6
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L90×90×4.5 iç içe",
+  "t": 4.5,
+  "a": 90,
+  "yigin_mm": 10.0,
+  "rho": 0.68,
+  "S_b": [
+   1.67,
+   1.5,
+   1.4,
+   1.33
+  ],
+  "S_b_brut": [
+   3.62,
+   3.23,
+   3.0,
+   2.84
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.33,
+  "gecer": false,
+  "kg_dikme": 13.1
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L100×100×4.5 iç içe",
+  "t": 4.5,
+  "a": 100,
+  "yigin_mm": 10.0,
+  "rho": 0.62,
+  "S_b": [
+   1.74,
+   1.56,
+   1.45,
+   1.38
+  ],
+  "S_b_brut": [
+   4.54,
+   4.04,
+   3.75,
+   3.56
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.38,
+  "gecer": false,
+  "kg_dikme": 14.6
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L70×70×5 iç içe",
+  "t": 5.0,
+  "a": 70,
+  "yigin_mm": 11.0,
+  "rho": 0.91,
+  "S_b": [
+   1.93,
+   1.73,
+   1.6,
+   1.52
+  ],
+  "S_b_brut": [
+   2.32,
+   2.07,
+   1.92,
+   1.82
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.52,
+  "gecer": false,
+  "kg_dikme": 11.2
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L80×80×5 iç içe",
+  "t": 5.0,
+  "a": 80,
+  "yigin_mm": 11.0,
+  "rho": 0.82,
+  "S_b": [
+   2.09,
+   1.87,
+   1.74,
+   1.65
+  ],
+  "S_b_brut": [
+   3.1,
+   2.76,
+   2.56,
+   2.43
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.65,
+  "gecer": false,
+  "kg_dikme": 12.9
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L90×90×5 iç içe",
+  "t": 5.0,
+  "a": 90,
+  "yigin_mm": 11.0,
+  "rho": 0.74,
+  "S_b": [
+   2.21,
+   1.97,
+   1.84,
+   1.75
+  ],
+  "S_b_brut": [
+   3.99,
+   3.55,
+   3.3,
+   3.13
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.75,
+  "gecer": false,
+  "kg_dikme": 14.6
+ },
+ {
+  "zarf": "tasarım 16/11 (K-59)",
+  "kesit": "L100×100×5 iç içe",
+  "t": 5.0,
+  "a": 100,
+  "yigin_mm": 11.0,
+  "rho": 0.68,
+  "S_b": [
+   2.3,
+   2.06,
+   1.92,
+   1.83
+  ],
+  "S_b_brut": [
+   5.0,
+   4.45,
+   4.13,
+   3.92
+  ],
+  "kritik": [
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)",
+   "LC-K1a forklift z400 (x)"
+  ],
+  "min": 1.83,
+  "gecer": false,
+  "kg_dikme": 16.2
+ }
+]
