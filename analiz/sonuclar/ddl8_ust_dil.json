@@ -1,0 +1,60 @@
+{
+ "kosular": {
+  "alt70_ust70_H1750": {
+   "S_b": [
+    3.341,
+    "LC-K4y sürtme +"
+   ],
+   "S_vM": [
+    2.66,
+    "LC-K4y sürtme +"
+   ],
+   "lama": [
+    2.99,
+    "LC-K4x sürtme +"
+   ],
+   "eleman": "DB0_740",
+   "M": 0.674
+  },
+  "alt70_ust113_H1500": {
+   "S_b": [
+    2.882,
+    "LC-K4y sürtme +"
+   ],
+   "S_vM": [
+    2.78,
+    "LC-K4y sürtme +"
+   ],
+   "lama": [
+    3.37,
+    "LC-K4x sürtme +"
+   ],
+   "eleman": "DB0_740",
+   "M": 0.911
+  },
+  "alt70_ust113_H1750": {
+   "S_b": [
+    2.413,
+    "LC-K4y sürtme +"
+   ],
+   "S_vM": [
+    2.66,
+    "LC-K4y sürtme −"
+   ],
+   "lama": [
+    3.02,
+    "LC-K4x sürtme −"
+   ],
+   "eleman": "DB0_740",
+   "M": 1.047
+  }
+ },
+ "UB_lama_Lb117": {
+  "N_kN": 3.48,
+  "alfa": 0.48
+ },
+ "UB_lama_Lb14": {
+  "N_kN": 3.48,
+  "alfa": 0.52
+ }
+}

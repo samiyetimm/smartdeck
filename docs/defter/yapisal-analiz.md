@@ -35,6 +35,8 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   - S_vM ≥ 2,64 (e 70).
   - İ-37 el hesabı (`ddl8_i37.py`): N 3,62 kN. Pim kesmesi S 6,25 ve ezilme S 5,97 GEÇER. **175 mm yalnız-lama bölgesi α 0,43 RED** (kaçıklık 17,5 / 21 mm; yorum TAHMİN, Emre teyit etmeli).
   - Ofis: Kerem ve Emre'ye BİLGİ gönderildi.
+  - EK-2 (`ddl8_ust_dil.py`): Emre bildirdi, üst dil kaçıklığı CAD'de 112–113 (benim 35 TAHMİN'im yanlıştı). Alt 70 ile: üst 70 → H1750 3,34 GEÇER; üst 113 → H1500 2,88 / H1750 2,41 RED → üst dil de e ≤ 70 olmalı. CAD v0.1 olduğu haliyle RED.
+  - İ-37 düzeltme: UB-02 yalnız-kanat bölgesi 14 mm. UB-01'de 117 mm, α 0,48 RED (belirleyici N·e momenti). UB-02 şüpheli. Emre (b) yatay pimli kulak çizecek.
 - DÜZELTME (Kerem İ-36, kayıttan sonra): GEÇER değerleri (3,44 / 4,35 / 4,00 / 3,76) "bilezik" varyantına ait. Bu varyantta X alt düğümü kavrama dilinde, z −30, kaçıklık 35 (12-07 TAHMİN). Emre'nin CAD v0.1'inde ise alt düğüm dikmede, z −100, kaçıklık 113. **CAD-K60 (CAD geometrisi + X üst ucu bilezikte) koşulmadı.** Bu yüzden K-60 düzeninin GEÇER hükmü CAD koşusuna kadar ŞARTLI. 12-10 sırası (Kerem): 1) K-62 geometrisiyle CAD-K60 koşusu + UB-02 → ped pimi yolu (İ-37), 2) FEA bilezik burulması, 3) orta ek (İ-38), 4) kavrama ≥ 22,2 kN ahşap. Ek (Kerem): K-62 dili L'ye YAKLAŞTIRIR. Düğüm kısa uçta y ≈ 60–85, uzun kenarda x ≈ 60–120, z −122…−44 olur; kaçıklık azalır ya da aynı kalır. Benim "büyütür" yorumum yanlıştı. CAD-K60'ta dil kaçıklığı parametre olarak koşulacak (35 / 70 / 113 mm), çıkan sınır değer Emre'ye verilecek.
 
 ## 2026-12-08 01:50 — Ağırlık karar paketi: Al seçenekleri emniyet koşusu, modül, DD-L8

@@ -126,3 +126,16 @@ Yöntem 12-07 ile aynı (kapalı form, mod ii, δ 2,0 / L_ov 250 TAHMİN, EN 199
   - (b) Pimi L ağırlık merkezi hizasına almak: düşey pim yerine yatay pimli bir kulak.
   - (c) Uç bölgeye ≥ 8 mm takviye plakası.
 - Seçilen çözüm el hesabıyla yeniden kontrol edilecek.
+
+### EK-2 (Emre v0.1 cevabı sonrası) — üst dil kaçıklığı ve İ-37 düzeltmesi (`analiz/ddl8_ust_dil.py` → `ddl8_ust_dil.json`)
+- **Üst dil kaçıklığı:** CAD v0.1'de üst X düğümü kısa uçta (−8,5; 125, z H − 45), uzun kenarda (125; −7,5). Kaçıklık ≈ 112–113 mm; EK'teki 35 mm TAHMİN'i yanlıştı. Alt e 70 sabit tutularak:
+  - üst e 70: H1750 **3,34 GEÇER**
+  - üst e 113: H1500 **2,88**, H1750 **2,41 RED**
+  - Belirleyici LC-K4y, orta ek bölgesi (z 740). → **Üst dil de e ≤ 70 olmalı** (kısa uç y ≤ 84, uzun kenar x ≤ 82). Emre bilezik gövdesine (y 71,5…74,5) almayı 12-10'da çizecek. EK tablosunun e 35 satırı üst dil 35 kabulüyle koşuldu; CAD v0.1'in kendi değerleri (üst ve alt 113) RED.
+- **İ-37 düzeltmesi (Emre):**
+  - v0.1'de UB-02 dikey kanadı x 72'den başlıyor. Yalnız-yatay-kanat bölgesi pimden 14 mm.
+  - **UB-01'de bölge 117 mm** (bilezik X dili y 74…170'i dolduruyor).
+  - Kısa uç kirişi N 3,48 kN; kaçıklık 17,5 / 21 mm. α: 117 mm'de **0,48**, 14 mm'de 0,52.
+  - Belirleyici olan boy değil, kaçıklık momenti (N·e). UB-02'de ped teması bu momenti kısmen karşılayabilir (TAHMİN, FEA ya da detay gerekli).
+  - **UB-01 RED, UB-02 şüpheli.**
+- **Çözüm:** Emre'nin tercihi (b), pimi L ağırlık merkezi hizasında yatay pimli kulağa almak. Çizildikten sonra el hesabıyla kontrol edilecek.
