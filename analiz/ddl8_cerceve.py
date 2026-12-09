@@ -52,11 +52,24 @@ GEOM = dict(
     lama_uzun=(35.0, -5.0),   # uzun kenar lama pim noktası: L-levha düzleminde yarıkta (TAHMİN)
     delik_y=31.0,            # bilezik pim deliği Ø10,5 merkezi S-levhada (y; kanat ortası, TAHMİN)
     d0=10.5,
+    x_sabit=True, z_xust=1750.0,   # K-58: X üst düğümü dikmede sabit, z 1750 (palet üstü, Kerem KARAR 12-09)
     delta_ek=0.5, Lov_ek=150.0,   # orta ek kırığı (12-07 TAHMİN)
     lama_kisa_kesit=(40.0, 3.0), lama_uzun_kesit=(30.0, 3.0),
 )
 HK4, Z_K4, HK1, HK1B = 3.7, 60.0, 2.5, 1.0   # §14.4 (K4: μ·W, μ = 0,5 → kütleyle ölçeklenir)
 MU_K4 = 0.5
+
+
+GEOM_CAD = dict(GEOM, cad=True,
+    oturak=(37.3 + 7.5, 38.3 + 7.5),   # Emre: ped merkezi (37,3; 38,3) + yakalama 7,5 (TAHMİN)
+    z_taban=-144.0, z_kavrama=-27.0,   # zemine basar; kavrama sürgü dili z −31…−23
+    z_lama_alt=-100.0, z_xust=1750.0,  # X sabit düğümler (K-58, Emre)
+    lama_kisa=(-8.5, 125.0),           # kısa uç düğüm (lama x −10…−7 orta), y 125 (dil dikmeye kaynaklı)
+    lama_uzun=(125.0, -6.5),           # uzun kenar düğüm x 125, lama y −8…−5
+    kiris_k=(18.0, 58.0), kiris_u=(58.0, 18.0),   # UB-01 / UB-02 ped pimleri
+    dz_lama_ust=-40.0,                 # UB kirişleri z H−70…H−10 → ağırlık merkezi ≈ H−40
+    z_ek=740.0,                        # orta ek z 680…800
+)
 
 
 def koseler():
@@ -115,6 +128,9 @@ def lama(b, t):
 
 
 # ---------------------------------------------------------------- model tanımı (nötr)
+MESNET = {}   # düğüm → (DX, DY, DZ, RX, RY, RZ); model_tanim doldurur
+
+
 def model_tanim(H, g):
     """Düğüm ve eleman listesi. Eleman: (ad, i, j, kesit_adı, tip, grup, ref_u)."""
     dk = dikme_kesit(g)
@@ -122,11 +138,15 @@ def model_tanim(H, g):
                rijit=RIJIT, kiris=yassi_boru(15, 80, 2), basma=L_ayri(60, 40, 4),
                lk=lama(*g["lama_kisa_kesit"]), lu=lama(*g["lama_uzun_kesit"]))
     N, M = {}, []
-    zl_u = H + g["dz_lama_ust"]
+    # K-58 (Kerem 12-09): X üst düğümü dikmede SABİT z = z_xust (bilezikten bağımsız); bilezik H'de kayar,
+    # ped + kiriş/basma çubuğunu taşır. x_sabit = False → eski düzen (X üst pimi bilezikte, H + dz).
+    zl_u = g["z_xust"] if g.get("x_sabit") else H + g["dz_lama_ust"]
     for c in koseler():
         ad = c[0]
         cen = (dk["xc"], dk["yc"])
-        zs = sorted(set([0.0, 400.0, g["z_ek"], zl_u, H, g["z_tepe"]]))
+        zs = sorted(set([0.0, 400.0, g["z_ek"], zl_u, H, g["z_tepe"]] + ([H + g["dz_lama_ust"]] if g.get("x_sabit") else [])
+                        + ([g["z_taban"], g["z_kavrama"], g["z_lama_alt"]] if g.get("cad") else [])
+                        + ([g["z_xorta"]] if g.get("z_xorta") else [])))
         zs = [z for z in zs if z <= g["z_tepe"]]
         for z in zs:
             N[f"{ad}_z{z:.0f}"] = gl(c, cen, z)
@@ -140,20 +160,46 @@ def model_tanim(H, g):
         for tip, p in (("k", g["lama_kisa"]), ("u", g["lama_uzun"])):
             N[f"{ad}_l{tip}u"] = gl(c, p, zl_u)
             M.append((f"R{ad}_l{tip}u", f"{ad}_z{zl_u:.0f}", f"{ad}_l{tip}u", "rijit", "rijit", "rijit", None))
+            # kiriş/basma uç noktası bilezikte (H + dz)
+            zb = H + g["dz_lama_ust"]
+            if g.get("x_sabit"):
+                N[f"{ad}_b{tip}"] = gl(c, g["kiris_k" if tip == "k" else "kiris_u"] if g.get("cad") else p, zb)
+                M.append((f"R{ad}_b{tip}", f"{ad}_z{zb:.0f}", f"{ad}_b{tip}", "rijit", "rijit", "rijit", None))
             N[f"{ad}_l{tip}a"] = gl(c, p, g["z_lama_alt"])      # kavrama dili: ayrı mesnet (DL-3)
+            if g.get("z_xorta"):   # iki katlı X: ara düğüm dikmede (öneri)
+                N[f"{ad}_l{tip}m"] = gl(c, p, g["z_xorta"])
+                M.append((f"R{ad}_l{tip}m", f"{ad}_z{g['z_xorta']:.0f}", f"{ad}_l{tip}m", "rijit", "rijit", "rijit", None))
+            if g.get("cad"):   # Emre CAD: alt düğüm dili dikmeye kaynaklı (z −100), rijit
+                M.append((f"R{ad}_l{tip}a", f"{ad}_z{g['z_lama_alt']:.0f}", f"{ad}_l{tip}a", "rijit", "rijit", "rijit", None))
             # lama üst noktası bilezikte de rijit: z_lama_üst düğümü dikme üzerinde; bilezik ↔ dikme rijit kabul
-    # X lamaları (yalnız çekme, mafsallı)
-    for u in ("0", "1"):                     # kısa uç: A_u ↔ B_u
-        M.append((f"LK{u}a", f"A{u}_lka", f"B{u}_lku", "lk", "lama", "lama_kisa", None))
-        M.append((f"LK{u}b", f"B{u}_lka", f"A{u}_lku", "lk", "lama", "lama_kisa", None))
-    for s in ("A", "B"):                     # uzun kenar: s0 ↔ s1
-        M.append((f"LU{s}a", f"{s}0_lua", f"{s}1_luu", "lu", "lama", "lama_uzun", None))
-        M.append((f"LU{s}b", f"{s}1_lua", f"{s}0_luu", "lu", "lama", "lama_uzun", None))
+    # X lamaları (yalnız çekme, mafsallı); z_xorta varsa iki panel (a/b alt, c/d üst)
+    pan = [("a", "m", "ab"), ("m", "u", "cd")] if g.get("z_xorta") else [("a", "u", "ab")]
+    for lo, hi, nm in pan:
+        for u in ("0", "1"):                 # kısa uç: A_u ↔ B_u
+            M.append((f"LK{u}{nm[0]}", f"A{u}_lk{lo}", f"B{u}_lk{hi}", "lk", "lama", "lama_kisa", None))
+            M.append((f"LK{u}{nm[1]}", f"B{u}_lk{lo}", f"A{u}_lk{hi}", "lk", "lama", "lama_kisa", None))
+        for s_ in ("A", "B"):                # uzun kenar: s0 ↔ s1
+            M.append((f"LU{s_}{nm[0]}", f"{s_}0_lu{lo}", f"{s_}1_lu{hi}", "lu", "lama", "lama_uzun", None))
+            M.append((f"LU{s_}{nm[1]}", f"{s_}1_lu{lo}", f"{s_}0_lu{hi}", "lu", "lama", "lama_uzun", None))
     # kısa uç üst kirişi ve uzun kenar basma çubuğu: lama üst pim noktalarına (bilezik üzerinde) mafsallı
     for u in ("0", "1"):
-        M.append((f"KK{u}", f"A{u}_lku", f"B{u}_lku", "kiris", "kiris", "kiris", None))
+        bk = "bk" if g.get("x_sabit") else "lku"
+        M.append((f"KK{u}", f"A{u}_{bk}", f"B{u}_{bk}", "kiris", "kiris", "kiris", None))
     for s in ("A", "B"):
-        M.append((f"BU{s}", f"{s}0_luu", f"{s}1_luu", "basma", "basma", "basma", None))
+        bu = "bu" if g.get("x_sabit") else "luu"
+        M.append((f"BU{s}", f"{s}0_{bu}", f"{s}1_{bu}", "basma", "basma", "basma", None))
+    MESNET.clear()
+    cad = g.get("cad")
+    for c in koseler():
+        ad = c[0]
+        if cad:
+            # Emre CAD 12-09: dikme zemine basar (z −144, düşey + kalkma kavrama üzerinden), kavrama z −27 yanal + burulma
+            MESNET[f"{ad}_z{g['z_taban']:.0f}"] = (False, False, True, False, False, False)
+            MESNET[f"{ad}_z{g['z_kavrama']:.0f}"] = (True, True, False, False, False, True)
+        else:
+            MESNET[f"{ad}_z0"] = (True, True, True, False, False, True)
+            for tip in ("k", "u"):
+                MESNET[f"{ad}_l{tip}a"] = (True,) * 6
     return N, M, sec, dk
 
 
@@ -259,7 +305,7 @@ def pynite_coz(N, M, sec, yuk, max_it=20):
     (gevşek lama, Ncr ≈ 60 N) yeniden çözülür (PyNite tension_only tam silme yapıyor → saf düşey yükte
     yatıklık mekanizması, tekil matris)."""
     pasif = set()
-    for _ in range(max_it):
+    for it_ in range(max_it):
         m = FEModel3D()
         m.add_material("S", E, G, 0.3, 7.85e-6)
         for ad, s in sec.items():
@@ -272,27 +318,20 @@ def pynite_coz(N, M, sec, yuk, max_it=20):
             m.add_member(ad, i, j, "S", s + ("_off" if ad in pasif else ""), rotation=rot)
             if tip in ("lama", "kiris", "basma"):
                 m.def_releases(ad, Rxi=True, Ryi=True, Rzi=True, Ryj=True, Rzj=True)
-        for ad in N:
-            if ad.endswith("_z0"):
-                m.def_support(ad, True, True, True, False, False, True)
-            if ad.endswith("_lka") or ad.endswith("_lua"):
-                m.def_support(ad, True, True, True, True, True, True)
+        for ad, dof in MESNET.items():
+            m.def_support(ad, *dof)
         for nd, f in yuk.items():
             for k, dname in enumerate(("FX", "FY", "FZ", "MX", "MY", "MZ")):
                 if abs(f[k]) > 0:
                     m.add_node_load(nd, dname, float(f[k]), case="L")
         m.add_load_combo("C", {"L": 1.0})
         m.analyze(check_statics=False, check_stability=False, sparse=False)
-        yeni = set()
+        yeni = set(pasif) if it_ >= 8 else set()      # 8. iterasyondan sonra pasif küme yalnız büyür (salınım önlemi)
         for ad, i, j, s, tip, grup, ref in M:
             if tip == "lama":
                 Nl = -float(np.asarray(m.members[ad].f("C")).ravel()[0])
-                if (ad in pasif and Nl > -1e-9 and False) or Nl < -1e-6:
+                if Nl < -1e-6 or (ad in pasif and Nl <= 0):
                     yeni.add(ad)
-                elif ad in pasif:
-                    # pasif lamada uzama varsa (çekme) yeniden aktif
-                    if Nl <= 0:
-                        yeni.add(ad)
         if yeni == pasif:
             break
         pasif = yeni
@@ -310,8 +349,8 @@ def pynite_coz(N, M, sec, yuk, max_it=20):
             assert abs(abs(ez @ u) - 1) < 1e-6, "dikme yerel ekseni simetri eksenine hizalı değil"
         out[ad] = dict(N=-f[0] if ad not in pasif else 0.0, fg=fg, pasif=ad in pasif)
     R = {}
-    for ad in N:
-        if ad.endswith("_z0") or ad.endswith("_lka") or ad.endswith("_lua"):
+    for ad in MESNET:
+        if True:
             k = ad.split("_")[0]
             R.setdefault(k, np.zeros(3))
             R[k] += np.array([m.nodes[ad].RxnFX["C"], m.nodes[ad].RxnFY["C"], m.nodes[ad].RxnFZ["C"]])
@@ -336,11 +375,8 @@ def numpy_model(N, M, sec):
             md.cubuk(idx[i], idx[j], sd, n=n, ad=ad, grup=grup, mafsal_i=tip in ("kiris", "basma"),
                      mafsal_j=tip in ("kiris", "basma"), ref=r)
             eidx[ad] = list(range(n0, len(md.eleman)))
-    for ad in N:
-        if ad.endswith("_z0"):
-            md.sabitle(idx[ad], (0, 1, 2, 5))
-        if ad.endswith("_lka") or ad.endswith("_lua"):
-            md.sabitle(idx[ad], (0, 1, 2, 3, 4, 5))
+    for ad, dof in MESNET.items():
+        md.sabitle(idx[ad], tuple(k for k in range(6) if dof[k]))
     return md, idx, eidx
 
 
@@ -353,7 +389,7 @@ def numpy_coz(md, idx, eidx, yuk, pasif):
         e["aktif"] = not (e["cekme"] and e["ad"] in pasif)
     r = md._coz1(yk)
     Nel = r["N"].copy()
-    for yuz in (("LK0a", "LK0b"), ("LK1a", "LK1b"), ("LUAa", "LUAb"), ("LUBa", "LUBb")):
+    for yuz in [(f"{f}a", f"{f}b") for f in ("LK0", "LK1", "LUA", "LUB")] + [(f"{f}c", f"{f}d") for f in ("LK0", "LK1", "LUA", "LUB")]:
         if all(y in pasif for y in yuz):
             for e in md.eleman:
                 if e["ad"] == yuz[0]:
@@ -377,7 +413,8 @@ def dikme_kontrol(H, g, dk, res, lam_dikme, kose):
     c = [x for x in koseler() if x[0] == kose][0]
     sx, sy = c[3], c[4]
     gs, ns = dk["gross"], dk["net"]
-    etot = H / 200 + 0.248 * (g["delta_ek"] / g["Lov_ek"]) * H
+    Lb = max(g["z_xust"], H) if g.get("x_sabit") else H        # tutulu boy: kavrama → X üst düğümü (K-58)
+    etot = Lb / 200 + 0.248 * (g["delta_ek"] / g["Lov_ek"]) * Lb
     nmin = gs["n"]
     uyeler = [(ad, v) for ad, v in res.items() if ad.startswith(f"D{kose}_")]
     Ncomp = max(max(-v["N"], 0.0) for ad, v in uyeler)            # N (+ basınç), en büyük
@@ -391,13 +428,13 @@ def dikme_kontrol(H, g, dk, res, lam_dikme, kose):
             Mt = np.array([sx * Mt[0], sy * Mt[1]])                # köşe yereline
             z0 = float(ad.split("_")[1])
             Nsec = max(-v["N"], 0.0)
-            ek = etot if z0 < H else 0.0
+            ek = etot if z0 < Lb else 0.0
             sig = 0.0
             for sg in (1, -1):
                 sig = max(sig, sigma_egilme(ns, Mt + sg * Ncomp * ek * nmin if ek else Mt))
-            Nuse = Ncomp if z0 < H else Nsec
+            Nuse = Ncomp if z0 < Lb else Nsec
             a = alfa_s(Nuse / 1e3, max(sig, 1e-9) / 1.0 if Nuse > 0 else max(sig, 1e-9), ns["A"],
-                       Ncr if z0 < H else float("inf"), FY) if Nuse > 1e-6 else FY / max(sig, 1e-9)
+                       Ncr if z0 < Lb else float("inf"), FY) if Nuse > 1e-6 else FY / max(sig, 1e-9)
             if worst is None or a < worst["alfa"]:
                 worst = dict(alfa=a, eleman=ad, uc="i" if o == 0 else "j", N_kN=Nuse / 1e3, sig_b=sig,
                              M_kNm=float(np.hypot(*Mt)) / 1e6)
@@ -497,14 +534,23 @@ def ozet(rap):
 def main():
     sonuc = dict(tarih="2026-12-09", yontem="PyNite statik + cerceve.py özdeğer; §13.1.4", geom=GEOM, kosular={})
     satirlar = []
-    plan = [(t, H, 750) for t in (8.0, 7.0) for H in (1000, 1250, 1500, 1750)]
-    plan += [(t, H, 500) for t in (8.0, 7.0) for H in (1500, 1750)]
-    for t, H, m in plan:
-        g = dict(GEOM, t=t)
+    plan = [(t, H, 750, "bilezik") for t in (8.0, 7.0) for H in (1000, 1250, 1500, 1750)]   # K-60 seçilen düzen
+    plan += [(t, H, 500, "bilezik") for t in (8.0, 7.0) for H in (1500, 1750)]
+    plan += [(8.0, H, 750, "CAD") for H in (1000, 1250, 1500, 1750)]                       # K-58 (iptal), Emre CAD
+    plan += [(8.0, H, 750, "K58") for H in (1000, 1250, 1500, 1750)]
+    plan += [(8.0, H, 750, "CAD_X2") for H in (1000, 1250, 1500, 1750)]
+    for t, H, m, var in plan:
+        g = dict(GEOM_CAD if var.startswith("CAD") else GEOM, t=t)
+        if var == "CAD_X2":
+            g["z_xorta"] = 825.0   # iki katlı X öneri: ara düğüm z 825 (bugünkü çapraz noktası), dikmede
+        if var == "bilezik":
+            g["x_sabit"] = False
+        if var == "K58_z1566":
+            g["z_xust"] = 1566.0
         rap, dk = kos(H, m, g)
         oz = ozet(rap)
-        key = f"t{t:g}_H{H}_m{m}"
-        sonuc["kosular"][key] = dict(t=t, H=H, m=m, ozet=oz, lcler=rap,
+        key = f"{var}_t{t:g}_H{H}_m{m}"
+        sonuc["kosular"][key] = dict(varyant=var, t=t, H=H, m=m, ozet=oz, lcler=rap,
                                      kesit=dict(A=round(dk["A"]), A_net=round(dk["A_net"]), Iu=round(dk["Iu"]),
                                                 Iv=round(dk["Iv"]), rho=dk["rho"], kg_m=round(dk["kg_m"], 2)))
         satirlar.append((key, oz))
