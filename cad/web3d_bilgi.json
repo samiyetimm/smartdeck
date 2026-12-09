@@ -1,9 +1,9 @@
 {
- "durum": "TASLAK (2026-12-08) — paket B çelik; v0 dondurma Sami'nin ağırlık ve dikme konumu kararını bekliyor. Kurulum ▶ animasyonu artık gerçek mafsal eksenleriyle (iki ünite, 66,8 s, hareket boyu çakışma yok, min boşluk 1,8 mm). Model yedek yolla (numpy katı ağ); STEP henüz yok.",
+ "durum": "TASLAK (2026-12-09) — YENİ KONSEPT DD-L8 ince dış dikme (Sami kararı b): köşeyi dıştan saran teleskopsuz L80×80×8, kayar oturak bileziği + X çekme lamaları; alt palete kenara kadar yük, standart dorseye 33 set / 66 palet. build123d katı model, STEP var. Emniyet şartlı (son geometriyle çerçeve koşusu 12-10); alt diller forklift çatal açıklığına giriyor (K-62 ile düzeltilecek). Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
  "olcular": [
-  ["Ünite kütlesi", "59,56 kg", "CAD; 4 modüle ayrılırsa en ağır parça 15,2 kg"],
-  ["Katlanmış", "71,3 L", "en uzun 1117 mm"],
-  ["İzinli yük", "750 kg", "H1000–H1500"],
-  ["H1625–H1750", "kullanılmaz", "çelikte RED; Al X seçeneği H1625'i açar"]
+  ["Ünite kütlesi", "56,55 kg", "CAD; 3 modül, en ağır elle taşınan 20,2 kg (≤ 25 kg)"],
+  ["Katlanmış", "105,1 L", "en uzun 1136 mm (teleskop yok)"],
+  ["İzinli yük", "750 kg", "v0 etiketi H1000–H1500; hedef H1000–H1750"],
+  ["H1750", "750 kg şartlı", "S_b 3,76 (≥ 3,0), son geometriyle koşu bekliyor"]
  ]
 }
