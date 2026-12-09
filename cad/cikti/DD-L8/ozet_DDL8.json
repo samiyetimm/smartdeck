@@ -1,6 +1,6 @@
 {
- "tarih": "2026-12-09",
- "durum": "TASLAK (gece 1/2, 2. tur: K-59 kaynaklı L + K-60 hareketli X üst düğümü) · build123d STEP · E. Kaya 2026-12-09 · kontrol eden: — · denetim bekliyor",
+ "tarih": "2026-12-10",
+ "durum": "TASLAK v0.2 (K-62 takoz izi, K-63 rev 1 e ≤ 70, UB yatay kulak, K-64 4 kademe) · build123d STEP · E. Kaya 2026-12-10 · kontrol eden: — · denetim bekliyor",
  "koordinat": "§2: z=0 alt palet üst yüzü, zemin −144",
  "pozlar": {
   "H1750": {
@@ -23,10 +23,13 @@
     "dorse_en_sinir_mm": 2480,
     "x_tasarim_14": false,
     "y_tasarim_9": false,
+    "x_tasarim_16": true,
+    "y_tasarim_11": true,
     "x_mutlak_19": true,
     "y_mutlak_13": true
    },
    "yuk_zarfi_ihlal": [],
+   "catal_acikligi_ihlal_K62": [],
    "cakisma": []
   },
   "H1000": {
@@ -49,21 +52,24 @@
     "dorse_en_sinir_mm": 2480,
     "x_tasarim_14": false,
     "y_tasarim_9": false,
+    "x_tasarim_16": true,
+    "y_tasarim_11": true,
     "x_mutlak_19": true,
     "y_mutlak_13": true
    },
    "yuk_zarfi_ihlal": [],
+   "catal_acikligi_ihlal_K62": [],
    "cakisma": []
   }
  },
  "kutle_unite_kg": {
   "SD-DD-01-A": {
    "adet": 1,
-   "kg": 10.008
+   "kg": 8.574
   },
   "SD-DD-01-B": {
    "adet": 1,
-   "kg": 10.008
+   "kg": 8.574
   },
   "SD-DD-02-A": {
    "adet": 1,
@@ -75,27 +81,23 @@
   },
   "SD-DD-04-A": {
    "adet": 1,
-   "kg": 1.361
+   "kg": 1.619
   },
   "SD-DD-04-B": {
    "adet": 1,
-   "kg": 1.361
-  },
-  "SD-DD-06": {
-   "adet": 2,
-   "kg": 0.941
+   "kg": 1.619
   },
   "SD-PM-11": {
    "adet": 36,
-   "kg": 0.199
+   "kg": 0.184
   },
   "SD-UB-01": {
    "adet": 1,
-   "kg": 1.639
+   "kg": 1.681
   },
   "SD-UB-02": {
    "adet": 2,
-   "kg": 3.227
+   "kg": 2.885
   },
   "SD-UB-03": {
    "adet": 1,
@@ -103,53 +105,42 @@
   },
   "SD-XL-01": {
    "adet": 4,
-   "kg": 3.374
+   "kg": 3.274
   },
   "SD-XL-02": {
    "adet": 4,
-   "kg": 2.805
+   "kg": 2.769
   },
   "SD-XL-03": {
    "adet": 2,
-   "kg": 0.968
+   "kg": 1.043
   }
  },
- "unite_toplam_kg": 56.55,
+ "unite_toplam_kg": 52.88,
  "H_taramasi": {
   "H1000": {
    "uc_x": 14.5,
    "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
-  },
-  "H1125": {
-   "uc_x": 14.5,
-   "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
+   "yuk_zarfi_ihlal": 0,
+   "catal_acikligi_ihlal": 0
   },
   "H1250": {
    "uc_x": 14.5,
    "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
-  },
-  "H1375": {
-   "uc_x": 14.5,
-   "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
+   "yuk_zarfi_ihlal": 0,
+   "catal_acikligi_ihlal": 0
   },
   "H1500": {
    "uc_x": 14.5,
    "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
-  },
-  "H1625": {
-   "uc_x": 14.5,
-   "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
+   "yuk_zarfi_ihlal": 0,
+   "catal_acikligi_ihlal": 0
   },
   "H1750": {
    "uc_x": 14.5,
    "yan_y": 10.0,
-   "yuk_zarfi_ihlal": 0
+   "yuk_zarfi_ihlal": 0,
+   "catal_acikligi_ihlal": 0
   }
  },
  "kurulum": {
@@ -160,202 +151,139 @@
  "katli": {
   "boyut_mm": [
    412.0,
-   224.5,
+   179.5,
    1136.0
   ],
-  "hacim_L": 105.1,
+  "hacim_L": 84.0,
   "en_uzun_mm": 1136.0,
   "moduller": {
    "M1": {
-    "kg": 20.24,
+    "kg": 18.81,
     "boyut_mm": [
-     391.0,
-     180.0,
+     116.0,
+     110.0,
      1136.0
     ],
     "en_uzun_mm": 1136.0,
     "le_25kg": true
    },
    "M2": {
-    "kg": 20.24,
+    "kg": 18.81,
     "boyut_mm": [
-     391.0,
-     180.0,
+     116.0,
+     110.0,
      1136.0
     ],
     "en_uzun_mm": 1136.0,
     "le_25kg": true
    },
    "M3": {
-    "kg": 15.87,
+    "kg": 15.1,
     "boyut_mm": [
-     242.5,
-     180.0,
-     1004.9
+     196.5,
+     179.5,
+     1085.0
     ],
-    "en_uzun_mm": 1004.9,
+    "en_uzun_mm": 1085.0,
     "le_25kg": true
    }
   },
   "cakisma": [],
-  "toplam_kg": 56.35
+  "toplam_kg": 52.71
  },
  "X_takim_tablosu": [
   {
    "H": 1000.0,
    "RAL": "9016",
    "SD-XL-01": {
-    "pim_pim_mm": 519.9,
-    "boy_mm": 559.9,
-    "kg": 0.515
+    "pim_pim_mm": 508.1,
+    "boy_mm": 548.1,
+    "kg": 0.501
    },
    "SD-XL-02": {
-    "pim_pim_mm": 664.8,
-    "boy_mm": 694.8,
-    "kg": 0.482
+    "pim_pim_mm": 668.0,
+    "boy_mm": 698.0,
+    "kg": 0.484
    },
    "SD-XL-03": {
     "olcu_mm": [
-     113.3,
-     177.0
+     125.3,
+     170.1
     ],
-    "kg": 0.597
-   }
-  },
-  {
-   "H": 1125.0,
-   "RAL": "1023",
-   "SD-XL-01": {
-    "pim_pim_mm": 575.9,
-    "boy_mm": 615.9,
-    "kg": 0.568
-   },
-   "SD-XL-02": {
-    "pim_pim_mm": 712.4,
-    "boy_mm": 742.4,
-    "kg": 0.516
-   },
-   "SD-XL-03": {
-    "olcu_mm": [
-     107.4,
-     180.0
-    ],
-    "kg": 0.574
+    "kg": 0.637
    }
   },
   {
    "H": 1250.0,
    "RAL": "2004",
    "SD-XL-01": {
-    "pim_pim_mm": 633.1,
-    "boy_mm": 673.1,
-    "kg": 0.622
+    "pim_pim_mm": 616.4,
+    "boy_mm": 656.4,
+    "kg": 0.603
    },
    "SD-XL-02": {
-    "pim_pim_mm": 762.1,
-    "boy_mm": 792.1,
-    "kg": 0.551
+    "pim_pim_mm": 759.1,
+    "boy_mm": 789.1,
+    "kg": 0.548
    },
    "SD-XL-03": {
     "olcu_mm": [
-     102.3,
-     182.2
+     112.6,
+     177.4
     ],
-    "kg": 0.553
-   }
-  },
-  {
-   "H": 1375.0,
-   "RAL": "3020",
-   "SD-XL-01": {
-    "pim_pim_mm": 691.1,
-    "boy_mm": 731.1,
-    "kg": 0.676
-   },
-   "SD-XL-02": {
-    "pim_pim_mm": 813.4,
-    "boy_mm": 843.4,
-    "kg": 0.587
-   },
-   "SD-XL-03": {
-    "olcu_mm": [
-     97.8,
-     184.0
-    ],
-    "kg": 0.533
+    "kg": 0.594
    }
   },
   {
    "H": 1500.0,
    "RAL": "5015",
    "SD-XL-01": {
-    "pim_pim_mm": 749.7,
-    "boy_mm": 789.7,
-    "kg": 0.732
+    "pim_pim_mm": 729.6,
+    "boy_mm": 769.6,
+    "kg": 0.709
    },
    "SD-XL-02": {
-    "pim_pim_mm": 866.1,
-    "boy_mm": 896.1,
-    "kg": 0.624
+    "pim_pim_mm": 858.3,
+    "boy_mm": 888.3,
+    "kg": 0.618
    },
    "SD-XL-03": {
     "olcu_mm": [
-     94.0,
-     185.4
+     102.9,
+     181.9
     ],
-    "kg": 0.515
-   }
-  },
-  {
-   "H": 1625.0,
-   "RAL": "6024",
-   "SD-XL-01": {
-    "pim_pim_mm": 808.9,
-    "boy_mm": 848.9,
-    "kg": 0.787
-   },
-   "SD-XL-02": {
-    "pim_pim_mm": 920.0,
-    "boy_mm": 950.0,
-    "kg": 0.663
-   },
-   "SD-XL-03": {
-    "olcu_mm": [
-     90.7,
-     186.6
-    ],
-    "kg": 0.499
+    "kg": 0.555
    }
   },
   {
    "H": 1750.0,
    "RAL": "9005",
    "SD-XL-01": {
-    "pim_pim_mm": 868.5,
-    "boy_mm": 908.5,
-    "kg": 0.844
+    "pim_pim_mm": 845.9,
+    "boy_mm": 885.9,
+    "kg": 0.818
    },
    "SD-XL-02": {
-    "pim_pim_mm": 974.9,
-    "boy_mm": 1004.9,
-    "kg": 0.701
+    "pim_pim_mm": 963.2,
+    "boy_mm": 993.2,
+    "kg": 0.692
    },
    "SD-XL-03": {
     "olcu_mm": [
-     87.7,
-     187.5
+     95.5,
+     184.9
     ],
-    "kg": 0.484
+    "kg": 0.522
    }
   }
  ],
  "parcalar": {
   "SD-DD-01-A": {
-   "kg": 10.008,
-   "hacim_cm3": 1274.9,
+   "kg": 8.574,
+   "hacim_cm3": 1092.3,
    "sinir_kutusu_mm": [
-    391.0,
-    180.0,
+    116.0,
+    110.0,
     944.0
    ],
    "gecerli": true
@@ -371,41 +299,31 @@
    "gecerli": true
   },
   "SD-DD-04-A_H1750": {
-   "kg": 1.361,
-   "hacim_cm3": 173.4,
+   "kg": 1.619,
+   "hacim_cm3": 206.2,
    "sinir_kutusu_mm": [
-    91.5,
-    180.0,
+    156.5,
+    154.0,
     185.0
    ],
    "gecerli": true
   },
-  "SD-DD-06": {
-   "kg": 0.471,
-   "hacim_cm3": 59.9,
-   "sinir_kutusu_mm": [
-    60.0,
-    114.0,
-    37.0
-   ],
-   "gecerli": true
-  },
   "SD-UB-01_H1750": {
-   "kg": 1.639,
-   "hacim_cm3": 208.8,
+   "kg": 1.681,
+   "hacim_cm3": 214.1,
    "sinir_kutusu_mm": [
-    42.0,
-    720.0,
+    44.0,
+    568.0,
     60.0
    ],
    "gecerli": true
   },
   "SD-UB-02_H1750": {
-   "kg": 1.613,
-   "hacim_cm3": 205.5,
+   "kg": 1.442,
+   "hacim_cm3": 183.7,
    "sinir_kutusu_mm": [
-    559.5,
-    41.0,
+    485.5,
+    44.0,
     60.0
    ],
    "gecerli": true
@@ -421,31 +339,31 @@
    "gecerli": true
   },
   "SD-XL-01": {
-   "kg": 0.844,
-   "hacim_cm3": 107.5,
+   "kg": 0.818,
+   "hacim_cm3": 104.3,
    "sinir_kutusu_mm": [
     3.0,
-    293.1,
-    870.8
+    323.3,
+    834.6
    ],
    "gecerli": true
   },
   "SD-XL-02": {
-   "kg": 0.701,
-   "hacim_cm3": 89.3,
+   "kg": 0.692,
+   "hacim_cm3": 88.2,
    "sinir_kutusu_mm": [
-    484.0,
+    521.9,
     3.0,
-    892.7
+    856.4
    ],
    "gecerli": true
   },
   "SD-XL-03": {
-   "kg": 0.484,
-   "hacim_cm3": 61.6,
+   "kg": 0.522,
+   "hacim_cm3": 66.5,
    "sinir_kutusu_mm": [
-    87.7,
-    187.5,
+    95.5,
+    184.9,
     4.0
    ],
    "gecerli": true

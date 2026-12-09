@@ -6,12 +6,12 @@ SD-XL-03 tek çeşit: uzun kenar delikleri r 45, kısa uç delikleri r 75 (8 del
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _dd import P, lama_duzlem, kutle, Pos, Rectangle, Circle, extrude, fillet, Plane, Align
+from _dd import P, kutu, lama_duzlem, kutle, Pos, Rectangle, Circle, extrude, fillet, Plane, Align
 
 def geometri(taraf, H=1750.0):
     """taraf 'uzun' (s = x) | 'kisa' (s = y). Döner: merkez, düğümler, delik r."""
     span = P.PALET_L if taraf == "uzun" else P.PALET_W
-    s0, s1 = P.DD_DUGUM_UC, span - P.DD_DUGUM_UC
+    s0, s1 = P.DD_DUGUM[taraf], span - P.DD_DUGUM[taraf]     # v0.2 K-63 rev 1
     z0, z1 = P.DD_DUGUM_ALT_Z, H - P.DD_DUGUM_UST_DZ
     m = np.array([(s0 + s1) / 2, (z0 + z1) / 2])
     dug = [np.array(p) for p in ((s0, z0), (s1, z0), (s0, z1), (s1, z1))]
@@ -25,7 +25,20 @@ def yarim_lama(taraf, i, H=1750.0):
     gen, t = P.DD_XL_UZUN if taraf == "uzun" else P.DD_XL_KISA
     L = float(np.linalg.norm(dug[i] - p_ic))
     katman = P.DD_LAMA_UZUN if taraf == "uzun" else P.DD_LAMA_KISA
-    return lama_duzlem(p_ic, dug[i], gen, t, "xz" if taraf == "uzun" else "yz", katman, delikler_s=(0.0, L)), L
+    l = lama_duzlem(p_ic, dug[i], gen, t, "xz" if taraf == "uzun" else "yz", katman, delikler_s=(0.0, L))
+    # v0.2: düğüm ucunda L bacak ucuna paralel düz kesik (kısa y 71, uzun x 70; karşı köşede ayna)
+    span = P.PALET_L if taraf == "uzun" else P.PALET_W
+    kes = P.DD_LAMA_KES[taraf]
+    if dug[i][0] < span / 2:
+        a, b = -200.0, kes
+    else:
+        a, b = span - kes, span + 200.0
+    zc = dug[i][1]
+    if taraf == "uzun":
+        l -= kutu(a, b, -50, 50, zc - 100, zc + 100)
+    else:
+        l -= kutu(-50, 50, a, b, zc - 100, zc + 100)
+    return l, L
 
 def plaka_yerel(H=1750.0):
     """(s, z) yerel düzlemde plaka çizimi + delikler; merkez orijinde (H'ye özgü, uzun + kısa delik takımı)."""
@@ -54,7 +67,7 @@ def takim_tablosu():
     """Her H için yarım lama pim-pim boyu, toplam boy, kütle ve plaka ölçüsü (renk kodlu takım)."""
     t = []
     for k, H in enumerate(P.DD_H):
-        row = {"H": H, "RAL": P.RAL_NO[k % len(P.RAL_NO)]}
+        row = {"H": H, "RAL": P.RAL_NO[P.DD_H_RAL.get(H, k)]}
         for taraf, no, (gen, _) in (("kisa", "SD-XL-01", P.DD_XL_KISA), ("uzun", "SD-XL-02", P.DD_XL_UZUN)):
             l, L = yarim_lama(taraf, 0, H)
             row[no] = {"pim_pim_mm": round(L, 1), "boy_mm": round(L + gen, 1), "kg": round(kutle(l), 3)}

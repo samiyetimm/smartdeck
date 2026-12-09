@@ -1,7 +1,7 @@
 """SD-DD-01 — alt dikme kaynaklı grubu (köşe A; köşe B ayna parça SD-DD-01-B).
 L80×80×8 kaynaklı keskin köşe (K-59: 2 × lama 80×8 S355J2, dış köşe dikişi), z −144…800 (944), üstte orta ek yarım bindirmesi (iç 4 mm kalır, z 680…800),
-kısa uç alt dili t4 (x −7…−3, y 70…170, z −144…−50) ve uzun kenar alt dili t4 (y −6…−2, x 68…380, z −144…−8) küt kaynak,
-uzun dilde kavrama sürgüsü yuvası. Delikler Ø10,5 (SD-PM-11). Parça galvanizi EN ISO 1461.
+v0.2 (K-62/K-63 rev 1): kısa uç alt dili t4 (x −7…−3, y 70…100, z −144…−50, düğüm y 84) ve uzun kenar alt dili t4
+(y −6…−2, x 69…105, z −144…−50, düğüm x 82) L bacak ucuna küt kaynak; yalnız köşe takozu izinde. Kavrama yuvası YOK (K-62 ↔ K-61 açık). Delikler Ø10,5 (SD-PM-11). Parça galvanizi EN ISO 1461.
 Çalıştır: python3 cad/parcalar/DD-L8/SD-DD-01.py → kütle/hacim/sınır kutusu."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,14 +16,13 @@ def parca():
     for z in P.DD_EK_PIM_Z:
         s -= silindir((tx + 4, P.DD_EK_PIM_Y, z), "x", P.DD_DELIK / 2, 30)
         s -= silindir((P.DD_EK_PIM_X, ty + 4, z), "y", P.DD_DELIK / 2, 30)
-    # kısa uç alt dili
-    d1 = kutu(P.DD_P_KISA[0], P.DD_P_KISA[1], 70.0, P.DD_DIL_UC, P.DD_ZEMIN, P.DD_ALT_DIL_Z1)
-    d1 -= silindir((-5, P.DD_DUGUM_UC, P.DD_DUGUM_ALT_Z), "x", P.DD_DELIK / 2, 20)
-    # uzun kenar alt dili + kavrama yuvası
-    d2 = kutu(68.0, P.DD_UZ_ALT_DIL_X1, P.DD_P_UZUN[0], P.DD_P_UZUN[1], P.DD_ZEMIN, P.DD_UZ_ALT_DIL_Z1)
-    d2 -= silindir((P.DD_DUGUM_UC, -4, P.DD_DUGUM_ALT_Z), "y", P.DD_DELIK / 2, 20)
-    yx0, yx1, yz0, yz1 = P.DD_KAV_YUVA
-    d2 -= kutu(yx0, yx1, -10, 5, yz0, yz1)
+    # v0.2 (K-62, K-63 rev 1): alt diller yalnız köşe takozu izinde, düğüm kısa y 84 / uzun x 82, z −100
+    y0, y1, za, zb = P.DD_ALT_DIL_KISA
+    d1 = kutu(P.DD_P_KISA[0], P.DD_P_KISA[1], y0, y1, za, zb)
+    d1 -= silindir((-5, P.DD_DUGUM["kisa"], P.DD_DUGUM_ALT_Z), "x", P.DD_DELIK / 2, 20)
+    x0, x1, za, zb = P.DD_ALT_DIL_UZUN
+    d2 = kutu(x0, x1, P.DD_P_UZUN[0], P.DD_P_UZUN[1], za, zb)
+    d2 -= silindir((P.DD_DUGUM["uzun"], -4, P.DD_DUGUM_ALT_Z), "y", P.DD_DELIK / 2, 20)
     return s + d1 + d2
 
 if __name__ == "__main__":

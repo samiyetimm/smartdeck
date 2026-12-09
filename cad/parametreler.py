@@ -577,3 +577,48 @@ DD_UB03_PIM_X = (540.0, 570.0, 630.0, 660.0)
 # X lamalar (yarım) ve düğüm plakası SD-XL-03
 DD_XL_KISA = (40.0, 3.0); DD_XL_UZUN = (30.0, 3.0)
 DD_XL03_R_UZUN, DD_XL03_R_KISA, DD_XL03_T = 45.0, 75.0, 4.0
+# ---------------------------------------------------------------------------------------------------------------------
+# DD-L8 v0.2 (Emre Kaya 2026-12-10): K-62 (alt diller yalnız köşe takozu izinde, çatal açıklıkları açık), K-63 rev 1
+# (alt + üst X dili kaçıklık e ≤ 70 mm: kısa uç düğüm y ≤ 84, uzun kenar x ≤ 82; e L ağırlık merkezinden, DD_L_E 22,95),
+# İ-37 (b) UB-01/02 uçlarında yatay pimli kulak (pim z = L60×40×4 ağırlık merkezi H − 29,5), K-64 (4 kademe).
+# Aşağıdaki değerler yukarıdaki v0.1 değerlerini EZER.
+# ---------------------------------------------------------------------------------------------------------------------
+DD_H = [1000.0, 1250.0, 1500.0, 1750.0]                 # K-64: 4 kademe, lama takımı 4 (renk kodlu)
+DD_H_RAL = {1000.0: 0, 1250.0: 2, 1500.0: 4, 1750.0: 6}  # RAL_HEX/RAL_NO indeksi (v0.1 renkleri korunur)
+DD_DUGUM = {"kisa": 84.0, "uzun": 82.0}                  # K-63 rev 1: düğüm s (kısa: y, uzun: x), alt ve üst aynı
+DD_DUGUM_UC = 84.0                                       # (geriye uyum; kullanmayın)
+DD_LAMA_KES = {"kisa": 71.0, "uzun": 70.0}               # yarım lama ucu L bacak ucundan 1 mm ötede düz kesik (S-levha y 70, L-levha x 69)
+# alt diller (SD-DD-01, P düzlemi t4, L bacak ucuna küt kaynak) — K-62 takoz izi
+DD_ALT_DIL_KISA = (70.0, 100.0, -144.0, -50.0)           # y0, y1, z0, z1 (y ≤ 100)
+DD_ALT_DIL_UZUN = (69.0, 105.0, -144.0, -50.0)           # x0, x1, z0, z1 (x ≤ 145)
+# bilezik SD-DD-04: kısa uç X dili + UB-01 kulak deliği; gövdede lama yarığı; uzun kenar ped kulağı
+DD_BLZ_DIL = (74.0, 140.0, 95.0)                         # y0, y1, alt kenar H − 95 (üst H − 10)
+DD_BLZ_YARIK = (-10.5, -7.0, 85.0)                       # gövde (y 71,5…74,5) yarığı x0, x1, H − 85 … H − 9 (kısa uç lama katmanı)
+DD_PED_UZ = (69.5, 136.0, -6.0, 20.0)                    # ped uzantısı x0, x1, y0, y1 (z H−10…H)
+DD_PED_KULAK = (70.0, 136.0, 95.0)                       # uzun kenar ped kulağı (P düzlemi y −6…−2) x0, x1, alt kenar H − 95
+DD_UB_KULAK_DZ = 29.5                                    # UB yatay pim z = H − 29,5 (L60×40×4 ters L ağırlık merkezi)
+DD_UB_KULAK_S = {"UB-01": 126.0, "UB-02": 122.0}         # pim konumu (UB-01 y, UB-02 x)
+DD_UB_BINDIRME = {"UB-01": (112.0, 182.0), "UB-02": (108.0, 180.0)}   # UB ucundaki bindirme plakası t4 boy aralığı
+DD_UB_BIND_Z = (48.0, 10.0)                              # bindirme plakası z H − 48 … H − 10
+DD_UB_BAS = 142.0                                        # UB-01 profil y 142'den (bilezik dili y ≤ 140)
+DD_UB02_BAS = 140.0                                      # UB-02 profil x 140'tan (ped kulağı x ≤ 136)
+DD_UB_PIM = {}                                           # ped ↔ UB düşey pimleri KALDIRILDI (yatay kulak pimi)
+DD_KAVRAMA_VAR = False                                   # K-62 ↔ K-61 çelişkisi: takoz izinde 22,2 kN form kilidi yok (Kerem'e soruldu)
+# v0.2 ek (Emre 12-10): alt X düğümü z −100 → −25. Gerekçe: düğüm z −100'de yarım lama yukarı çıkarken çatal açıklığının
+# önünden geçiyor (kısa uç y 100…≈125 / H1000'de ≈150, z −115…−44; uzun kenar benzer). Düğüm z −25'te lama alt kenarı kısa uçta
+# z ≥ −35 (H1000) > −44, uzun kenarda x 145'te z ≥ +17 > −22 (uzun kenar açıklığı üst tahta altına kadar açık, z −122…−22).
+DD_DUGUM_ALT_Z = -25.0
+DD_ALT_DIL_KISA = (70.0, 100.0, -85.0, -5.0)
+DD_ALT_DIL_UZUN = (69.0, 105.0, -85.0, -5.0)
+# çatal açıklıkları (kontrol kutuları, palet dışı ön yüz bandı 0…20 mm dahil): kısa uç y 100…350 z −122…−44 ve ayna; uzun kenar x 145…527,5 z −122…−22
+DD_ACIKLIK_KISA = [(100.0, 350.0), (450.0, 700.0)]
+DD_ACIKLIK_UZUN = [(145.0, 527.5), (672.5, 1055.0)]
+DD_ACIKLIK_Z_KISA, DD_ACIKLIK_Z_UZUN = (-122.0, -44.0), (-122.0, -22.0)
+# v0.2 ek 2: H1000'de lama ↔ bindirme boşluğu 0,7 / 1,9 mm → kulaklar 4–6 mm dışarı (kenar mesafeleri 14 mm korunur)
+DD_BLZ_DIL = (74.0, 144.0, 95.0)
+DD_PED_UZ = (69.5, 142.0, -6.0, 20.0)
+DD_PED_KULAK = (70.0, 142.0, 95.0)
+DD_UB_KULAK_S = {"UB-01": 130.0, "UB-02": 128.0}
+DD_UB_BINDIRME = {"UB-01": (116.0, 186.0), "UB-02": (114.0, 184.0)}
+DD_UB_BAS = 148.0
+DD_UB02_BAS = 146.0

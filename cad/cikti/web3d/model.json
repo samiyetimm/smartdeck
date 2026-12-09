@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-09",
+ "tarih": "2026-12-10",
  "paket": "B",
  "pozlar": {
   "H1000": {
@@ -19,7 +19,7 @@
   }
  },
  "ozet_dosyasi": "cad/cikti/V2/paketB/ozet_paketB.md",
- "durum": "TASLAK (2026-12-09) — YENİ KONSEPT DD-L8 ince dış dikme (Sami kararı b): köşeyi dıştan saran teleskopsuz L80×80×8, kayar oturak bileziği + X çekme lamaları; alt palete kenara kadar yük, standart dorseye 33 set / 66 palet. build123d katı model, STEP var. Emniyet şartlı (son geometriyle çerçeve koşusu 12-10); alt diller forklift çatal açıklığına giriyor (K-62 ile düzeltilecek). Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
+ "durum": "TASLAK (2026-12-09) — YENİ KONSEPT DD-L8 ince dış dikme (Sami kararı b): köşeyi dıştan saran teleskopsuz L80×80×8, kayar oturak bileziği + X çekme lamaları; alt palete kenara kadar yük, standart dorseye 33 set / 66 palet. build123d katı model, STEP var, çakışma 0. Bu v0.1 yapısal olarak RED: X bağlantı dilleri dikmeden 113 mm kaçık (sınır 70 mm) ve kısa uç kirişi bağlantısı; alt diller forklift çatal açıklığına giriyor. Düzeltme 12-10. Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
  "olcular": [
   [
    "Ünite kütlesi",
@@ -37,9 +37,9 @@
    "v0 etiketi H1000–H1500; hedef H1000–H1750"
   ],
   [
-   "H1750",
-   "750 kg şartlı",
-   "S_b 3,76 (≥ 3,0), son geometriyle koşu bekliyor"
+   "H1750 (750 kg)",
+   "S_b 2,41 → RED",
+   "diller ≤ 70 mm'ye çekilince 3,34 (hesap)"
   ]
  ]
 }

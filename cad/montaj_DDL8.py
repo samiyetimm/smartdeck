@@ -20,7 +20,7 @@ from build123d import export_step, export_stl
 DD01, DD02, DD04, DD06 = (yukle(n) for n in ("SD-DD-01", "SD-DD-02", "SD-DD-04", "SD-DD-06"))
 UB01, UB02, UB03, XL = (yukle(n) for n in ("SD-UB-01", "SD-UB-02", "SD-UB-03", "SD-XL"))
 AHSAP, AHSAP_KOYU, TAKOZ = (0.83, 0.68, 0.47), (0.72, 0.56, 0.37), (0.76, 0.60, 0.40)
-DURUM = "TASLAK (gece 1/2, 2. tur: K-59 kaynaklı L + K-60 hareketli X üst düğümü) · build123d STEP · E. Kaya 2026-12-09 · kontrol eden: — · denetim bekliyor"
+DURUM = "TASLAK v0.2 (K-62 takoz izi, K-63 rev 1 e ≤ 70, UB yatay kulak, K-64 4 kademe) · build123d STEP · E. Kaya 2026-12-10 · kontrol eden: — · denetim bekliyor"
 
 
 class Ogesi:
@@ -29,7 +29,7 @@ class Ogesi:
 
 
 def H_renk(H):
-    k = P.DD_H.index(H) if H in P.DD_H else 0
+    k = P.DD_H_RAL.get(H, P.DD_H.index(H) if H in P.DD_H else 0)
     return hex2rgb(P.RAL_HEX[k % len(P.RAL_HEX)])
 
 
@@ -65,8 +65,9 @@ def kose(H, B=False, kavrama="acik"):
     tx, ty = P.DD_TOPUK
     o = [Ogesi(f"SD-DD-01-{c} alt dikme", f"SD-DD-01-{c}", DD01.parca(), GALV, "dikme"),
          Ogesi(f"SD-DD-02-{c} üst dikme", f"SD-DD-02-{c}", DD02.parca(), GALV, "dikme"),
-         Ogesi(f"SD-DD-04-{c} bilezik+ped", f"SD-DD-04-{c}", DD04.parca(H), PED, "bilezik"),
-         Ogesi(f"SD-DD-06 kavrama {c}", "SD-DD-06", DD06.parca(kavrama), KAVRAMA, "kavrama")]
+         Ogesi(f"SD-DD-04-{c} bilezik+ped", f"SD-DD-04-{c}", DD04.parca(H), PED, "bilezik")]
+    if P.DD_KAVRAMA_VAR:
+        o.append(Ogesi(f"SD-DD-06 kavrama {c}", "SD-DD-06", DD06.parca(kavrama), KAVRAMA, "kavrama"))
     pm = []
     for z in P.DD_EK_PIM_Z:   # orta ek
         pm.append(("ek S", pim((tx, P.DD_EK_PIM_Y, z), "x", 8.0, -1), PIM))
@@ -75,10 +76,11 @@ def kose(H, B=False, kavrama="acik"):
         pm.append((f"bilezik z{H - dz:g}", pim((P.DD_BLZ_DIS[0], P.DD_BLZ_PIM_Y, H - dz), "x", 14.5, -1), H_renk(H)))
     zu = H - P.DD_DUGUM_UST_DZ      # K-60: üst düğüm H ile hareket eder (kısa: bilezik dili, uzun: UB-02)
     for z in (P.DD_DUGUM_ALT_Z, zu):   # X düğümleri
-        pm.append((f"X kısa z{z:g}", pim((P.DD_LAMA_KISA[0], P.DD_DUGUM_UC, z), "x", 7.0, -1), PIM))
-        pm.append((f"X uzun z{z:g}", pim((P.DD_DUGUM_UC, P.DD_LAMA_UZUN[0], z), "y", 7.0, -1), PIM))
-    for k, (x, y) in P.DD_UB_PIM.items():   # ped ↔ UB
-        pm.append((f"ped-{k}", pim((x, y, H - 14.0), "z", 14.0, -1), PIM))
+        pm.append((f"X kısa z{z:g}", pim((P.DD_LAMA_KISA[0], P.DD_DUGUM["kisa"], z), "x", 7.0, -1), PIM))
+        pm.append((f"X uzun z{z:g}", pim((P.DD_DUGUM["uzun"], P.DD_LAMA_UZUN[0], z), "y", 7.0, -1), PIM))
+    # v0.2 (İ-37 b): UB yatay kulak pimleri (bindirme t4 + dil/kulak t4), z H − 29,5
+    pm.append(("UB-01 kulak", pim((P.DD_P_KISA[0] - 4.0, P.DD_UB_KULAK_S["UB-01"], H - P.DD_UB_KULAK_DZ), "x", 8.0, -1), PIM))
+    pm.append(("UB-02 kulak", pim((P.DD_UB_KULAK_S["UB-02"], P.DD_P_UZUN[0] - 4.0, H - P.DD_UB_KULAK_DZ), "y", 8.0, -1), PIM))
     for i, (ad, s, r) in enumerate(pm):
         o.append(Ogesi(f"SD-PM-11 {c} {ad}", "SD-PM-11", s, r, "pim"))
     if B:
@@ -153,7 +155,7 @@ def katli():
     m1 = [("SD-DD-01-A alt dikme", "SD-DD-01-A", DD01.parca(), GALV),
           ("SD-DD-02-A üst dikme (iç içe)", "SD-DD-02-A", Pos(11.0, 11.0, dz) * DD02.parca(), GALV)]
     # M2: köşe B parçaları (y=400 aynası) → 180° → topuk (389, −29)
-    X2, Y2 = P.DD_UZ_ALT_DIL_X1 + 21.0, -28.5   # iç içe üst dikme S-levhası x > 380 ve L-levhası y < −9 olmalı
+    X2, Y2 = 401.0, -28.5   # M3 demet cebi x 100…365 korunur (v0.1 değeri)   # iç içe üst dikme S-levhası x > 380 ve L-levhası y < −9 olmalı
     m2 = []
     for a, n, s_, r in m1:
         s2 = Rot(0, 0, 180) * ayna_y(s_)                  # topuk A (−11,−9) → B ayna (−11, 809) → 180° (11, −809)
@@ -178,9 +180,10 @@ def katli():
         s_ = _koy(UB02.parca(1000.0), (x, y0 + i * 45.0, z0), (0, 90, 0)); m3.append(("SD-UB-02 basma çubuğu yarımı", "SD-UB-02", s_, GALV))
     xb = max(e[2].bounding_box().max.X for e in m3[-2:]) + 2.0
     m3.append(("SD-UB-03 orta ek", "SD-UB-03", _koy(UB03.parca(1000.0), (xb - 6.0, y0 + 95.0, z0), (0, 90, 0)), GALV_KOYU))
-    for i in range(2):
-        m3.append(("SD-DD-04 bilezik+ped", "SD-DD-04", _koy(DD04.parca(1000.0), (xb, y0, z0 + i * 190.0)), PED))
-    for i in range(2):
+    # v0.2: bilezik (ped kulaklı, 157 × 154) demetin içindeki boşluklara (12-10 ızgara araması, çakışmasız ilk konum)
+    for p_ in ((89.0, -29.5, 756.0), (129.0, -29.5, 256.0)):
+        m3.append(("SD-DD-04 bilezik+ped", "SD-DD-04", _koy(DD04.parca(1000.0), p_), PED))
+    for i in range(2 if P.DD_KAVRAMA_VAR else 0):
         m3.append(("SD-DD-06 kavrama", "SD-DD-06", _koy(DD06.parca(), (145.0, 100.0, 620.0 + i * 45.0), (0, 0, 90)), KAVRAMA))
     out = []
     for mod, lst in (("M1", m1), ("M2", m2), ("M3", m3)):
@@ -225,7 +228,7 @@ def zarf(ogeler):
             "uc_tasma_x_mm": round(float(dx), 1), "yan_tasma_y_mm": round(float(dy), 1),
             "dorse_boy_11_sira_mm": round(11 * (P.PALET_L + 2 * dx), 0), "dorse_boy_sinir_mm": 13620,
             "dorse_en_3_sira_mm": round(3 * (P.PALET_W + 2 * dy), 0), "dorse_en_sinir_mm": 2480,
-            "x_tasarim_14": bool(dx <= 14.0), "y_tasarim_9": bool(dy <= 9.0), "x_mutlak_19": bool(dx <= 19.0),
+            "x_tasarim_14": bool(dx <= 14.0), "y_tasarim_9": bool(dy <= 9.0), "x_tasarim_16": bool(dx <= 16.0), "y_tasarim_11": bool(dy <= 11.0), "x_mutlak_19": bool(dx <= 19.0),
             "y_mutlak_13": bool(dy <= 13.0)}
 
 
@@ -242,6 +245,27 @@ def yuk_zarfi(ogeler, H):
         v = (e.s & kutu_).volume
         if v > 0.01:
             ihlal.append({"parca": e.ad, "hacim_mm3": round(v, 2)})
+    return ihlal
+
+
+def acik_kontrol(ogeler):
+    """K-62: çatal açıklıklarının önü (palet dışı 40 mm derinlik + palet içi) boş mu; kısa uçlar x −40…+145 ve 1055…1240, uzun kenarlar y −40…+100 ve 700…840."""
+    kutular = []
+    z0, z1 = P.DD_ACIKLIK_Z_KISA
+    for (a, b) in P.DD_ACIKLIK_KISA:
+        kutular += [("kısa uç x=0", kutu(-40, 145, a, b, z0, z1)), ("kısa uç x=1200", kutu(1055, 1240, a, b, z0, z1))]
+    z0, z1 = P.DD_ACIKLIK_Z_UZUN
+    for (a, b) in P.DD_ACIKLIK_UZUN:
+        kutular += [("uzun kenar y=0", kutu(a, b, -40, 100, z0, z1)), ("uzun kenar y=800", kutu(a, b, 700, 840, z0, z1))]
+    ihlal = []
+    for ad, K in kutular:
+        kb = _bb(K)
+        for e in ogeler:
+            if e.grup.startswith("palet") or not _kesisir(_bb(e.s), kb, 0.0):
+                continue
+            v = (e.s & K).volume
+            if v > 0.01:
+                ihlal.append({"aciklik": ad, "parca": e.ad, "hacim_mm3": round(v, 1)})
     return ihlal
 
 
@@ -300,7 +324,7 @@ def main(render=False):
         u1, u2 = set_montaj(H)
         og = u1 + u2
         pal = palet(0.0, "alt") + palet(H + P.PALET_H, "üst")
-        d = {"zarf": zarf(og), "yuk_zarfi_ihlal": yuk_zarfi(og, H)}
+        d = {"zarf": zarf(og), "yuk_zarfi_ihlal": yuk_zarfi(og, H), "catal_acikligi_ihlal_K62": acik_kontrol(og)}
         d["cakisma"] = cakisma(og + pal)
         oz["pozlar"][f"H{H:g}"] = d
         print(f"H{H:g}", json.dumps(d["zarf"], ensure_ascii=False), "yük zarfı ihlal", len(d["yuk_zarfi_ihlal"]),
@@ -316,7 +340,8 @@ def main(render=False):
     for H in P.DD_H:
         u1, u2 = set_montaj(H)
         z = zarf(u1 + u2); yz = yuk_zarfi(u1 + u2, H)
-        oz["H_taramasi"][f"H{H:g}"] = {"uc_x": z["uc_tasma_x_mm"], "yan_y": z["yan_tasma_y_mm"], "yuk_zarfi_ihlal": len(yz)}
+        oz["H_taramasi"][f"H{H:g}"] = {"uc_x": z["uc_tasma_x_mm"], "yan_y": z["yan_tasma_y_mm"], "yuk_zarfi_ihlal": len(yz),
+                                       "catal_acikligi_ihlal": len(acik_kontrol(u1 + u2))}
     # kurulum: H1750, kavrama geri, üst palet 300 mm yukarıda ve 0,5 mm (oturmadan hemen önce)
     oz["kurulum"] = {}
     for ek in (300.0, 0.5):
@@ -347,7 +372,7 @@ def main(render=False):
     step_yaz(k, os.path.join(CIKTI, "step", "SD-DDL8-UNITE_katli.step"))
     # ana parçalar STEP + STL
     parcalar = {"SD-DD-01-A": DD01.parca(), "SD-DD-02-A": DD02.parca(), "SD-DD-04-A_H1750": DD04.parca(1750.0),
-                "SD-DD-06": DD06.parca(), "SD-UB-01_H1750": UB01.parca(1750.0), "SD-UB-02_H1750": UB02.parca(1750.0),
+                "SD-UB-01_H1750": UB01.parca(1750.0), "SD-UB-02_H1750": UB02.parca(1750.0),
                 "SD-UB-03_H1750": UB03.parca(1750.0), "SD-XL-01": XL.yarim_lama("kisa", 0)[0],
                 "SD-XL-02": XL.yarim_lama("uzun", 0)[0], "SD-XL-03": XL.plaka_yerel()[0]}
     oz["X_takim_tablosu"] = XL.takim_tablosu()
@@ -373,10 +398,10 @@ def renderler():
     pal = palet(0.0, "alt") + palet(1750.0 + P.PALET_H, "üst")
     A = [ag(e) for e in u1 + u2]; Pp = [ag(e) for e in pal]
     RN.sahne(Pp + A, os.path.join(CIKTI, "SD-DDL8_H1750_izometrik.png"), elev=20, azim=-55,
-             baslik="SmartDeck DD-L8 — set açık en yüksek H1750 (iki ünite + EUR palet alt/üst) — TASLAK",
+             baslik="SmartDeck DD-L8 v0.2 — set açık en yüksek H1750 (iki ünite + EUR palet alt/üst) — TASLAK",
              alt_yazi=alt, dpi=150,
              etiketler=[("SD-DD-01/02 dikme kaynaklı L80×80×8 (K-59)", (-11, -10, 1300), (-20, 20)),
-                        ("SD-DD-04 bilezik + ped (H1750, renk kodlu pim)", (-14, 40, 1650), (-20, 40)),
+                        ("SD-DD-04 bilezik + ped + kulaklar (H1750, renk kodlu pim)", (-14, 40, 1650), (-20, 40)),
                         ("SD-XL-02 uzun kenar X (H1750 takımı: 4 yarım lama + SD-XL-03)", (600, -9, 852), (10, -60)),
                         ("SD-XL-01 kısa uç X", (-10, 400, 500), (-80, -20)),
                         ("SD-UB-02 basma çubuğu L60×40×4", (400, -5, 1700), (20, 40)),
@@ -385,7 +410,7 @@ def renderler():
     u1b, u2b = set_montaj(1000.0)
     pal = palet(0.0, "alt") + palet(1000.0 + P.PALET_H, "üst")
     RN.sahne([ag(e) for e in pal] + [ag(e) for e in u1b + u2b], os.path.join(CIKTI, "SD-DDL8_H1000.png"), elev=20, azim=-55,
-             baslik="SmartDeck DD-L8 — set açık en alçak H1000 (H1000 X takımı, bilezik + üst bağlar + X üst düğümleri aşağıda) — TASLAK",
+             baslik="SmartDeck DD-L8 v0.2 — set açık en alçak H1000 (H1000 X takımı, bilezik + üst bağlar + X üst düğümleri aşağıda) — TASLAK",
              alt_yazi=alt, dpi=130, olcek=((0, -150, -144), 500.0, "x", "500 mm"))
     # yakın plan: parçalar kesit kutusuyla gerçekten kesilir (kesit yüzleri kapalı), köşe A dışından bakış
     from _dd import kutu as _kutu
@@ -405,34 +430,35 @@ def renderler():
     lo, hi = (-40, -40, 1520), (230, 230, 1830)
     RN.sahne(_kes(yak, lo, hi) + _kes(up, (0, 0, 1750), (230, 230, 1800)), os.path.join(CIKTI, "SD-DDL8_detay_bilezik.png"),
              elev=22, azim=-135, sinir=(lo, hi),
-             baslik="Detay: köşe A tepe — bilezik SD-DD-04 + ped + kısa uç X dili, renk kodlu Ø10 pim (H1750 = RAL 9005), X üst düğümü H−45 — TASLAK",
+             baslik="Detay: köşe A tepe (H1750) — bilezik SD-DD-04: kısa uç X dili (düğüm y 84) + uzun kenar ped kulağı (düğüm x 82), UB-01/02 yatay pimli kulak z H−29,5 — TASLAK",
              alt_yazi=alt.replace("500 mm", "50 mm") + " · kesit kutusu x,y ≤ 230, z 1520…1830",
-             etiketler=[("üst palet köşesi pedin üstünde (z = H)", (100, 50, 1790), (40, 40)),
-                        ("bilezik dış duvar t3, 2×Ø10 gömme pim adım 125", (-14.5, 40, 1590), (-40, -40)),
-                        ("uzun kenar X üst düğümü UB-02'de (z H−45, K-60)", (125, -9, 1705), (30, -30)),
-                        ("kısa uç X üst dili bilezikte (z H−45, K-60)", (-10, 125, 1705), (-50, 30)),
-                        ("SD-UB-02 L60×40×4 (dikey kanat P düzleminde)", (300, -6, 1700), (30, 10)),
-                        ("kaynaklı keskin köşe L, kapak t6", (-11, -10, 1816), (-30, 40))],
-             olcek=((-40, 200, 1525), 50.0, "y", "50 mm"))
+             etiketler=[("üst palet köşesi pedin üstünde (z = H)", (100, 60, 1790), (40, 40)),
+                        ("bilezik dış duvar t3, 2×Ø10 gömme pim adım 125", (-14.5, 40, 1590), (-60, 25)),
+                        ("uzun kenar X üst düğümü ped kulağında (x 82, z H−45)", (82, -9, 1705), (40, -50)),
+                        ("UB-02 bindirme t4 + yatay pim (x 128, z H−29,5)", (128, -10, 1720.5), (40, 10)),
+                        ("kısa uç X üst düğümü bilezik dilinde (y 84, z H−45)", (-10, 84, 1705), (-40, -30)),
+                        ("UB-01 bindirme t4 + yatay pim (y 130, z H−29,5)", (-11, 130, 1720.5), (-40, 40)),
+                        ("gövde yarığı H−85 üstü (kısa uç lama geçişi)", (-8.5, 73, 1680), (-50, -70))],
+             olcek=((60, -40, 1525), 50.0, "x", "50 mm"))
     lo, hi = (-40, -40, -150), (420, 200, 120)
     RN.sahne(_kes(yak, lo, hi) + _kes(palet(0.0, "alt"), (0, 0, -150), (420, 200, 0)), os.path.join(CIKTI, "SD-DDL8_detay_ayak.png"),
              elev=18, azim=-120, sinir=(lo, hi),
-             baslik="Detay: köşe A ayak — L zemine basar, alt X düğüm dilleri, kavrama sürgüsü SD-DD-06 üst tahta altında — TASLAK",
-             alt_yazi=alt.replace("500 mm", "100 mm") + " · palet kesitli (x ≤ 420, y ≤ 200)",
-             etiketler=[("kavrama sürgüsü t8 (1. üst tahta altı, kalkma tutucu)", (330, -8, -40), (30, -40)),
-                        ("uzun kenar alt dili t4 + sürgü yuvası", (250, -5, -80), (20, -40)),
-                        ("alt X düğümü z −100 (SD-XL-02)", (125, -8, -100), (-20, -50)),
-                        ("kısa uç alt dili t4 + SD-XL-01", (-10, 125, -100), (-60, 20)),
+             baslik="Detay: köşe A ayak — alt X düğüm dilleri yalnız köşe takozu izinde (K-62), düğüm z −25 (kısa y 84, uzun x 82; K-63 rev 1), çatal açıklıkları açık — TASLAK",
+             alt_yazi=alt.replace("500 mm", "100 mm") + " · palet kesitli (x ≤ 420, y ≤ 200) · kavrama/ankraj YOK (K-65, açık)",
+             etiketler=[("uzun kenar alt dili t4 x 69…105 (takoz x ≤ 145)", (100, -4, -60), (40, -40)),
+                        ("uzun kenar açıklığı x 145…527,5, z −122…−22 AÇIK", (330, 0, -80), (30, 110)),
+                        ("alt X düğümü uzun (x 82, z −25)", (82, -8, -25), (60, 15)),
+                        ("kısa uç alt dili t4 y 70…100 + düğüm (y 84, z −25)", (-10, 84, -25), (-30, 140)),
                         ("dikme L80×80×8 zemine basar (z −144)", (-11, -9, 60), (-60, 30))],
              olcek=((0, -40, -150), 100.0, "x", "100 mm"))
     k = katli()
     RN.sahne([ag(e) for e in k], os.path.join(CIKTI, "SD-DDL8_katli.png"), elev=22, azim=-50,
-             baslik="DD-L8 tek ünite katlı: M1/M2 dikme (alt + çevrilmiş üst), M3 demet — TASLAK", alt_yazi=alt.replace("500 mm", "200 mm"),
+             baslik="DD-L8 v0.2 tek ünite katlı: M1/M2 dikme (alt + çevrilmiş üst), M3 demet — TASLAK", alt_yazi=alt.replace("500 mm", "200 mm"),
              olcek=((0, -80, P.DD_ZEMIN), 200.0, "x", "200 mm"))
     u1, u2 = set_montaj(1750.0)
     pal = palet(0.0, "alt") + palet(1750.0 + P.PALET_H + 300.0, "üst")
     RN.sahne([ag(e) for e in pal] + [ag(e) for e in u1 + u2], os.path.join(CIKTI, "SD-DDL8_kurulum.png"), elev=16, azim=-55,
-             baslik="DD-L8 kurulum anı: H1750, ikinci palet iniyor (ped üstünden 300 mm) — L tepeleri köşe kılavuzu — TASLAK",
+             baslik="DD-L8 v0.2 kurulum anı: H1750, ikinci palet iniyor (ped üstünden 300 mm) — L tepeleri köşe kılavuzu — TASLAK",
              alt_yazi=alt, dpi=130, olcek=((0, -150, -144), 500.0, "x", "500 mm"))
 
 

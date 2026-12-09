@@ -112,7 +112,8 @@ def sahne(aglar, yol, elev=22, azim=-58, sinir=None, baslik=None, alt_yazi=None,
     u = Q @ sag; v = Q @ ust
     cu, cv = (u.min() + u.max()) / 2, (v.min() + v.max()) / 2
     ru, rv = (u.max() - u.min()) / 2 / zoom, (v.max() - v.min()) / 2 / zoom
-    ust_pay = 0.07 if baslik else 0.02; alt_pay = 0.04 if alt_yazi else 0.02
+    ust_pay = (0.07 if len(baslik) <= int(boyut[0] * 72 / (12.5 * 0.66)) else 0.10) if baslik else 0.02
+    alt_pay = 0.04 if alt_yazi else 0.02
     ax_w, ax_h = boyut[0], boyut[1] * (1 - ust_pay - alt_pay)
     # en-boy uyumu
     if ru / rv > ax_w / ax_h:
@@ -152,12 +153,25 @@ def sahne(aglar, yol, elev=22, azim=-58, sinir=None, baslik=None, alt_yazi=None,
         p = np.asarray(p, float); return (p @ sag, p @ ust)
     for (p1, p2, renk, lw) in cizgiler:
         A2, B2 = p2d(p1), p2d(p2); ax.plot([A2[0], B2[0]], [A2[1], B2[1]], color=renk, lw=lw, zorder=10)
+    def _etiket(metin, xy, dx, dy):
+        return ax.annotate(metin, xy=xy, xycoords="data", xytext=(dx, dy), textcoords="offset points",
+                           fontsize=8.5, ha="left" if dx >= 0 else "right", va="center",
+                           bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#333333", lw=0.6, alpha=0.95),
+                           arrowprops=dict(arrowstyle="-|>", color="#222222", lw=0.7, shrinkA=0, shrinkB=1,
+                                           mutation_scale=7), zorder=20)
+    # İ-41 (12-10): etiket figür dışına taşarsa ok yönü ters çevrilir; hâlâ taşıyorsa içeri kaydırılır
+    rnd = fig.canvas.get_renderer(); FW, FH = fig.bbox.width, fig.bbox.height
     for (metin, p, (dx, dy)) in etiketler:
-        ax.annotate(metin, xy=p2d(p), xycoords="data", xytext=(dx, dy), textcoords="offset points",
-                    fontsize=8.5, ha="left" if dx >= 0 else "right", va="center",
-                    bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#333333", lw=0.6, alpha=0.95),
-                    arrowprops=dict(arrowstyle="-|>", color="#222222", lw=0.7, shrinkA=0, shrinkB=1,
-                                    mutation_scale=7), zorder=20)
+        xy = p2d(p); an = _etiket(metin, xy, dx, dy)
+        bb_ = an.get_window_extent(rnd)
+        if bb_.x1 > FW - 4 or bb_.x0 < 4:
+            an.remove(); dx = -dx; an = _etiket(metin, xy, dx, dy); bb_ = an.get_window_extent(rnd)
+            if bb_.x1 > FW - 4:
+                an.remove(); an = _etiket(metin, xy, dx - (bb_.x1 - FW + 8) * 72 / dpi, dy)
+            elif bb_.x0 < 4:
+                an.remove(); an = _etiket(metin, xy, dx + (8 - bb_.x0) * 72 / dpi, dy)
+        if bb_.y1 > FH * (1 - ust_pay) or bb_.y0 < FH * alt_pay:
+            an.remove(); an = _etiket(metin, xy, dx, -dy)
     for (p1, p2, metin, of) in olcu3d:
         p1 = np.asarray(p1, float); p2 = np.asarray(p2, float); of = np.asarray(of, float)
         a, b = p1 + of, p2 + of
@@ -180,11 +194,18 @@ def sahne(aglar, yol, elev=22, azim=-58, sinir=None, baslik=None, alt_yazi=None,
                     solid_capstyle="butt", zorder=20)
         A2, B2 = p2d(p0), p2d(p0 + e_ * uz)
         ax.annotate(metin, xy=((A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2), xycoords="data", xytext=(0, -9),
-                    textcoords="offset points", fontsize=8.5, ha="center", va="top", zorder=22)
+                    textcoords="offset points", fontsize=8.5, ha="center", va="top", zorder=25,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
     if baslik:
-        fig.text(0.015, 0.985, baslik, fontsize=12.5, weight="bold", va="top")
+        import textwrap   # İ-41: uzun başlık figür genişliğine sarılır (kesilmez)
+        n_kar = max(40, int(boyut[0] * 72 / (12.5 * 0.66)))
+        satir = textwrap.wrap(baslik, n_kar)
+        fs = 12.5 if len(satir) == 1 else 11.0
+        fig.text(0.015, 0.985, "\n".join(textwrap.wrap(baslik, int(n_kar * 12.5 / fs))), fontsize=fs, weight="bold", va="top")
     if alt_yazi:
-        fig.text(0.015, 0.008, alt_yazi, fontsize=7.6, va="bottom", color="#333333")
+        import textwrap
+        fig.text(0.015, 0.008, "\n".join(textwrap.wrap(alt_yazi, int(boyut[0] * 72 / (7.6 * 0.55)))), fontsize=7.6,
+                 va="bottom", color="#333333")
     fig.savefig(yol, dpi=dpi, facecolor="white")
     plt.close(fig)
     return int(m.sum())

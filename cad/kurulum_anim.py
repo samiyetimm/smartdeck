@@ -688,7 +688,13 @@ def main():
     print("alt yük kutusu", yr["cizilen_kutu_mm"], "belirleyen", yr["belirleyen"])
     K_ = kareler(Sc, C)
     glb = ek_glb(Sc)
-    json.dump({"model": "H1750", "glb": base64.b64encode(glb).decode(),
+    # 12-10: görüntüleyicide H1750.json artık DD-L8 pozu; paket B animasyonu kendi poz dosyasını "PB-H1750.json" adıyla kullanır.
+    # web3d.py (varsayılan, paket B) cad/cikti/web3d/H1750.json üretir → buradan PB-H1750.json kopyası yazılır (yayında files'a eklenir).
+    import shutil
+    pb_kaynak = os.path.join(CAD, "cikti", "web3d", "H1750.json"); pb = os.path.join(CAD, "cikti", "web3d", "PB-H1750.json")
+    if os.path.exists(pb_kaynak):
+        shutil.copyfile(pb_kaynak, pb); print("paket B poz kopyası:", pb)
+    json.dump({"model": "PB-H1750", "glb": base64.b64encode(glb).decode(),
                "surum": "2026-12-08 Emre — kinematik (katlı → H1750, 2 ünite) + R17; personel/forklift stilize (TAHMİN ölçüler)",
                "kareler": K_}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     mb = os.path.getsize(OUT) / 1e6
