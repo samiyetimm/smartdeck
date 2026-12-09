@@ -4,6 +4,49 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-10 00:40 — DD-L8 v0.2: K-62 + K-63 rev 1 + UB yatay pimli kulak + K-64 (TASLAK, STEP VAR)
+- Görev: Selin (vardiya notu 12-10 ilk iş 2 ve 6). İşler: v0.1 RED'ini düzeltmek (K-62 takoz izi, K-63 rev 1 iki dil e ≤ 70, İ-37 b UB kulağı), İ-41 render düzeltmesi, STEP, çakışma, zarf, katlı ölçüleri, geometriyi Deniz'e vermek, kurulum_anim "PB-H1750" anahtarı.
+- Yaptıklarım:
+  - `parametreler.py` v0.2 bloğu (v0.1 değerlerini ezer). K-64: DD_H 4 kademe (RAL eşlemesi korundu).
+  - **Düğümler:** alt ve üst X düğümü kısa uçta y 84, uzun kenarda x 82. **Alt düğüm z −100 → −25.** Gerekçe: z −100'de yarım lama yukarı çıkarken çatal açıklığının önünden geçiyordu (kısa uçta y 100…≈150). Kaçıklık (L ağırlık merkezinden): kısa 71,05, uzun 70,05.
+  - **Alt diller (SD-DD-01):** kısa uç t4, y 70…100. Uzun kenar t4, x 69…105. İkisi de z −85…−5, L bacak ucuna küt kaynak. Kavrama yuvası kalktı. **SD-DD-06 kavrama modelden çıkarıldı:** 22,2 kN için ahşapta ≥ 7400 mm² tutunma alanı gerekiyor; köşe izinde altına girilebilecek yüzey yok (K-65).
+  - **Yarım lamalar (SD-XL-01/02):** düğüm ucu L bacak ucuna paralel düz kesik (kısa y 71, uzun x 70). Yan kenar mesafesi en az ≈ 13,8 mm. Pim-pim boyları (H1000/1250/1500/1750): kısa 539,9 / 650,0 / 764,3 / 881,2; uzun 694,3 / 788,1 / 889,3 / 995,6.
+  - **Bilezik (SD-DD-04):**
+    - Kısa uç dili y 74…144: X düğüm deliği + UB-01 kulak pimi (y 130, z H−29,5).
+    - Gövdede kısa uç lama yarığı x −10,5…−7, z H−85…H−10.
+    - Ped uzantısı x 69,5…142, y −6…20. Altında uzun kenar ped kulağı (P düzlemi y −6…−2, x 70…142, z H−95…H−10): X üst düğümü (x 82) + UB-02 kulak pimi (x 128).
+    - Kütle 1,62 kg.
+  - **UB-01/02:** ped altı dili ve düşey ped pimi kaldırıldı. Uçta dış yüze t4 bindirme plakası (z H−48…H−10) + yatay Ø10 tek kesmeli pim, z H−29,5 (L60×40×4 ağırlık merkezi yüksekliği). Profil UB-01'de y 148'den, UB-02'de x 146'dan başlıyor. Lama ↔ bindirme boşluğu en az 4,8 mm (H1000); ilk denemede 0,7 mm çıktı, kulaklar 4–6 mm dışarı alındı.
+  - **Sonuçlar (modelden):**
+    - Ünite **52,88 kg**.
+    - Zarf **uç 14,5 / yan 10,0** (16/11 ✓, K-65): 4 H'de aynı.
+    - **Çakışma 0**: H1000, H1250, H1500, H1750, kurulum +300/+0,5, katlı. Kısa uç üst lamasının bilezik dili yüzüne teması kasıtlı (pim bağlantısı).
+    - **Çatal açıklığı ihlali 0**: yeni `acik_kontrol`, 4 H. Kısa uç z −122…−44, uzun kenar z −122…−22.
+    - Yük zarfı temiz.
+    - **Katlı 412 × 179,5 × 1136 = 84,0 L** (v0.1'de 105,1). Bilezikler, ızgara aramasıyla demetin boş yerlerine yerleşti. En uzun 1136 (≤ 1150 ✓). M1/M2 18,81 kg, M3 15,10 kg (≤ 25 ✓).
+  - İ-41: `render.py`'de başlık ve alt yazı figür genişliğine sarılıyor. Etiket figür dışına taşarsa ters yöne çevriliyor ya da içeri kaydırılıyor. Ölçek yazısı beyaz zeminli; detay ölçek çubuğu taşındı. 6 PNG yeniden üretildi ve kontrol edildi.
+  - STEP: set H1750, set H1000, katlı ünite ve 9 parça (hepsi geçerli). Eski SD-DD-06.step/stl silindi.
+  - `kurulum_anim.py`: "model" anahtarı artık "PB-H1750"; paket B H1750.json'u `cad/cikti/web3d/PB-H1750.json` olarak kopyalıyor (git'e eklenmedi, 6 MB, her koşuda yeniden üretilir). `web3d.py` (varsayılan) ve `--varyant DD-L8` koştu; DD-L8 pozları v0.2.
+  - Skor tablosu: v0.2 satırı.
+- Ürettiğim dosyalar: `cad/parametreler.py`, `cad/render.py`, `cad/montaj_DDL8.py`, `cad/kurulum_anim.py`, `cad/parcalar/DD-L8/{SD-DD-01,SD-DD-04,SD-UB-01,SD-UB-02,SD-XL}.py`, `cad/cikti/DD-L8/**` (ozet_DDL8.json, step/, stl/, 6 PNG), `cad/cikti/web3d/DD-L8/*.json`, `cad/cikti/web3d/kurulum.json`, `docs/skor-tablosu.md`. Commit c2134c2.
+- Ofis görüşmeleri:
+  - **Kerem:**
+    - (ACİL) K-62 ↔ K-61: köşe izinde form kilitli kalkma tutucuya yer yok. Uzun kenar açıklığı gerçekte z −122…−22; v0.1 sürgüsü çatal yolundaydı.
+    - 18 mm kanca önerimi ahşap ezilmesi yüzünden geri çektim.
+    - → **K-65**: zarf 16/11 (14/9 mesajı hataydı), kavrama çıkarılır, kelepçe/cıvata RED, ankraj yolu açık (Deniz), arayüz a2.6'da uzun kenar açıklığı −22'ye kadar.
+    - Kerem K-64'ü bildirdi (4 kademe, ≤ 1150, teleskop yok).
+    - Bitti mesajı gönderildi; onay beklenen iki geometri kararı: alt düğüm z −25 ve bilezik gövde yarığı + ped kulağı.
+  - **Deniz:** soru listesine (düğümler, kulak ölçüleri, e1/e2, kaynak, bilezik, ped merkezi, kütle) iki mesajla cevap verdim (ön + kesin). Uyarı: bindirmede delik kenarından uca 8,75 mm → EN 1993-1-8 Tablo 3.9 a şartı F ≲ 5 kN'a kadar; gerekirse bindirmeyi uzatırım. Bilezik FEA'sı yeni geometriyle (yarık) koşmalı.
+- Varsayımlar / TAHMİN'ler: alt düğüm z −25 (Deniz'in eski K-60 analizi z −30 ile yakın); kulak kaynağı a3, 3 kenar, 114 mm (TAHMİN); ahşap lif dik basınç ≈ 3 MPa (TAHMİN); katlı demette bilezik konumu arama sonucu (taşıma sırasında sabitleme yok).
+- Açık sorular ve riskler:
+  1. Ankraj ≥ 22,2 kN (K-61) modelde YOK; çözüm Deniz'de.
+  2. Kaçıklık 70,05 / 71,05: sınır sayılarıyla tutarlı, 70'i 1 mm aşıyor (Deniz).
+  3. Bilezik gövde yarığı C halkasını H−85…H−10 arasında açıyor; burulma FEA'sı (Deniz).
+  4. UB bindirme e1 14 mm sınırda.
+  5. Katlı en uzun 1136 > 1100 (≤ 1150 ✓).
+  6. **Kalite kapısı: TASLAK — eksik:** teknik resimler (B tamamı: A3, ISO 5457/7200, ölçüler, delik tablosu), montaj resmi/balonlar/parça listesi, kaynak sembolleri, tutsak pim/gömme pim detayı, BOM ↔ model kütle karşılaştırması, kontrol eden (Kerem), Ayşe denetimi.
+- Sonraki adım: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
 - Yaptıklarım:
