@@ -45,6 +45,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   4. UB bindirme e1 14 mm sınırda.
   5. Katlı en uzun 1136 > 1100 (≤ 1150 ✓).
   6. **Kalite kapısı: TASLAK — eksik:** teknik resimler (B tamamı: A3, ISO 5457/7200, ölçüler, delik tablosu), montaj resmi/balonlar/parça listesi, kaynak sembolleri, tutsak pim/gömme pim detayı, BOM ↔ model kütle karşılaştırması, kontrol eden (Kerem), Ayşe denetimi.
+- EK (Kerem K-66): alt düğüm z −25 ONAY; bilezik gövde yarığı ONAY (Deniz FEA yarıklı gövdeyle); ped kulağı + UB t4 bindirme + yatay Ø10 pim ONAY (İ-37 kapanmaya aday, Deniz kulak hesabına bağlı). Kaçıklık 71,05 / 70,05: Deniz S_b ≥ 3,0 verirse KABUL, vermezse düğüm y 83 / x 81 (parametreler DD_DUGUM tek satır). Resim kapısı: SD-DD-02 ilk aday, DD-01 Deniz sonrası.
 - Sonraki adım: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
