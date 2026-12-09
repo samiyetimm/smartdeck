@@ -49,11 +49,13 @@ def silindir(p, eksen, r, L, merkez=True):
 
 
 def L_kesit(a=P.DD_L_A, t=P.DD_L_T, r1=P.DD_L_R1, r2=P.DD_L_R2):
-    """EN 10056-1 eşit kollu L kesit, topuk (0,0), kollar +x ve +y."""
+    """Eşit kollu L kesit, topuk (0,0), kollar +x ve +y (K-59: kaynaklı, iç köşe r1 ≤ 1, uç radyüsü yok)."""
     f = Rectangle(a, t, align=(Align.MIN, Align.MIN)) + Rectangle(t, a, align=(Align.MIN, Align.MIN))
-    f = fillet([v for v in f.vertices() if abs(v.X - t) < 1e-6 and abs(v.Y - t) < 1e-6], r1)
-    f = fillet([v for v in f.vertices() if (abs(v.X - a) < 1e-6 and abs(v.Y - t) < 1e-6) or
-                (abs(v.X - t) < 1e-6 and abs(v.Y - a) < 1e-6)], r2)
+    if r1 > 0:
+        f = fillet([v for v in f.vertices() if abs(v.X - t) < 1e-6 and abs(v.Y - t) < 1e-6], r1)
+    if r2 > 0:
+        f = fillet([v for v in f.vertices() if (abs(v.X - a) < 1e-6 and abs(v.Y - t) < 1e-6) or
+                    (abs(v.X - t) < 1e-6 and abs(v.Y - a) < 1e-6)], r2)
     return f
 
 
@@ -67,7 +69,8 @@ def L_ofset_kesit(bosluk=0.5):
     """Dikmenin bilezik/ped kayma boşluğu için şişirilmiş L (çıkarma gövdesi), sonsuz z yerine 4000 boy."""
     a, t = P.DD_L_A + bosluk, P.DD_L_T + 2 * bosluk
     f = Rectangle(a + bosluk, t, align=(Align.MIN, Align.MIN)) + Rectangle(t, a + bosluk, align=(Align.MIN, Align.MIN))
-    f = fillet([v for v in f.vertices() if abs(v.X - t) < 1e-6 and abs(v.Y - t) < 1e-6], P.DD_L_R1 - bosluk)
+    if P.DD_L_R1 - bosluk > 0.05:
+        f = fillet([v for v in f.vertices() if abs(v.X - t) < 1e-6 and abs(v.Y - t) < 1e-6], P.DD_L_R1 - bosluk)
     return Pos(P.DD_TOPUK[0] - bosluk, P.DD_TOPUK[1] - bosluk, -500) * extrude(f, 4000)
 
 
@@ -97,7 +100,7 @@ def pim(p, eksen, L, yon=-1, bas=True):
     p = np.asarray(p, float); e = {"x": 0, "y": 1, "z": 2}[eksen]
     u = np.zeros(3); u[e] = 1.0
     govde = silindir(tuple(p - yon * u * L / 2), eksen, P.DD_PIM_D / 2, L)
-    if not bas:
+    if not bas or P.DD_PIM_BAS_T <= 0:      # K-59: gömme baş → dışa çıkıntı yok
         return govde
     b = silindir(tuple(p + yon * u * P.DD_PIM_BAS_T / 2), eksen, P.DD_PIM_BAS_D / 2, P.DD_PIM_BAS_T)
     return govde + b

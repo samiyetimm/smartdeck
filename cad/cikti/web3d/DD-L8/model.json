@@ -5,17 +5,17 @@
   "H1000": {
    "ad": "DD-L8 açık en alçak (H1000)",
    "parca": 116,
-   "kb": 850
+   "kb": 725
   },
   "H1750": {
    "ad": "DD-L8 açık en yüksek (H1750)",
    "parca": 116,
-   "kb": 850
+   "kb": 711
   },
   "katli": {
    "ad": "DD-L8 tek ünite katlı (3 modül)",
    "parca": 22,
-   "kb": 332
+   "kb": 321
   }
  },
  "ozet_dosyasi": "cad/cikti/DD-L8/ozet_DDL8.json",

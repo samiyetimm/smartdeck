@@ -7,7 +7,8 @@ from _dd import P, kutu, Pos, kutle
 
 def parca(konum="acik"):
     x0, x1 = P.DD_KAV_X; z0, z1 = P.DD_KAV_Z
-    s = kutu(x0, x1, -8.0, P.DD_KAV_Y1, z0, z1) + kutu(x0, x1, -8.0, -5.0, -60.0, z0)
+    ya, yb = P.DD_LAMA_UZUN
+    s = kutu(x0, x1, ya, P.DD_KAV_Y1, z0, z1) + kutu(x0, x1, ya, yb, -60.0, z0)
     if konum == "geri":
         s = Pos(0, -(P.DD_KAV_Y1 + 10), 0) * s
     return s
