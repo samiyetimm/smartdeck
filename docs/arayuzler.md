@@ -288,9 +288,17 @@ Koordinat §2 (z = 0 alt palet üst yüzü; zemin z = −144). Dışa taşma pal
 | DL-0 (ek) | Zarf ölçümü taslak | Emre beklentisi x 16 (bilezik pim başı) / y 9,5 (lama pim başı): mutlak 19/13 içinde, tasarım 14/9 dışında → taslak kabul, pim başı gömme/kısa ile düzeltilecek | K-58 |
 | — | Numara eşlemesi | Emre önerisi SD-DL-xx yerine a2.5 numaraları; ped SD-DD-04-1 (kaynaklı alt parça); tek Ø10 pim SD-PM-11, **SD-PM-12 iptal**; yeni SD-XL-03 | K-58 |
 
+
+### 6.5 a2.5b (2026-12-09, K-60) — K-58 sabit üst düğüm İPTAL
+| No | Arayüz | Karar | Kaynak |
+|---|---|---|---|
+| DL-3 (rev 2) | X lama üst ucu ↔ dikme | **X üst ucu bilezik düğümünde (H ile hareket eder).** Her X = 4 yarım lama + çapraz noktasında SD-XL-03 orta düğüm plakası (K-58'den korunur); **yarım boy H'ye özgü, renk kodlu takım** (uzun kenar ≈ 814–1102, kısa uç ≈ 680–946 mm; hepsi ≤ 1100). Takım sayısı (7 ya da 4 kademe) Sami kararı. Üst dil: kısa uçta bilezik gövdesinde (y ≥ 76, x −7…−3); uzun kenarda bilezik L-levhayı sarmadığından **SD-UB-02 dikey kanadının ucunda (x ≈ 175, P düzlemi)**, yük yolu UB-02 → ped pimi → bilezik (kaçıklık: Deniz kontrol eder; Emre önerisi, geçici ONAY). Yedek: halat Ø6 + gergi | Deniz 12-09: sabit düğümde t8 dikme S_b 1,60 / 1,62 / 1,80 / 2,30 (H1000…H1750, LC-K4y, M 1,85 kN·m) RED; bilezik düğümünde 3,44 / 4,35 / 4,00 / 3,76 GEÇER |
+| — | CAD durumu | Emre'nin 12-09 modeli (`cad/montaj_DDL8.py`) **K-58 düzenindedir** (yarım lamalar 994,8 / 890,0 tek takım) → K-60'a revizyon gerekir | Emre 12-09 (9341304) |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.5b | 2026-12-09 | §6.5 (K-60): K-58 sabit üst düğüm iptal (Deniz RED), X üst ucu bilezikte, H'ye özgü yarım lama takımı, uzun kenar üst dili UB-02 ucunda. Kerem Yıldız. |
 | a2.5 | 2026-12-09 | §6.4 (K-58): X üst düğümü sabit, 4 yarım lama + SD-XL-03 orta düğüm plakası, P düzlemi, numara eşlemesi, PM-12 iptal. §6: DD-L8 ince dış dikme parça ağacı (SD-DD-01…06, SD-XL-01/02, SD-UB-01…03, SD-PM-11…13) ve arayüz taslağı DL-0…DL-8 (dorse/yük zarfı, L ↔ bilezik, L ↔ kavrama, lama uçları yarıksız dil, orta ek, basma çubuğu, kısa uç üst kiriş zarf ihlali açık). §1–§5 iç köşe konsepti arşiv (S-b). K-56. Kerem Yıldız. |
 | a2.4 | 2026-12-08 | §5.10: B-10 kurulum sırası, X-13 XC-03 pah, I-13 iç boru taban pahı, I-12 rev 1 kurulum anı zarfı (K-49…K-52). Kerem Yıldız. |
 | a2.3 | 2026-12-07 | §4 I-12: ayak izi ≤ 10 mm ve alt palet yük zarfı arayüz kuralı (şartname §21, Sami kararı, K-48). Kerem Yıldız. |
