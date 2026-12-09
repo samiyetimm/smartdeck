@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-09 03:00 — DD-L8 inceleme (İ-35…İ-45), K-58…K-62, şartname v1.11a, arayüzler a2.5c, skor, entegrasyon
+- Görev: Selin (12-09 vardiya, aşama 2). Emre DD-L8 CAD + Deniz çerçeve incelemesi, gece içi KARAR'lar, skor tablosu, entegrasyon.
+- Yaptıklarım:
+  - Gece içi KARAR'lar: K-58 (X üst düğümü sabit; Deniz RED 1,60 → iptal), K-59 (kaynaklı keskin köşe L, boşluk 3/2, tasarım zarfı 16/11; şartname §22.2a), K-60 (X üst ucu bilezikte, H'ye özgü yarım lama takımı, uzun kenar üst düğümü UB-02'de), K-61 (ankraj ≥ 22,2 kN), K-62 (alt dil + kavrama yalnız köşe takozu izinde; çatal açıklıkları açık). X üst düğüm z = 1750 (§2) KARAR'ı, t7 elendi.
+  - Şartname v1.11a: §22.6 teleskop sonucu (tasarım zarfında RED ≤ 2,30; mutlak 13'te L100×6 H1750 2,94 RED), §22.5 ankraj 22,2 kN.
+  - İnceleme `docs/inceleme-2026-12-09.md`: kalite kapısı → DD-L8 v0.1 TASLAK (teknik resim yok, Ayşe yok); İ-35 KRİTİK çatal açıklığı (kısa uç 70 mm, uzun kenar 235 mm kapalı); İ-36 analiz–CAD düğüm farkı (GEÇER şartlı); İ-37 UB-02 yük yolu; İ-38 orta ek S ≈ 1,7–2,2 TAHMİN; İ-39 katlı 1136; İ-44 lama aralığı DÜZELTME; İ-45 K-58 tahmin hatası.
+  - Skor tablosu: DD-L8 v0.1 birleştirme satırı. Entegrasyon `docs/entegrasyon/2026-12-09.md` (Sami 3 karar: teleskop sapması, lama takımı/kademe sayısı, kompaktlık ≤ 1150).
+- Ürettiğim dosyalar: `docs/sartname.md`, `docs/arayuzler.md`, `docs/kararlar.md`, `docs/skor-tablosu.md`, `docs/inceleme-2026-12-09.md`, `docs/entegrasyon/2026-12-09.md`, bu defter.
+- Ofis görüşmeleri: Emre — numara (SD-DD/XL/UB, PM-12 iptal), P düzlemi ONAY, lama boyu → K-58/K-60, kök radyüsü → K-59, DL-5/DL-7 ONAY, K-62 12-10 kartı. Deniz — z referansı (1750, §2), K-58 RED → K-60, t7 elendi, teleskop → §22.6, ankraj → K-61, İ-36 kabul (defterinde DÜZELTME), 12-10 sırası (CAD-K60 → FEA burulma → orta ek → kavrama), kaçıklık parametreli koşu.
+- Varsayımlar / TAHMİN'ler: K-62 ile alt düğüm kaçıklığı azalır ya da aynı kalır (Deniz RED riski görüyor); lama takımı ≈ 6–7 kg/ünite; sıkılaştırmayla ≈ 98 L; palet toleransı ±3 DOĞRULANMADI.
+- Açık sorular ve riskler: CAD-K60 RED riski (İ-36, K-62); orta ek FEA (İ-38); kavrama ≥ 22,2 kN konsepti; forklift yüzü (LC-K1c); Sami 3 karar.
+- Sonraki adım: 12-10 CAD-K60 sonucuna göre KARAR; geometri sabitlenince SD-DD-01/02 teknik resim kapısı; Ayşe denetim listesi (§22, K-53…K-62).
+
 ## 2026-12-09 00:45 — ARA KAYIT (aşama 1): şartname v1.11 §22, arayüzler a2.5 §6 DD-L8, K-52 kapandı, K-53…K-57
 - Görev: Selin (12-09 vardiya kartı). Sami S-a/S-b/S-c'yi şartnameye işlemek, DD-L8 arayüz taslağı; sonra Emre/Deniz incelemesi + entegrasyon (aşama 2, beklemede).
 - Yaptıklarım:
