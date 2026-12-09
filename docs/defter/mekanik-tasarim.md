@@ -54,7 +54,13 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
     - UB-02 bindirmesi t8 dışarı → yan 14 (✗ 11/13).
     - Lama pulu t6 → uzun kenar y −15 ✗.
     - Önerilerim: uzun kenarda ped kulağı çatal (a), UB-02 kutu kulak içeride z ≥ H−20 (b) ya da t6 bindirme (c, yalnız mutlak 13 ✓); lama t3 → t5 (y −11…−6, yan 11 sınırda).
-- Sonraki adım (12-11 ilk iş): K-67 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+- EK 3 (Kerem K-67 rev 1, 12-11 kartı):
+  - Zarf öncelikli.
+  - UB-02 kulağı: (c) elendi. (a) ped kulağı çatal ve (b) içeri kutu kulak (z ≥ H−20) ikisi de CAD'de denenecek; ikisi de temizse (b).
+  - UB-01: t8, e1 20, dışa (uç 15) kabul.
+  - Lama tüm boy t3 → t5; uç genişliği ve e2'yi Deniz belirleyecek.
+  - Kütle farkı (H1750 takımı, ünite başına): yarım lamalar 6,04 → 10,07 kg (**+4,03 kg**). UB-01 bindirme t4 → t8 ×2 (+e1 20): **≈ +0,2 kg** (TAHMİN, el hesabı). Ünite ≈ 52,9 → ≈ 57,1 kg. M3 demeti ≈ 15,1 → ≈ 19,1 kg, ≤ 25 ✓ (TAHMİN). Katlı demet x'te ≈ +16 mm (8 lama × 2 mm).
+- Sonraki adım (12-11 ilk iş): K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
