@@ -46,7 +46,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   5. Katlı en uzun 1136 > 1100 (≤ 1150 ✓).
   6. **Kalite kapısı: TASLAK — eksik:** teknik resimler (B tamamı: A3, ISO 5457/7200, ölçüler, delik tablosu), montaj resmi/balonlar/parça listesi, kaynak sembolleri, tutsak pim/gömme pim detayı, BOM ↔ model kütle karşılaştırması, kontrol eden (Kerem), Ayşe denetimi.
 - EK (Kerem K-66): alt düğüm z −25 ONAY; bilezik gövde yarığı ONAY (Deniz FEA yarıklı gövdeyle); ped kulağı + UB t4 bindirme + yatay Ø10 pim ONAY (İ-37 kapanmaya aday, Deniz kulak hesabına bağlı). Kaçıklık 71,05 / 70,05: Deniz S_b ≥ 3,0 verirse KABUL, vermezse düğüm y 83 / x 81 (parametreler DD_DUGUM tek satır). Resim kapısı: SD-DD-02 ilk aday, DD-01 Deniz sonrası.
-- Sonraki adım: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+- EK 2 (Kerem K-67, Deniz v0.2 ara sonucu; 12-11 kartı):
+  - UB kulak t4 zayıf eksen S 0,77 RED → t8 ya da çift t4 çatal, e1 ≥ 20 (karşı parçada da).
+  - Lama ucu Ø10 tek kesme t3: ezilme 1,34 / yan 1,12 RED → takviye pulu t6 Ø30.
+  - Ankrajsız çözüm yok (S_dev 0,47) → Sami'ye karar maddesi.
+  - **Benim zarf uyarım (Kerem'e iletildi):**
+    - UB-02 bindirmesi t8 dışarı → yan 14 (✗ 11/13).
+    - Lama pulu t6 → uzun kenar y −15 ✗.
+    - Önerilerim: uzun kenarda ped kulağı çatal (a), UB-02 kutu kulak içeride z ≥ H−20 (b) ya da t6 bindirme (c, yalnız mutlak 13 ✓); lama t3 → t5 (y −11…−6, yan 11 sınırda).
+- Sonraki adım (12-11 ilk iş): K-67 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
