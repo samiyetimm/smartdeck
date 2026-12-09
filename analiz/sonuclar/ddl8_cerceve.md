@@ -27,7 +27,7 @@
 | K58 (sabit X) | 8 | **1,59** (K4y) | **1,77** | **2,35** | 3,74 | 4,88…2,85 | ≥ 7,4 | ≥ 13,1* | 1,63–2,59 | **RED** |
 | CAD (Emre, sabit X, dil 113) | 8 | **1,60** (K4y) | **1,62** | **1,80** | **2,30** | ≥ 3,07 | ≥ 8,8 / ≥ 11,6 | ≥ 16,8 | 1,6–2,5 | **RED** |
 | CAD | 7 | 1,43 | 1,45 | 1,60 | 2,03 | ≥ 3,07 | | | 1,47–2,18 | RED |
-| CAD_X2 (ara düğüm z 825) | 8 | 3,44 | 3,14 | 2,59 | 1,94 | ≥ 4,2 | | ≥ 12,8 | 1,79–3,5 | RED (H ≥ 1500); bu varyantta model doğrulaması eksik, kesin sonuç değil |
+| CAD_X2 (ara düğüm z 825) | 8 | 3,44 | 3,14 | 2,58 | 1,94 | ≥ 4,2 | | ≥ 12,8 | 1,79–3,5 | RED (H ≥ 1500); bu varyantta model doğrulaması eksik, kesin sonuç değil |
 
 \* K58 H1250'de bir LC'de (K2b) λ_sis 0,14 çıkıyor. Bunun nedeni, sabit-X düzeninde iki diyagonalin de gevşek kaldığı bir yüzün mekanizma vermesi. Bilezik düzeninde böyle bir durum yok. Ayrıca incelenmedi; zaten RED olan bir varyant.
 
@@ -45,7 +45,7 @@
 | bilezik t8 | 1500 | 4,00 → 4,13 (+%3) | K1a (yükten bağımsız 2,5 kN) | 3,11 → 4,67 | 2,58 → 3,88 | 13,6 → 20,4 |
 | bilezik t8 | 1750 | 3,76 → 3,88 (+%3) | K1a | 2,83 → 4,25 | 2,59 → 3,89 | 13,8 → 20,6 |
 | bilezik t7 | 1500 / 1750 | 3,57 → 3,68 / 3,35 → 3,46 | K1a | aynı | 2,02 → 3,04 | |
-| CAD (sabit X) t8 | 1500 / 1750 | 1,80 → 2,69 / 2,30 → 3,45 | K4y (μW, yükle ölçeklenir) | 3,56 → 5,34 / 3,07 → 4,61 | 1,92 → 2,88 | |
+| CAD (sabit X) t8 (ara koşu, son json'da yok; K-60 ile iptal) | 1500 / 1750 | 1,80 → 2,69 / 2,30 → 3,45 | K4y (μW, yükle ölçeklenir) | 3,56 → 5,34 / 3,07 → 4,61 | 1,92 → 2,88 | |
 
 **Hüküm:**
 - **Dikme** forklift çarpmasıyla (LC-K1a, 2,5 kN, yükten bağımsız) boyutlanıyor. 500 kg'a inmek dikmede yalnız **+%3** kazandırıyor, kesit küçültmeye yetmiyor. **Selin'in "500'e inmek kazanç getirmez" tahmini dikme için DOĞRULANDI.**
