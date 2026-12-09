@@ -4,6 +4,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
+- Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
+- Yaptıklarım:
+  - K-59: L kesit iç köşe r1 = 1, uç radyüsü yok (2 × lama 80×8, dış köşe dikişi); topuk (−11, −10): S-levha palete 3, L-levha 2 mm. P düzlemi uzun kenar y −6…−2, lama y −9…−6. Pim başları gömme (dışa çıkıntı 0; havşa/yaylı bilye detayı TAHMİN). Bilezik iç duvarı y −1,5'ten başlıyor (kök radyüsü yok).
+  - K-60: DD-02 üst X dilleri kaldırıldı (kapak yalnız L izi). Kısa uç X üst dili bilezik gövdesinde (SD-DD-04: x −7…−3, y 74…170, z H−95…H−10), düğüm (y 125, z H−45). Uzun kenar X üst düğümü SD-UB-02 dikey kanadında (x 125, z H−45); UB-02 dikey kanadı x 72'den başlıyor (L-levha ucuna 3 mm). Alt düğümler dikmede sabit (z −100).
+  - Yarım lama + SD-XL-03 takım tablosu (renk kodlu, `ozet_DDL8.json` → X_takim_tablosu), pim-pim mm, kısa XL-01 / uzun XL-02: H1000 519,9 / 664,8 · H1125 575,9 / 712,4 · H1250 633,1 / 762,1 · H1375 691,1 / 813,4 · H1500 749,7 / 866,1 · H1625 808,9 / 920,0 · H1750 868,5 / 974,9 (en uzun parça boyu 1004,9 ≤ 1100). Plaka 88–113 × 177–188 t4, 0,48–0,60 kg. (Kerem'in 814–1102 / 680–946 aralığı farklı düğüm varsayımından; bu model düğümü H−45 alıyor.)
+  - Sonuçlar (modelden): **ünite 56,55 kg** (H1750 takımıyla). **Zarf uç x 14,5 (bilezik dış duvarı) / yan y 10,0 (L-levha)**, 7 H'de aynı → tasarım 16/11 ✓, eski 14/9: x ✓ y ✗ (10 > 9). 11 × 1229 = 13 519 ≤ 13 620, 3 × 820 = 2460 ≤ 2480. **Çakışma 0** (H1750, H1000, kurulum +300 / +0,5, kavrama geri iniş, katlı); kök radyüsü bulgusu kapandı; **yük zarfı 7 H'de temiz**. **Katlı 412 × 225 × 1136 = 105,1 L, en uzun 1136**; M1/M2 20,24 kg, M3 15,87 kg (≤ 25 ✓). Katlı hacim 98 → 105 L: bilezik dili M3 demetinde y'yi 180'e çıkardı (demet yerleşimi optimize edilmedi).
+  - STEP/STL, 6 render PNG ve web3d DD-L8 json'ları yeniden üretildi; skor tablosuna v0.1 satırı.
+- Ürettiğim dosyalar: `cad/parametreler.py`, `cad/parcalar/DD-L8/{_dd,SD-DD-01,SD-DD-02,SD-DD-04,SD-DD-06,SD-UB-02,SD-XL}.py`, `cad/montaj_DDL8.py`, `cad/cikti/DD-L8/**`, `cad/cikti/web3d/DD-L8/*.json`, `docs/skor-tablosu.md`.
+- Ofis görüşmeleri: Kerem'e BİLGİ (v0.1 sonuçları, düğüm z H−45 varsayımı, uzun kenar düğümü UB-02'de → yük yolu UB-02 → ped pimi → bilezik, Deniz kontrolü).
+- Varsayımlar / TAHMİN'ler: üst düğüm z = H − 45 (UB dikey kanadı ortası); gömme pim başı detayı; katlı demette H1750 takımı (diğer takımlar ayrı taşınır, kütlesi ünite dışında).
+- Açık sorular ve riskler: (1) Takım sayısı (7 / 4) Sami'de — her takım ≈ 4 × 0,5–0,85 + 4 × 0,5–0,7 + 2 × 0,5 kg. (2) UB-02 üzerinden X üst düğümü: UB-02 ↔ ped pimi kesme ve UB-02 dikey kanadı burulması hesapsız (Deniz). (3) Katlı 1136 > 1100 (DL-4). (4) Teknik resim yok → taslak.
+- Sonraki adım: Deniz'in K-60 düğüm geometrisi sonucuna göre UB-02/bilezik dili düzeltmesi; M3 demetini sıkılaştır (≈ 98 L'ye geri); SD-DD-01/02/04 A3 teknik resim (STEP → TechDraw); DD-L8 kurulum animasyonu.
+
 ## 2026-12-09 00:50 — DD-L8 ince dış dikme: build123d katı model, set montajı, STEP/STL, zarf + katlı modüller (gece 1/2, TASLAK)
 - Görev: Selin (12-08 Sami kararları S-a/S-b): DD-L8 parça scriptleri + montaj (H1750/H1000/katlı), zarf x ≤ 19 / y ≤ 13 ölçümü, katlı ≤ 1100 ve ≤ 25 kg modüller, STEP + render, web3d girişi.
 - Yaptıklarım:
