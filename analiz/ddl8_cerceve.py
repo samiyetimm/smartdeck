@@ -128,6 +128,7 @@ def lama(b, t):
 
 
 # ---------------------------------------------------------------- model tanımı (nötr)
+RIJIT_KG_YOK = True   # bkz. numpy_coz
 MESNET = {}   # düğüm → (DX, DY, DZ, RX, RY, RZ); model_tanim doldurur
 
 
@@ -135,7 +136,7 @@ def model_tanim(H, g):
     """Düğüm ve eleman listesi. Eleman: (ad, i, j, kesit_adı, tip, grup, ref_u)."""
     dk = dikme_kesit(g)
     sec = dict(dikme=dict(A=dk["A"], Iy=dk["Iu"], Iz=dk["Iv"], J=dk["J"]),
-               rijit=RIJIT, kiris=yassi_boru(15, 80, 2), basma=L_ayri(60, 40, 4),
+               rijit=RIJIT, kiris=L_ayri(60, 40, 4) if g.get("kiris_L") else yassi_boru(15, 80, 2), basma=L_ayri(60, 40, 4),
                lk=lama(*g["lama_kisa_kesit"]), lu=lama(*g["lama_uzun_kesit"]))
     N, M = {}, []
     # K-58 (Kerem 12-09): X üst düğümü dikmede SABİT z = z_xust (bilezikten bağımsız); bilezik H'de kayar,
@@ -164,6 +165,9 @@ def model_tanim(H, g):
             M.append((f"R{ad}_l{tip}u", f"{ad}_z{zl_u:.0f}", f"{ad}_l{tip}u", "rijit", "rijit", "rijit", None))
             # kiriş/basma uç noktası bilezikte (H + dz)
             zb = H + g["dz_lama_ust"]
+            if g.get("ub_ust") and not g.get("x_sabit"):   # v0.2 (Emre 12-10): UB-01/02 yatay pimli kulak, ayrı nokta
+                N[f"{ad}_b{tip}"] = gl(c, g["ub_ust"][tip], H + g["ub_dz"])
+                M.append((f"R{ad}_b{tip}", f"{ad}_z{zl_u:.0f}", f"{ad}_b{tip}", "rijit", "rijit", "rijit", None))
             if g.get("x_sabit"):
                 N[f"{ad}_b{tip}"] = gl(c, g["kiris_k" if tip == "k" else "kiris_u"] if g.get("cad") else p, zb)
                 M.append((f"R{ad}_b{tip}", f"{ad}_z{zb:.0f}", f"{ad}_b{tip}", "rijit", "rijit", "rijit", None))
@@ -185,10 +189,10 @@ def model_tanim(H, g):
             M.append((f"LU{s_}{nm[1]}", f"{s_}1_lu{lo}", f"{s_}0_lu{hi}", "lu", "lama", "lama_uzun", None))
     # kısa uç üst kirişi ve uzun kenar basma çubuğu: lama üst pim noktalarına (bilezik üzerinde) mafsallı
     for u in ("0", "1"):
-        bk = "bk" if g.get("x_sabit") else "lku"
+        bk = "bk" if (g.get("x_sabit") or g.get("ub_ust")) else "lku"
         M.append((f"KK{u}", f"A{u}_{bk}", f"B{u}_{bk}", "kiris", "kiris", "kiris", None))
     for s in ("A", "B"):
-        bu = "bu" if g.get("x_sabit") else "luu"
+        bu = "bu" if (g.get("x_sabit") or g.get("ub_ust")) else "luu"
         M.append((f"BU{s}", f"{s}0_{bu}", f"{s}1_{bu}", "basma", "basma", "basma", None))
     MESNET.clear()
     cad = g.get("cad")
@@ -396,6 +400,13 @@ def numpy_coz(md, idx, eidx, yuk, pasif):
             for e in md.eleman:
                 if e["ad"] == yuz[0]:
                     e["aktif"] = True
+    # 2026-12-10 (Deniz): rijit ofset bağlarının (R*) geometrik rijitliği burkulmaya katılmaz. Rijit gövde kendi
+    # eksenel kuvvetiyle "dönmez"; uçtaki kuvvetin yön değişimi bağlı elemanın (KK/BU/lama) kendi Kg'sinde zaten var.
+    # Katılırsa v0.2 UB kulak kolları (116 mm) λ_sis'i 5,18 → 2,42 düşürüyordu (çift sayım, sahte mod).
+    if RIJIT_KG_YOK:
+        for k, e in enumerate(md.eleman):
+            if e["ad"].startswith("R"):
+                Nel[k] = 0.0
     lam_sis, _ = md.burkulma(Nel, 1)
     grup_lam = {}
     for grp in ("dikme", "basma", "kiris"):

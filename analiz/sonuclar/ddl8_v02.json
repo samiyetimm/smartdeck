@@ -1,0 +1,924 @@
+{
+ "tarih": "2026-12-10",
+ "geom": {
+  "a": 80.0,
+  "t": 8.0,
+  "k": 3.0,
+  "ky": 1.0,
+  "z_tepe": 1810.0,
+  "z_ek": 740.0,
+  "oturak": [
+   44.75,
+   45.75
+  ],
+  "z_lama_alt": -25.0,
+  "dz_lama_ust": -45.0,
+  "lama_kisa": [
+   -8.5,
+   84.0
+  ],
+  "lama_uzun": [
+   82.0,
+   -7.5
+  ],
+  "delik_y": 31.0,
+  "d0": 10.5,
+  "x_sabit": false,
+  "z_xust": 1750.0,
+  "delta_ek": 0.5,
+  "Lov_ek": 150.0,
+  "lama_kisa_kesit": [
+   40.0,
+   3.0
+  ],
+  "lama_uzun_kesit": [
+   30.0,
+   3.0
+  ],
+  "cad": true,
+  "z_taban": -144.0,
+  "z_kavrama": -27.0,
+  "kiris_k": [
+   18.0,
+   58.0
+  ],
+  "kiris_u": [
+   58.0,
+   18.0
+  ],
+  "lama_kisa_ust": [
+   -8.5,
+   84.0
+  ],
+  "lama_uzun_ust": [
+   82.0,
+   -4.0
+  ],
+  "ub_ust": {
+   "k": [
+    -7.0,
+    130.0
+   ],
+   "u": [
+    128.0,
+    -6.0
+   ]
+  },
+  "ub_dz": -29.5,
+  "kiris_L": true
+ },
+ "kademe": {
+  "1000": {
+   "S_b": [
+    3.417,
+    "LC-K1b uç itme y+"
+   ],
+   "belirleyici": {
+    "eleman": "DA0_955",
+    "N_kN": 1.84,
+    "M_kNm": 0.915
+   },
+   "S_vM": [
+    3.05,
+    "LC-K4x sürtme +"
+   ],
+   "lama": [
+    4.01,
+    "LC-K4x sürtme +"
+   ],
+   "basma": [
+    7.67,
+    "LC-K4x sürtme +"
+   ],
+   "kiris": [
+    6.72,
+    "LC-K4y sürtme +"
+   ],
+   "lam_sis": [
+    8.84,
+    "LC-K4y sürtme +"
+   ],
+   "pim_bilezik": [
+    13.66,
+    "LC-K2b köşe bırakma 0,1gx+"
+   ],
+   "kalkma_max_kN": 7.11,
+   "kalkma_kose_kN": {
+    "A0": 7.11,
+    "B0": 7.11,
+    "A1": 5.78,
+    "B1": 3.12
+   },
+   "N_KK_kN": 3.71,
+   "N_BU_kN": 3.84,
+   "dN": 0.0005,
+   "tau_max": 60.4
+  },
+  "1250": {
+   "S_b": [
+    4.033,
+    "LC-K1a forklift z400 y−"
+   ],
+   "belirleyici": {
+    "eleman": "DA0_400",
+    "N_kN": 3.25,
+    "M_kNm": 0.751
+   },
+   "S_vM": [
+    3.06,
+    "LC-K4x sürtme +"
+   ],
+   "lama": [
+    3.63,
+    "LC-K4x sürtme +"
+   ],
+   "basma": [
+    6.94,
+    "LC-K4x sürtme +"
+   ],
+   "kiris": [
+    5.74,
+    "LC-K4y sürtme +"
+   ],
+   "lam_sis": [
+    7.23,
+    "LC-K4y sürtme +"
+   ],
+   "pim_bilezik": [
+    13.66,
+    "LC-K2b köşe bırakma 0,1gx+"
+   ],
+   "kalkma_max_kN": 8.33,
+   "kalkma_kose_kN": {
+    "A0": 8.33,
+    "B0": 8.33,
+    "A1": 6.14,
+    "B1": 3.29
+   },
+   "N_KK_kN": 3.64,
+   "N_BU_kN": 3.76,
+   "dN": 0.0006,
+   "tau_max": 60.0
+  },
+  "1500": {
+   "S_b": [
+    3.722,
+    "LC-K1a forklift z400 y−"
+   ],
+   "belirleyici": {
+    "eleman": "DA0_400",
+    "N_kN": 3.25,
+    "M_kNm": 0.805
+   },
+   "S_vM": [
+    3.07,
+    "LC-K4x sürtme +"
+   ],
+   "lama": [
+    3.27,
+    "LC-K4x sürtme +"
+   ],
+   "basma": [
+    6.29,
+    "LC-K4x sürtme +"
+   ],
+   "kiris": [
+    4.99,
+    "LC-K4y sürtme +"
+   ],
+   "lam_sis": [
+    6.11,
+    "LC-K4y sürtme +"
+   ],
+   "pim_bilezik": [
+    13.66,
+    "LC-K2b köşe bırakma 0,1gx+"
+   ],
+   "kalkma_max_kN": 9.54,
+   "kalkma_kose_kN": {
+    "A0": 9.54,
+    "B0": 9.54,
+    "A1": 6.95,
+    "B1": 3.45
+   },
+   "N_KK_kN": 3.59,
+   "N_BU_kN": 3.71,
+   "dN": 0.0007,
+   "tau_max": 59.7
+  },
+  "1750": {
+   "S_b": [
+    3.501,
+    "LC-K1a forklift z400 y−"
+   ],
+   "belirleyici": {
+    "eleman": "DA0_400",
+    "N_kN": 3.25,
+    "M_kNm": 0.843
+   },
+   "S_vM": [
+    3.0,
+    "LC-K4y sürtme +"
+   ],
+   "lama": [
+    2.96,
+    "LC-K4x sürtme +"
+   ],
+   "basma": [
+    5.72,
+    "LC-K4x sürtme +"
+   ],
+   "kiris": [
+    4.34,
+    "LC-K4y sürtme +"
+   ],
+   "lam_sis": [
+    5.18,
+    "LC-K4y sürtme +"
+   ],
+   "pim_bilezik": [
+    13.66,
+    "LC-K2b köşe bırakma 0,1gx+"
+   ],
+   "kalkma_max_kN": 10.75,
+   "kalkma_kose_kN": {
+    "A0": 10.75,
+    "B0": 10.75,
+    "A1": 7.75,
+    "B1": 3.67
+   },
+   "N_KK_kN": 3.55,
+   "N_BU_kN": 3.68,
+   "dN": 0.0009,
+   "tau_max": 59.5
+  }
+ },
+ "kulak": {
+  "UB-01": {
+   "N_kN": 3.71,
+   "S_kesme": 6.09,
+   "S_ezilme": 3.98,
+   "S_T39_uc": 1.31,
+   "S_net": 9.86,
+   "S_plaka_egilme_rijit": 0.77,
+   "S_profil_egilme_mafsal": 11.24,
+   "S_pim_egilme": 4.27,
+   "S_kaynak": 19.86,
+   "S_plaka_t8_rijit": 2.55,
+   "S_T39_e1_20": 5.79
+  },
+  "UB-02": {
+   "N_kN": 3.84,
+   "S_kesme": 5.89,
+   "S_ezilme": 3.85,
+   "S_T39_uc": 1.26,
+   "S_net": 9.53,
+   "S_plaka_egilme_rijit": 0.74,
+   "S_profil_egilme_mafsal": 10.87,
+   "S_pim_egilme": 4.13,
+   "S_kaynak": 19.2,
+   "S_plaka_t8_rijit": 2.47,
+   "S_T39_e1_20": 5.6
+  }
+ },
+ "lama_ucu": {
+  "kısa 40×3": {
+   "T_kN": 9.33,
+   "S_ezilme": 1.34,
+   "S_kesme": 2.43,
+   "S_T39_uc": 1.72,
+   "S_T39_yan": 1.12,
+   "S_net": 3.15,
+   "k1": 1.98,
+   "ab": 0.63
+  },
+  "uzun 30×3": {
+   "T_kN": 6.7,
+   "S_ezilme": 1.87,
+   "S_kesme": 3.37,
+   "S_T39_uc": 2.4,
+   "S_T39_yan": 1.56,
+   "S_net": 2.89,
+   "k1": 1.98,
+   "ab": 0.63
+  },
+  "kısa 40 — t4 e1 20 e2 13,8": {
+   "T_kN": 9.33,
+   "S_ezilme": 1.79,
+   "S_kesme": 2.43,
+   "S_T39_uc": 2.3,
+   "S_T39_yan": 1.5,
+   "S_net": 4.21,
+   "k1": 1.98,
+   "ab": 0.63
+  },
+  "kısa 40 — t3 e1 32 e2 18": {
+   "T_kN": 9.33,
+   "S_ezilme": 2.67,
+   "S_kesme": 2.43,
+   "S_T39_uc": 4.39,
+   "S_T39_yan": 2.06,
+   "S_net": 3.15,
+   "k1": 2.5,
+   "ab": 1.0
+  },
+  "kısa 40 — uç pulu t6 (3+3) e1 20 e2 13,8": {
+   "T_kN": 9.33,
+   "S_ezilme": 2.7,
+   "S_kesme": 2.43,
+   "S_T39_uc": 3.47,
+   "S_T39_yan": 2.26,
+   "S_net": 6.33,
+   "k1": 1.98,
+   "ab": 0.63
+  },
+  "kısa 40 — uç pulu t6 e1 25 e2 16": {
+   "T_kN": 9.33,
+   "S_ezilme": 4.26,
+   "S_kesme": 2.43,
+   "S_T39_uc": 5.7,
+   "S_T39_yan": 3.24,
+   "S_net": 6.33,
+   "k1": 2.5,
+   "ab": 0.79
+  }
+ },
+ "devrilme": [
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 4.43,
+   "M_stab": 3.36,
+   "S_dev": 0.76,
+   "ankraj_S1_kenar_kN": 1.34,
+   "ankraj_kapasite_kose_kN": 1.34
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 4.43,
+   "M_stab": 4.63,
+   "S_dev": 1.05,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 4.43,
+   "M_stab": 5.04,
+   "S_dev": 1.14,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 4.43,
+   "M_stab": 6.95,
+   "S_dev": 1.57,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 3.36,
+   "S_dev": 1.72,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 4.63,
+   "S_dev": 2.37,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 5.04,
+   "S_dev": 2.58,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 6.95,
+   "S_dev": 3.56,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1000,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.42,
+   "S_dev": 0.21,
+   "ankraj_S1_kenar_kN": 1.92,
+   "ankraj_kapasite_kose_kN": 1.92
+  },
+  {
+   "H": 1000,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 1.69,
+   "S_dev": 0.87,
+   "ankraj_S1_kenar_kN": 0.33,
+   "ankraj_kapasite_kose_kN": 0.33
+  },
+  {
+   "H": 1000,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.62,
+   "S_dev": 0.32,
+   "ankraj_S1_kenar_kN": 1.11,
+   "ankraj_kapasite_kose_kN": 1.11
+  },
+  {
+   "H": 1000,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 2.54,
+   "S_dev": 1.3,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 5.35,
+   "M_stab": 3.36,
+   "S_dev": 0.63,
+   "ankraj_S1_kenar_kN": 2.49,
+   "ankraj_kapasite_kose_kN": 2.49
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 5.35,
+   "M_stab": 4.63,
+   "S_dev": 0.87,
+   "ankraj_S1_kenar_kN": 0.89,
+   "ankraj_kapasite_kose_kN": 0.89
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 5.35,
+   "M_stab": 5.04,
+   "S_dev": 0.94,
+   "ankraj_S1_kenar_kN": 0.26,
+   "ankraj_kapasite_kose_kN": 0.26
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 5.35,
+   "M_stab": 6.95,
+   "S_dev": 1.3,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 3.36,
+   "S_dev": 1.72,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 4.63,
+   "S_dev": 2.37,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 5.04,
+   "S_dev": 2.58,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 6.95,
+   "S_dev": 3.56,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1250,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.42,
+   "S_dev": 0.21,
+   "ankraj_S1_kenar_kN": 1.92,
+   "ankraj_kapasite_kose_kN": 1.92
+  },
+  {
+   "H": 1250,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 1.69,
+   "S_dev": 0.87,
+   "ankraj_S1_kenar_kN": 0.33,
+   "ankraj_kapasite_kose_kN": 0.33
+  },
+  {
+   "H": 1250,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.62,
+   "S_dev": 0.32,
+   "ankraj_S1_kenar_kN": 1.11,
+   "ankraj_kapasite_kose_kN": 1.11
+  },
+  {
+   "H": 1250,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 2.54,
+   "S_dev": 1.3,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 6.27,
+   "M_stab": 3.36,
+   "S_dev": 0.54,
+   "ankraj_S1_kenar_kN": 3.64,
+   "ankraj_kapasite_kose_kN": 3.64
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 6.27,
+   "M_stab": 4.63,
+   "S_dev": 0.74,
+   "ankraj_S1_kenar_kN": 2.04,
+   "ankraj_kapasite_kose_kN": 2.04
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 6.27,
+   "M_stab": 5.04,
+   "S_dev": 0.8,
+   "ankraj_S1_kenar_kN": 1.03,
+   "ankraj_kapasite_kose_kN": 1.03
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 6.27,
+   "M_stab": 6.95,
+   "S_dev": 1.11,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 3.36,
+   "S_dev": 1.72,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 4.63,
+   "S_dev": 2.37,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 5.04,
+   "S_dev": 2.58,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 6.95,
+   "S_dev": 3.56,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1500,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.42,
+   "S_dev": 0.21,
+   "ankraj_S1_kenar_kN": 1.92,
+   "ankraj_kapasite_kose_kN": 1.92
+  },
+  {
+   "H": 1500,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 1.69,
+   "S_dev": 0.87,
+   "ankraj_S1_kenar_kN": 0.33,
+   "ankraj_kapasite_kose_kN": 0.33
+  },
+  {
+   "H": 1500,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.62,
+   "S_dev": 0.32,
+   "ankraj_S1_kenar_kN": 1.11,
+   "ankraj_kapasite_kose_kN": 1.11
+  },
+  {
+   "H": 1500,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 2.54,
+   "S_dev": 1.3,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 7.19,
+   "M_stab": 3.36,
+   "S_dev": 0.47,
+   "ankraj_S1_kenar_kN": 4.79,
+   "ankraj_kapasite_kose_kN": 4.79
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 7.19,
+   "M_stab": 4.63,
+   "S_dev": 0.64,
+   "ankraj_S1_kenar_kN": 3.19,
+   "ankraj_kapasite_kose_kN": 3.19
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 7.19,
+   "M_stab": 5.04,
+   "S_dev": 0.7,
+   "ankraj_S1_kenar_kN": 1.79,
+   "ankraj_kapasite_kose_kN": 1.79
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K4 (μW)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 7.19,
+   "M_stab": 6.95,
+   "S_dev": 0.97,
+   "ankraj_S1_kenar_kN": 0.2,
+   "ankraj_kapasite_kose_kN": 0.2
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 3.36,
+   "S_dev": 1.72,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 4.63,
+   "S_dev": 2.37,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 5.04,
+   "S_dev": 2.58,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1750,
+   "m_ust": 750.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 6.95,
+   "S_dev": 3.56,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  },
+  {
+   "H": 1750,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.42,
+   "S_dev": 0.21,
+   "ankraj_S1_kenar_kN": 1.92,
+   "ankraj_kapasite_kose_kN": 1.92
+  },
+  {
+   "H": 1750,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "y (kısa uç 800)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 1.69,
+   "S_dev": 0.87,
+   "ankraj_S1_kenar_kN": 0.33,
+   "ankraj_kapasite_kose_kN": 0.33
+  },
+  {
+   "H": 1750,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 0.0,
+   "M_dev": 1.95,
+   "M_stab": 0.62,
+   "S_dev": 0.32,
+   "ankraj_S1_kenar_kN": 1.11,
+   "ankraj_kapasite_kose_kN": 1.11
+  },
+  {
+   "H": 1750,
+   "m_ust": 0.0,
+   "lc": "K1b (1,0 kN tepe)",
+   "yon": "x (uzun 1200)",
+   "m_alt": 325.0,
+   "M_dev": 1.95,
+   "M_stab": 2.54,
+   "S_dev": 1.3,
+   "ankraj_S1_kenar_kN": 0.0,
+   "ankraj_kapasite_kose_kN": 0.0
+  }
+ ]
+}
