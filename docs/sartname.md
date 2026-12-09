@@ -975,12 +975,12 @@ Kaynak: Deniz `dis_dikme_fizibilite.md` §5 (S4 öneri). Parça ağacı ve aray�
 | Katlanma | SD-DD-03 orta katlanma eki (yarım bindirme + gömme pim); katlı en uzun hedef **≤ 1100 mm** (TAHMİN ≈ 1060) | Detay ve FEA yok (risk, §22.7) |
 | Stabilite | İki yüzde X çekme laması: kısa uç SD-XL-01 40×3, uzun kenar SD-XL-02 30×3 (iki üniteyi bağlar); H'ye göre renk kodlu lama deliği | Çekme S 3,38 / 3,03 (H1750, kaba) |
 | Üst bağlantı | Kısa uç üst kiriş SD-UB-01; uzun kenar basma çubuğu SD-UB-02 (L60×40×4, 2 × 600 + SD-UB-03 orta ek) | UB-01 15×80×2 x bütçesini (14) aşıyor → açık (Emre) |
-| Ankraj | SD-DD-06 köşe kavrama/ayak; çekme ≥ **19,2 kN**/köşe (§16 korunur; DD-L8 kaba gereksinim 16,7 kN, büyük olan) | Konsept yok |
+| Ankraj | SD-DD-06 köşe kavrama/ayak; çekme ≥ **22,2 kN**/köşe (v1.11a, K-61: K-60 bilezik düzeninde LC-K4 H1750 kalkma 11,1 kN × 2, Deniz 12-09; §16'nın 19,2 kN'u DD-L8 için yetmez) | Konsept yok |
 | Malzeme/yüzey | L 8 mm Sendzimir değil → parça galvanizi EN ISO 1461 (§13.7-3 yasağı yalnız teleskop borular içindi) | Elif |
 
 ### 22.6 "Tüm elemanlar teleskopik" ilkesinden sapma — **[SAMİ KARARI]** (K-57)
 CLAUDE.md ürün tanımı: "Tüm elemanlar teleskopik … perfore kare teleskopik boru". DD-L8'de dikme **teleskopik değildir** (tek parça L + kayar bilezik), X ve kollar **lama**dır (kare boru değil).
-- Gerekçe: 19 / 13 mm (ve tasarım 14 / 9) zarfında iç içe iki kat ≥ 2t + 1 mm yer ister; t ≤ 4,5 → L kanadı sınıf 4 (ρ 0,44–0,56), etkin S_b 1,0–1,4 (Deniz 12-07, 15/10 zarfında). **Deniz 12-09'da 19/13 mutlak zarfında teleskopu yeniden kontrol ediyor** (sonuç bu maddeye işlenecek: HESAP-BEKLİYOR).
+- Gerekçe: 19 / 13 mm (ve tasarım 14 / 9) zarfında iç içe iki kat ≥ 2t + 1 mm yer ister; t ≤ 4,5 → L kanadı sınıf 4 (ρ 0,44–0,56), etkin S_b 1,0–1,4 (Deniz 12-07, 15/10 zarfında). **Deniz 12-09 sonucu (`analiz/ddl8_teleskop.py`, kapalı form):** tasarım zarfında (16/11, t ≤ 5) iç içe L bütün seçeneklerde **RED** (en iyi L100×5: S_b 2,30 / 2,06 / 1,92 / 1,83, H1000…H1750). Mutlak 13 mm sınırında, yerleştirme payı 0 ile L100×6: 3,71 / 3,32 / 3,09 / **2,94** → H1500'e kadar kaba geçer, H1750 RED; ρ 0,79 (sınıf 4); 19,4 kg/dikme (DD-L8'den hafif değil), katlı boy kazancı yok. → Seçenek (2) teknik olarak yalnız ≤ H1500 ve sıfır payla mümkün; Baş Mühendis önerisi (1)/(3) güçlendi.
 - Seçenekler (Sami): **(1) Sapmayı kabul et** — DD-L8 teleskopsuz; bedeli katlı ≈ 150 L (paket B 71,3 L), katlı boy orta ekle ≈ 1060. **(2) Teleskopu koru** — yalnız 12-09 kontrolü GEÇER çıkarsa ve FEA + test ile; tasarım zarfı 14/9 yerine 19/13 mutlak sınıra yaklaşır (yerleştirme payı ≈ 0). **(3) Melez** — dikme teleskopsuz, X/kol teleskopik olmayan lama; kompaktlık katlama ile kazanılır (orta ek). Baş Mühendis önerisi: (1) ya da (3) (güvenlik > kompaktlık, CLAUDE.md sırası); karar Sami'nin.
 
 ### 22.7 Açık riskler ve iş listesi (12-09…)
