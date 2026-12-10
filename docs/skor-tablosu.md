@@ -7,6 +7,17 @@
 - Katlanmış ölçü: tel kafes zarfı (`cad/geometri.py`). Kütle ve maliyet: `analiz/bom.py` (birim fiyatlar TAHMİN; ek parçalar TAHMİN).
 - **Kalite denetimi 2026-11-29 (`docs/denetim-2026-11-29.md`): V2 RED, V3 RED** (dikme pim köprüsü 10,5 mm → yırtılma SF 1,2–1,34; teleskop kusuru n−1 eklem düzeltmesiyle X SF_y 1,89 / 1,32; etiket doğrusal ölçeklemesi muhafazakâr değil). Aşağıdaki SF değerleri **düzeltme öncesidir**; düzeltmeler yapılınca yeniden hesaplanacak. Tarama tablosundaki S550 sonuçları (18,7 / 18,3 kg) kesit sınıfı sınırı hatası nedeniyle **geçersiz**.
 
+## GÜNCEL — senkron teleskop konseptleri (2026-12-11, şartname v1.13 §23; `docs/konsept-senkron.md`, `docs/inceleme-2026-12-11.md`)
+Kapılar §23.7 K1…K7. Hepsi KONSEPT/TASLAK, ONAYSIZ, denetim bekliyor. Kütleler CAD (eksik kalemler hariç) + Deniz kapalı form/3D çerçeve (TAHMİN payları).
+
+| Varyant | Min. emniyet katsayısı (akma) | Burkulma emniyeti | Katlanmış hacim (L) | Katlanmış en uzun boy (mm) | Ünite ağırlığı (kg) | Kurulum adımı | Parça sayısı | Kaba maliyet (€, 1.000 adet) | Durum |
+|---|---|---|---|---|---|---|---|---|---|
+| **SK-a A — senkron teleskop, üst traversli, Al □65×3/□58×3 dikme köşe içi (Emre f000b68 + Deniz K-78/düzeltme; Kerem 2026-12-11, KONSEPT/TASLAK)** | CAD aynen oran 0,56 **RED** → düzeltilmiş 1,06–1,12 (İ-57) | K-78 V2 (lama X 30×4) 1,06 (S_b ≥ 3,18), λ 9,4 | **118,6** | **1150** ✓ | CAD 15,3 → düzeltilmiş + eksik kalemler **≈ 19–22 (TAHMİN)**; Deniz V2 23,8–24,5 | tek kişi: bir taraftan çek, her kademede tık (4 diş + 2 X kilidi, tek tetik + bowden) | 42 / 20 çeşit | — (Al kalıp; TAHMİN yok) | **ŞARTLI** (İ-56…59); zarf 15,5/11 ✓ 66 palet; **yük zarfı köşe kolonu 5,3 L (seçenek 2 bedeli, Sami)** |
+| **SK-a B — aynı, dikme uçta dışarıda (x −68…0)** | CAD aynen 0,43 **RED** → düzeltilmiş 1,15 (□70×3, X □55×2,5) | K-78 V1 (□45 X + lama 25×3) 1,04, λ 8,1 | **124,1** | **1304 ✗** (> 1150, İ-56) | CAD 16,7 → düzeltilmiş + eksik **≈ 23–25 (TAHMİN, sınırda)**; Deniz V1 21,5 | SK-a A ile aynı | 42 / 20 | — | **ŞARTLI**; zarf uç 73,8 → **60 palet/dorse**; yük kenara kadar ✓ |
+| SK-b A — 3 katlı makas (alt/üst ray) + kızak pawl | Deniz: lama 50×6 statik S_b 0,37–0,97; kızak 24,5 kN (K3a 52–121) | **RED** | 121,2 | 1170 ✗ | CAD 19,7 | tek pedal + bowden | 50 / 20 | — | **ELENDİ** (İ-61, K-78) |
+| SK-c A — kremayer–pinyon senkron mili | Yük milden: mil Ø16×2 S 0,31 RED; yük dişten → SK-a ile aynı | (SK-a) | 119,1 | 1150 ✓ | CAD 15,1 (+ eksik) | tek tetik + bowden | 50 / 23 | — | SK-a'nın **senkron alt seçeneği** (İ-62) |
+| R0 — senkron teleskop L dikme dış zarf 16/11, çelik (Deniz 12-09/12-11) | — | L100×5 **1,83** (H1750), H1000 bile 2,30 | — | — | dikme çifti 32,4 | — | — | — | **RED** (çelişki, K-77) |
+
 ## GÜNCEL — şartname v1.3 yük durumları (2026-12-01, Deniz Arslan; `analiz/sonuclar/v13_ozet.md`)
 Yöntem §13 aynen; LC'ler §14 (LC-F1/F2/F3, LC-K1a–K5; olası S_y ≥ 2 / S_b ≥ 3, kaza S ≥ 1). LC-K3a φ_K = 3,65 (δ_eş 5 mm, Kerem KARAR, TAHMİN; T-14.6 testi bekliyor). **Denetim bekliyor**, onaylı değil. Yalnız analiz sütunları Deniz'e aittir; kurulum ve katlanmış hacim bilgisi diğer rollerin kaynağıyla işlendi.
 
