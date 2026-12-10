@@ -1,0 +1,227 @@
+[
+ {
+  "lc": "H1000_LC-K4x+",
+  "ag": "kaba",
+  "varyant": "bagli",
+  "dugum": 140608,
+  "sure_s": 40.0,
+  "vM_tum": 662.6,
+  "yer_tum": [
+   69.2,
+   -2.0,
+   1655.0
+  ],
+  "vM_dikme_nom": 102.9,
+  "yer_dikme_nom": [
+   -11.0,
+   70.0,
+   1562.9
+  ],
+  "vM_dikme_delik": 83.4,
+  "yer_dikme_delik": [
+   -11.0,
+   44.1,
+   1461.7
+  ],
+  "vM_bilezik_nom": 662.6,
+  "yer_bilezik_nom": [
+   69.2,
+   -2.0,
+   1655.0
+  ],
+  "vM_bilezik_delik": 94.1,
+  "yer_bilezik_delik": [
+   132.9,
+   0.0,
+   1718.5
+  ],
+  "vM_dikme_alt_kesit": 90.5,
+  "u_ped_max_mm": 1.552,
+  "S_tum": 0.53,
+  "S_dikme_nom": 3.4,
+  "S_dikme_delik": 4.2,
+  "S_bilezik_nom": 0.53,
+  "S_bilezik_delik": 3.72,
+  "S_dikme_alt_kesit": 3.87
+ },
+ {
+  "lc": "H1000_LC-K4y+",
+  "ag": "kaba",
+  "varyant": "bagli",
+  "dugum": 140608,
+  "sure_s": 40.0,
+  "vM_tum": 907.6,
+  "yer_tum": [
+   -2.8,
+   74.5,
+   1740.0
+  ],
+  "vM_dikme_nom": 219.6,
+  "yer_dikme_nom": [
+   -3.0,
+   70.0,
+   1562.9
+  ],
+  "vM_dikme_delik": 153.8,
+  "yer_dikme_delik": [
+   -11.0,
+   44.1,
+   1461.7
+  ],
+  "vM_bilezik_nom": 907.6,
+  "yer_bilezik_nom": [
+   -2.8,
+   74.5,
+   1740.0
+  ],
+  "vM_bilezik_delik": 71.2,
+  "yer_bilezik_delik": [
+   0.0,
+   38.6,
+   1581.4
+  ],
+  "vM_dikme_alt_kesit": 153.8,
+  "u_ped_max_mm": 2.636,
+  "S_tum": 0.39,
+  "S_dikme_nom": 1.59,
+  "S_dikme_delik": 2.28,
+  "S_bilezik_nom": 0.39,
+  "S_bilezik_delik": 4.92,
+  "S_dikme_alt_kesit": 2.28
+ },
+ {
+  "lc": "H1750_LC-K4ym",
+  "ag": "kaba",
+  "varyant": "bagli",
+  "dugum": 140608,
+  "sure_s": 39.2,
+  "vM_tum": 655.0,
+  "yer_tum": [
+   -2.8,
+   74.5,
+   1740.0
+  ],
+  "vM_dikme_nom": 213.5,
+  "yer_dikme_nom": [
+   -11.0,
+   70.0,
+   1562.9
+  ],
+  "vM_dikme_delik": 154.0,
+  "yer_dikme_delik": [
+   -3.0,
+   44.1,
+   1461.7
+  ],
+  "vM_bilezik_nom": 655.0,
+  "yer_bilezik_nom": [
+   -2.8,
+   74.5,
+   1740.0
+  ],
+  "vM_bilezik_delik": 151.7,
+  "yer_bilezik_delik": [
+   -3.0,
+   79.1,
+   1703.0
+  ],
+  "vM_dikme_alt_kesit": 154.0,
+  "u_ped_max_mm": 2.649,
+  "S_tum": 0.53,
+  "S_dikme_nom": 1.64,
+  "S_dikme_delik": 2.27,
+  "S_bilezik_nom": 0.53,
+  "S_bilezik_delik": 2.31,
+  "S_dikme_alt_kesit": 2.27
+ },
+ {
+  "lc": "H1750_LC-K2bköşe0,1gx+",
+  "ag": "kaba",
+  "varyant": "bagli",
+  "dugum": 140608,
+  "sure_s": 40.2,
+  "vM_tum": 518.7,
+  "yer_tum": [
+   69.2,
+   -2.0,
+   1740.0
+  ],
+  "vM_dikme_nom": 100.8,
+  "yer_dikme_nom": [
+   69.0,
+   -3.4,
+   1739.4
+  ],
+  "vM_dikme_delik": 30.1,
+  "yer_dikme_delik": [
+   -3.0,
+   45.1,
+   1463.8
+  ],
+  "vM_bilezik_nom": 518.7,
+  "yer_bilezik_nom": [
+   69.2,
+   -2.0,
+   1740.0
+  ],
+  "vM_bilezik_delik": 85.5,
+  "yer_bilezik_delik": [
+   123.1,
+   0.0,
+   1722.5
+  ],
+  "vM_dikme_alt_kesit": 49.3,
+  "u_ped_max_mm": 0.456,
+  "S_tum": 0.67,
+  "S_dikme_nom": 3.47,
+  "S_dikme_delik": 11.63,
+  "S_bilezik_nom": 0.67,
+  "S_bilezik_delik": 4.09,
+  "S_dikme_alt_kesit": 7.1
+ },
+ {
+  "lc": "H1000_LC-K4x+",
+  "ag": "ince",
+  "varyant": "bagli",
+  "dugum": 174358,
+  "sure_s": 55.8,
+  "vM_tum": 658.2,
+  "yer_tum": [
+   69.2,
+   -2.0,
+   1655.0
+  ],
+  "vM_dikme_nom": 107.4,
+  "yer_dikme_nom": [
+   -11.0,
+   68.6,
+   1563.6
+  ],
+  "vM_dikme_delik": 82.7,
+  "yer_dikme_delik": [
+   -11.0,
+   44.1,
+   1461.7
+  ],
+  "vM_bilezik_nom": 658.2,
+  "yer_bilezik_nom": [
+   69.2,
+   -2.0,
+   1655.0
+  ],
+  "vM_bilezik_delik": 93.1,
+  "yer_bilezik_delik": [
+   132.5,
+   0.0,
+   1717.9
+  ],
+  "vM_dikme_alt_kesit": 87.8,
+  "u_ped_max_mm": 1.553,
+  "S_tum": 0.53,
+  "S_dikme_nom": 3.26,
+  "S_dikme_delik": 4.23,
+  "S_bilezik_nom": 0.53,
+  "S_bilezik_delik": 3.76,
+  "S_dikme_alt_kesit": 3.99
+ }
+]

@@ -97,9 +97,20 @@ Kök neden: ped bileziğe yalnız iç duvar üstü şeridiyle (2,5 × 76 mm) ba�
 - Tekil noktalar (bağlı duvar uçları, ped–duvar iç köşeleri, x 69 / y 74,5 / z H−10) 1000–6000 MPa gösteriyor; ağla büyüyor, değerlendirme dışı. Gerçek kaynak köşesi detayı (pah, kök) imalat resmiyle FEA'da ayrıca bakılmalı.
 - **Ağ yakınsaması (v0.2a, K4x, belirleyici):** kaba h 4,2 (141k düğüm) → ince h 3,8 (174k): ped uzantısı p95 341 → 345, p99 522 → 532 (+%2); u_max 2,46 → 2,47; S-duvarı p99 43 → 43; dikme bilezik altı p99 70 → 69 → yakınsadı. Tekil tepe (x 69, z H−10) 6223 → 6261 (tekil, dışarıda).
 
+### 6.3 v0.2b (Emre 643e9cd: kulak y −6…0 t6 + x 69…70 köprü → x 0…142 sürekli düşey gövde) — **GEÇER (nominal)**
+| LC | u_max (mm) | Ped ana p99 | Ped uzantısı p95 / p99 | Kulak p99 | Dil p99 | Gövde p99 | S-/L-duvarı p99 | Dikme bilezik altı p99 / max | min S (p99) |
+|---|---|---|---|---|---|---|---|---|---|
+| H1000 K4x+ (kaba / ince) | 1,55 / 1,55 | 35 / 34 | 26 / 44 → 25 / 42 | 58 / 57 | 10 | 29 / 28 | 42 / 46 | 68 / 91 → 67 / 89 | 3,9 |
+| H1000 K4y+ | 2,64 | 113 | 58 / 90 | 49 | 66 | **163** | 73 / 69 | 110 / 154 | **2,15** (gövde) |
+| H1750 K4y− | 2,65 | 81 | 39 / 60 | 19 | 105 | 141 | 70 / 70 | 126 / 151 | 2,48 |
+| H1750 K2b x+ | 0,46 | 73 | 46 / 66 | 70 | 18 | 76 | 17 / 28 | 37 / 49 | 4,6 |
+- Ped uzantısı kökü 522 → 44 MPa (p99, K4x): sürekli gövde sorunu çözdü. Ağ kaba 4,2 → ince 3,8 (K4x): bütün bölgelerde ≤ %5 fark → yakınsadı.
+- En düşük nominal S: gövde (y 71,5…74,5) p99 163 MPa → **S 2,15** (H1000 K4y+); dikme bilezik altı max 154 → S 2,27. **Hüküm: bilezik + ped + kulak v0.2b statikte GEÇER (bağlı-duvar sınır modeli).**
+- Tekil nokta: ped–gövde–iç duvar köşesi (−2,8; 74,5; H−10) 338–908 MPa (ağla büyüyen keskin köşe) → kaynak detayı (köşe dikişi, pah, kök) teknik resimde; yorulma/darbe için T-DD4'te gerinim pulu bu köşeye.
+
 ## 7. Açık riskler
 1. Orta ek H1750 RED (K4y); H1000 şartlı → K-69 (b)/(a), T-DD5.
-2. Ped uzantısı kökü (v0.2a) K4x RED → Emre (i) ya da (ii), sonra FEA tekrar.
+2. ~~Ped uzantısı kökü (v0.2a) K4x RED~~ → v0.2b ile çözüldü (S ≥ 2,15); ped–gövde köşesi kaynak detayı açık.
 3. Temaslı FEA bu makinede koşulamıyor (bellek/süre) → bilezik ve ek sonuçları iki sınır modelle; test şart.
 4. Ankraj ≥ 22,2 kN/köşe, ankrajsız devrilme RED (K-65, Sami kararı).
 5. Uzun lama 30×5 ve kulak t8 çerçevede koşulmadı (12-11).

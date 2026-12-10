@@ -34,6 +34,7 @@ IS = os.path.join(OUT, "is_bilezik")
 os.makedirs(IS, exist_ok=True)
 AG = {"kaba": 4.2, "ince": 3.8}
 V02A = os.environ.get("SD_V02A", "1") == "1"   # Emre v0.2a (K-68): L biçimli iç kovan
+V02B = os.environ.get("SD_V02B", "1") == "1"   # Emre v0.2b (643e9cd): kulak y −6…0 t6 + x 69…70 köprü (sürekli gövde)
 DELIK_Z = [1465.0, 1590.0, 1715.0]
 PIM_YUK = {  # ad: (merkez, eksen, uzunluk aralığı)
     "dil_kisa": ((-7.0, 84.0, H - 45), 0, (-7.0, -3.0)),
@@ -64,6 +65,8 @@ def geometri(varyant):
          kutu(occ, -7.0, -3.0, 74.0, 144.0, H - 95, H - 10), kutu(occ, 70.0, 142.0, -6.0, -2.0, H - 95, H - 10)]
     if V02A:   # K-68 (Emre v0.2a): L-levha iç duvarı t1,5 y −1,5…0, x 0…69 (bagli: y −2'ye kadar, L-levhaya yapışık)
         p.append(kutu(occ, -0.5, 69.0, -2.0 if varyant == "bagli" else -1.5, 0.0, ZA, ZB))
+    if V02B:
+        p.append(kutu(occ, 69.0, 142.0, -6.0, 0.0, H - 95, H - 10))      # kulak t6 + köprü (birleşik gövde)
     B, _ = occ.fuse([(3, p[0])], [(3, q) for q in p[1:]])
     yarik = kutu(occ, -10.5, -7.0, 71.0, 75.0, H - 85, H - 9)
     # L çevresi 0,5 boşluk (ped ve bilezik L'den ayrık); "bagli"da duvar yüzleri S-levha yüzlerine değer
@@ -107,7 +110,7 @@ def kos(lcs, ad_ag, varyant):
     for ad, (c, ax, (u0, u1)) in PIM_YUK.items():
         def kos_(bb, com, c=c, ax=ax):
             o = [i for i in range(3) if i != ax]
-            return (bb[ax + 3] - bb[ax] <= 4.01 and abs(com[o[0]] - c[o[0]]) < 0.5 and abs(com[o[1]] - c[o[1]]) < 0.5
+            return (bb[ax + 3] - bb[ax] <= 6.51 and abs(com[o[0]] - c[o[0]]) < 0.5 and abs(com[o[1]] - c[o[1]]) < 0.5
                     and max(bb[o[0] + 3] - bb[o[0]], bb[o[1] + 3] - bb[o[1]]) < 11)
         delik_yuz[ad] = fo.yuzey_sec(vols, kos_)
         assert delik_yuz[ad], f"delik yüzeyi bulunamadı: {ad}"
@@ -154,7 +157,7 @@ def kos(lcs, ad_ag, varyant):
     gmsh.finalize()
     sonuc = []
     for lc, Y in hazir:
-        ad = f"blz_{'v02a_' if V02A else ''}{varyant}_{ad_ag}_{lc['etiket']}"
+        ad = f"blz_{'v02b_' if V02B else ('v02a_' if V02A else '')}{varyant}_{ad_ag}_{lc['etiket']}"
         yol = os.path.join(IS, ad + ".inp")
         fo.inp_yaz(yol, ag, sabit, Y)
         t0 = time.time(); fo.ccx_kos(yol)
@@ -197,7 +200,7 @@ def main():
     out = []
     for v in vs:
         out += kos(lcs, ag_, v)
-    json.dump(dict(lcs=lcs, sonuc=out), open(os.path.join(OUT, f"ddl8_fea_bilezik_{'v02a_' if V02A else 'v02_'}{ag_}.json"), "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+    json.dump(dict(lcs=lcs, sonuc=out), open(os.path.join(OUT, f"ddl8_fea_bilezik_{'v02b_' if V02B else ('v02a_' if V02A else 'v02_')}{ag_}.json"), "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
 
 
 if __name__ == "__main__":
