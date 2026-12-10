@@ -627,3 +627,6 @@ DD_UB02_BAS = 146.0
 # L-levhadan 2 × Ø10 pim (eksen y, x 40, z H−35 / H−160) → SD-DD-02 L-levhasına bilezik delik kolonu (x 40).
 DD_BLZ_IC2 = (-1.5, 0.0, 0.0, 69.0)     # y0, y1, x0, x1
 DD_BLZ_PIM_X = 40.0
+# v0.2b (Emre 12-10, Deniz v0.2a FEA öneri i): uzun kenar ped kulağı y −6…0 (P düzlemi + iç duvar arası dolu), x 70…142, z H−95…H−10;
+# L iç duvarı (x 0…69) ile x 69…70 arası köprü → ped uzantısı kökünde sürekli düşey gövde (K4x M_y ped levhasından değil gövdeden).
+DD_PED_KULAK_Y = (-6.0, 0.0)

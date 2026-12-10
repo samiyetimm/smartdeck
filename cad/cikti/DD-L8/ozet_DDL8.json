@@ -81,11 +81,11 @@
   },
   "SD-DD-04-A": {
    "adet": 1,
-   "kg": 1.759
+   "kg": 1.853
   },
   "SD-DD-04-B": {
    "adet": 1,
-   "kg": 1.759
+   "kg": 1.853
   },
   "SD-PM-11": {
    "adet": 40,
@@ -116,7 +116,7 @@
    "kg": 1.043
   }
  },
- "unite_toplam_kg": 53.1,
+ "unite_toplam_kg": 53.29,
  "H_taramasi": {
   "H1000": {
    "uc_x": 14.5,
@@ -178,7 +178,7 @@
     "le_25kg": true
    },
    "M3": {
-    "kg": 15.38,
+    "kg": 15.57,
     "boyut_mm": [
      196.5,
      179.5,
@@ -189,7 +189,7 @@
    }
   },
   "cakisma": [],
-  "toplam_kg": 52.91
+  "toplam_kg": 53.1
  },
  "X_takim_tablosu": [
   {
@@ -299,8 +299,8 @@
    "gecerli": true
   },
   "SD-DD-04-A_H1750": {
-   "kg": 1.759,
-   "hacim_cm3": 224.1,
+   "kg": 1.853,
+   "hacim_cm3": 236.1,
    "sinir_kutusu_mm": [
     156.5,
     154.0,
