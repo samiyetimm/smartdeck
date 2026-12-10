@@ -1,0 +1,102 @@
+[
+ {
+  "dosya": "blz_bagli_kaba_H1000_LC-K4x+.frd",
+  "umax": 11.64,
+  "umax_yer": [
+   142,
+   -6,
+   1655
+  ],
+  "ped_p99_max": [
+   426.0,
+   818.0
+  ],
+  "S_duvar_p99_max": [
+   196.0,
+   462.0
+  ],
+  "L_duvar_p99_max": [
+   69.0,
+   85.0
+  ],
+  "dikme_bilezik_alti_p99_max": [
+   72.0,
+   93.0
+  ]
+ },
+ {
+  "dosya": "blz_bagli_kaba_H1000_LC-K4y+.frd",
+  "umax": 3.29,
+  "umax_yer": [
+   142,
+   -6,
+   1750
+  ],
+  "ped_p99_max": [
+   149.0,
+   314.0
+  ],
+  "S_duvar_p99_max": [
+   84.0,
+   91.0
+  ],
+  "L_duvar_p99_max": [
+   73.0,
+   76.0
+  ],
+  "dikme_bilezik_alti_p99_max": [
+   116.0,
+   164.0
+  ]
+ },
+ {
+  "dosya": "blz_bagli_kaba_H1750_LC-K2bköşe0,1gx+.frd",
+  "umax": 9.28,
+  "umax_yer": [
+   142,
+   -6,
+   1655
+  ],
+  "ped_p99_max": [
+   259.0,
+   537.0
+  ],
+  "S_duvar_p99_max": [
+   182.0,
+   440.0
+  ],
+  "L_duvar_p99_max": [
+   57.0,
+   73.0
+  ],
+  "dikme_bilezik_alti_p99_max": [
+   36.0,
+   38.0
+  ]
+ },
+ {
+  "dosya": "blz_bagli_kaba_H1750_LC-K4ym.frd",
+  "umax": 7.32,
+  "umax_yer": [
+   142,
+   -6,
+   1655
+  ],
+  "ped_p99_max": [
+   234.0,
+   456.0
+  ],
+  "S_duvar_p99_max": [
+   139.0,
+   317.0
+  ],
+  "L_duvar_p99_max": [
+   81.0,
+   83.0
+  ],
+  "dikme_bilezik_alti_p99_max": [
+   134.0,
+   161.0
+  ]
+ }
+]

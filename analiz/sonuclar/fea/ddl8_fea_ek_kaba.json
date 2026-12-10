@@ -1,0 +1,290 @@
+[
+ {
+  "lc": "H1000_LC-K1by+_itme",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "temassiz",
+  "dugum": 105129,
+  "sure_s": 23.8,
+  "vM_ek_tum": 1324.7193271414887,
+  "yer_ek_tum": [
+   -7.0,
+   44.8,
+   782.2
+  ],
+  "vM_ek_pim_disi": 260.10325227357015,
+  "yer_ek_pim_disi": [
+   -7.0,
+   70.0,
+   798.5
+  ],
+  "vM_pim_yatak": 1324.7193271414887,
+  "yer_pim_yatak": [
+   -7.0,
+   44.8,
+   782.2
+  ],
+  "vM_uzak": 69.97052744437683,
+  "yer_uzak": [
+   -3.0,
+   70.0,
+   619.0
+  ],
+  "vM_ek_nominal": 234.23585343789236,
+  "yer_ek_nominal": [
+   -7.0,
+   68.8,
+   794.8
+  ],
+  "S_ek_nominal": 1.49,
+  "vM_ek_p99": 179.15533126633258,
+  "vM_ic_kose": 85.37576972909469,
+  "girisim_x_mm": 0.0135,
+  "girisim_y_mm": 0.0112,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.26,
+  "S_ek_pim_disi": 1.35,
+  "S_pim_yatak": 0.26,
+  "S_uzak": 5.0
+ },
+ {
+  "lc": "H1750_LC-K4y+_",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "temassiz",
+  "dugum": 105129,
+  "sure_s": 23.7,
+  "vM_ek_tum": 1847.7036419754775,
+  "yer_ek_tum": [
+   -7.0,
+   34.8,
+   779.3
+  ],
+  "vM_ek_pim_disi": 388.4807102160613,
+  "yer_ek_pim_disi": [
+   -7.0,
+   69.0,
+   681.0
+  ],
+  "vM_pim_yatak": 1847.7036419754775,
+  "yer_pim_yatak": [
+   -7.0,
+   34.8,
+   779.3
+  ],
+  "vM_uzak": 130.37832891601673,
+  "yer_uzak": [
+   -3.0,
+   0.8,
+   617.6
+  ],
+  "vM_ek_nominal": 304.473480398652,
+  "yer_ek_nominal": [
+   -7.0,
+   68.8,
+   685.2
+  ],
+  "S_ek_nominal": 1.15,
+  "vM_ek_p99": 276.08942242693666,
+  "vM_ic_kose": 226.73772306522332,
+  "girisim_x_mm": 0.0263,
+  "girisim_y_mm": 0.2879,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.19,
+  "S_ek_pim_disi": 0.9,
+  "S_pim_yatak": 0.19,
+  "S_uzak": 2.68
+ },
+ {
+  "lc": "H1000_LC-K1bx+_itme",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "temassiz",
+  "dugum": 105129,
+  "sure_s": 23.7,
+  "vM_ek_tum": 1451.6388852681923,
+  "yer_ek_tum": [
+   35.2,
+   -6.0,
+   779.3
+  ],
+  "vM_ek_pim_disi": 239.26159451068378,
+  "yer_ek_pim_disi": [
+   69.0,
+   -6.0,
+   798.5
+  ],
+  "vM_pim_yatak": 1451.6388852681923,
+  "yer_pim_yatak": [
+   35.2,
+   -6.0,
+   779.3
+  ],
+  "vM_uzak": 68.54678951227,
+  "yer_uzak": [
+   69.0,
+   -2.0,
+   619.0
+  ],
+  "vM_ek_nominal": 213.66490555198635,
+  "yer_ek_nominal": [
+   67.7,
+   -6.0,
+   794.7
+  ],
+  "S_ek_nominal": 1.64,
+  "vM_ek_p99": 172.32527992599015,
+  "vM_ic_kose": 87.52812274706103,
+  "girisim_x_mm": 0.0131,
+  "girisim_y_mm": 0.0047,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.24,
+  "S_ek_pim_disi": 1.46,
+  "S_pim_yatak": 0.24,
+  "S_uzak": 5.11
+ },
+ {
+  "lc": "H1000_LC-K1by+_itme",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "bagli",
+  "dugum": 95363,
+  "sure_s": 25.1,
+  "vM_ek_tum": 669.691233846368,
+  "yer_ek_tum": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_ek_pim_disi": 669.691233846368,
+  "yer_ek_pim_disi": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_pim_yatak": 49.09306075749756,
+  "yer_pim_yatak": [
+   -3.0,
+   46.7,
+   699.5
+  ],
+  "vM_uzak": 69.11593553973222,
+  "yer_uzak": [
+   -3.0,
+   70.0,
+   619.0
+  ],
+  "vM_ek_nominal": 119.90005948066123,
+  "yer_ek_nominal": [
+   -6.9,
+   64.0,
+   803.6
+  ],
+  "S_ek_nominal": 2.92,
+  "vM_ek_p99": 103.41170876192197,
+  "vM_ic_kose": 66.46988775763504,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.52,
+  "S_ek_pim_disi": 0.52,
+  "S_pim_yatak": 7.13,
+  "S_uzak": 5.06
+ },
+ {
+  "lc": "H1750_LC-K4y+_",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "bagli",
+  "dugum": 95363,
+  "sure_s": 25.2,
+  "vM_ek_tum": 914.552564978088,
+  "yer_ek_tum": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_ek_pim_disi": 914.552564978088,
+  "yer_ek_pim_disi": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_pim_yatak": 121.75442122209934,
+  "yer_pim_yatak": [
+   -3.0,
+   44.8,
+   695.3
+  ],
+  "vM_uzak": 119.15656989470044,
+  "yer_uzak": [
+   -3.0,
+   0.8,
+   617.6
+  ],
+  "vM_ek_nominal": 173.64230493006772,
+  "yer_ek_nominal": [
+   -3.0,
+   -1.2,
+   764.7
+  ],
+  "S_ek_nominal": 2.02,
+  "vM_ek_p99": 150.80145209509428,
+  "vM_ic_kose": 156.23953061009092,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.38,
+  "S_ek_pim_disi": 0.38,
+  "S_pim_yatak": 2.87,
+  "S_uzak": 2.94
+ },
+ {
+  "lc": "H1000_LC-K1bx+_itme",
+  "ag": "kaba",
+  "ekli": true,
+  "model": "bagli",
+  "dugum": 95363,
+  "sure_s": 25.3,
+  "vM_ek_tum": 656.4842926496642,
+  "yer_ek_tum": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_ek_pim_disi": 656.4842926496642,
+  "yer_ek_pim_disi": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_pim_yatak": 35.01947922526692,
+  "yer_pim_yatak": [
+   37.1,
+   -2.0,
+   698.8
+  ],
+  "vM_uzak": 67.29874958804675,
+  "yer_uzak": [
+   69.0,
+   -2.0,
+   619.0
+  ],
+  "vM_ek_nominal": 112.30602817686453,
+  "yer_ek_nominal": [
+   69.0,
+   -5.9,
+   803.8
+  ],
+  "S_ek_nominal": 3.12,
+  "vM_ek_p99": 103.03194541992893,
+  "vM_ic_kose": 65.93108733788915,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.53,
+  "S_ek_pim_disi": 0.53,
+  "S_pim_yatak": 9.99,
+  "S_uzak": 5.2
+ }
+]

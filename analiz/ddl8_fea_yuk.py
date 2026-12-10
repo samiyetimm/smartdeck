@@ -16,6 +16,7 @@ import ddl8_cerceve as d
 
 XC, YC = 11.6, 13.6
 E_ALT = float(os.environ.get("SD_E_ALT", 70)); E_UST = float(os.environ.get("SD_E_UST", 70))
+V02 = len(sys.argv) > 1 and sys.argv[1] == "v02"     # v0.2 (Emre 12-10): UB kulak düğümleri bk/bu ayrı
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonuclar", "fea")
 os.makedirs(OUT, exist_ok=True)
 
@@ -43,9 +44,13 @@ def dugum_kuvveti(res, M, nd, haric=("R",)):
 
 
 def main():
-    g = dict(d.GEOM_CAD, t=8.0, x_sabit=False, dz_lama_ust=-45.0,
-             lama_kisa=(-8.5, YC + E_ALT), lama_uzun=(XC + E_ALT, -6.5),
-             lama_kisa_ust=(-8.5, YC + E_UST), lama_uzun_ust=(XC + E_UST, -6.5))
+    if V02:
+        import ddl8_v02
+        g = ddl8_v02.GEOM_V02
+    else:
+        g = dict(d.GEOM_CAD, t=8.0, x_sabit=False, dz_lama_ust=-45.0,
+                 lama_kisa=(-8.5, YC + E_ALT), lama_uzun=(XC + E_ALT, -6.5),
+                 lama_kisa_ust=(-8.5, YC + E_UST), lama_uzun_ust=(XC + E_UST, -6.5))
     kayit = []
     for H in (1000, 1250, 1500, 1750):
         N, M, sec, dk = d.model_tanim(H, g)
@@ -72,7 +77,11 @@ def main():
                 ek_F = yerel_F(fj, sx, sy); ek_M = yerel_M(m740, sx, sy)
                 # bilezik altı kesit (eleman 740 → zl, j ucu): T ve M
                 bz_F = ek_F; bz_M = yerel_M(mj, sx, sy)
-                kayit.append(dict(H=H, lc=lc, kose=k, ped_F=ped_F, ped_M=ped_M, dil_kisa_F=Fk, uzun_F=Fu, tepe_F=Ft,
+                ekstra = {}
+                if V02:
+                    ekstra = dict(ub01_F=yerel_F(dugum_kuvveti(res, M, f"{k}_bk"), sx, sy),
+                                  ub02_F=yerel_F(dugum_kuvveti(res, M, f"{k}_bu"), sx, sy))
+                kayit.append(dict(H=H, lc=lc, kose=k, ped_F=ped_F, ped_M=ped_M, dil_kisa_F=Fk, uzun_F=Fu, tepe_F=Ft, **ekstra,
                                   ek_F=ek_F, ek_M=ek_M, bz_F=bz_F, bz_M=bz_M))
         print("H", H, "tamam", flush=True)
     # seçim
@@ -107,7 +116,12 @@ def main():
         for r in js[k]:
             print(f"  H{r['H']} {r['lc']} {r['kose']} puan {r['puan']:.0f}  ekF {np.round(r['ek_F']/1e3,2)} ekM {np.round(r['ek_M']/1e6,3)} "
                   f"bzM {np.round(r['bz_M']/1e6,3)} ped {np.round(r['ped_F']/1e3,2)} kisa {np.round(r['dil_kisa_F']/1e3,2)} uzun {np.round(r['uzun_F']/1e3,2)}")
-    json.dump(js, open(os.path.join(OUT, "ddl8_fea_yuk.json"), "w"), ensure_ascii=False, indent=1,
+    # v0.2: K2b köşe (düşey 6,6 kN) bilezik seçimine eklenir (pim/duvar ezilmesi)
+    k2 = [r for r in kayit if r["lc"].startswith("LC-K2b") and r["kose"] == "A0" and r["H"] == 1750]
+    if k2:
+        js["bilezik_secim"].append(dict(max(k2, key=lambda r: -r["ped_F"][2]), puan=0.0))
+    js["v02"] = V02
+    json.dump(js, open(os.path.join(OUT, "ddl8_fea_yuk_v02.json" if V02 else "ddl8_fea_yuk.json"), "w"), ensure_ascii=False, indent=1,
               default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))
 
 

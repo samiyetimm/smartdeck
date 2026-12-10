@@ -1,0 +1,98 @@
+[
+ {
+  "lc": "H1750_LC-K4y+_",
+  "ag": "orta",
+  "ekli": true,
+  "model": "temassiz",
+  "dugum": 151768,
+  "sure_s": 45.3,
+  "vM_ek_tum": 2322.742518213777,
+  "yer_ek_tum": [
+   -7.0,
+   35.3,
+   697.7
+  ],
+  "vM_ek_pim_disi": 427.7677000610874,
+  "yer_ek_pim_disi": [
+   -7.0,
+   69.1,
+   680.9
+  ],
+  "vM_pim_yatak": 2322.742518213777,
+  "yer_pim_yatak": [
+   -7.0,
+   35.3,
+   697.7
+  ],
+  "vM_uzak": 134.10220689420962,
+  "yer_uzak": [
+   -3.0,
+   0.3,
+   617.4
+  ],
+  "vM_ek_nominal": 309.07435306268184,
+  "yer_ek_nominal": [
+   -7.0,
+   68.0,
+   685.0
+  ],
+  "S_ek_nominal": 1.13,
+  "vM_ek_p99": 272.64246599327794,
+  "vM_ic_kose": 220.8628231535559,
+  "girisim_x_mm": 0.0259,
+  "girisim_y_mm": 0.2893,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.15,
+  "S_ek_pim_disi": 0.82,
+  "S_pim_yatak": 0.15,
+  "S_uzak": 2.61
+ },
+ {
+  "lc": "H1750_LC-K4y+_",
+  "ag": "orta",
+  "ekli": true,
+  "model": "bagli",
+  "dugum": 138139,
+  "sure_s": 45.9,
+  "vM_ek_tum": 915.544291599964,
+  "yer_ek_tum": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_ek_pim_disi": 915.544291599964,
+  "yer_ek_pim_disi": [
+   -7.0,
+   -6.0,
+   680.2
+  ],
+  "vM_pim_yatak": 122.08000300219766,
+  "yer_pim_yatak": [
+   -3.0,
+   44.1,
+   694.2
+  ],
+  "vM_uzak": 122.560576911431,
+  "yer_uzak": [
+   -3.0,
+   0.3,
+   617.4
+  ],
+  "vM_ek_nominal": 178.51870111070355,
+  "yer_ek_nominal": [
+   -2.2,
+   -2.0,
+   789.0
+  ],
+  "S_ek_nominal": 1.96,
+  "vM_ek_p99": 147.09049794626085,
+  "vM_ic_kose": 234.02909509627793,
+  "rot_ust_rad": null,
+  "u_ust_mm": null,
+  "S_ek_tum": 0.38,
+  "S_ek_pim_disi": 0.38,
+  "S_pim_yatak": 2.87,
+  "S_uzak": 2.86
+ }
+]

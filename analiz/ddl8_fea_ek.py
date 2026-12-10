@@ -24,14 +24,15 @@ A_, T_ = 80.0, 8.0
 Z0, Z1 = 500.0, 1000.0
 EK0, EK1 = 680.0, 800.0
 PIM_Z = (700.0, 780.0)
-G = 0.02           # temas boşluğu
+BAGLI = os.environ.get("SD_EK_BAGLI", "0") == "1"   # bindirme yüzleri bağlı (G = 0, fragment birleştirir): rijit üst sınır
+G = 0.0 if BAGLI else 0.02           # temas boşluğu
 TEMAS = os.environ.get("SD_TEMAS", "0") == "1"   # 12-10: ccx temas (98k yay) spooles hatası → varsayılan TEMASSIZ (pimler her şeyi taşır), girişim raporlanır
 GO = 0.5           # omuz boşluğu
 KOK = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(KOK, "sonuclar", "fea")
 IS = os.path.join(OUT, "is_ek")
 os.makedirs(IS, exist_ok=True)
-AG = {"kaba": 3.0, "ince": 2.0}
+AG = {"kaba": 3.0, "ince": 2.0, "orta": 2.5}
 
 
 def L_kutu(occ, z0, z1):
@@ -93,7 +94,7 @@ def kos(lcs, ad_ag, ekli=True):
     sabit = ag.dugumler(alt_yuz)
     rij = ag.dugumler(ust_yuz)
     temas = []
-    if ekli:
+    if ekli and not BAGLI:
         # hacimleri sınıflandır: pimler (küçük), alt (z min 420), üst
         cls = {}
         for v in vols:
@@ -144,7 +145,7 @@ def kos(lcs, ad_ag, ekli=True):
     for lc in lcs:
         F = np.array(lc["ek_F"], float); M740 = np.array(lc["ek_M"], float)
         Mtop = M740 + np.cross(np.array([0, 0, 740.0 - Z1]), F)
-        ad = f"ek_{'ekli' if ekli else 'tamL'}_{ad_ag}_{lc['etiket']}"
+        ad = f"ek_{('bagli' if BAGLI else 'ekli') if ekli else 'tamL'}_{ad_ag}_{lc['etiket']}"
         yol = os.path.join(IS, ad + ".inp")
         fo.inp_yaz(yol, ag, sabit, {}, temaslar=temas,
                    rijit=dict(nset=rij, ref=ref, rot=rot, ek=[(ref, (xc, yc, Z1)), (rot, (xc, yc, Z1))], F=F, M=Mtop))
@@ -160,13 +161,18 @@ def kos(lcs, ad_ag, ekli=True):
             if not mask.any():
                 return None, None
             j = np.argmax(np.where(mask, vals, -1)); return float(vals[j]), [round(float(v), 1) for v in X[ii[j]]]
-        r = dict(lc=lc["etiket"], ag=ad_ag, ekli=ekli, dugum=nn, sure_s=round(time.time() - t0, 1))
+        r = dict(lc=lc["etiket"], ag=ad_ag, ekli=ekli, model=("bagli" if BAGLI else ("temas" if TEMAS else "temassiz")) if ekli else "tamL", dugum=nn, sure_s=round(time.time() - t0, 1))
         r["vM_ek_tum"], r["yer_ek_tum"] = mx(bolge)
         r["vM_ek_pim_disi"], r["yer_ek_pim_disi"] = mx(bolge & (dp > 7.25) & ~ik)
         r["vM_pim_yatak"], r["yer_pim_yatak"] = mx(bolge & (dp <= 7.25))
         r["vM_uzak"], r["yer_uzak"] = mx((zz > 560) & (zz < 620) & ~ik)
+        # nominal: pim deliği çevresi 1 t (r ≤ 9,25) ve omuz köşeleri (z 680,5 / 799,5 ± 4) dışı — tekil noktalar hariç
+        nom = bolge & (dp > 9.25) & ~ik & (np.abs(zz - (EK0 + GO)) > 4) & (np.abs(zz - (EK1 - GO)) > 4)
+        r["vM_ek_nominal"], r["yer_ek_nominal"] = mx(nom)
+        r["S_ek_nominal"] = round(FY / r["vM_ek_nominal"], 2) if r["vM_ek_nominal"] else None
+        r["vM_ek_p99"] = float(np.percentile(vals[bolge], 99.5))
         r["vM_ic_kose"], _ = mx(bolge & ik)
-        if ekli:     # bindirme yüzlerinde girişim (temassız modelde): alt yüz düğümünün x'i üst yüzünkini geçerse
+        if ekli and not BAGLI:     # bindirme yüzlerinde girişim (temassız modelde): alt yüz düğümünün x'i üst yüzünkini geçerse
             def gir(a, u_, k):
                 Pa = np.array([X[ag.idx[n]] + U[n][:3] for n in a if n in U]); Pu = np.array([X[ag.idx[n]] + U[n][:3] for n in u_ if n in U])
                 from scipy.spatial import cKDTree
@@ -186,17 +192,24 @@ def kos(lcs, ad_ag, ekli=True):
 
 def main():
     sec = sys.argv[1] if len(sys.argv) > 1 else "hepsi"
-    js = json.load(open(os.path.join(OUT, "ddl8_fea_yuk.json")))
+    n_lc = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+    tamL = (sys.argv[3] == "tamL") if len(sys.argv) > 3 else True
+    js = json.load(open(os.path.join(OUT, "ddl8_fea_yuk_v02.json")))
     lcs = []
     for r in js["ek_secim"]:
         r = dict(r); r["etiket"] = f"H{r['H']}_{r['lc'].split()[0]}{r['lc'].split()[-1]}_{r['lc'].split()[-2] if 'uç' in r['lc'] else ''}".replace(" ", "")
         lcs.append(r)
+    lcs = lcs[:n_lc]
+    if os.environ.get("SD_LC"):
+        lcs = [l for l in lcs if os.environ["SD_LC"] in l["etiket"]]
     out = []
     ags = ["kaba", "ince"] if sec == "hepsi" else [sec]
     for a in ags:
         out += kos(lcs, a, ekli=True)
-    out += kos(lcs, "kaba", ekli=False)
-    yol = os.path.join(OUT, f"ddl8_fea_ek_{sec}.json")
+    lcs = lcs[:n_lc]
+    if tamL:
+        out += kos(lcs, "kaba", ekli=False)
+    yol = os.path.join(OUT, f"ddl8_fea_ek_{sec}{'_temas' if TEMAS else ''}{'_bagli' if BAGLI else ''}.json")
     json.dump(dict(lcs=[{k: v for k, v in l.items()} for l in lcs], sonuc=out), open(yol, "w"), ensure_ascii=False, indent=1)
 
 

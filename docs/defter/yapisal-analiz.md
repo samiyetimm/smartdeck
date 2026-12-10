@@ -4,6 +4,28 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-10 02:15 — DD-L8 v0.2/v0.2a: CAD-K60 GEÇER; kulak/lama ucu RED→çözüm; orta ek FEA RED; bilezik FEA v0.2 RED → v0.2a (ped uzantısı kökü kaldı)
+- Görev: Selin (vardiya 12-10 00:21): A) CalculiX FEA bilezik burulması/ped + orta ek (İ-38), 2 ağ; B) Emre v0.2 geometrisiyle CAD-K60 (36 LC, t8, 750 kg, H1000–H1750) + UB-01/02 yatay pimli kulak el hesabı. Kerem ek soruları: ankrajsız devrilme, λ_sis, lama ucu.
+- Yaptıklarım (tam tablo `analiz/sonuclar/ddl8_v02.md`):
+  - **CAD-K60 v0.2 GEÇER:** S_b 3,42 / 4,03 / 3,72 / 3,50 (H1000 K1b uç; H1250–1750 K1a z400, DA0_400); λ_sis 8,8 / 7,2 / 6,1 / 5,2; S_vM ≥ 3,00 (H1750 K4y); lama 2,96; BU ≥ 5,7; KK (L60×40×4) ≥ 4,3; bilezik pimi 13,7; kalkma 10,75 kN.
+  - **Model düzeltmesi:** rijit ofset bağlarının Kg'si burkulmaya katılıyordu (çift sayım) → v0.2 kulak kollarıyla λ_sis 2,42 sahte; `RIJIT_KG_YOK` ile 5,18 (Kerem K-67 (1) kabul). KK kesiti yassı boru → L60×40×4 (`kiris_L`).
+  - **UB kulak (t4, e1 14) RED:** T3.9 uç 1,31/1,26, plaka zayıf eksen eğilmesi (eklem rijit, N·11,5) 0,77/0,74 → t8 + e1 20: 2,55/2,47 ve 5,79/5,60 GEÇER (K-67 (2)).
+  - **Lama ucu (t3, e2 13,8) RED:** kısa ezilme 1,34 / yan 1,12; uzun 1,87 / 1,56 → K-67 rev 2: kısa 40×3 + uç pulu t3 (t6) 2,70 / 2,26; uzun 30×5 3,63 / 3,24 GEÇER.
+  - **Ankrajsız devrilme RED:** H1750 K4 S_dev 0,47 (y) / 0,70 (x); +325 kg alt yükle 0,64; boş set K1b 0,21. K-61 22,2 kN geçerli.
+  - **FEA altyapısı** (`fea_ortak.py`): gmsh OCC + fragment, C3D10, tutarlı yüzey yükü, rijit gövde, temas seçeneği, frd okuyucu. Temaslı CCX bu makinede koşmadı (yüzey-yüzey 98k yay → spooles hatası; düğüm-yüzey ≈ 1 dk/iterasyon; ince ağlarda OOM 5,6 GB) → iki sınır model (temassız / bağlı).
+  - **Orta ek FEA RED (H1750 K4y):** nominal vM temassız 309 MPa (S 1,13), bağlı 179 (S 1,96); uzak alan 134 (S 2,61). Ağ kaba 3,0 → orta 2,5: +%1,6 / +%2,8 (yakınsadı). H1000 K1b y+/x+: temassız 1,49/1,64, bağlı 2,92/3,12 (şartlı). Kök neden: bindirme ucunda tek 4 mm yarı tüm momenti taşıyor (S ≈ S_uzak/2). 12-09 TAHMİN'i (1,7–2,2) temassız için iyimserdi.
+  - **Bilezik FEA v0.2 RED:** ped yalnız 2,5 mm iç duvar şeridiyle bağlı → mafsal; kulak ucu 3,3–11,6 mm, ped p99 150–426, şerit p99 84–196 MPa; el hesabı M_pl 42 N·m ≪ 300 N·m. Öneri (A) L iç kovan → Emre v0.2a, Kerem K-68.
+  - **Bilezik FEA v0.2a:** kulak ucu ≤ 2,6 mm; duvarlar p99 ≤ 73 (S ≥ 4,8); dil ≤ 105; dikme bilezik altı p99 ≤ 126 / max 153 (S ≥ 2,3); **ped uzantısı kökü (x ≈ 69) K4x p95 341 / p99 522 MPa RED** (el hesabı 239 MPa, S 1,46); K4y−/K2b p99 234/213 (sınırda). Ağ 4,2 → 3,8: +%1–2 (yakınsadı). Öneri: L iç duvarını kulak boyunca x 142'ye uzatıp kulakla birleştir (y −6…0) ya da ped t18.
+  - "Serbest" (0,5 mm boşluk açık) bilezik modeli pim ekseni etrafında mekanizma (u 58 mm) → atıldı; gerçek: ilk 0,5 mm'de dönme sonra duvar teması → T-DD4'te ölçülmeli.
+- Ürettiğim dosyalar: `analiz/ddl8_v02.py`, `analiz/ddl8_fea_yuk.py`, `analiz/fea_ortak.py`, `analiz/ddl8_fea_ek.py`, `analiz/ddl8_fea_bilezik.py`, `analiz/ddl8_cerceve.py` (RIJIT_KG_YOK, ub_ust, kiris_L), `analiz/sonuclar/ddl8_v02.md`, `analiz/sonuclar/ddl8_v02.json`, `analiz/sonuclar/fea/*.json` (yük, ek kaba/orta, bilezik v02/v02a + bölge istatistikleri). Ağ/frd dosyaları (`is_*`) git dışı.
+- Ofis görüşmeleri:
+  - Emre: v0.2 geometri listesini sordum → kesin sayılar geldi (alt düğüm z −25, e 71/70, kulak t4 e1 14, ped kulağı, yarık, 52,88 kg). Bilezik v0.2 RED + öneri (A) gönderdim → Emre v0.2a'yı çizdi (73ee364; palete boşluk 0 mm). Ped uzantısı kökü bulgusu henüz iletilmedi → aşağıda.
+  - Kerem: K-64 (4 kademe), λ_sis sorusu → K-67 (1); kulak t8 + e1 20 → K-67 (2); lama ucu pul → K-67 rev 2 (uzun 30×5, 30×5 ucu GEÇER bildirdim); ankrajsız devrilme RED → K-61 geçerli, Sami'ye karar maddesi; orta ek ŞARTLI RED + bilezik RED (ACİL) → K-68/K-69 (12-11: M(z) taraması, sonra lokal t10; T-DD5 şart; temaslı CCX bu gece yok).
+- Varsayımlar / TAHMİN'ler: pim C45 f_ub 600; f_u 420 (muhafazakâr); ped yakalama 7,5; mesnet z −27 yanal (kavrama yok, K-65 açık); FEA'da pimler bağlı (boşluk ezilmesi el hesabında); bağlı/temassız sınır modeller; ek omuzları 0,5 açık; FEA yükleri çerçevenin kesit kuvvetleri (z 740) ve köşe A0 düğüm kuvvetleri; alt yük 325 kg ortalama; 30×5 lama ve kulak t8 çerçevede koşulmadı.
+- Açık sorular ve riskler: (1) orta ek H1750 RED, H1000 şartlı → K-69; (2) ped uzantısı kökü K4x RED (v0.2a) → Emre; (3) temaslı FEA yok → test şart (T-DD4/5); (4) ankraj 22,2 kN, ankrajsız RED → Sami; (5) palete 0 mm boşluk (palet ±3) → Kerem; (6) 0,5 mm bilezik boşluğunda dönme/aşınma.
+- Sonraki adım (12-11): Emre ped uzantısı düzeltmesi → `SD_V02A=1 python3 analiz/ddl8_fea_bilezik.py kaba 4 bagli` yeniden; çerçevede M(z) taraması z 600…900 (ek konumu) + 30×5 lama + kulak t8 doğrulama koşusu; lokal t10 ek FEA (gerekirse); Ayşe'ye T-DD4/5/6.
+
+
 ## 2026-12-09 02:30 — DD-L8 PyNite tam çerçeve, K-58 RED → K-60, 500/750, teleskop 19/13
 - Görev: Selin (vardiya, gece 1/2): DD-L8 tam çerçeve H1000–H1750 750 kg t8/t7, 500/750 karşılaştırması, 19/13 zarfında teleskop, kritik detay FEA.
 - Yaptıklarım:

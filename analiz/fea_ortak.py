@@ -14,6 +14,7 @@ import gmsh
 E_ST, NU_ST = 210000.0, 0.3
 CCX_YUZ = {1: (0, 1, 2), 2: (0, 3, 1), 3: (1, 3, 2), 4: (2, 3, 0)}   # C3D10 yüz → köşe indisleri
 GM2CCX = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]
+TEMAS_TIP = os.environ.get("SD_TEMAS_TIP", "NODE TO SURFACE")   # 12-10: yüzey-yüzey 98k yay → spooles hatası
 SOLVER = os.environ.get("SD_CCX_SOLVER", "")   # ör. ", SOLVER=PARDISO"
 
 
@@ -129,7 +130,7 @@ def inp_yaz(yol, ag, sabit_dugum, yukler, temaslar=(), rijit=None, ek_dugum=None
         for ad, sl, ma in temaslar:
             f.write(f"*SURFACE, NAME={ad}S, TYPE=ELEMENT\n" + "".join(f"{e},S{s}\n" for e, s in sl))
             f.write(f"*SURFACE, NAME={ad}M, TYPE=ELEMENT\n" + "".join(f"{e},S{s}\n" for e, s in ma))
-            f.write(f"*CONTACT PAIR, INTERACTION=SI, TYPE=SURFACE TO SURFACE\n{ad}S,{ad}M\n")
+            f.write(f"*CONTACT PAIR, INTERACTION=SI, TYPE={TEMAS_TIP}\n{ad}S,{ad}M\n")
         if temaslar:
             f.write("*SURFACE INTERACTION, NAME=SI\n*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=LINEAR\n1.e5,0.1,0.01\n")
         if rijit:
