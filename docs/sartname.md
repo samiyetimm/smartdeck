@@ -1,8 +1,8 @@
-# SmartDeck Teknik Şartname — v1.12
+# SmartDeck Teknik Şartname — v1.13
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **v1.12** (taslak, ONAYSIZ; 2026-12-10): §22.8 — Sami'nin rapor-2026-12-09 kararları cevapsız, Baş Mühendis önerileri VARSAYILAN (teleskop yok, 4 kademe lama H1000/1250/1500/1750, katlı en uzun ≤ 1150), Sami onayı bekliyor (K-64). Önceki: **v1.11** (taslak, ONAYSIZ; 2026-12-09): Bölüm 22 — Sami kararları S-a/S-b/S-c (elle taşınan parça ≤ 25 kg, dorse zarfı 19/13 mm mutlak · 14/9 tasarım, yük zarfı tam ayak izi, nominal 750 kg), DD-L8 ince dış dikme tanımı, teleskop sapması [SAMİ KARARI]. Çelişkide sıra: 22 > 21 > 20 > 19. Önceki: **v1.10a** (taslak, ONAYSIZ; 2026-12-08): §21.5 Sami cevabı (alt yük kenara kadar) ve dikme konumu karar maddesi, §21.6 kurulum anı zarfı ve kurulum sırası (K-49…K-52). Önceki: **v1.10** (taslak, ONAYSIZ; 2026-12-07 gündüz): Bölüm 21 (palet ayak izi kuralı bağlayıcı, dış dikme kapalı, alt palet yük zarfı hedefi, ince köşe kavrama fizibilitesi; Sami kararı 2026-12-07). Çelişkide sıra: 21 > 20 > 19 > 18. Önceki: **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
+| Sürüm | **v1.13** (TASLAK, ONAYSIZ; 2026-12-11): §23 — Sami 2026-12-10 senkron teleskop / ünite ≤ 25 kg / tık kilit / sık kademe; konsept ölçütleri; çelişki §23.8 [SAMİ KARARI]. Önceki: **v1.12** (taslak, ONAYSIZ; 2026-12-10): §22.8 — Sami'nin rapor-2026-12-09 kararları cevapsız, Baş Mühendis önerileri VARSAYILAN (teleskop yok, 4 kademe lama H1000/1250/1500/1750, katlı en uzun ≤ 1150), Sami onayı bekliyor (K-64). Önceki: **v1.11** (taslak, ONAYSIZ; 2026-12-09): Bölüm 22 — Sami kararları S-a/S-b/S-c (elle taşınan parça ≤ 25 kg, dorse zarfı 19/13 mm mutlak · 14/9 tasarım, yük zarfı tam ayak izi, nominal 750 kg), DD-L8 ince dış dikme tanımı, teleskop sapması [SAMİ KARARI]. Çelişkide sıra: 22 > 21 > 20 > 19. Önceki: **v1.10a** (taslak, ONAYSIZ; 2026-12-08): §21.5 Sami cevabı (alt yük kenara kadar) ve dikme konumu karar maddesi, §21.6 kurulum anı zarfı ve kurulum sırası (K-49…K-52). Önceki: **v1.10** (taslak, ONAYSIZ; 2026-12-07 gündüz): Bölüm 21 (palet ayak izi kuralı bağlayıcı, dış dikme kapalı, alt palet yük zarfı hedefi, ince köşe kavrama fizibilitesi; Sami kararı 2026-12-07). Çelişkide sıra: 21 > 20 > 19 > 18. Önceki: **v1.9** (taslak, ONAYSIZ; 2026-12-07): Bölüm 20 (v0 şartlı dondurma, teleskop boşluğu, geçici etiket). Çelişkide sıra: 20 > 19 > 18. Önceki: **v1.8** (taslak, ONAYSIZ; 2026-12-06): Bölüm 19 (paket B kesitleri, yük etiketi tablosu, hesap kuralları). Çelişkide sıra: Bölüm 19 > 18 > 17 > 16. Önceki: **v1.7** (2026-12-05): Bölüm 18. Önceki: **v1.6** (taslak, ONAYSIZ; 2026-12-04): Bölüm 17. Önceki: **v1.5** (taslak, ONAYSIZ; 2026-12-03): Bölüm 16 (pençe şartı ≥ 19,2 kN, test 6 kapsamı, pençe çekme testi). Çelişkide sıra: Bölüm 16 > 15 > 14 > 13. Önceki: **v1.4** (2026-12-02): Bölüm 15 (dikme 70/65 bazı, T-14.1 yeni tanım, T-14.6 oturtma/düşürme testi, R-8 kullanım kısıtı, Ø16 dikme pimi). Çelişkide sıra: Bölüm 15 > 14 > 13 > eski bölümler. Önceki: v1.3 (taslak, ONAYSIZ). v1.3'ün yeniliği Bölüm 14 (form kilitli taşıma, son sıra, kullanım koşulu, kurulum/forklift hatası LC-K). Bölüm 13 analiz yöntemi bağlayıcı kalır. Çelişkide sıra: Bölüm 14 > Bölüm 13 > eski bölümler. |
 | Tarih | 2026-12-07 (v1.10); 2026-12-02 (v1.4); 2026-11-30 (v1.3) |
 | Hazırlayan | Baş Mühendis |
 | Durum | Analiz & Optimizasyon ve Kalite Denetçi onayı bekleniyor (CLAUDE.md kural 2). Sami'nin kararını bekleyen maddeler **[SAMİ KARARI]** diye işaretlidir. |
@@ -1000,9 +1000,79 @@ Sami'nin rapor-2026-12-09 karar maddeleri cevapsız kaldı. Tasarım durmasın d
 | 2 | Yükseklik kademesi / lama takımı | **4 kademe: H1000 / H1250 / H1500 / H1750** (250 mm adım) | Ünite başına 4 renk kodlu yarım lama takımı (SD-XL-01/02, takım başına 4 yarım × 2 yüz); bilezik delik kolonu yalnız 4 konum (ara H1125/1375/1625 deliksiz → poka-yoke: takıma uymayan kademe yok). Renkler §9.4 sırasıyla; etiket tablosu 4 satır. v0 etiketi §22.4-2 aynen (H1000–H1500 750 kg; H1750 FEA sonrası) |
 | 3 | Kompaktlık | **Katlı en uzun ≤ 1150 mm** | §22.5 "≤ 1100" yerine ≤ 1150; DL-4 kuralı (orta ek üst kenarı en alçak bilezik alt kenarının ≥ 10 mm altı) korunur. Katlı hacim hedefi ayrıca yok, skor tablosunda ölçülür |
 
+## 23. § v1.13 — Sami kararları 2026-12-10 (canlı): senkron teleskopik mekanizma, ünite ≤ 25 kg, "tık" kilit, sık kademe; konsept değerlendirme ölçütleri (TASLAK, 2026-12-11)
+Kaynak: `docs/kararlar.md` 2026-12-10 dört [SAMİ, canlı] satırı (**bağlayıcı**); `docs/vardiya-notu.md` 12-10 sabah. Karar kayıtları K-72…K-77. Çelişkide **§23 > §22 > §21**. Durum: taslak, ONAYSIZ (CLAUDE.md kural 2). Konsept çalışması: `docs/konsept-senkron.md`.
+
+### 23.1 Bu sürümle geçersiz olanlar
+| Madde | Eski | Yeni | Gerekçe |
+|---|---|---|---|
+| §22.6 / K-57 / §22.8-1 (K-64 (1)) | Dikme teleskopsuz, X/kol lama (sapma kabul) | **Geri alındı.** Ünitedeki bütün elemanlar (dikmeler, X, kollar) boy değiştirir ve tek mekanizma gibi birlikte hareket eder (23.2) | Sami 2026-12-10 (1) |
+| §22.8-2 (K-64 (2)) | 4 kademe H1000/1250/1500/1750 + renk kodlu lama takımı | **Geri alındı.** Sık kademe (23.4), H'ye özgü takım parçası yok | Sami 2026-12-10 (4) |
+| §22.3-1/-2 (S-a, K-54) | Elle taşınan her parça ≤ 25 kg; ünite toplamı şart değil | **Ünite TOPLAMI ≤ 25 kg** (set = 2 ünite), tek personel kurar (23.3) | Sami 2026-12-10 (2) |
+| Pim kademe kilidi (§9.4, §13 kademe pimi, §22.5 bilezik pimi) | Elle takılan pim | **Ayrı pim işlemi yok:** yaylı mandal açarken kendiliğinden kilitlenir, kapatırken bas-tut-indir (23.5) | Sami 2026-12-10 (3) |
+| DD-L8 detay işleri (orta ek, K-67 rev 2, SD-DD-02 resmi) | 12-11 iş listesi | **BEKLEMEDE** (konsept seçimine kadar). DD-L8 v0.2b sonuçları referans olarak kalır | Ar-Ge Lideri 12-10 |
+Değişmeyenler: §22.2 dorse zarfı (mutlak 19/13, tasarım 16/11 — K-59/K-65) ve yük zarfı (tam ayak izi, z 0…H − 20); §22.4 nominal 750 kg, hedef H1000–H1750; §13 yöntemi (S_y ≥ 2,0, S_b ≥ 3,0); ankraj ihtiyacı (≥ 22,2 kN/köşe, K-61; konsepte göre yeniden hesaplanır). **Bu şartların hepsi birlikte sağlanamayabilir → 23.8.**
+
+### 23.2 Senkron hareket (bağlayıcı, Sami (1))
+1. Ünitenin **tek bir tutma noktasından** (ya da tek taraftan) yukarı çekilmesi bütün boy değiştiren elemanları (iki dikme, X'ler, kollar) eş zamanlı uzatır/kısaltır; personel ikinci bir noktaya gitmeden ünite her kademede dengeli durur.
+2. Senkron şartı ölçüsü: hareketin herhangi bir anında iki dikme üst noktası arasındaki yükseklik farkı **Δz ≤ 10 mm** (TAHMİN, bir kademe adımının %20'si; 23.4) ve mekanizma sıkışmaz (sürtünme/kama: sıkışma açısı Deniz/Emre kontrol eder).
+3. Senkronu sağlayan zincir (üst traverse, makas, kremayer–mil, halat) kademe kilidi devrede değilken bile tek ünitenin bir yanının çökmesine izin vermez (yük yokken).
+4. Yük **yalnız kilitli kademede** alınır; mekanizma (traverse, mil, halat, kremayer) yük yolunda değilse kütle hesabında "yalnız hareket" elemanı olarak boyutlandırılır, yük yolundaysa §13'e tabidir.
+5. Elle kaldırma kuvveti (yüksüz ünite, açarken): **≤ 250 N** tek el / ≤ 400 N iki el (TAHMİN; ISO 11228-2 DOĞRULANMADI → Ayşe). Gerekirse yay/gaz yayı dengeleme (referans: Doleco ConnectedDeck yüksüz < 10 lb ≈ 44 N çekme, `docs/konsept-senkron.md` §1).
+
+### 23.3 Kütle ve tek kişi kurulum (bağlayıcı, Sami (2))
+1. **Ünite toplam kütlesi ≤ 25,0 kg** (CAD ölçümü + %5 belirsizlik payı → CAD hedefi ≤ 23,8 kg). Set = 2 ünite + bağlantı elemanları (bağlantı elemanları ayrıysa her biri ≤ 5 kg, TAHMİN).
+2. Tek personel: kurulum ve sökümde ikinci kişi ya da alet yok; katlı ünitede iki tutma yeri, kaldırma yüksekliği diz–bel arası.
+3. 25 kg ideal koşul tavanıdır (HSE/ISO 11228-1 bilgisi `docs/agirlik-karar-paketi.md`, DOĞRULANMADI); tercihen ≤ 20 kg skorda artı puan.
+
+### 23.4 Kademe (bağlayıcı, Sami (4))
+1. Yükseklik aralığı H1000…H1750 sürekli kademeli. **Kademe adımı hedefi 50 mm** (16 kademe; K-74) — referans çift katlı dorse sistemleri 25–25,4 mm (`docs/konsept-senkron.md` §1). 25 mm ancak delik köprüsü EN 1993-1-8 p1 ≥ 2,2·d0 ve yuva ezilmesi sağlanırsa (iki mandal yarım adım kaydırmalı "vernier" seçeneği).
+2. Etiket: her kademe için en büyük yük (§13 bisection) — kademe çok olduğundan etiket **bant** halinde (ör. H1000–H1500 750 kg, H1550–H1750 x kg); renk kodu bant başına (§9.4 yeniden tanımlanır, Zeynep).
+3. Kademe yuvası/deliği ile yük kenarı: yuva profili perfore olabilir; perforasyon yerel burkulmada ρ'ya dahil edilir (Deniz).
+
+### 23.5 "Tık" kilit — mandal (bağlayıcı, Sami (3)) ve poka-yoke
+1. **Açarken:** yaylı mandal her kademede kendiliğinden yuvaya girer (sesli/hissedilir "tık"); ara kademeleri kam yüzüyle atlar (referans: US11208028 döner mandal parmağı).
+2. **Kapatırken:** mandal kolu basılı tutulur, ünite indirilir; kol bırakılınca bir sonraki kademede yine kilitlenir (ölü adam prensibi — düşmeye karşı).
+3. **Yük altında açılamaz:** yük yüzü yuva kenarına dik ya da 3–5° ters açılı; yük mandalı kapanma yönüne iter. Mandal kolu yük altında ≥ 50 N ile basılsa bile dil çıkmaz (TAHMİN, test T-23.1).
+4. **Mandal sayısı ve senkron:** ya her dikmede bir mandal (iki mandal aynı kademede değilse yük alınamaz: kademe göstergesi/renk penceresi), ya da senkron zincirde tek mandal (mil/traverse kilitlenir; bu durumda senkron zincir yük yolundadır → §13).
+5. Yay: −25 °C'de çalışır, galvaniz kalınlığında sıkışmaz; yay kırılırsa mandal ağırlıkla kapanma yönünde kalır (fail-safe, TAHMİN geometri).
+6. Eldivenle tek el; mandal kolu tasarım zarfının içinde (§22.2-3).
+7. Diş/dil emniyeti: §13 S_y ≥ 2,0 (statik φ dahil) ve LC-K (eğik bırakma, düşürme) kaza S ≥ 1; dil kesiti, yuva ezilmesi ve köprüsü Deniz hesabı.
+8. Forklift yukarı itmesi (çatal üst palete altından vurursa) mandalı açmaz ve ünite yukarı kaçmaz (referans: Doleco "forklift upward adjustment" kilidi).
+
+### 23.6 Kompaktlık ve zarf (değişmedi, bu konsepte uygulanışı)
+1. Katlı en uzun ≤ 1150 mm (K-64 (3) — Sami onayı beklenirken korunur); katlı hacim ölçülür.
+2. Dorse zarfı §22.2 (tasarım uç 16 / yan 11, mutlak 19/13); yük zarfı tam ayak izi z 0…H − 20 (§22.2-4). Mekanizma parçaları da bu zarflara tabidir (kurulum anı dahil).
+
+### 23.7 Konsept değerlendirme ölçütleri (bu gece ve sonrası)
+Önce **kapı** (biri RED → konsept elenir ya da 23.8'deki bir esneme gerektirir), sonra CLAUDE.md öncelik sırasıyla **skor**.
+| # | Kapı ölçütü | Eşik | Ölçen |
+|---|---|---|---|
+| K1 | Burkulma H1750 750 kg (§13, LC-K dahil) | S_b ≥ 3,0 (her kademe) | Deniz |
+| K2 | Akma / detay (mandal dili, yuva, mafsal) | S_y ≥ 2,0; kaza S ≥ 1 | Deniz |
+| K3 | Ünite toplam kütlesi | ≤ 25,0 kg | Emre CAD (Deniz kaba) |
+| K4 | Dorse zarfı | uç ≤ 16 / yan ≤ 11 (tasarım), ≤ 19/13 mutlak | Emre |
+| K5 | Yük zarfı | ayak izi içinde z 0…H − 20 boş | Emre |
+| K6 | Senkron | tek noktadan hareket, Δz ≤ 10 mm, sıkışma yok | Emre (kinematik) |
+| K7 | Kilit | ayrı pim işlemi yok; açarken otomatik; yük altında açılmaz | Emre/Zeynep |
+
+| # | Skor ölçütü (öncelik sırası) | Birim | Not |
+|---|---|---|---|
+| S1 | Güvenlik payı | min(S_b/3, S_y/2) | 1,0 = sınır |
+| S2 | Kompaktlık | katlı L, katlı en uzun mm | ≤ 1150 kapı değil hedef |
+| S3 | Hafiflik | ünite kg | ≤ 20 artı |
+| S4 | Kurulum | adım sayısı (tek kişi), kaldırma kuvveti N, poka-yoke (yanlış kademe/yarım kilit mümkün mü) | 23.2-5, 23.5-4 |
+| S5 | Basitlik | parça sayısı, çeşit, hareketli eklem, yay sayısı | |
+| S6 | Üretilebilirlik | standart profil, kaba €/set (TAHMİN) | |
+| S7 | Kademe | adım mm, kademe sayısı | 50 hedef |
+
+### 23.8 Açık çelişki (sayısal, ayrıntı `docs/konsept-senkron.md` §4) — **[SAMİ KARARI]**
+Mevcut verilerle (Deniz 12-09 `analiz/sonuclar/ddl8_teleskop.json`; v1.2/paket B kütleleri) **teleskop + dış zarf 16/11 + kenara kadar yük + 750 kg + S_b ≥ 3,0 + ünite ≤ 25 kg birlikte sağlanamaz**: tasarım zarfında en iyi iç içe L (L100×5) S_b 2,30 / 2,06 / 1,92 / 1,83 (H1000…H1750) — **H düşürmek de yetmez**; aynı dikme çifti 2 × 16,2 = 32,4 kg (yalnız dikmeler > 25). Seçenekler §4–§5'te; karar Sami'nin (K-77).
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v1.13 | 2026-12-11 | Bölüm 23 (TASLAK, K-72…K-77): Sami 2026-12-10 kararları — senkron teleskop (K-57/K-64 (1)(2) geri alındı), ünite TOPLAMI ≤ 25 kg (S-a/K-54 değişti), "tık" yaylı mandal (ayrı pim yok), sık kademe 50 mm hedefi; mandal emniyeti/poka-yoke şartları; konsept kapı ve skor ölçütleri; açık çelişki §23.8 [SAMİ KARARI]. Kerem Yıldız. |
 | v1.12 | 2026-12-10 | §22.8 (K-64): Sami kararları cevapsız → varsayılan: teleskop yok (§22.6 seçenek 1), 4 kademe lama takımı H1000/1250/1500/1750 + 4 konumlu bilezik delik kolonu, katlı en uzun ≤ 1150 mm. Sami onayı bekliyor. Kerem Yıldız. |
 | v1.11 | 2026-12-09 | Bölüm 22 (Sami kararları S-a/S-b/S-c, K-53…K-57): 12 kg ünite şartı kalktı → elle taşınan her parça ≤ 25 kg (ağırlık skor tablosunda ticari ölçüt); dorse zarfı mutlak uçta ≤ 19 / yanda ≤ 13 mm (33 set / 66 palet), tasarım zarfı 14 / 9 (yerleştirme payı 112 / 26 mm); yük zarfı tam ayak izi z 0…H − 20; §21.1-1, 21.1-3, 21.2 hedefleri, 21.5 ve K-52 kapandı; iç köşe elendi, paket B dikme/X/kol arşiv; nominal 750 kg hedef H1000–H1750, v0 etiketi H1000–H1500; DD-L8 tanımı; "tüm elemanlar teleskopik" sapması [SAMİ KARARI]; açık riskler. Kerem Yıldız. |
 | v1.10a | 2026-12-08 | §21.5: Sami cevabı (alt yük kenara kadar) → iç köşe dikme kenara kadar yükle çakışır; karar maddesi (i) iç köşe / (ii) ince dış dikme DD-L8 / (iii) melez; K-52 dikme resim seti Sami kararına kadar çizilmez. §21.6: S-21.4 kurulum anı zarfı 752 mm; kurulum sırası A pençe → B açılır → B pençe (K-49), T-14.1b; kol erişimi ≤ 1,60 m hedefi (öneri); hareket boşluğu ≥ 3 mm, XC-03 ve iç boru taban pahı (K-50, K-51). Kerem Yıldız. |
