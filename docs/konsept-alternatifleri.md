@@ -75,3 +75,13 @@ Kerem sıralaması (CLAUDE.md öncelik sırası, TAHMİN): **K0 ≈ K4 > K1 > K3
 
 ## 4. Sami'ye soru
 Hangi konseptler bir sonraki tura analiz için alınsın? Öneri: **K0 (V2) ana hat + K4 ve melez K4' paralel kaba analiz**; K1 yalnız "palet köşesi moment kapasitesi" testi olumlu çıkarsa; K2 ve K3 dondurulsun.
+
+## 5. 2026-12-11 eki — senkron teleskop + ≤ 25 kg altında temelden farklı yollar (Kerem, TAHMİN, hesapsız eleme)
+Bağlam: `docs/konsept-senkron.md` §4 (16/11 zarfında teleskop dikme hiçbir malzemede S_b ≥ 3 vermiyor; ≤ 25 kg yalnız Al kapalı □ ile).
+| # | Konsept | Fikir | Artı | Eksi / çözülmesi gereken |
+|---|---|---|---|---|
+| A5-1 | **Dikme köşe başlığına basar, X yükü paylaşır (kafes kule)** | Kısa uç düzleminde X'ler basınçta da çalışır (□ Al), dikme burkulma boyu X düğümleriyle yarıya iner | Dikme kesiti küçülür (L_b/2 → P_cr ×4) | X teleskop + senkron + mandal sayısı artar (her X'te mandal) |
+| A5-2 | **Makas (pantograf) tek düzlem, dikmesiz** | Kısa uçta 2 katlı makas, üst ve altta kayar ray; yük makas düğümlerinden | Gerçek senkron (tek serbestlik derecesi), katlı çok alçak | Makas H1750'de dik açıya yakın → yanal rijitlik/burkulma zayıf; mandal kayar rayda (tek mandal tüm yükü taşır); yük zarfı alt rayı palet kenarına koyar |
+| A5-3 | **Üst paleti asan "köprü" (2 ünite + uzun kenar kirişi)** | Yük köşelerde değil, kısa uç üst traversinde; dikmeler ayak izinin dışında yalnız uçlarda | Yan zarf tamamen boş, kenara kadar yük | Uç zarfı ↑ (konsept-senkron seçenek 1 ile aynı bedel); travers eğilmesi 750 kg × 800 açıklık |
+| A5-4 | **Gaz yaylı dengeleme** | Senkron hareketi yay dengeler (Doleco ConnectedDeck < 44 N referansı) | Tek kişi kaldırma kuvveti ≪ 250 N | +0,8–1,5 kg/ünite (TAHMİN), −25 °C'de gaz yayı kuvveti düşer (Elif) |
+Seçim Sami'nin; A5-1 ve A5-4 Emre'nin konseptlerine eklenti olarak değerlendirilebilir.
