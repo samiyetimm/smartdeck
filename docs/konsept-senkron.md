@@ -32,7 +32,29 @@ Yöntem: web araması 2026-12-11 (WebSearch/WebFetch). Yalnız sayfada okunan de
 (Deniz ekleyecek)
 
 ## 4. Çelişki tablosu (Kerem)
-(yazılıyor)
+Soru: **teleskop (senkron) + ünite ≤ 25 kg + kenara kadar yük + dış zarf uç ≤ 16 / yan ≤ 11 (66 palet) + 750 kg @ H1750 + S_b ≥ 3,0** birlikte sağlanabiliyor mu?
+**Cevap: HAYIR — iki bağımsız nedenle** (mevcut hesaplarla, konsept CAD'inden bağımsız):
+- **(N1) Zarf ↔ teleskop ↔ burkulma:** 16/11 bandına sığan iç içe teleskop L'nin en iyisi L100×5 → S_b **2,30 / 2,06 / 1,92 / 1,83** (H1000/1250/1500/1750). En alçak kademe bile < 3,0. Mutlak 19/13'te (yerleştirme payı 0) L100×6 → 3,71 / 3,32 / 3,09 / **2,94** (H1750 RED). Kaynak: Deniz 12-09 `analiz/sonuclar/ddl8_teleskop.json` (t ≤ 5 yan 11 mm yığınıyla sınırlı; ince L sınıf 4, ρ 0,68).
+- **(N2) Kütle ↔ çelik:** aynı L100×5 dikme 16,2 kg × 2 = **32,4 kg** (yalnız dikmeler > 25). Zarfı tamamen serbest bırakıp eleman bazında en hafif kare boru seçilse bile çelik S350GD ünite **30,9 kg** (iyimser alt sınır, 750 kg H1750; kötümser 36,0; H1750'de 250 kg'da bile 28,2) → RED. Kaynak: Deniz 12-11 `analiz/konsept_senkron.py alt` (bfd4526; dikme □60×1,75, X/kol dahil, birleşim payı TAHMİN).
+
+| # | Esneyen şart | S_b @H1750 (dikme) | Ünite kg (alt sınır) | Kapılar | Kazanç / bedel | Kaynak |
+|---|---|---|---|---|---|---|
+| R0 | — (hepsi) | 1,83 (L100×5 çelik) | dikme çifti 32,4 → > 25 | **RED** (N1 + N2) | — | ddl8_teleskop.json |
+| R1 | 750 → 500 kg | **aynı** (Deniz 12-11 500 kg ile yeniden koştu: belirleyici K1a 2,5 kN z400, yükten bağımsız) | iç □ çelik 30,9 → 28,7 (iyimser) | **RED** | Kazanç yok denecek kadar az; ticari bedel −%33 kapasite | konsept_senkron.json |
+| R2 | H1750 → H1500 / H1000 | 1,92 / 2,30 (16/11) | çelik 29,9 / 25,3 | **RED** | En alçak kademe bile RED → H sınırı çözüm değil | aynı |
+| R3 | Zarf 16/11 → mutlak 19/13 (pay 0) | 2,94 (L100×6), H1500 3,09 ✓ | dikme çifti 38,8 | **RED** (kütle; H1750) | H1500'e kadar burkulma açılır; yerleştirme payı 0 → 66 palet sahada riskli | ddl8_teleskop.json |
+| R4 | Malzeme → Al 6082-T6 (zarf 16/11 içinde) | ≈ 1,83 × 70/210 ≈ **0,6** (E/3, aynı kesit, TAHMİN; Deniz: koşulmadı, RED) | — | **RED** | Zarf içinde Al işe yaramaz (rijitlik) | el hesabı |
+| R5 | **Zarf/yük zarfı serbest + Al 6082-T6 □ teleskop** | ≥ 3,0 (alt sınır tasarımı; kritik K4y) | **18,9** iyimser / **22,9** kötümser (kaynaksız); kaynaklı 19,9 / 24,9 | **GEÇER** (alt sınır) | 25 kg ancak Al + kare boru ile; dikme □65×3 Al dış ≈ 65 mm → zarf/yük kenarı esner (R6/R7) | konsept_senkron.json |
+| R6 | R5 + dikme **uçta dışarıda** (x −70…0, y 0…65; yan zarf 11 korunur, yük kenara kadar ✓) | R5 gibi | R5 gibi | GEÇER (zarf hariç) | Dorse boyu: 13 620 / (1200 + 2·e) → e ≤ 81 mm ile **10 sıra = 30 set / 60 palet (−6 palet, −%9,1)**; ende 3 sıra aynı | §22.2-1 hesabının aynısı |
+| R7 | R5 + dikme **köşede içeride** (≈ 70 × 70 köşe cebi; 66 palet ✓) | R5 gibi | R5 gibi | GEÇER (yük zarfı hariç) | Kutu yük köşe cebine girmez → yük ya boyda 1200 → **1060 (−%12)** ya da ende 800 → 660 (−%17) geri çekilir (TAHMİN, yük dikdörtgen) | geometri |
+| R8 | 25 kg TOPLAM → 2 modül (çelik) | R3'e bağlı | ≈ 39–60 (çelik) | zarfta yine RED (N1); iç □ çelikte 31–36 kg → 2 modül 15–18 kg | Kütle kapısını açar, burkulma kapısını açmaz; +1–2 kg bağlantı (TAHMİN) | Deniz 12-11 mesajı; paket B 59,6; DD-L8 53,3 |
+| R9 | Dikme teleskopsuz (DD-L8 v0.2b L80×80×8 tek parça) + senkron kayar bilezik/X | 3,50 ✓ (DD-L8 v0.2b, Deniz 12-10) | **53,3** (CAD) | Sami (1)(2) esner | Zarf + kenara kadar + 66 palet + 750 kg H1750 korunur; tek ünite ≥ 2 modül | K-71, skor tablosu |
+
+Bütçe (Deniz, R5 Al 750 kg/H1750): dikme 2 × 4,2 = 8,3 (□65×3 / iç □58×3) · X 2,9–5,9 (□35–55×2–2,5) · kollar 3,9 · ek + mekanizma 3,8 (TAHMİN) = 18,9–22,9 kg. Çelikte yalnız dikmeler 13,5 kg, kalan 11,5 kg'a X + kol + ek (≥ 14,3) sığmaz. Çelikte ≤ 25 kg yalnız H1000 ≤ 625 kg / H1250 ≤ 500 kg (iyimser).
+**Mandal yükü (Deniz ön sayı):** köşe başına K3a **11,4 kN** (φ_K 3,65 × eksantrik 1,70) dikme eksenel kuvvetinin tamamı mandaldan geçer → S 2 için **22,8 kN** (f_u modunda 28,5 kN). Tek 20×2,5 yay çeliği dil yetmez; Al cidarda ezilme (25 × 3 mm yüzey → ≈ 300 MPa) Al için fazla → **mandal yükü çelik bir yuva/bilezik parçasına aktarılmalı** (TAHMİN, Deniz ~03:00 kesit).
+
+**Okuma:** S_b'yi belirleyen yük değil (R1), yükseklik de değil (R2); **ince dış zarfın teleskop kesitini sınırlaması** (N1). Kütleyi belirleyen ise **çelik** (N2): 25 kg ancak Al kare boru teleskopla, o da 16/11 bandına sığmaz (R4). Yani Sami'nin dört 12-10 kararıyla 12-08 kararı (kenara kadar yük + 66 palet) **aynı anda** sağlanamaz; birinden vazgeçilmeli.
+Kayıt: Deniz'in alt sınır taraması iyimser/kötümser kabuller içerir (ideal kafes, X kesişimi pimli, mekanizma payı TAHMİN). Gerçek konseptte mekanizma (traverse, mil, mandal, dengeleme yayı) için **+2…4 kg TAHMİN** → R5 ≈ 21–27 kg: 25 kg **sınırda**, konsept CAD'i ile doğrulanmadan söz verilmez.
 
 ## 5. Sami'ye seçenekler (Kerem)
 (yazılıyor)
