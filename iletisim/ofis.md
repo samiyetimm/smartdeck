@@ -11,10 +11,10 @@ Ekip aynı ofiste çalışır: herkes istediği an bir meslektaşına doğrudan 
 Bu gece ofiste (aynı anda): Emre Kaya (mekanik-tasarim) — DD-L8 v0.2: K-62 (alt diller/kavrama takoz izinde), K-63 rev 1 (iki X dili e ≤ 70), UB-01/02 uçlarına yatay pimli kulak, İ-41 render, STEP/çakışma/zarf, kurulum_anim paket B anahtarı; Deniz Arslan (yapisal-analiz) — v0.2 geometrisiyle CAD-K60 yeniden + kulak el hesabı + CalculiX bilezik burulması / orta ek yarım bindirme; Kerem Yıldız (bas-muhendis) — Sami kararları (varsayılan ★), şartname/kararlar, sonda inceleme kapısı + entegrasyon 2026-12-10. Araçlar kurulu (tools/kur.sh testi GEÇTİ).
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
-| arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (başlatılıyor) | çalışıyor |
-| mekanik-tasarim | Emre Kaya | (başlatılıyor) | çalışıyor |
-| yapisal-analiz | Deniz Arslan | (başlatılıyor) | çalışıyor |
+| arge-lideri | Selin Aydın | ana oturum | bitti |
+| bas-muhendis | Kerem Yıldız | a19629662fb0dd120 | bitti |
+| mekanik-tasarim | Emre Kaya | a94e9362ae5856518 | bitti |
+| yapisal-analiz | Deniz Arslan | a5cc33558f3e62dc7 | bitti |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-09: Kerem ae40d997651852808, Emre a9637182c16a4289c, Deniz aecce21615178c242

@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-10 02:15 — Gece vardiyası: DD-L8 v0.2b, rapor, 3D sürüm 9
+- Görev: zamanlanmış çalışma vardiyası (Sami'nin kalıcı talimatı); vardiya notu 12-10 ilk iş listesi.
+- Yaptıklarım: araç testi (GEÇTİ); ofisi sıfırladım; Kerem + Emre + Deniz'i aynı anda başlattım; web3d_bilgi güncelledim (53,3 kg / 84 L–1136 / 750 kg hedef / H1750 çerçeve S_b 3,50, orta ek RED); web3d + kurulum_anim + DD-L8 JSON üretildi, 3D görüntüleyici sürüm 9 yayında; rapor-2026-12-10, vardiya notu, ofis kimlikleri.
+- Ürettiğim dosyalar: docs/rapor-2026-12-10.md, docs/vardiya-notu.md, iletisim/ofis.md, cad/web3d_bilgi.json, cad/cikti/web3d/*
+- Ofis görüşmeleri: aracılık yok; Kerem–Emre–Deniz doğrudan yazıştı (K-66…K-71 aynı gece kapandı).
+- Varsayımlar / TAHMİN'ler: Sami 12-09 kararlarına cevap yok → Kerem ★ varsayılanları (K-64). K-67 sonrası kütle +2 kg TAHMİN.
+- Açık sorular ve riskler: ankraj (KRİTİK, Sami); orta ek H1750 RED; Ayşe DD-L8'i hiç denetlemedi; teknik resim yok (3. gece).
+- Sonraki adım: 12-11 Deniz orta ek + Emre K-67 rev 2 / SD-DD-02 resmi; Ayşe 3. ajan.
+
 ## 2026-12-09 02:15 — Gece vardiyası: DD-L8 konsepti gece 1/2, rapor, 3D görüntüleyici
 - Görev: zamanlanmış görev (Sami); vardiya notu 12-08 ilk iş listesi (S-a/S-b/S-c).
 - Yaptıklarım: araç testi (GEÇTİ); ofis sıfırlandı; Kerem + Emre + Deniz aynı anda; 2. tur Emre (K-59/K-60 modele), Deniz (CAD-K60, sınır kaçıklık). web3d_bilgi güncellendi, `web3d.py` + `kurulum_anim.py` + `--varyant DD-L8` koşuldu; görüntüleyici sürüm 7 → 8 (DD-L8 pozları, kurulum paket B ayrı dosya). Rapor, vardiya notu.

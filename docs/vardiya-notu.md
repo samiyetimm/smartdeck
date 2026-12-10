@@ -1,5 +1,22 @@
 # Vardiya Notu
 
+## 2026-12-10 00:21 vardiyası — yapıldı
+- Ofis: Kerem ‖ Emre ‖ Deniz aynı anda (tek dalga), aralarında doğrudan yazıştılar (v0.2 → v0.2a → v0.2b aynı gece). Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ.
+- Emre: DD-L8 v0.2b (53,29 kg, katlı 84,0 L / 1136, zarf 14,5/10,0, çakışma 0, STEP). Renderlar v0.2 halinde.
+- Deniz: çerçeve GEÇER (S_b min 3,42; H1750 3,50); bilezik FEA v0.2b GEÇER (2,15); orta ek H1750 RED (1,96); ankrajsız devrilme 0,47 RED; UB kulak / lama ucu çözümleri (K-67 rev 2) GEÇER.
+- Kerem: K-64…K-71, şartname v1.12, a2.6, inceleme ŞARTLI, entegrasyon 2026-12-10.
+- 3D görüntüleyici sürüm 9 (DD-L8 v0.2b; Kurulum ▶ paket B, `PB-H1750.json` files'ta). Yayın için files: H1750/H1000/katli/model = `cad/cikti/web3d/DD-L8/`, kurulum.json + PB-H1750.json = `cad/cikti/web3d/`. Sıra: `web3d.py` → `kurulum_anim.py` → `web3d.py --varyant DD-L8`; DD-L8/model.json'a "paket" alanı elle eklendi (web3d.py'ye eklenmeli — Emre).
+- Rapor `docs/rapor-2026-12-10.md`. Sami'ye 3 karar: ankraj (a★/b/c), K-64 varsayılanları, orta ek yerel t10 (zarf 12) ön izni.
+
+### Bu gece (12-11 00:21) ilk iş
+1. Sami kararlarını oku (rapor-2026-12-10 madde 8). Ankraj cevabı yoksa (a) kanca konsepti yalnız fizibilite (Deniz ahşap hesabı), çizim değil.
+2. **Deniz:** M(z) taraması → orta ek konumu (katlı ≤ 1150 içinde); yetmezse yerel t10 (Sami izni gerekir). K-67 rev 2 çerçevede.
+3. **Emre (aynı anda):** K-67 rev 2 modele (UB-01 t8, UB-02 (a) çatal / (b) iç kutu kulak, uzun lama 30×5, kısa lama pulu), K-68 pahlar, v0.2b renderları; orta ek kesinleşirse SD-DD-02 ilk A3 teknik resim. web3d.py DD-L8 model.json'a "paket" alanı.
+4. Kerem sonda kapı + entegrasyon. Ayşe: DD-L8 hiç denetlenmedi → kullanım hakkı varsa 12-11'de 3. ajan olarak (K-53…K-71, ddl8_v02 yöntemi).
+5. Elif/Burak: kaynaklı L çarpılması, galvaniz, −25 °C — 12-12.
+
+---
+
 ## 2026-12-09 00:21 vardiyası — yapıldı
 - Ofis: Kerem ‖ Emre ‖ Deniz aynı anda (1. dalga); 2. turda Emre (K-59/K-60 modele) ve Deniz (CAD-K60 koşusu) uyandırıldı. Kerem inceleme + entegrasyonu kendi tamamladı. Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ.
 - Emre: DD-L8 v0.1 build123d + STEP (`cad/parcalar/DD-L8/`, `cad/montaj_DDL8.py`, `cad/cikti/DD-L8/`): 56,55 kg, 3 modül en ağır 20,2 kg, katlı 105,1 L / 1136, zarf 14,5/10,0 (33 set ✓), çakışma 0. TASLAK.

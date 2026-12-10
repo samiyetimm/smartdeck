@@ -19,27 +19,27 @@
   }
  },
  "ozet_dosyasi": "cad/cikti/V2/paketB/ozet_paketB.md",
- "durum": "TASLAK (2026-12-09) — YENİ KONSEPT DD-L8 ince dış dikme (Sami kararı b): köşeyi dıştan saran teleskopsuz L80×80×8, kayar oturak bileziği + X çekme lamaları; alt palete kenara kadar yük, standart dorseye 33 set / 66 palet. build123d katı model, STEP var, çakışma 0. Bu v0.1 yapısal olarak RED: X bağlantı dilleri dikmeden 113 mm kaçık (sınır 70 mm) ve kısa uç kirişi bağlantısı; alt diller forklift çatal açıklığına giriyor. Düzeltme 12-10. Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
+ "durum": "TASLAK (2026-12-10) — DD-L8 v0.2b ince dış dikme: X dilleri dikmeye 70 mm'ye çekildi, alt diller forklift çatal açıklıklarından çıkarıldı (takoz izinde), üst kirişlere yatay pimli kulak, bilezik ped bağlantısı FEA ile iki kez düzeltildi. build123d katı model + STEP, çakışma 0, 33 set / 66 palet zarfı ✓. Çerçeve ve bilezik hesapta GEÇER; orta katlanma eki H1750'de RED (1,96 < 2,0) ve ankraj açık → etiket yok. Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
  "olcular": [
   [
    "Ünite kütlesi",
-   "56,55 kg",
-   "CAD; 3 modül, en ağır elle taşınan 20,2 kg (≤ 25 kg)"
+   "53,3 kg",
+   "CAD v0.2b; 3 modül, en ağır elle taşınan 18,8 kg (≤ 25 kg)"
   ],
   [
    "Katlanmış",
-   "105,1 L",
-   "en uzun 1136 mm (teleskop yok)"
+   "84,0 L",
+   "en uzun 1136 mm (hedef ≤ 1150 ✓)"
   ],
   [
    "İzinli yük",
    "750 kg",
-   "v0 etiketi H1000–H1500; hedef H1000–H1750"
+   "hedef H1000–H1750; etiket henüz yok (ankraj + orta ek)"
   ],
   [
    "H1750 (750 kg)",
-   "S_b 2,41 → RED",
-   "diller ≤ 70 mm'ye çekilince 3,34 (hesap)"
+   "S_b 3,50 GEÇER (çerçeve)",
+   "orta ek RED 1,96; ankraj açık"
   ]
  ]
 }
