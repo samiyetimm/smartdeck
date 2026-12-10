@@ -20,6 +20,13 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Varsayımlar / TAHMİN'ler: M_EK çelik 5,0 / Al 3,8 kg; min et 1,5/2,0; LT 1100, L_ov ≥ 150; δ_max 1,5 + 0,2t; φ_K 3,65 (δ_st 5); EN 1999 değerleri (f_o 250, HAZ 125, β 22/18) bellekten DOĞRULANMALI; Al sınıf 4 kesitler elendi; dikdörtgen pencereye Tablo 3.4 uyarlaması; diş kolu 6 mm; halat MBL 15,5 kN; X uç kaçıklığı (y 70/730) modelde yok; kafes düğümleri ideal; Al dikmede K1c çarpma ezilmesi koşulmadı.
 - Açık sorular ve riskler: (1) Al ince et çarpma/ezilme (LC-K1c) — en zayıf olası nokta; (2) pencere köprüsü + çelik bilezik FEA (2 ağ) yapılmadı; (3) X kesişim pimi teleskop X'te kinematik uyum (Emre); (4) Kerem referans kademe adımı gelmedi (p 25/30/40/50 tablosu verildi); (5) φ_K ölçümü (T-14.6) hâlâ kritik.
 - Sonraki adım: Emre CAD geometrisiyle (a) Al □ koşusu (X uç kaçıklığı, gerçek düğümler, kütle CAD'den); pencere köprüsü + bilezik CalculiX 2 ağ; Ayşe'ye T-M1 (köprü çekme) ve T-M2 (kaçırma düşme) test önerisi.
+- EK (aynı gece, Kerem K-78/K-79 + Emre CAD f000b68; sonuç `konsept_senkron.md` §5–7, commit f97213f):
+  - **DÜZELTME:** mandal penceresi 10 → 22 mm + iç boru yüzü ≥ pencere + 8 şartı → alt sınır çelik 750/H1750 34,4–38,5 kg (çelikte ≤ 25 kg hiçbir H/yükte yok; ilk kayıttaki "H1000 ≤ 625 kg" geçersiz), Al 19,5–23,6 (kaynaklı 21,3–25,8); (a) Al seti 0,99 → dikme □70×3 ile 1,09 / 21,4 kg.
+  - Model düzeltmeleri: `kol` dalında "lama" seçeneği Emre yarım kollarını da ekliyordu (else → elif); alfa() N ≤ 1 N sayısal 0/0; yalnız-çekme lamalar özdeğerde çift başına bir etkin (alan/2) — aksi halde düşey LC'de sahte λ 0,07.
+  - **K-78:** üst bant bağlantısı K4x'te ≈ 4 kN basınç → ▭50×15/▭40×20 RED, ▭100×20×2,5 Al şart. V1 (uçta dışarıda, □45 X + lama 25×3) 1,04 / λ 8,1 / ≈ 21,5 kg; V2 (köşe içi, lama 30×4) 1,06 / λ 9,4 / ≈ 23,8 kg (25×3 RED 0,83).
+  - **Emre CAD:** SK-a A aynen 0,56, B aynen 0,43 RED; düzeltilmiş (▭100×20×2,5; ofset ≤ 20 ya da □75×3/□70×3; B X □55×2,5) A 1,06–1,12, B 1,15.
+  - **K-79 mandal:** 2 diş = aynı sıranın karşı iki yüzü; köşede 4 diş gövdesi (sıra A ±y, sıra B ±x, 20 kaydırılmış), 2'si taşır.
+  - Ofis: Kerem (K-78/K-79 cevabı + düzeltme bildirimi), Emre (CAD sonuçları ve düzeltme listesi).
 
 ## 2026-12-10 02:15 — DD-L8 v0.2/v0.2a: CAD-K60 GEÇER; kulak/lama ucu RED→çözüm; orta ek FEA RED; bilezik FEA v0.2 RED → v0.2a (ped uzantısı kökü kaldı)
 - Görev: Selin (vardiya 12-10 00:21): A) CalculiX FEA bilezik burulması/ped + orta ek (İ-38), 2 ağ; B) Emre v0.2 geometrisiyle CAD-K60 (36 LC, t8, 750 kg, H1000–H1750) + UB-01/02 yatay pimli kulak el hesabı. Kerem ek soruları: ankrajsız devrilme, λ_sis, lama ucu.

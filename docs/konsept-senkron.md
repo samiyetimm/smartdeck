@@ -37,6 +37,10 @@ Kaynak: `analiz/sonuclar/konsept_senkron.md` (script `analiz/konsept_senkron.py`
 - **(c) Halat RED (yük taşırsa):** Ø5 S 1,36, mil Ø16×2 S 0,31 (Ø40×3 gerekir), uzama ≈ 40 mm → halat yalnız senkron; yük iç dikme mandalından.
 - **Mandal:** köşe K3a 11,4 kN, kaçırma (traversli çiftte tek diş) 18,1 kN. Yaprak yay 20×2,5 / 20×4 eğilmede S 0,34 / 0,86 RED → çelik blok diş ≥ 22×10 (S 2,31), yay yalnız itici. Al t3 pencere: **köşe başına 2 diş şart**; p ≥ 40, h_w 10–14 (p ≥ 2,2·h_w); p 25'te kaçırma S 1,33 RED → sık kademe için iki sıra yarım adım kaydırılmış pencere (p 40 → 20 mm efektif). p ≤ 15 mm'de "kayma" K3a zarfında.
 - BX 1150 → 1270 (dikme uçta dışarıda): oran 1,094 → 1,091, etkisiz.
+- **DÜZELTME (ikinci koşu, pencere 22 mm):** alt sınır çelik 750/H1750 **34,4–38,5 kg** (çelikte ≤ 25 kg hiçbir H/yükte yok), Al **19,5–23,6** (kaynaklı 21,3–25,8). (a) Al seti dikme □70×3/□63×3 ile 1,09 / 21,4 kg.
+- **K-78 varyantları (lama uzun kenar, üst bant z ≥ H−20):** üst bant bağlantısı K4x'te ≈ 4 kN basınç → ▭50×15 / ▭40×20 RED, **▭100×20×2,5 Al tek parça** şart. V1 (uçta dışarıda, □45 X + lama 25×3): H1750 oran 1,04, λ 8,1, ≈ 21,5 kg. V2 (köşe içi, lama X + lama): lama 25×3 RED (0,83), **lama 30×4: 1,06, λ 9,4, ≈ 23,8 kg** (□70×3 dikmeyle 1,09, ≈ 24,5).
+- **Emre CAD f000b68:** SK-a A aynen 0,56, SK-a B aynen 0,43 → RED. Düzeltme: üst kol/travers ▭100×20×2,5; X ucu ve kol alt düğümü kaçıklığı (62/57) ≤ 20 mm ya da dikme □75×3 (A) / □70×3 (B); B'de pimsiz X □55×2,5. Düzeltilmiş: A 1,06–1,12 (≈ 17–19 kg), B 1,15 (≈ 21–22 kg).
+- **Mandal (K-79):** 2 diş = aynı sıranın karşı iki yüzü; köşede 4 diş gövdesi (sıra A ±y, sıra B ±x, 20 mm kaydırılmış), her konumda 2'si taşır. Aynı sırada ardışık iki diş önerilmez (tolerans → tek diş taşır).
 
 ## 4. Çelişki tablosu (Kerem)
 Soru: **teleskop (senkron) + ünite ≤ 25 kg + kenara kadar yük + dış zarf uç ≤ 16 / yan ≤ 11 (66 palet) + 750 kg @ H1750 + S_b ≥ 3,0** birlikte sağlanabiliyor mu?
