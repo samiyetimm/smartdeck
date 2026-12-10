@@ -17,6 +17,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Ofis görüşmeleri: Emre — gece hedefi, K-64; ACİL K-62↔K-61 → K-65; zarf sorusu → 16/11; v0.2 onayları → K-66; kulak/pul zarf uyarısı → K-67 rev 1 (sonra inceleme ile rev 2, Emre defterindeki rev 1'in yerine geçer). Deniz — gece hedefi, K-64; ankrajsız çözüm sorusu → yok (S_dev 0,47); λ_sis 2,42 sorusu → Kg çift sayımı, düzeltildi 5,2; kulak/lama/ankraj → K-67; rev 2 bildirildi.
 - Varsayımlar / TAHMİN'ler: uzun lama 30×5 ezilme ≈ 3,1 / yan ≈ 2,6 (t ölçeklemesi); kütle +≈ 2 kg; kanca seçeneğinde çatal açıklığın ortasından girer; ahşap lif dik ≈ 3 MPa (Emre).
 - Açık sorular ve riskler: ankraj (Sami); orta ek + bilezik FEA (Deniz gece sonunda koşuyordu); UB-02 kulak zarfı; K-64 onayı; T-14.1 DD-L8 mekanizması; Ayşe denetimi yok.
+- EK: K-71 bilezik v0.2b GEÇER (S 2,15), İ-42/İ-55 kapandı.
 - EK: K-70 Deniz final: orta ek H1750 1,96 RED, bilezik v0.2a ped kökü RED → (i) birleşim 12-11.
 - EK: K-69 orta ek ŞARTLI RED (Deniz FEA S 1,15…2,02), SD-DD-02 resmi ertelendi.
 - EK: K-68 (Emre v0.2a bilezik pimli ped, iç duvar 0 mm kabul + pah; İ-55).
