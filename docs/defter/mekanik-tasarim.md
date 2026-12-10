@@ -73,7 +73,17 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
     - yan zarf 10,0 korunur.
   - Ayşe test planına "yük yüzünde bilezik kaydırma" maddesi girecek.
   - SD-DD-02 resim kapısı: Deniz v0.2a FEA'dan GEÇER verirse aday.
-- Sonraki adım (12-11 ilk iş): iç duvar pahları (K-68) + K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+- EK 5 (Deniz v0.2a FEA, a05e0b7):
+  - L iç kovan çalışıyor: kulak ucu 11,6 → 2,5 mm.
+  - Kalan RED: ped uzantısı kökü x ≈ 69, K4x altında p99 522 MPa (el hesabı S 1,46).
+  - **v0.2b (643e9cd), öneri (i):**
+    - Uzun kenar ped kulağı y −6…0 dolu (t6).
+    - x 69…70 köprüsü → x 0…142 sürekli gövde.
+    - Bilezik 1,85 kg, ünite 53,29 kg, M3 15,57 kg.
+    - Çakışma 0, zarf 14,5 / 10,0.
+  - Deniz 12-11'de yeniden koşacak.
+  - Renderlar v0.2 halinde (iç duvar ve kalın kulak görünmüyor) → 12-11'de yeniden üretilecek.
+- Sonraki adım (12-11 ilk iş): Deniz v0.2b sonucu, iç duvar pahları (K-68) + K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
