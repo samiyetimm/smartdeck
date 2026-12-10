@@ -56,5 +56,19 @@ Bütçe (Deniz, R5 Al 750 kg/H1750): dikme 2 × 4,2 = 8,3 (□65×3 / iç □58�
 **Okuma:** S_b'yi belirleyen yük değil (R1), yükseklik de değil (R2); **ince dış zarfın teleskop kesitini sınırlaması** (N1). Kütleyi belirleyen ise **çelik** (N2): 25 kg ancak Al kare boru teleskopla, o da 16/11 bandına sığmaz (R4). Yani Sami'nin dört 12-10 kararıyla 12-08 kararı (kenara kadar yük + 66 palet) **aynı anda** sağlanamaz; birinden vazgeçilmeli.
 Kayıt: Deniz'in alt sınır taraması iyimser/kötümser kabuller içerir (ideal kafes, X kesişimi pimli, mekanizma payı TAHMİN). Gerçek konseptte mekanizma (traverse, mil, mandal, dengeleme yayı) için **+2…4 kg TAHMİN** → R5 ≈ 21–27 kg: 25 kg **sınırda**, konsept CAD'i ile doğrulanmadan söz verilmez.
 
-## 5. Sami'ye seçenekler (Kerem)
-(yazılıyor)
+## 5. Sami'ye seçenekler (Kerem) — [SAMİ KARARI] K-77
+12-10'daki dört kararın (senkron teleskop, ≤ 25 kg ünite, tık kilit, sık kademe) **hepsi** korunuyor; 12-08'deki iki şarttan (yük kenara kadar, 66 palet) **biri** esniyor (seçenek 1–2) ya da 12-10'dan ikisi esniyor (seçenek 3). Güvenlik (S_y ≥ 2, S_b ≥ 3) hiçbir seçenekte esnemez.
+
+| | **1 ★ Dikme uçta dışarıda** | 2 Dikme köşede içeride | 3 Teleskopsuz dikme + senkron bilezik |
+|---|---|---|---|
+| Dikme | Al 6082-T6 □65×3 / iç □58×3 teleskop, kısa ucun dışında (x −70…0, y 0…65) | Aynı kesit, ayak izinin köşesinde (≈ 70 × 70 cep) | Çelik L80×80×8 tek parça (DD-L8 v0.2b), bilezik senkron kayar |
+| Esneyen şart | **66 → 60 palet/dorse (30 set, −%9,1)**; uç zarfı 16 → ≈ 70–75 mm | **Yük kenara kadar değil:** yük boyda 1200 → ≈ 1060 (−%12) ya da ende 800 → 660 (−%17) | **Ünite ≤ 25 kg** (≈ 53 kg → 2–3 modül) ve "bütün elemanlar teleskopik" (dikme sabit boy) |
+| Korunan | Yük kenara kadar, yan zarf 11, 750 kg @H1750, ≤ 25 kg, senkron, tık | 66 palet, zarf 16/11, 750 kg, ≤ 25 kg, senkron, tık | Zarf 16/11, kenara kadar, 66 palet, 750 kg @H1750 (S_b 3,50) |
+| Ünite kütlesi | 18,9–22,9 kg alt sınır + mekanizma riski → ≈ 21–27 (TAHMİN) | Aynı | 53,3 kg (CAD) |
+| Katlı boy | ≤ 1150 (teleskop 2 kademe 1100 boru) | Aynı | 1136 (orta ekli; orta ek H1750 RED açık) |
+| Artı | Tek kişi gerçekten 1 ünite taşır; Sami'nin bütün 12-10 kararları; alt palet hacmi tam; analiz yolu açık (kapalı □, sınıf ≤ 3) | Dorse sayısı aynı; zarf aynı | En olgun tasarım (3 gece analiz), 66 palet + kenara kadar |
+| Eksi | Dorsede −6 palet; Al ekstrüzyon kalıbı + çelik mandal kovanı (Al–çelik yalıtım); Al maliyet ≈ ×2 €/kg (TAHMİN); 25 kg payı 0–6 kg — mekanizma ağırlaşırsa aşılır | Her palette yük hacmi −%12…17 (dorse başına toplam hacim seçenek 1'den de düşük: 66 × 0,88 ≈ 58 eşdeğer palet < 60) | Tek kişi kurulum için modül taşıma; Sami'nin 12-10 (1)(2) kararlarına ters |
+| Gece (TAHMİN) | 3–4 gece konsept → CAD → FEA | Aynı | 1–2 gece (bilezik senkron + mandal) |
+
+**Önerim: 1 ★.** Gerekçe: Sami'nin en yeni ve açıkça "öncelik" dediği karar (2 ünite, her biri ≤ 25 kg) ile senkron/tık kararları korunuyor; alt palet tam hacim kalıyor; kayıp dorse başına 6 palet yeri (seçenek 2'nin hacim kaybı daha büyük: ≈ 58 eşdeğer palet). Yan zarf 11 mm korunduğu için dorse enine 3 sıra değişmez. Risk: 25 kg payı ince — Emre CAD kütlesi + Deniz 2. mertebe çerçeve bir sonraki gece doğrular; aşılırsa yedek: X ve kollar Al, dikme kovanı çelik, ≤ 2 modül.
+**Kaldıraç olmayanlar (Sami'ye bilgi):** 750 → 500 kg (S_b kazancı 0), H1750 → H1500 (16/11'de H1000 bile RED), Al'i ince zarfa koymak (S_b ≈ 0,6).
