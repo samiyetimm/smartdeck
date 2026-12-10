@@ -83,7 +83,8 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
     - Çakışma 0, zarf 14,5 / 10,0.
   - Deniz 12-11'de yeniden koşacak.
   - Renderlar v0.2 halinde (iç duvar ve kalın kulak görünmüyor) → 12-11'de yeniden üretilecek.
-- Sonraki adım (12-11 ilk iş): Deniz v0.2b sonucu, iç duvar pahları (K-68) + K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+- EK 6 (Deniz, 58d4f0f): **v0.2b bilezik FEA GEÇER**. Ped uzantısı p99 44 MPa, en küçük S 2,15 (gövde), kulak p99 ≤ 70 MPa. Not: ped–gövde–iç duvar köşesi (−2,8; 74,5; H−10) keskin → SD-DD-04 resminde köşe dikişi / pah belirtilecek.
+- Sonraki adım (12-11 ilk iş): iç duvar pahları (K-68) + K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
