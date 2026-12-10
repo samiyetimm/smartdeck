@@ -4,6 +4,23 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-11 01:00 — Senkron teleskop: ≤25 kg fizibilite, konsept a/b/c çerçeveleri, mandal dişi
+- Görev: Selin (vardiya 12-11 00:21): Sami 12-10 kararları (senkron teleskop, ünite ≤ 25 kg, yaylı mandal, sık kademe) için (1) ≤ 25 kg alt sınır çelik/Al, (2) Emre'nin 3 konsepti kaba çerçeve, (3) mandal dişi, (4) sonuçlar + Kerem'e çelişki sayıları.
+- Yaptıklarım (tam tablo `analiz/sonuclar/konsept_senkron.md`):
+  - **Alt sınır (§13 kapalı form, eleman bazında en hafif □):** 750 kg @ H1750 çelik S350 30,9–36,0 kg → **≤ 25 RED**; Al 6082-T6 18,9–22,9 (kaynaklı 19,9–24,9) → mümkün. Çelikte ≤ 25 kg yalnız H1000 ≤ 375–625 kg, H1250 ≤ 500 kg. Belirleyici dikme F3 ve K4y; X/kol K4.
+  - **Zarf 16/11 teleskop L:** Emre L60×4/L52×4 S_b 1,02…0,80 RED; L100×5 1,83; 500 kg ile yeniden koşuldu → aynı (K1a yükten bağımsız).
+  - **(a) Al □ çerçeve (3D, cerceve.py):** H1750 oran 1,09 (S_b ≥ 3,27), λ 5,9, ≈ 21 kg. X kesişimi pimsiz 0,99; **serbest kayan X 0,09 / λ 1,3 RED**; **Emre yarım kol düzeni mekanizma (λ 0)**. Çelik □60×1,75 1,04 / 33,6 kg. BX 1150 → 1270 etkisiz (1,094 → 1,091).
+  - **(b) makas RED:** lama 50×6 statikte S_b 0,37–0,97; kızak kuvveti statik 10,7 → 24,5 kN (H1750 → H1000), K3a 52–121 kN; Al □ ile bile çubuklar 9,8–14,1 kg + 121 kN kilit.
+  - **(c) halat:** Ø5 S 1,36, mil Ø16×2 S 0,31 (Ø40×3 3,35), uzama ≈ 40 mm → yük taşımamalı; yalnız senkron.
+  - **Mandal:** köşe K3a 11,4 kN, kaçırma (traversli çift) 18,1 kN. Yaprak yay 20×2,5/20×4 eğilme S 0,34/0,86 RED; blok diş 22×10 C45 2,31. Al t3 pencere: köşe başına 2 diş şart; p ≥ 40 (h_w 10–14); p 25 kaçırma 1,33 RED → iki sıra yarım adım pencere önerisi. Kayma φ: p 15 → 3,65 (= K3a), p 50 → 5,58.
+- Ürettiğim dosyalar: `analiz/konsept_senkron.py`, `analiz/sonuclar/konsept_senkron.md`, `analiz/sonuclar/konsept_senkron.json`, `docs/konsept-senkron.md` §3 (Kerem izniyle).
+- Ofis görüşmeleri:
+  - Kerem: R0–R5 matrisi istedi → gönderdim (R0/R1/R2 RED, R3 çelik 30,9–36,0, R4 Al 18,9–22,9, R5 2 modül); S1 (500 kg kazanç yok, yeniden koşu ile doğrulandı), S2 (çelik iç □ alt sınır + belirleyici LC). Kerem §4'e işledi (e11865b). Sonra mandal ek kütlesi, 25 kg payı, BX sorusu → cevaplandı (pay ≈ 4 kg, 2 diş, BX etkisiz).
+  - Emre: 3 konsept geometrisi geldi (L60/L52, X U+lama, yarım kollar, makas 50×6, halat Ø5). L dikme RED + Al □ kesit önerisi, X kilitli + kesişim pimi, kol üçgeni, blok diş + 2 diş, p ≥ 40 gönderildi.
+- Varsayımlar / TAHMİN'ler: M_EK çelik 5,0 / Al 3,8 kg; min et 1,5/2,0; LT 1100, L_ov ≥ 150; δ_max 1,5 + 0,2t; φ_K 3,65 (δ_st 5); EN 1999 değerleri (f_o 250, HAZ 125, β 22/18) bellekten DOĞRULANMALI; Al sınıf 4 kesitler elendi; dikdörtgen pencereye Tablo 3.4 uyarlaması; diş kolu 6 mm; halat MBL 15,5 kN; X uç kaçıklığı (y 70/730) modelde yok; kafes düğümleri ideal; Al dikmede K1c çarpma ezilmesi koşulmadı.
+- Açık sorular ve riskler: (1) Al ince et çarpma/ezilme (LC-K1c) — en zayıf olası nokta; (2) pencere köprüsü + çelik bilezik FEA (2 ağ) yapılmadı; (3) X kesişim pimi teleskop X'te kinematik uyum (Emre); (4) Kerem referans kademe adımı gelmedi (p 25/30/40/50 tablosu verildi); (5) φ_K ölçümü (T-14.6) hâlâ kritik.
+- Sonraki adım: Emre CAD geometrisiyle (a) Al □ koşusu (X uç kaçıklığı, gerçek düğümler, kütle CAD'den); pencere köprüsü + bilezik CalculiX 2 ağ; Ayşe'ye T-M1 (köprü çekme) ve T-M2 (kaçırma düşme) test önerisi.
+
 ## 2026-12-10 02:15 — DD-L8 v0.2/v0.2a: CAD-K60 GEÇER; kulak/lama ucu RED→çözüm; orta ek FEA RED; bilezik FEA v0.2 RED → v0.2a (ped uzantısı kökü kaldı)
 - Görev: Selin (vardiya 12-10 00:21): A) CalculiX FEA bilezik burulması/ped + orta ek (İ-38), 2 ağ; B) Emre v0.2 geometrisiyle CAD-K60 (36 LC, t8, 750 kg, H1000–H1750) + UB-01/02 yatay pimli kulak el hesabı. Kerem ek soruları: ankrajsız devrilme, λ_sis, lama ucu.
 - Yaptıklarım (tam tablo `analiz/sonuclar/ddl8_v02.md`):

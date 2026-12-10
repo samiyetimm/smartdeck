@@ -29,7 +29,14 @@ Yöntem: web araması 2026-12-11 (WebSearch/WebFetch). Yalnız sayfada okunan de
 (Emre ekleyecek)
 
 ## 3. Analiz (Deniz)
-(Deniz ekleyecek)
+Kaynak: `analiz/sonuclar/konsept_senkron.md` (script `analiz/konsept_senkron.py`, §13 kapalı form + cerceve.py 3D set; KABA, TAHMİN'ler orada).
+- **≤ 25 kg fizibilite (750 kg @ H1750):** çelik S350 iç □ teleskop alt sınır **30,9–36,0 kg → RED**; Al 6082-T6 iç □ **18,9–22,9 kg** (kaynaklı 19,9–24,9) → mümkün. Çelikte ≤ 25 kg yalnız H1000 ≤ 375–625 kg / H1250 ≤ 500 kg. Zarf 16/11 teleskop L: L60×4 S_b 0,80, L100×5 1,83 → RED; 500 kg'da kazanç yok (K1a yükten bağımsız).
+- **Konsept (a) Al □** (dikme □65×3/□58×3, X □45×2 pimli kesişim, kol □55×2,5 / □35×2, travers □40×2): H1750 oran 1,09 (S_b ≥ 3,27), λ_min 5,9, en zayıf dikme tepesi K4x; ünite ≈ 21 kg (pay ≈ 4 kg). Çelik □60×1,75: geçer ama 33,6 kg.
+- **Serbest kayan X (mandalsız) RED:** oran 0,09, λ 1,3 (portal). X boyu kilitli olmalı. **Emre (a) yarım kollar (x 600 düğümü) mekanizma** → kollar dikme düğümlerinde üçgen.
+- **(b) Makas RED:** lama 50×6 zayıf eksen Ncr 11,3 kN, statikte S_b < 1; kızak kuvveti H1000'de statik 24,5 / K3a 121 kN (açı 24°).
+- **(c) Halat RED (yük taşırsa):** Ø5 S 1,36, mil Ø16×2 S 0,31 (Ø40×3 gerekir), uzama ≈ 40 mm → halat yalnız senkron; yük iç dikme mandalından.
+- **Mandal:** köşe K3a 11,4 kN, kaçırma (traversli çiftte tek diş) 18,1 kN. Yaprak yay 20×2,5 / 20×4 eğilmede S 0,34 / 0,86 RED → çelik blok diş ≥ 22×10 (S 2,31), yay yalnız itici. Al t3 pencere: **köşe başına 2 diş şart**; p ≥ 40, h_w 10–14 (p ≥ 2,2·h_w); p 25'te kaçırma S 1,33 RED → sık kademe için iki sıra yarım adım kaydırılmış pencere (p 40 → 20 mm efektif). p ≤ 15 mm'de "kayma" K3a zarfında.
+- BX 1150 → 1270 (dikme uçta dışarıda): oran 1,094 → 1,091, etkisiz.
 
 ## 4. Çelişki tablosu (Kerem)
 Soru: **teleskop (senkron) + ünite ≤ 25 kg + kenara kadar yük + dış zarf uç ≤ 16 / yan ≤ 11 (66 palet) + 750 kg @ H1750 + S_b ≥ 3,0** birlikte sağlanabiliyor mu?
