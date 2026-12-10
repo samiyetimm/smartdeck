@@ -19,6 +19,7 @@ def parca():
         s -= silindir((P.DD_EK_PIM_X, ty + 4, z), "y", P.DD_DELIK / 2, 30)
     for z in bilezik_delik_z():
         s -= silindir((tx + 4, P.DD_BLZ_PIM_Y, z), "x", P.DD_DELIK / 2, 30)
+        s -= silindir((P.DD_BLZ_PIM_X, ty + 4, z), "y", P.DD_DELIK / 2, 30)   # v0.2a L-levha kolonu
     zt = P.DD_UST
     kap = kutu(tx, tx + 8, ty, ty + 80, zt, zt + P.DD_KAPAK_T) + kutu(tx, tx + 80, ty, ty + 8, zt, zt + P.DD_KAPAK_T)
     return s + kap     # K-60: üst X dilleri kalktı (X üst düğümü bilezik / UB-02'de, H ile hareket eder)

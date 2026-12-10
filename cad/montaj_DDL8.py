@@ -74,6 +74,7 @@ def kose(H, B=False, kavrama="acik"):
         pm.append(("ek L", pim((P.DD_EK_PIM_X, ty, z), "y", 8.0, -1), PIM))
     for dz in P.DD_BLZ_PIM_DZ:   # bilezik (renk kodlu kademe)
         pm.append((f"bilezik z{H - dz:g}", pim((P.DD_BLZ_DIS[0], P.DD_BLZ_PIM_Y, H - dz), "x", 14.5, -1), H_renk(H)))
+        pm.append((f"bilezik L z{H - dz:g}", pim((P.DD_BLZ_PIM_X, P.DD_TOPUK[1], H - dz), "y", 10.0, -1), H_renk(H)))
     zu = H - P.DD_DUGUM_UST_DZ      # K-60: üst düğüm H ile hareket eder (kısa: bilezik dili, uzun: UB-02)
     for z in (P.DD_DUGUM_ALT_Z, zu):   # X düğümleri
         pm.append((f"X kısa z{z:g}", pim((P.DD_LAMA_KISA[0], P.DD_DUGUM["kisa"], z), "x", 7.0, -1), PIM))

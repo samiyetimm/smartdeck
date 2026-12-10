@@ -28,11 +28,14 @@ def parca(H=1750.0):
     ku -= silindir((P.DD_DUGUM["uzun"], -4, H - P.DD_DUGUM_UST_DZ), "y", P.DD_DELIK / 2, 20)
     ku -= silindir((P.DD_UB_KULAK_S["UB-02"], -4, H - P.DD_UB_KULAK_DZ), "y", P.DD_DELIK / 2, 20)
     g += ku
+    y0w, y1w, x0w, x1w = P.DD_BLZ_IC2          # v0.2a: L-levha iç duvarı (Deniz FEA öneri A)
+    g += kutu(x0w, x1w, y0w, y1w, za, zb)
     g -= L_ofset_kesit(0.5)
     yx0, yx1, ydz = P.DD_BLZ_YARIK          # gövdede kısa uç lama yarığı (H−85 üstü)
     g -= kutu(yx0, yx1, P.DD_BLZ_GOVDE_Y[0] - 0.5, P.DD_BLZ_GOVDE_Y[1] + 0.5, H - ydz, zb + 1)
     for dz in P.DD_BLZ_PIM_DZ:
         g -= silindir((-7, P.DD_BLZ_PIM_Y, H - dz), "x", P.DD_DELIK / 2, 30)
+        g -= silindir((P.DD_BLZ_PIM_X, -6, H - dz), "y", P.DD_DELIK / 2, 20)
     return g
 
 if __name__ == "__main__":

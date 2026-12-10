@@ -622,3 +622,8 @@ DD_UB_KULAK_S = {"UB-01": 130.0, "UB-02": 128.0}
 DD_UB_BINDIRME = {"UB-01": (116.0, 186.0), "UB-02": (114.0, 184.0)}
 DD_UB_BAS = 148.0
 DD_UB02_BAS = 146.0
+# v0.2a (Emre 12-10, Deniz FEA ped yük yolu RED öneri A): bilezik L-levha iç duvarı (xz düzlemi) — L biçimli iç kovan.
+# y −1,5…0 (L-levha iç yüzü −2'ye 0,5 kayma boşluğu; palete 0, kısa uç iç duvarıyla aynı), x 0…69, z H−185…H−10, t1,5;
+# L-levhadan 2 × Ø10 pim (eksen y, x 40, z H−35 / H−160) → SD-DD-02 L-levhasına bilezik delik kolonu (x 40).
+DD_BLZ_IC2 = (-1.5, 0.0, 0.0, 69.0)     # y0, y1, x0, x1
+DD_BLZ_PIM_X = 40.0

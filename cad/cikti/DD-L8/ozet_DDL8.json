@@ -73,23 +73,23 @@
   },
   "SD-DD-02-A": {
    "adet": 1,
-   "kg": 10.233
+   "kg": 10.19
   },
   "SD-DD-02-B": {
    "adet": 1,
-   "kg": 10.233
+   "kg": 10.19
   },
   "SD-DD-04-A": {
    "adet": 1,
-   "kg": 1.619
+   "kg": 1.759
   },
   "SD-DD-04-B": {
    "adet": 1,
-   "kg": 1.619
+   "kg": 1.759
   },
   "SD-PM-11": {
-   "adet": 36,
-   "kg": 0.184
+   "adet": 40,
+   "kg": 0.208
   },
   "SD-UB-01": {
    "adet": 1,
@@ -116,7 +116,7 @@
    "kg": 1.043
   }
  },
- "unite_toplam_kg": 52.88,
+ "unite_toplam_kg": 53.1,
  "H_taramasi": {
   "H1000": {
    "uc_x": 14.5,
@@ -158,7 +158,7 @@
   "en_uzun_mm": 1136.0,
   "moduller": {
    "M1": {
-    "kg": 18.81,
+    "kg": 18.76,
     "boyut_mm": [
      116.0,
      110.0,
@@ -168,7 +168,7 @@
     "le_25kg": true
    },
    "M2": {
-    "kg": 18.81,
+    "kg": 18.76,
     "boyut_mm": [
      116.0,
      110.0,
@@ -178,7 +178,7 @@
     "le_25kg": true
    },
    "M3": {
-    "kg": 15.1,
+    "kg": 15.38,
     "boyut_mm": [
      196.5,
      179.5,
@@ -189,7 +189,7 @@
    }
   },
   "cakisma": [],
-  "toplam_kg": 52.71
+  "toplam_kg": 52.91
  },
  "X_takim_tablosu": [
   {
@@ -289,8 +289,8 @@
    "gecerli": true
   },
   "SD-DD-02-A": {
-   "kg": 10.233,
-   "hacim_cm3": 1303.6,
+   "kg": 10.19,
+   "hacim_cm3": 1298.1,
    "sinir_kutusu_mm": [
     80.0,
     80.0,
@@ -299,8 +299,8 @@
    "gecerli": true
   },
   "SD-DD-04-A_H1750": {
-   "kg": 1.619,
-   "hacim_cm3": 206.2,
+   "kg": 1.759,
+   "hacim_cm3": 224.1,
    "sinir_kutusu_mm": [
     156.5,
     154.0,
