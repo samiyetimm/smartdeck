@@ -1026,7 +1026,7 @@ Değişmeyenler: §22.2 dorse zarfı (mutlak 19/13, tasarım 16/11 — K-59/K-65
 3. 25 kg ideal koşul tavanıdır (HSE/ISO 11228-1 bilgisi `docs/agirlik-karar-paketi.md`, DOĞRULANMADI); tercihen ≤ 20 kg skorda artı puan.
 
 ### 23.4 Kademe (bağlayıcı, Sami (4))
-1. Yükseklik aralığı H1000…H1750 sürekli kademeli. **Kademe adımı hedefi 50 mm** (16 kademe; K-74) — referans çift katlı dorse sistemleri 25–25,4 mm (`docs/konsept-senkron.md` §1). 25 mm ancak delik köprüsü EN 1993-1-8 p1 ≥ 2,2·d0 ve yuva ezilmesi sağlanırsa (iki mandal yarım adım kaydırmalı "vernier" seçeneği).
+1. Yükseklik aralığı H1000…H1750 sürekli kademeli. **Kademe: pencere adımı 40 mm, iki sıra yarım adım (20 mm) kaydırılmış → efektif 20 mm adım (38 kademe; K-79, K-74'ün 50 mm'si yerine).** Gerekçe Deniz 12-11: Al t3 pencere köprüsü p ≥ 2,2·h_w ve kaçırma (tek diş) S ≥ 2 → p ≥ 40; p 25 tek sırada kaçırmada S 1,33 RED; p 50'de kayma φ 5,6 (kaza K3b mertebesi), p ≤ 15'te K3a zarfında. Önceki taslak metin: "hedef 50 mm" — referans çift katlı dorse sistemleri 25–25,4 mm (`docs/konsept-senkron.md` §1). 25 mm ancak delik köprüsü EN 1993-1-8 p1 ≥ 2,2·d0 ve yuva ezilmesi sağlanırsa (iki mandal yarım adım kaydırmalı "vernier" seçeneği).
 2. Etiket: her kademe için en büyük yük (§13 bisection) — kademe çok olduğundan etiket **bant** halinde (ör. H1000–H1500 750 kg, H1550–H1750 x kg); renk kodu bant başına (§9.4 yeniden tanımlanır, Zeynep).
 3. Kademe yuvası/deliği ile yük kenarı: yuva profili perfore olabilir; perforasyon yerel burkulmada ρ'ya dahil edilir (Deniz).
 
@@ -1038,9 +1038,12 @@ Değişmeyenler: §22.2 dorse zarfı (mutlak 19/13, tasarım 16/11 — K-59/K-65
 5. Yay: −25 °C'de çalışır, galvaniz kalınlığında sıkışmaz; yay kırılırsa mandal ağırlıkla kapanma yönünde kalır (fail-safe, TAHMİN geometri).
 6. Eldivenle tek el; mandal kolu tasarım zarfının içinde (§22.2-3).
 7. Diş/dil emniyeti: §13 S_y ≥ 2,0 (statik φ dahil) ve LC-K (eğik bırakma, düşürme) kaza S ≥ 1; dil kesiti, yuva ezilmesi ve köprüsü Deniz hesabı.
+9. **Diş (K-79, Deniz 12-11):** köşe yükü K3a 11,4 kN, kaçırma (traversli çiftte bir diş oturmamış) 18,1 kN → çelik **blok diş C45 QT ≥ 22 × 10 mm** (S 2,31); yaprak yay dil RED (20×2,5 / 20×4: S 0,34 / 0,86) → yay yalnız itici. Yük Al cidara değil **çelik yuva bileziğine** (t3, 0,15–0,25 kg/eklem) verilir. Köşede **4 diş gövdesi**: sıra A ±y yüzleri (z 0/40/80…), sıra B ±x yüzleri (20 mm kaydırılmış); her konumda aynı sıranın **karşı iki yüzündeki 2 diş** taşır. Aynı sırada ardışık iki diş yasak (tolerans → tek diş taşır).
+10. **Boy kilidi X ve kollarda da şart:** serbest kayan (mandalsız) X RED (oran 0,09, λ 1,3; Deniz 12-11) → X ve kollar her kademede kilitli; kollar dikme düğümlerinde üçgen kapanır, X kesişimi pimli.
 8. Forklift yukarı itmesi (çatal üst palete altından vurursa) mandalı açmaz ve ünite yukarı kaçmaz (referans: Doleco "forklift upward adjustment" kilidi).
 
 ### 23.6 Kompaktlık ve zarf (değişmedi, bu konsepte uygulanışı)
+0. **Uzun kenar düzlemi (K-78):** yan zarf 11 mm bandında yalnız çekme lamaları (iki kayan lama + mandal, ≤ 11 mm yığın); basınç alan bağlantı yalnız üst bantta z ≥ H − 20 (Deniz: K4x'te ≈ 4 kN basınç → Al ▭100×20×2,5 tek parça; ▭50×15 / ▭40×20 RED). Kısa uç X: dikme uçta dışarıdaysa □ Al (uç bandında), köşe içindeyse lama (16 mm bantta, çekme; 30×4).
 1. Katlı en uzun ≤ 1150 mm (K-64 (3) — Sami onayı beklenirken korunur); katlı hacim ölçülür.
 2. Dorse zarfı §22.2 (tasarım uç 16 / yan 11, mutlak 19/13); yük zarfı tam ayak izi z 0…H − 20 (§22.2-4). Mekanizma parçaları da bu zarflara tabidir (kurulum anı dahil).
 
