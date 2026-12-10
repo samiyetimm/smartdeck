@@ -1,0 +1,191 @@
+{
+ "konsept": "SK-a",
+ "yerlesim": "B",
+ "tarih": "2026-12-11",
+ "durum": "KONSEPT/TASLAK · build123d · E. Kaya 2026-12-11 · kontrol eden: — · denetim bekliyor",
+ "poz": {
+  "H1750": {
+   "zarf": {
+    "uc_mm": 73.8,
+    "yan_mm": 11.0,
+    "uc_16": false,
+    "yan_11": true,
+    "dorse_palet": 30
+   },
+   "yuk_zarfi": {
+    "ihlal_parca": 0,
+    "ornek": [],
+    "ihlal_L": 0.0,
+    "uc_derinlik_mm": 0.0
+   },
+   "catal_acikligi_ihlal": [],
+   "cakisma": [],
+   "pim_delik_temasi": 13
+  },
+  "H1000": {
+   "zarf": {
+    "uc_mm": 73.8,
+    "yan_mm": 11.0,
+    "uc_16": false,
+    "yan_11": true,
+    "dorse_palet": 30
+   },
+   "yuk_zarfi": {
+    "ihlal_parca": 0,
+    "ornek": [],
+    "ihlal_L": 0.0,
+    "uc_derinlik_mm": 0.0
+   },
+   "catal_acikligi_ihlal": [],
+   "cakisma": [],
+   "pim_delik_temasi": 13
+  }
+ },
+ "kutle_kg": 16.72,
+ "kutle_Al_kg": 11.84,
+ "kutle_tablo": {
+  "SK-DK-01": {
+   "adet": 2,
+   "kg": 4.263,
+   "malz": "Al"
+  },
+  "SK-DK-02": {
+   "adet": 2,
+   "kg": 3.633,
+   "malz": "Al"
+  },
+  "SK-DK-03": {
+   "adet": 2,
+   "kg": 0.817,
+   "malz": "çelik"
+  },
+  "SK-DK-04": {
+   "adet": 2,
+   "kg": 0.531,
+   "malz": "çelik"
+  },
+  "SK-DK-05": {
+   "adet": 2,
+   "kg": 0.659,
+   "malz": "çelik"
+  },
+  "SK-KL-01": {
+   "adet": 1,
+   "kg": 0.403,
+   "malz": "Al"
+  },
+  "SK-KL-02": {
+   "adet": 1,
+   "kg": 0.317,
+   "malz": "Al"
+  },
+  "SK-KL-03": {
+   "adet": 1,
+   "kg": 0.718,
+   "malz": "çelik"
+  },
+  "SK-KL-04": {
+   "adet": 1,
+   "kg": 0.921,
+   "malz": "çelik"
+  },
+  "SK-KU-01": {
+   "adet": 2,
+   "kg": 0.223,
+   "malz": "çelik"
+  },
+  "SK-KU-02": {
+   "adet": 2,
+   "kg": 0.145,
+   "malz": "çelik"
+  },
+  "SK-MN-01": {
+   "adet": 4,
+   "kg": 0.395,
+   "malz": "çelik"
+  },
+  "SK-MN-02": {
+   "adet": 4,
+   "kg": 0.049,
+   "malz": "çelik"
+  },
+  "SK-MN-03": {
+   "adet": 4,
+   "kg": 0.048,
+   "malz": "çelik"
+  },
+  "SK-PM-10": {
+   "adet": 5,
+   "kg": 0.092,
+   "malz": "çelik"
+  },
+  "SK-TR-01": {
+   "adet": 1,
+   "kg": 0.55,
+   "malz": "Al"
+  },
+  "SK-TR-02": {
+   "adet": 1,
+   "kg": 0.249,
+   "malz": "çelik"
+  },
+  "SK-TR-03": {
+   "adet": 1,
+   "kg": 0.031,
+   "malz": "çelik"
+  },
+  "SK-XB-01": {
+   "adet": 2,
+   "kg": 1.452,
+   "malz": "Al"
+  },
+  "SK-XB-02": {
+   "adet": 2,
+   "kg": 1.223,
+   "malz": "Al"
+  }
+ },
+ "parca_sayisi": 42,
+ "parca_cesidi": 20,
+ "bilgi": {
+  "mekanizma": "rijit travers (iç dikmeler birleşik)",
+  "kilit_sayisi": "2 kanca + 2 X kayış kilidi, tek tetik",
+  "kademe_mm": 50.0,
+  "px": -68.0,
+  "dis_ust": 964.0,
+  "ic_ust": 1742.0,
+  "ic_alt": 642.0,
+  "z_pim": 904.0,
+  "z_burun": 950.0,
+  "bindirme": 322.0,
+  "X_boy_pim_pim": 1815.5,
+  "X_bindirme": 304.5,
+  "X_kesit": "Al □35×2/□30×2",
+  "capraz_pim_pim": 2089.0,
+  "capraz_bindirme": 211.0,
+  "yatay_bindirme": 130.0
+ },
+ "zarf": {
+  "uc_mm": 73.8,
+  "yan_mm": 11.0,
+  "uc_16": false,
+  "yan_11": true,
+  "dorse_palet": 30
+ },
+ "katli": {
+  "boyut_mm": [
+   115.8,
+   822.0,
+   1304.0
+  ],
+  "en_uzun_mm": 1304.0,
+  "hacim_L": 124.1,
+  "cakisma": []
+ },
+ "render": [
+  "cad/cikti/SK-a/B/SK-a_B_H1750_izo.png",
+  "cad/cikti/SK-a/B/SK-a_B_katli_izo.png",
+  "cad/cikti/SK-a/B/SK-a_B_mandal_yakin.png"
+ ],
+ "sure_s": 24.2
+}
