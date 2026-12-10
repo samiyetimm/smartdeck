@@ -1,0 +1,5644 @@
+{
+ "alt_sinir": [
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 22.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.074,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 2.824,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.33,
+    "oran": 1.433,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 3.42,
+   "kol_kg": 4.12,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 22.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.061,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.883,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□25×1.75",
+    "b": 25,
+    "t": 1.75,
+    "kg": 2.65,
+    "oran": 1.023,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 3.42,
+   "kol_kg": 4.44,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 22.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.049,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.412,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.248,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 3.42,
+   "kol_kg": 4.66,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 23.1,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.037,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.13,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 3.29,
+    "oran": 1.093,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 3.42,
+   "kol_kg": 5.08,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 25.3,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.222,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.801,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.271,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 4.46,
+   "kol_kg": 5.2,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 23.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.146,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 2.06,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.33,
+    "oran": 1.012,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 3.42,
+   "kol_kg": 4.12,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 23.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.121,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.374,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 3.42,
+   "kol_kg": 4.66,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 24.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.097,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.03,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.412,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 3.42,
+   "kol_kg": 5.2,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 25.3,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.075,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.635,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.13,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 4.46,
+   "kol_kg": 5.2,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 25.9,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.053,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.362,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.042,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 4.46,
+   "kol_kg": 5.71,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 25.4,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.078,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□20×1.5",
+    "b": 20,
+    "t": 1.5,
+    "kg": 1.71,
+    "oran": 1.446,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.251,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 3.42,
+   "kol_kg": 4.66,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 27.0,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.055,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.994,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.333,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 4.46,
+   "kol_kg": 5.2,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 27.5,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.033,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.496,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.103,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 4.46,
+   "kol_kg": 5.71,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 27.5,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.013,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.196,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.95,
+    "oran": 1.169,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 4.46,
+   "kol_kg": 5.74,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 29.9,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.225,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×1.75",
+    "b": 25,
+    "t": 1.75,
+    "kg": 2.54,
+    "oran": 1.067,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.5,
+    "oran": 1.333,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 5.08,
+   "kol_kg": 6.29,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 28.2,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.142,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 2.112,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.385,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 4.46,
+   "kol_kg": 5.2,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 28.7,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.116,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.408,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.017,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 4.46,
+   "kol_kg": 5.71,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 28.7,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.091,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.056,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.95,
+    "oran": 1.025,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 4.46,
+   "kol_kg": 5.74,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 30.3,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.068,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.427,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.5,
+    "oran": 1.138,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 5.5,
+   "kol_kg": 6.29,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 30.9,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.046,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.189,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 5.04,
+    "oran": 1.253,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 5.5,
+   "kol_kg": 6.83,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 12.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.151,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.848,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.27,
+    "oran": 1.469,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.48,
+   "kol_kg": 2.09,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 12.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.123,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.232,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.605,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.48,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 13.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.098,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 2.025,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 13.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.073,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.62,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.436,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 14.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.257,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.35,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.197,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 13.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.189,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.242,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.641,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 1.48,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 14.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.161,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.9,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.094,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 14.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.134,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.425,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.249,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 14.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.108,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.14,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.418,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 1.94,
+   "kol_kg": 2.83,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 14.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.084,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.643,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.182,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 2.42,
+   "kol_kg": 2.83,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 14.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.238,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.882,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.08,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 14.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.206,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.255,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.112,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 15.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.176,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.708,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.203,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 2.42,
+   "kol_kg": 2.83,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 16.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.148,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.367,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.099,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 2.42,
+   "kol_kg": 3.27,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 16.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.113,
+    "kritik": "K4y",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.139,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.269,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 2.42,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 14.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.055,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.219,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.126,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 15.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.025,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.525,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.09,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 2.42,
+   "kol_kg": 2.83,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 17.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.113,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.143,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.299,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.42,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 17.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.083,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.469,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.039,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.9,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 18.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□65×3",
+    "b": 65,
+    "t": 3.0,
+    "kg": 4.17,
+    "oran": 1.218,
+    "kritik": "K4y",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.224,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 3.07,
+    "oran": 1.158,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 8.34,
+   "x2_kg": 2.9,
+   "kol_kg": 3.89,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 12.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.151,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.848,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.27,
+    "oran": 1.469,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.48,
+   "kol_kg": 2.09,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 12.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.123,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.232,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.605,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.48,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 13.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.098,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 2.025,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 13.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.073,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.62,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.436,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 14.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×3",
+    "b": 50,
+    "t": 3.0,
+    "kg": 3.1,
+    "oran": 1.103,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.35,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.197,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.2,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 13.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×3",
+    "b": 50,
+    "t": 3.0,
+    "kg": 3.1,
+    "oran": 1.009,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□20×2",
+    "b": 20,
+    "t": 2.0,
+    "kg": 0.74,
+    "oran": 1.242,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.641,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.2,
+   "x2_kg": 1.48,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.285,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.9,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.094,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.256,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.425,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.249,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.229,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.14,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2.5",
+    "b": 40,
+    "t": 2.5,
+    "kg": 2.14,
+    "oran": 1.128,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 1.94,
+   "kol_kg": 2.96,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 16.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.202,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.643,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.355,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 2.42,
+   "kol_kg": 3.27,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.093,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.882,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.08,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 1.94,
+   "kol_kg": 2.34,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.066,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.255,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.112,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 16.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.04,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.708,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.373,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 2.42,
+   "kol_kg": 3.27,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 16.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.016,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.367,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.099,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 2.42,
+   "kol_kg": 3.27,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.253,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.139,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.269,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.42,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.177,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□25×2",
+    "b": 25,
+    "t": 2.0,
+    "kg": 0.97,
+    "oran": 1.219,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.126,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 1.94,
+   "kol_kg": 2.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.1,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.144,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.525,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.24,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.42,
+   "kol_kg": 3.27,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.113,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.143,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.299,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.42,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.083,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.469,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.039,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 2.9,
+   "kol_kg": 3.58,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 19.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3.5",
+    "b": 60,
+    "t": 3.5,
+    "kg": 4.37,
+    "oran": 1.077,
+    "kritik": "K4y",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.224,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.61,
+    "oran": 1.287,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 8.74,
+   "x2_kg": 2.9,
+   "kol_kg": 4.43,
+   "senaryo": "iyimser"
+  },
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 24.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.074,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.55,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.33,
+    "oran": 1.433,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 4.46,
+   "kol_kg": 4.12,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 24.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.061,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.033,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□25×1.75",
+    "b": 25,
+    "t": 1.75,
+    "kg": 2.65,
+    "oran": 1.023,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 4.46,
+   "kol_kg": 4.44,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 25.8,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.049,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.301,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.248,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 5.5,
+   "kol_kg": 4.66,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 26.2,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.037,
+    "kritik": "K1a z400 yüklü",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.041,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 3.29,
+    "oran": 1.093,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 9.64,
+   "x2_kg": 5.5,
+   "kol_kg": 5.08,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "S350GD",
+   "kg": 28.4,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.222,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.26,
+    "oran": 1.278,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.271,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 6.52,
+   "kol_kg": 5.2,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 25.3,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.146,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.23,
+    "oran": 1.037,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□25×1.5",
+    "b": 25,
+    "t": 1.5,
+    "kg": 2.33,
+    "oran": 1.012,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 4.46,
+   "kol_kg": 4.12,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 26.8,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.121,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.198,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 5.5,
+   "kol_kg": 4.66,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 28.4,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.097,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.26,
+    "oran": 1.365,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.412,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 6.52,
+   "kol_kg": 5.2,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 28.4,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.075,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.26,
+    "oran": 1.092,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.13,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 6.52,
+   "kol_kg": 5.2,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "S350GD",
+   "kg": 29.9,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.5",
+    "b": 55,
+    "t": 1.5,
+    "kg": 5.34,
+    "oran": 1.053,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.75,
+    "oran": 1.01,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.042,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 10.68,
+   "x2_kg": 7.5,
+   "kol_kg": 5.71,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 28.5,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.078,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.75,
+    "oran": 1.179,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□30×1.5",
+    "b": 30,
+    "t": 1.5,
+    "kg": 2.87,
+    "oran": 1.251,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 5.5,
+   "kol_kg": 4.66,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 30.1,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.055,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.26,
+    "oran": 1.233,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.333,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 6.52,
+   "kol_kg": 5.2,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 31.5,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.033,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.75,
+    "oran": 1.023,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.103,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 7.5,
+   "kol_kg": 5.71,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 31.6,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□55×1.75",
+    "b": 55,
+    "t": 1.75,
+    "kg": 6.17,
+    "oran": 1.013,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.78,
+    "oran": 1.061,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.95,
+    "oran": 1.169,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 12.34,
+   "x2_kg": 7.56,
+   "kol_kg": 5.74,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "S350GD",
+   "kg": 34.4,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.225,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.3,
+    "oran": 1.188,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.5,
+    "oran": 1.333,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 8.6,
+   "kol_kg": 6.29,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 31.3,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.142,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.26,
+    "oran": 1.223,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□35×1.5",
+    "b": 35,
+    "t": 1.5,
+    "kg": 3.41,
+    "oran": 1.385,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 6.52,
+   "kol_kg": 5.2,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 32.8,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.116,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.78,
+    "oran": 1.196,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□35×1.75",
+    "b": 35,
+    "t": 1.75,
+    "kg": 3.92,
+    "oran": 1.017,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 7.56,
+   "kol_kg": 5.71,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 33.9,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.091,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.3,
+    "oran": 1.232,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×1.5",
+    "b": 40,
+    "t": 1.5,
+    "kg": 3.95,
+    "oran": 1.025,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 8.6,
+   "kol_kg": 5.74,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 35.5,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.068,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.289,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×1.5",
+    "b": 45,
+    "t": 1.5,
+    "kg": 4.5,
+    "oran": 1.138,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 9.64,
+   "kol_kg": 6.29,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "S350GD",
+   "kg": 36.0,
+   "gecer": false,
+   "dikme": {
+    "kesit": "□60×1.75",
+    "b": 60,
+    "t": 1.75,
+    "kg": 6.77,
+    "oran": 1.046,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 4.82,
+    "oran": 1.074,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×1.5",
+    "b": 50,
+    "t": 1.5,
+    "kg": 5.04,
+    "oran": 1.253,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□30×1.75",
+    "b": 30,
+    "t": 1.75,
+    "kg": 1.79,
+    "oran": 1.051,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 13.54,
+   "x2_kg": 9.64,
+   "kol_kg": 6.83,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 14.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.151,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.721,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.27,
+    "oran": 1.469,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.42,
+   "kol_kg": 2.09,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 14.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.123,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.148,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.605,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.42,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 15.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.098,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.362,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 15.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.073,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.09,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.436,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.9,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "6082-T6",
+   "kg": 16.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.257,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.306,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.197,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 15.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.189,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.073,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.641,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 2.42,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 15.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.161,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.169,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.094,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 16.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.134,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.302,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.249,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 16.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.108,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.041,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.418,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 3.38,
+   "kol_kg": 2.83,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "6082-T6",
+   "kg": 17.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.084,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 1.92,
+    "oran": 1.201,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.182,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.88,
+   "x2_kg": 3.84,
+   "kol_kg": 2.83,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 16.5,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.238,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.065,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.08,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 17.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.206,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.083,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.112,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 17.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.176,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 1.92,
+    "oran": 1.156,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.203,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 3.84,
+   "kol_kg": 2.83,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 19.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.148,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.058,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.099,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 4.7,
+   "kol_kg": 3.27,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "6082-T6",
+   "kg": 20.1,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.113,
+    "kritik": "K4y",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.204,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.269,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 5.28,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 17.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.055,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.015,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.126,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 18.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×2.5",
+    "b": 60,
+    "t": 2.5,
+    "kg": 3.24,
+    "oran": 1.025,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.115,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×2",
+    "b": 45,
+    "t": 2.0,
+    "kg": 2.01,
+    "oran": 1.09,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.48,
+   "x2_kg": 4.7,
+   "kol_kg": 2.83,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 21.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.113,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.161,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.299,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 5.28,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 21.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.083,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.234,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.039,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 5.88,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "6082-T6",
+   "kg": 22.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□65×3",
+    "b": 65,
+    "t": 3.0,
+    "kg": 4.17,
+    "oran": 1.218,
+    "kritik": "K4y",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 2.94,
+    "oran": 1.028,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□55×2.5",
+    "b": 55,
+    "t": 2.5,
+    "kg": 3.07,
+    "oran": 1.158,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 8.34,
+   "x2_kg": 5.88,
+   "kol_kg": 3.89,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 14.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.151,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.721,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.27,
+    "oran": 1.469,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.42,
+   "kol_kg": 2.09,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 14.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.123,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.148,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.605,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.42,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.098,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.362,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.204,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.6,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.073,
+    "kritik": "F3 direk H/2",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.09,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.436,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 5.28,
+   "x2_kg": 2.9,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1000,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×3",
+    "b": 50,
+    "t": 3.0,
+    "kg": 3.1,
+    "oran": 1.103,
+    "kritik": "K4y",
+    "L": 1000
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.306,
+    "kritik": "K4y",
+    "L": 1256
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.197,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1524
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.2,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 15.8,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□50×3",
+    "b": 50,
+    "t": 3.0,
+    "kg": 3.1,
+    "oran": 1.009,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□30×2",
+    "b": 30,
+    "t": 2.0,
+    "kg": 1.21,
+    "oran": 1.073,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.641,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.2,
+   "x2_kg": 2.42,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.285,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.169,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.094,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.256,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.302,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.249,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 18.1,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.229,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.041,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□40×2.5",
+    "b": 40,
+    "t": 2.5,
+    "kg": 2.14,
+    "oran": 1.128,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 3.38,
+   "kol_kg": 2.96,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1250,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 19.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.202,
+    "kritik": "F3 direk H/2",
+    "L": 1250
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.384,
+    "kritik": "K4y",
+    "L": 1463
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.355,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1699
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 4.7,
+   "kol_kg": 3.27,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.0,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.093,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.45,
+    "oran": 1.065,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 1.52,
+    "oran": 1.08,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 2.9,
+   "kol_kg": 2.34,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 17.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.066,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.083,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.112,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 19.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.04,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.323,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.373,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 4.7,
+   "kol_kg": 3.27,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 19.7,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.016,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.058,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.099,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 6.92,
+   "x2_kg": 4.7,
+   "kol_kg": 3.27,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1500,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 21.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.253,
+    "kritik": "F3 direk H/2",
+    "L": 1500
+   },
+   "x": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.204,
+    "kritik": "K4y",
+    "L": 1682
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.269,
+    "kritik": "K4x (tek çapraz)",
+    "L": 1890
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 5.28,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 250,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 18.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.177,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.69,
+    "oran": 1.015,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□40×2",
+    "b": 40,
+    "t": 2.0,
+    "kg": 1.76,
+    "oran": 1.126,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 3.38,
+   "kol_kg": 2.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 375,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 20.4,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.144,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.35,
+    "oran": 1.115,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□45×2.5",
+    "b": 45,
+    "t": 2.5,
+    "kg": 2.45,
+    "oran": 1.24,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 4.7,
+   "kol_kg": 3.27,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 500,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 21.3,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.113,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.64,
+    "oran": 1.161,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.299,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 5.28,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 625,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 22.2,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3",
+    "b": 60,
+    "t": 3.0,
+    "kg": 3.81,
+    "oran": 1.083,
+    "kritik": "F3 direk H/2",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□50×3",
+    "b": 50,
+    "t": 3.0,
+    "kg": 3.1,
+    "oran": 1.024,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□50×2.5",
+    "b": 50,
+    "t": 2.5,
+    "kg": 2.76,
+    "oran": 1.039,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 7.62,
+   "x2_kg": 6.2,
+   "kol_kg": 3.58,
+   "senaryo": "kötümser"
+  },
+  {
+   "m": 750,
+   "H": 1750,
+   "mat": "6082-T6 kaynaklı",
+   "kg": 24.9,
+   "gecer": true,
+   "dikme": {
+    "kesit": "□60×3.5",
+    "b": 60,
+    "t": 3.5,
+    "kg": 4.37,
+    "oran": 1.077,
+    "kritik": "K4y",
+    "L": 1750
+   },
+   "x": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.46,
+    "oran": 1.145,
+    "kritik": "K4y",
+    "L": 1908
+   },
+   "kol_c": {
+    "kesit": "□55×3",
+    "b": 55,
+    "t": 3.0,
+    "kg": 3.61,
+    "oran": 1.287,
+    "kritik": "K4x (tek çapraz)",
+    "L": 2094
+   },
+   "kol_y": {
+    "kesit": "□35×2",
+    "b": 35,
+    "t": 2.0,
+    "kg": 0.82,
+    "oran": 1.195,
+    "kritik": "K1b 1 kN orta",
+    "L": 1150
+   },
+   "dikme2_kg": 8.74,
+   "x2_kg": 6.92,
+   "kol_kg": 4.43,
+   "senaryo": "kötümser"
+  }
+ ]
+}
