@@ -54,7 +54,8 @@ Z_BAS = 60.0      # köşe başlığı temas noktası dikme ucundan yukarıda (K
 LT_MAX = 1100.0   # teleskop tek boru boyu (katlı en uzun ≈ 1150 − uç parçaları, TAHMİN)
 LOV_MIN = 150.0   # en kısa bindirme (TAHMİN; mandal + kılavuz için)
 GAP = 1.0         # nominal çap boşluğu (0,5/taraf), δ_max = GAP + 2·0,25 + 0,2·t (§13.8 genellemesi)
-D_DELIK = 10.0    # mandal kademe penceresi genişliği, iç boruda 2 karşı yüz (TAHMİN)
+D_DELIK = 22.0    # mandal penceresi genişliği (diş 22), iç boruda aynı z'de 2 karşı yüz (K-79: 4 yüz, iki sıra yarım adım kaydırılmış;
+                  # her z'de yalnız bir sıranın 2 karşı yüzü delikli). 12-11 ilk koşuda 10 idi.
 PHI_K = 3.65      # LC-K3a (δ_eş 5 mm, §14.4 / v13), TAHMİN — T-14.6 ile ölçülecek
 FE = None         # eksantriklik çarpanı, aşağıda
 
@@ -101,7 +102,7 @@ def ncr_kademeli(L, EI_alt, EI_ust, z_ov0, z_ov1, n=40):
 
 def alfa(N, M, s, Ncr, e, fy):
     """§13.1.4 kapalı form (N > 0 basınç, N)."""
-    if N <= 1e-9:
+    if N <= 1.0:   # 1 N altı sayısal gürültü (0/0 önlemi)
         return fy / max(M / s["W_net"], 1e-9)
     a = N / s["A_net"]; m = (M + N * e) / s["W_net"]; r = N / Ncr
     B = a + m + fy * r
@@ -142,6 +143,8 @@ def adaylar(mat):
     for b in bs:
         for t in ts:
             if b - 2 * t - GAP < 15:
+                continue
+            if (b - 2 * t - GAP) - 2 * t < D_DELIK + 8:   # iç boru düz yüzü pencere (22) + 2×4 köprü payı (TAHMİN)
                 continue
             ok = MAT[mat]["sinif"](b, t) and MAT[mat]["sinif"](b - 2 * t - GAP, t) and t >= T_MIN[mat[:4]]
             if ok:
@@ -266,6 +269,28 @@ def kesit_c(b, t, mat, delik=0.0):
     return s
 
 
+def lama_kesit(b=25.0, t=3.0, mat_lama="S350GD", mat_model="6082-T6", d0=10.5):
+    """Yalnız çekme lama (teleskop: iki kayan lama, mandallı). Modelde E oranı ile eşdeğer alan."""
+    Er = MAT[mat_lama]["E"] / MAT[mat_model]["E"]
+    s = C.gergi(f"lama {b:g}×{t:g}", b * t, Er, 1.0, b * t * MAT[mat_lama]["rho"] * 1000)
+    s.update(A_net_gercek=(b - d0) * t, fy_l=MAT[mat_lama]["fy"], fu_l=MAT[mat_lama]["fu"], ad=f"lama {b:g}×{t:g}")
+    return s
+
+
+def yassi(b, h, t, mat):
+    """Dikdörtgen boru b (yatay) × h (düşey) × t — üst 20 mm bandı için."""
+    bi, hi = b - 2 * t, h - 2 * t
+    A = b * h - bi * hi
+    Iz = (h * b ** 3 - hi * bi ** 3) / 12; Iy = (b * h ** 3 - bi * hi ** 3) / 12
+    J = 2 * t * ((b - t) * (h - t)) ** 2 / ((b - t) + (h - t))
+    return dict(b=b, t=t, A=A, Iy=Iy, Iz=Iz, J=J, W=Iy / (h / 2), A_net=A, W_net=Iy / (h / 2), kg_m=A * MAT[mat]["rho"] * 1000,
+                ad=f"▭{b:g}×{h:g}×{t:g}", tnom=t)
+
+
+RIJIT = dict(b=50, t=10, A=1e4, Iy=1e8, Iz=1e8, J=1e8, W=1e6, A_net=1e4, W_net=1e6, kg_m=0.0)
+OFS = {"x_e": 0.0, "kol_e": 0.0}   # X uç düğümü dikme ekseninden y yönünde içeri; çapraz kol alt düğümü x yönünde içeri (Emre CAD 62 / 57)
+
+
 def set_modeli(H, mat, sec, X="kilitli", kol="ucgen", travers=True, kesisim=True):
     """2 ünite seti. Ünite A x = 0, B x = BX; dikmeler y = 0 / BY. Dikme tabanı mafsallı mesnet (köşe kavrama).
     X: "kilitli" (teleskop boyu mandallı, çekme+basınç), "yok" (serbest kayan X → taşıyıcı değil).
@@ -289,10 +314,23 @@ def set_modeli(H, mat, sec, X="kilitli", kol="ucgen", travers=True, kesisim=True
             dik[(u, k)] = dict(zip(zs, nd))
     # X (kısa uç düzlemi)
     xel = []
+    def ofs(nd, dy=0.0, dx=0.0):
+        if abs(dy) < 1e-9 and abs(dx) < 1e-9:
+            return nd
+        q = M.dugum_ekle(M.dugum[nd] + np.array([dx, dy, 0.0]))
+        M.eleman_ekle(nd, q, RIJIT, ad="ofset", grup="ofset")
+        return q
+    def xu(u, k, z):   # X ucu: kısa uç düzleminde dikme ekseninden içeri OFS["x_e"]
+        return ofs(dik[(u, k)][z], dy=OFS["x_e"] if k == 1 else -OFS["x_e"])
+    if X == "lama":     # kısa uç: iki yalnız-çekme lama (K-78 seçenek 2)
+        for u in ("A", "B"):
+            a1, a2 = dik[(u, 1)], dik[(u, 2)]
+            for pa, pb, k in ((xu(u, 1, 50.0), xu(u, 2, H - 30.0), 1), (xu(u, 2, 50.0), xu(u, 1, H - 30.0), 2)):
+                M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec.get("lama_X", sec["lama"]), ad=f"X lama {u}{k}", grup="lama_X", cekme=True)
     if X == "kilitli":
         for u in ("A", "B"):
             a1, a2 = dik[(u, 1)], dik[(u, 2)]
-            p1 = (a1[50.0], a2[H - 30.0]); p2 = (a2[50.0], a1[H - 30.0])
+            p1 = (xu(u, 1, 50.0), xu(u, 2, H - 30.0)); p2 = (xu(u, 2, 50.0), xu(u, 1, H - 30.0))
             if kesisim:
                 c = M.dugum_ekle((M.dugum[p1[0]] + M.dugum[p1[1]]) / 2)
                 M.cubuk(p1[0], c, xs, n=2, ad=f"X {u}1", grup="X", mafsal_i=True)
@@ -307,13 +345,19 @@ def set_modeli(H, mat, sec, X="kilitli", kol="ucgen", travers=True, kesisim=True
         for u in ("A", "B"):
             M.cubuk(dik[(u, 1)][H], dik[(u, 2)][H], tr, n=4, ad=f"travers {u}", grup="travers")
     # uzun kenar kolları
+    if kol == "lama":   # K-78: uzun kenar = iki çapraz yalnız-çekme lama + üst bantta (z ≥ H−20) yatay yassı bağlantı
+        for k in (1, 2):
+            a, b_ = dik[("A", k)], dik[("B", k)]
+            M.cubuk(a[H], b_[H], sec["ust_bag"], n=4, ad=f"üst bağ {k}", grup="kol_y", mafsal_i=True)   # bir uç mafsal: iki uç mafsalda burulma yalnız 1e3 yayla tutulur → sahte burulma modu
+            for pa, pb, j in ((ofs(a[50.0], dx=OFS["kol_e"]), b_[H - 30.0], 1), (ofs(b_[50.0], dx=-OFS["kol_e"]), a[H - 30.0], 2)):
+                M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama"], ad=f"kol lama {k}{j}", grup="lama_kol", cekme=True)
     if kol == "ucgen":
         for k, (ua, ub) in ((1, ("A", "B")), (2, ("B", "A"))):
             M.cubuk(dik[(ua, k)][H - 30.0], dik[(ub, k)][H - 30.0], ky, n=4, ad=f"kol yatay {k}", grup="kol_y",
                     mafsal_i=True, mafsal_j=True)
             M.cubuk(dik[(ub, k)][50.0], dik[(ua, k)][H - 30.0], kc, n=4, ad=f"kol çapraz {k}", grup="kol_c",
                     mafsal_i=True, mafsal_j=True)
-    else:  # Emre (a): yarım kollar ortada birleşir (rijit düğüm, uçlar mafsallı)
+    elif kol == "emre":  # Emre (a): yarım kollar ortada birleşir (rijit düğüm, uçlar mafsallı)
         for k, (ua, ub) in ((1, ("A", "B")), (2, ("B", "A"))):
             ya = dik[(ua, k)][H - 30.0]; yb = dik[(ub, k)][50.0]
             xm = BX / 2; y = 0.0 if k == 1 else BY
@@ -375,7 +419,20 @@ def konsept_kontrol(H, m, mat, sec, **kw):
             v = Y.setdefault(nd, np.zeros(6)); v[0] += fx; v[1] += fy_; v[3] += mx; v[4] += my
         try:
             r = M.coz(Y)
-            lam = float(M.burkulma(r["N"], 1)[0][0])
+            # yalnız-çekme lamalar: düşey yükte kuvvetsiz/pasif kalır ama yatıklık modunda biri gerilir → özdeğerde
+            # her lama ÇİFTİNDEN biri etkin sayılır (tüm lamalar etkin, alan yarıya; kuvvetleri Kg'ye girmez)
+            gecici = []
+            for e in M.eleman:
+                if e["cekme"]:
+                    gecici.append((e, e["aktif"], e["s"]))
+                    e["aktif"] = True; e["s"] = dict(e["s"], A=e["s"]["A"] / 2)
+            NN = r["N"].copy()
+            for n, e in enumerate(M.eleman):
+                if e["cekme"]:
+                    NN[n] = 0.0
+            lam = float(M.burkulma(NN, 1)[0][0])
+            for e, a_, s_ in gecici:
+                e["aktif"] = a_; e["s"] = s_
         except Exception as ex:  # mekanizma
             sonuc.append(dict(lc=ad, hata=str(ex)[:60], alfa_min=0.0)); continue
         u_tepe = max(np.linalg.norm(M.oteleme(r["u"], n)[:2]) for n in tepe.values())
@@ -386,11 +443,13 @@ def konsept_kontrol(H, m, mat, sec, **kw):
             N = -r["N"][n]  # basınç +
             Mm = max(math.hypot(f[4], f[5]), math.hypot(f[10], f[11]))
             key = e["ad"]
-            d = en.setdefault(key, dict(g=g, N=0.0, M=0.0, s=e["s"]))
-            d["N"] = max(d["N"], N); d["M"] = max(d["M"], Mm)
+            d = en.setdefault(key, dict(g=g, N=0.0, M=0.0, T=0.0, s=e["s"]))
+            d["N"] = max(d["N"], N); d["M"] = max(d["M"], Mm); d["T"] = max(d["T"], -N)
         amin, kr = 1e9, ""
         for key, d in en.items():
             g = d["g"]
+            if g == "ofset":
+                continue
             if g == "dikme":
                 s = sec["dikme_ic_net"]
                 N = d["N"]
@@ -398,6 +457,13 @@ def konsept_kontrol(H, m, mat, sec, **kw):
                 e_tot = H / 200 + 0.248 * ((GAP + 0.5 + 0.2 * sec["dikme_dis"]["tnom"]) / Lov) * H
                 Ncr = max(lam, 1e-6) * max(N, 1.0)
                 a = alfa(max(N, 0), d["M"], s, Ncr, e_tot, fy) if N > 0 else fy / max(d["M"] / s["W_net"], 1e-9)
+            elif g in ("lama_X", "lama_kol"):
+                s = d["s"]; Nt = d["T"]
+                a = min(s["fy_l"] * s["A_net_gercek"], s["fu_l"] * s["A_net_gercek"] / 1.25) / max(Nt, 1.0)
+                req_e = 2.0
+                if a / req_e < amin:
+                    amin, kr = a / req_e, f"{key} (S {a:.2f}, T {Nt/1e3:.1f} kN)"
+                continue
             elif g in ("X", "kol_c"):
                 Lm = math.hypot(H - 80, BY) if g == "X" else math.hypot(H - 80, BX)
                 oran = 0.5 if (g == "X" and kw.get("kesisim", True)) else 1.0
@@ -411,7 +477,7 @@ def konsept_kontrol(H, m, mat, sec, **kw):
                         fy / max((abs(d["N"]) / s["A_net"] + d["M"] / s["W_net"]), 1e-9)
             else:
                 s = d["s"]; Lm = BX if g == "kol_y" else BY
-                Ncr = math.pi ** 2 * MAT[mat]["E"] * s["Iy"] / Lm ** 2
+                Ncr = math.pi ** 2 * MAT[mat]["E"] * min(s["Iy"], s["Iz"]) / Lm ** 2
                 a = alfa(max(d["N"], 0), d["M"], s, Ncr, Lm / 200, fy) if d["N"] > 0 else fy / max(d["M"] / s["W_net"] + abs(d["N"]) / s["A_net"], 1e-9)
             a = min(a, lam) if g == "dikme" else a
             if a / req < amin:
@@ -611,6 +677,85 @@ def bx_duyarlilik(m=750):
     return out
 
 
+
+UST_BAG = (100, 20, 2.5, "6082-T6")
+
+
+def konsept_k78(m=750):
+    """K-78 (Kerem): uzun kenarda boru yok → yalnız-çekme lama çaprazlar + üst bantta (z ≥ H−20) yassı bağlantı.
+    V1: dikme uçta dışarıda (BX 1270), kısa uç □45×2 X (kesişim pimli) + travers □40×2.
+    V2: köşe içi (BX 1150), kısa uç da lama X + yassı travers. Lama: S350 25×3 / 30×4 (iki kayan lama, mandal deliği Ø10,5)."""
+    global BX
+    out = {}
+    eski = BX
+    for vad, bx, Xt, lam_b, lam_t in (("V1 uçta dışarıda, □ X + lama uzun kenar", 1270.0, "kilitli", 25, 3),
+                                      ("V1 uçta dışarıda, □ X + lama uzun kenar (30×4)", 1270.0, "kilitli", 30, 4),
+                                      ("V2 köşe içi, lama X + lama uzun kenar", 1150.0, "lama", 25, 3),
+                                      ("V2 köşe içi, lama X + lama uzun kenar (30×4)", 1150.0, "lama", 30, 4)):
+        BX = bx
+        S = kesit_seti("6082-T6")
+        S["lama"] = lama_kesit(lam_b, lam_t)
+        # üst bant (z ≥ H − 20) bağlantısı: ▭50×15×2 ilk denemede K4x'te α 0,87 RED → ▭100×20×2,5 (Al) seçildi
+        S["ust_bag"] = yassi(*UST_BAG)
+        if Xt == "lama":
+            S["travers"] = yassi(*UST_BAG)
+        for H in (1000, 1750):
+            res = konsept_kontrol(H, m, "6082-T6", S, X=Xt, kol="lama")
+            ok = [r for r in res if "hata" not in r]
+            w = min(ok, key=lambda r: r["oran"])
+            lmin = min(r["lam"] for r in ok)
+            umax = max(r["u_tepe"] for r in ok)
+            # kütle / ünite
+            kg = 2 * (S["dikme_dis"]["kg_m"] + S["dikme_ic"]["kg_m"]) * LT_MAX / 1000
+            Ld_kol = math.hypot(H - 80, BX); Ld_x = math.hypot(H - 80, BY)
+            lama_kgm = S["lama"]["kg_m"]
+            kg += 2 * lama_kgm * 2 * max(Ld_kol / 2 + 100, 1150) / 1000          # ünite payı: 2 lama çapraz × (2 kayan lama)
+            kg += S["ust_bag"]["kg_m"] * BX / 1000
+            if Xt == "lama":
+                kg += 2 * lama_kgm * 2 * 1150 / 1000
+            else:
+                kg += 2 * (S["x"]["kg_m"] + S["x_ic"]["kg_m"]) * 1.15
+            kg += S["travers"]["kg_m"] * BY / 1000 + M_EK["6082-T6"]
+            out[f"{vad} H{H}"] = dict(oran_min=w["oran"], lc=w["lc"], kritik=w["kritik"], lam_min=lmin, u_tepe_max=umax,
+                                     kg_unite=round(kg, 1), tum=res)
+            print(f"{vad:<50} H{H}: oran {w['oran']:.2f} [{w['lc']}: {w['kritik']}] λ_min {lmin:.2f} u_tepe {umax:.1f} mm  ≈ {kg:.1f} kg")
+    BX = eski
+    return out
+
+
+
+def konsept_cad(m=750):
+    """Emre CAD f000b68 (cad/cikti/SK-a/<A|B>): dikme Al □65×3/□58×3; A köşe içi (bindirme H1750 166 → LT 958),
+    B uçta dışarıda (bindirme 322 → LT 1036, BX 1150 + 2·35 ≈ 1220 TAHMİN); X A: yalnız çekme (lama 34×2,5 S350, U40
+    katmanı ihmal), B: Al □35×2/□30×2 pimsiz kesişim; X uçları eksenden 62 mm, çapraz kol alt düğümü 57 mm kaçık;
+    çapraz kol yalnız çekme (lama 34×3); yatay üst kol Al ▭40×20×2 (teleskop, iç boru ihmal → iyimser); travers ▭60×20×2.
+    Ayrıca öneri: üst kol + travers ▭100×20×2,5 tek parça."""
+    global BX, LT_MAX
+    eski = (BX, LT_MAX); out = {}
+    for ad, bx, lt, Xt, ub in (("SK-a A (köşe içi), CAD", 1150.0, 958.0, "lama", (40, 20, 2)),
+                               ("SK-a A + üst kol/travers ▭100×20×2,5", 1150.0, 958.0, "lama", (100, 20, 2.5)),
+                               ("SK-a B (uçta dışarıda), CAD", 1220.0, 1036.0, "kilitli", (40, 20, 2)),
+                               ("SK-a B + üst kol ▭100×20×2,5", 1220.0, 1036.0, "kilitli", (100, 20, 2.5))):
+        BX, LT_MAX = bx, lt
+        S = kesit_seti("6082-T6")
+        S["lama"] = lama_kesit(34, 3); S["lama_X"] = lama_kesit(34, 2.5)
+        S["ust_bag"] = yassi(*ub, "6082-T6")
+        S["travers"] = yassi(60, 20, 2, "6082-T6") if Xt == "lama" else kutu(40, 2, "6082-T6")
+        if Xt == "kilitli":
+            S["x"] = kutu(35, 2, "6082-T6"); S["x_ic"] = kutu(30, 2, "6082-T6", 10.0)
+        for ofs_ in ((0.0, 0.0), (62.0, 57.0)):
+            OFS["x_e"], OFS["kol_e"] = ofs_
+            for H in (1000, 1750):
+                res = konsept_kontrol(H, m, "6082-T6", S, X=Xt, kol="lama", kesisim=False)
+                w = min(res, key=lambda r: r["oran"]); lmin = min(r["lam"] for r in res)
+                key = f"{ad} | ofset X {ofs_[0]:.0f} / kol {ofs_[1]:.0f} | H{H}"
+                out[key] = dict(oran_min=w["oran"], lc=w["lc"], kritik=w["kritik"], lam_min=lmin)
+                print(f"{key:<75} oran {w['oran']:.2f} [{w['lc']}: {w['kritik']}] λ {lmin:.2f}")
+    OFS["x_e"], OFS["kol_e"] = 0.0, 0.0
+    BX, LT_MAX = eski
+    return out
+
+
 if __name__ == "__main__":
     ne = sys.argv[1] if len(sys.argv) > 1 else "alt"
     res = {}
@@ -628,6 +773,10 @@ if __name__ == "__main__":
                   f"({r['x']['kritik']}) | kolÇ {r['kol_c']['kesit']} {r['kol_c']['kg']} | kolY {r['kol_y']['kesit']} {r['kol_y']['kg']}")
     if ne in ("konsept", "hepsi"):
         res["konsept"] = konsept()
+    if ne in ("cad", "hepsi"):
+        res["cad_f000b68"] = konsept_cad()
+    if ne in ("k78", "hepsi"):
+        res["k78"] = konsept_k78()
     if ne in ("diger", "hepsi"):
         res["makas"] = makas(); res["makas_Al_gerekli"] = [makas_gerekli(H=h) for h in (1000, 1750)]
         res["halat"] = halat(); res["mandal"] = mandal(); res["bx_duyarlilik"] = bx_duyarlilik()

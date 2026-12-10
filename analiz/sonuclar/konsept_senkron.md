@@ -15,22 +15,26 @@ Min et: çelik 1,5, Al 2,0 (TAHMİN). Senaryo **iyimser**: X kesişimi pimli (L_
 
 Ünite kütlesi alt sınırı (kg), iyimser – kötümser:
 
+**DÜZELTME (12-11 ikinci koşu):** mandal penceresi genişliği 10 → 22 mm (diş 22) alındı ve iç boru yüzünün pencereyi
+alması şartı (yüz ≥ 22 + 8) eklendi → X/kol en küçük □40, dikme net kesiti küçüldü. İlk koşu değerleri (Kerem §4'e işlenen
+çelik 30,9–36,0 / Al 18,9–22,9) aşağıdakiyle değişir.
+
 | Malzeme | H | 250 kg | 375 | 500 | 625 | 750 kg |
 |---|---|---|---|---|---|---|
-| S350GD | 1000 | 22,2–24,2 | 22,5–24,5 | 22,7–25,8 | 23,1–26,2 | 25,3–28,4 |
-| S350GD | 1250 | 23,2–25,3 | 23,8–26,8 | 24,3–28,4 | 25,3–28,4 | 25,9–29,9 |
-| S350GD | 1500 | 25,4–28,5 | 27,0–30,1 | 27,5–31,5 | 27,5–31,6 | 29,9–34,4 |
-| S350GD | 1750 | 28,2–31,3 | 28,7–32,8 | 28,7–33,9 | 30,3–35,5 | **30,9–36,0** |
-| 6082-T6 | 1000 | 12,6–14,6 | 12,9–14,8 | 13,4–15,3 | 13,6–15,6 | 14,2–16,6 |
-| 6082-T6 | 1250 | 13,5–15,4 | 14,0–15,9 | 14,2–16,6 | 14,4–16,9 | 14,9–17,3 |
-| 6082-T6 | 1500 | 14,6–16,5 | 14,8–17,2 | 15,5–17,9 | 16,0–19,2 | 16,3–20,1 |
-| 6082-T6 | 1750 | 14,8–17,2 | 15,5–18,8 | 17,4–21,3 | 17,9–21,9 | **18,9–22,9** |
-| 6082-T6 kaynaklı (HAZ 125, β ≤ 18) | 1750 | 15,9–18,4 | 17,1–20,4 | 17,4–21,3 | 17,9–22,2 | **19,9–24,9** |
+| S350GD | 1000 | 29,3–30,3 | 29,3–30,3 | 29,3–30,3 | 29,3–30,3 | 30,9–31,9 |
+| S350GD | 1250 | 30,9–31,9 | 32,1–33,1 | 32,1–33,1 | 32,1–33,1 | 32,1–34,2 |
+| S350GD | 1500 | 32,1–33,1 | 32,1–33,1 | 32,1–33,1 | 32,7–34,7 | 33,9–37,0 |
+| S350GD | 1750 | 33,3–34,3 | 33,3–35,4 | 33,9–35,9 | 34,4–37,5 | **34,4–38,5** |
+| 6082-T6 | 1000 | 15,8–16,8 | 15,8–16,8 | 15,8–16,8 | 15,8–16,8 | 16,0–17,0 |
+| 6082-T6 | 1250 | 16,4–17,4 | 16,4–17,4 | 16,4–17,4 | 16,6–18,1 | 16,6–18,9 |
+| 6082-T6 | 1500 | 17,5–18,5 | 17,8–19,2 | 17,8–20,1 | 18,5–21,4 | 18,5–21,4 |
+| 6082-T6 | 1750 | 18,5–19,9 | 18,9–21,8 | 19,2–22,1 | 19,5–23,0 | **19,5–23,6** |
+| 6082-T6 kaynaklı (HAZ 125, β ≤ 18) | 1750 | 19,3–21,6 | 20,1–23,0 | 20,4–23,3 | 20,9–25,5 | **21,3–25,8** |
 
 Sonuç:
-- **Çelik S350GD: 750 kg @ H1750'de ≤ 25 kg MÜMKÜN DEĞİL** (alt sınır 30,9 kg). Çelikte ≤ 25 kg yalnız H1000 ≤ 625 kg (iyimser)
-  / ≤ 375 kg (kötümser), H1250 ≤ 500 kg (iyimser). H ≥ 1500'de hiçbir yükte değil. Dikmeler tek başına 2 × 6,8 = 13,5 kg.
-- **Al 6082-T6: 750 kg @ H1750'de alt sınır 18,9–22,9 kg (kaynaklı 19,9–24,9) → kağıt üstünde mümkün**, pay 0–6 kg.
+- **Çelik S350GD: ≤ 25 kg hiçbir H/yükte mümkün değil** (pencereli teleskop X/kol en az □40; H1000 250 kg bile 29,3).
+  750 kg @ H1750 alt sınır 34,4–38,5 kg. (İlk koşuda H1000 ≤ 625 kg mümkün görünüyordu — pencere 10 mm kabulüyle; geçersiz.)
+- **Al 6082-T6: 750 kg @ H1750'de alt sınır 19,5–23,6 kg (kaynaklı 21,3–25,8) → kaynaksız mümkün**, pay 1,4–5,5 kg.
 - Belirleyici LC'ler: dikme F3 (direk, S_y ≥ 2) ve K4y (3,7 kN → dikmeye +8,8 kN eksenel + 60 mm başlık kaçıklığı);
   X ve kollar K4 (μW). K3a (11,4 kN/köşe) kapalı kutu dikmede belirleyici değil.
 - Al kesitleri (750 / H1750): dikme dış □65×3 / iç □58×3 (4,2 kg/adet), X □35×2 (iyimser) … □55×2,5 (kötümser),
@@ -51,7 +55,7 @@ Al kesit seti: dikme □65×3/□58×3, X □45×2, çapraz kol □55×2,5, yata
 
 | Durum | H1000 oran / λ_min | H1750 oran / λ_min | En zayıf nokta (H1750) | Ünite kg (TAHMİN) | Hüküm |
 |---|---|---|---|---|---|
-| (a) Al □, kilitli X, travers, üçgen kol | 1,60 / 14,4 | **1,09 / 5,9** | dikme A1, K4x (α 3,28; M 0,30 kN·m) | **20,7** | GEÇER (kaba) |
+| (a) Al □, kilitli X, travers, üçgen kol | 1,60 / 14,4 | **1,09 / 5,9** | dikme A1, K4x (α 3,28; M 0,30 kN·m) | **20,7** | GEÇER (kaba) — pencere 22 ile 0,99 → dikme □70×3/□63×3: 1,09, 21,4 kg |
 | (a) Al □, X kesişimi pimsiz | 1,59 / 14,4 | 0,99 / 4,4 | dikme A2, K4y (α 2,97) | 20,7 | sınırda RED → kesişim pimi şart |
 | (a) Al □, **serbest kayan X (mandalsız)** | 0,00 / 3,1 | **0,09 / 1,3** | travers/dikme portal, K4y M 3,35 kN·m | 20,7 | **RED** |
 | (a) Al □, Emre yarım kollar (x 600 düğümü) | 0 / 0 | **0 / 0** | uzun kenar mekanizma | 20,7 | **RED** |
@@ -146,3 +150,56 @@ tahmini 0,15–0,25 kg/eklem; ünitede 5 eklem → +0,8–1,2 kg, M_EK 3,8 için
   EN 1999 değerleri bellekten (DOĞRULANMALI); FEA (pencere köprüsü + bilezik, 2 ağ) bekliyor.
 - Test önerisi (Ayşe): T-M1 pencere köprüsü çekme testi (Al □58×3, p 40/50, 2 diş, 3 numune, kırılma yükü ≥ 2,5 × 11,4 kN);
   T-M2 mandal kaçırma düşme testi (p kadar serbest düşüş, 750 kg köşe yükü eşdeğeri); T-14.6 φ_K ölçümü (değişmedi, kritik).
+
+## 5. K-78 varyantları (Kerem): uzun kenarda boru yok — yalnız-çekme lama çaprazlar + üst bant (z ≥ H − 20) bağlantısı
+
+Yalnız-çekme lamalar özdeğerde çift başına bir etkin (alan/2) alındı (düşey yükte pasif kalıp sahte yatıklık modu vermesin).
+Pencere 22 mm. Lama S350, mandal deliği Ø10,5, S = min(f_y, f_u/1,25)·A_net/T ≥ 2.
+
+| Varyant | Üst bağ | H1000 oran / λ | H1750 oran / λ | En zayıf (H1750) | Ünite kg (TAHMİN) |
+|---|---|---|---|---|---|
+| V1 uçta dışarıda (BX 1270): kısa uç □45×2 X (pimli) + uzun kenar lama 25×3 | ▭50×15×2 Al | — | 0,29 / 2,0 | üst bağ K4x α 0,87 | — RED |
+| V1, aynı | **▭100×20×2,5 Al** | 1,13 / 8,3 | **1,04 / 8,1** | üst bağ K4x (α 3,11) | **21,5** |
+| V1, lama 30×4 | ▭100×20×2,5 | 1,15 / 8,3 | 1,06 / 8,1 | dikme F3 y | 23,1 |
+| V2 köşe içi (BX 1150): kısa uç da lama X + yassı travers, lama 25×3 | ▭100×20×2,5 | 1,15 / 10,1 | **0,83** / 9,2 | X lama K4y S 1,67 (T 8,8 kN) | 20,5 — RED |
+| V2, lama 30×4 | ▭100×20×2,5 (travers da) | 1,23 / 10,1 | **1,06 / 9,4** | dikme F3 x | **23,8** |
+| V2, lama 30×4 + dikme □70×3 | ▭100×20×2,5 | 1,24 / 10,2 | 1,09 / 9,9 | üst bağ K4x | ≈ 24,5 |
+
+- Üst bant bağlantısı (z ≥ H − 20, yükseklik ≤ 20) K4x'te ≈ 4 kN BASINÇ taşır (çekme lamalı panelin basınç başlığı) → ▭50×15
+  ve ▭40×20 RED; **▭100×20×2,5 Al tek parça** (1,55 kg/m) gerekir. Teleskop/katlanır üst kol bu kesitte ek yeri ister.
+- V1 daha hafif (21,5) ve payı büyük; V2 25 kg sınırına yakın (23,8–24,5).
+
+## 6. Emre CAD f000b68 (SK-a A / B) koşusu
+
+Geometri: dikme Al □65×3/□58×3; A köşe içi bindirme H1750 166 (LT 958), B uçta dışarıda bindirme 322 (LT 1036, BX ≈ 1220 TAHMİN);
+A: X lama 34×2,5 yalnız çekme (U40 katmanı ihmal), B: X Al □35×2/□30×2, kesişim pimsiz; çapraz kol lama 34×3 yalnız çekme;
+üst yatay kol ▭40×20×2 (teleskop, iç boru ihmal → iyimser), travers A ▭60×20×2 / B □40×2. CAD kaçıklıkları: X ucu dikme
+ekseninden 62, çapraz kol alt düğümü 57 mm (rijit ofset elemanıyla, Kg'siz değil — küçük).
+
+| Durum | H1000 | H1750 | En zayıf (H1750) |
+|---|---|---|---|
+| SK-a A, CAD aynen (ofset 62/57) | 0,55 | **0,56** | üst kol ▭40×20×2 K4x α 1,67 — RED |
+| SK-a A + üst kol/travers ▭100×20×2,5, ofset 0 | 1,31 | 1,03 | dikme F3 x |
+| SK-a A + ▭100×20×2,5, **ofset 62/57** | 1,38 | **0,78** | dikme A2 K4y (α 2,35; M 0,39 kN·m ofsetten) — RED |
+| SK-a A + ▭100×20×2,5, ofset 20/20 | 1,23 | 1,06 | dikme F3 x |
+| SK-a A + ▭100×20×2,5, ofset 62/57, dikme □75×3 | 1,30 | 1,12 | üst kol K4x |
+| SK-a B, CAD aynen | 0,50 | **0,43** (λ 1,9) | X □35×2 pimsiz K4y α 1,30 — RED |
+| SK-a B + ▭100×20×2,5, X □55×2,5 pimsiz, ofset 62/57 | 1,28 | 1,01 | dikme A2 K4y (sınırda) |
+| SK-a B + ▭100×20×2,5, X □55×2,5, dikme □70×3 | 1,29 | **1,15** | dikme A2 K4y |
+
+Sonuç: CAD hali iki yerleşimde de RED. Gerekenler: (1) üst yatay kol ve (A'da) travers ▭100×20×2,5 tek parça;
+(2) X ucu / kol alt düğümü kaçıklığı ≤ 20 mm ya da dikme □75×3 (A) / □70×3 (B); (3) B'de pimsiz X □55×2,5 (□35×2 RED;
+ayrıca □30×2 iç borunun 26 mm yüzüne 24 mm pencere sığmaz). Kütle etkisi (TAHMİN, CAD'e göre): A +≈ 2 kg (üst bağlar) + 1,2
+(□75 seçilirse) → ≈ 17–19 kg; B +≈ 1,1 + 2,9 (X) + 0,8 (□70) → ≈ 21–22 kg. İkisi de ≤ 25. Emre'nin kütleleri başlık/pençe/
+bowden/yay/cıvata hariçse M_EK farkı (≈ 2–3 kg) ayrıca eklenmeli.
+
+## 7. Mandal: "köşe başına 2 diş" ve iki sıra kaydırılmış pencere (K-79 sorusu)
+- İki sıra yarım adım kaydırılmışsa her z'de yalnız bir sıra hizalanır. "2 diş" = **aynı sıranın KARŞI İKİ YÜZÜNDEKİ iki diş**
+  (ör. sıra A ±y yüzlerinde z = 0, 40, 80…; sıra B ±x yüzlerinde z = 20, 60, …). Her köşede 4 diş gövdesi, her konumda 2'si
+  (karşı yüzler) yük taşır, diğer 2'si duvarda kayar. Böylece yük simetrik (dikmeye kaçıklık momenti yok) ve hesaptaki
+  2 diş kapasitesi geçerli.
+- Aynı sırada p 40 aralıklı iki ardışık diş ÖNERİLMEZ: yük paylaşımı adım toleransına bağlı (±0,1 mm'de ilk temas eden diş
+  tek başına taşır), tek yüzde kaçıklık momenti kalır.
+- Net kesit: her z'de yalnız bir sıranın 2 karşı yüzü delikli → modeldeki (2 yüz, 22 mm) kabul geçerli; köşe kemerleri sağlam.
+- Emre CAD: dişler ±y yüzlerinde (tek sıra, adım 50, pencere 24×12) — K-79'a göre ±x yüzlerine 2. sıra (yarım adım) eklenmeli;
+  A yerleşiminde (köşe içi) ±x yüzünde yer kontrolü Emre'de.
