@@ -60,7 +60,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   - UB-01: t8, e1 20, dışa (uç 15) kabul.
   - Lama tüm boy t3 → t5; uç genişliği ve e2'yi Deniz belirleyecek.
   - Kütle farkı (H1750 takımı, ünite başına): yarım lamalar 6,04 → 10,07 kg (**+4,03 kg**). UB-01 bindirme t4 → t8 ×2 (+e1 20): **≈ +0,2 kg** (TAHMİN, el hesabı). Ünite ≈ 52,9 → ≈ 57,1 kg. M3 demeti ≈ 15,1 → ≈ 19,1 kg, ≤ 25 ✓ (TAHMİN). Katlı demet x'te ≈ +16 mm (8 lama × 2 mm).
-- Sonraki adım (12-11 ilk iş): K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
+- EK 4 (Deniz ACİL, SD-DD-04 ped yük yolu FEA RED):
+  - Sorun: ped yalnız t2,5 iç duvar şeridine bağlıydı → mafsal davranışı, S 0,4–1,1.
+  - **v0.2a (commit 73ee364):** Deniz öneri (A) modele işlendi.
+    - L-levha iç duvarı t1,5: y −1,5…0, x 0…69, z H−185…H−10.
+    - 2 × Ø10 pim: eksen y, x 40, z H−35 / H−160.
+    - SD-DD-02 L-levhasına x 40 delik kolonu (8 delik).
+  - Çakışma 0, zarf 14,5 / 10,0, ünite 53,10 kg, bilezik 1,76 kg, M3 15,38 kg. Katlı ölçüler aynı (84,0 L).
+  - Deniz FEA'yı yeniden koşuyor.
+  - **Kerem K-68:** 0 mm iç duvar KABUL. Şartlar:
+    - iki iç duvarın alt ve üst iç kenarına 2×45° pah (12-11);
+    - yan zarf 10,0 korunur.
+  - Ayşe test planına "yük yüzünde bilezik kaydırma" maddesi girecek.
+  - SD-DD-02 resim kapısı: Deniz v0.2a FEA'dan GEÇER verirse aday.
+- Sonraki adım (12-11 ilk iş): iç duvar pahları (K-68) + K-67 rev 1 uygulanır; zarf 16/11 korunarak (yukarıdaki seçenekler) CAD'de çakışma + zarf kontrolü, Deniz yeniden. Ardından: Deniz CAD-K60 v0.2 + kulak sonucu → gerekirse bindirme/dil boyu. Kerem onayıyla SD-DD-01/02 A3 teknik resim (STEP → TechDraw ya da matplotlib yedek). DD-L8 kurulum animasyonu. Ankraj konsepti Deniz'in sonucuna göre.
 
 ## 2026-12-09 01:30 — EK (2. tur, Selin): DD-L8 v0.1 — K-59 + K-60 modele işlendi (TASLAK, STEP VAR)
 - Görev: Selin 2. tur: K-59 (kaynaklı keskin köşe L, gömme pim, zarf ≤ 16/11) ve K-60 (X üst düğümü H ile hareket eder, yarım lama H'ye özgü takım) modele; montaj, çakışma, STEP, özet, render, web3d yeniden.
