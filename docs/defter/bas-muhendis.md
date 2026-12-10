@@ -4,6 +4,20 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-11 01:40 — Senkron teleskop konsept gecesi: şartname v1.13 §23, referans, çelişki tablosu, Sami'ye 3 seçenek (K-72…K-79), inceleme İ-56…İ-65
+- Görev: Selin (12-11 00:21). Sami 12-10 dört kararı → §23 + konsept ölçütleri; açık çelişkiyi sayısal yaz + Sami'ye ≤ 3 seçenek; çift katlı dorse referans araştırması (kaynaklı); `docs/konsept-senkron.md` sahibi; Emre/Deniz çıktılarında kapı, skor, entegrasyon.
+- Yaptıklarım:
+  - `docs/konsept-senkron.md` iskeleti ilk 10 dk'da (beb2a0a); §1 referans D1–D8 (Ancra Lift-A-Deck II 1 inç kademe / 2200 lb; Vers-A-Deck WLL 3000 lb; Kinedyne K2 çelik pençe + yaylı tetik; Doleco ConnectedDeck tek çekiş, 13 s, < 10 lb, forklift itmesine karşı kilit; allsafe 25 mm ray; Schmitz 600 kg/kiriş 400 kg/palet; US11208028 yaylı döner mandal yuva alt kenarına; US8757944 3 parmaklı yaylı kilit). Bulunamayan: E-track resmi adım, mandal ölçüleri.
+  - Şartname v1.13 §23 (TASLAK): 23.1 geçersizler (K-57, K-64 (1)(2), K-54), 23.2 senkron (Δz ≤ 10, ≤ 250 N TAHMİN), 23.3 ünite ≤ 25 kg (CAD ≤ 23,8), 23.4 kademe (K-79 40/20), 23.5 tık kilit 10 madde (yük altında açılmaz, ölü adam, fail-safe, forklift itmesi, C45 blok diş, 4 diş gövdesi, X/kol boy kilidi), 23.6 zarf + uzun kenar lama (K-78), 23.7 7 kapı + 7 skor ölçütü, 23.8 çelişki [SAMİ].
+  - Çelişki: hepsi birlikte **sağlanamaz** — N1 16/11 teleskop L100×5 S_b 2,30/2,06/1,92/1,83 (H1000…H1750), N2 çelik alt sınır 34,4–38,5 kg. R1 500 kg kazanç 0, R2 H düşürmek RED, R4 Al ince zarfta ≈ 0,6; R5 Al □ 19,5–23,6; R6 DIŞ 60 palet ≈ 21,5–25 kg; R7 İÇ 66 palet yük boyda 1060 ≈ 19–24 kg; R9 DD-L8 53,3 kg.
+  - Sami'ye 3 seçenek (K-77): 1 ★ şartlı DIŞ / 2 İÇ / 3 DD-L8 + senkron bilezik.
+  - K-72…K-79; inceleme `docs/inceleme-2026-12-11.md` (SK-a ŞARTLI, SK-b ELENDİ, SK-c → SK-a alt seçeneği; kalite kapısı: KONSEPT/TASLAK, teknik resim/Ayşe yok); skor tablosu 5 satır; konsept-alternatifleri §5 (A5-1…A5-4); entegrasyon 2026-12-11.
+- Ürettiğim dosyalar: `docs/konsept-senkron.md` (§1, §4, §5), `docs/sartname.md` (v1.13 §23), `docs/kararlar.md` (K-72…K-79), `docs/inceleme-2026-12-11.md`, `docs/skor-tablosu.md`, `docs/konsept-alternatifleri.md` §5, `docs/entegrasyon/2026-12-11.md`, bu defter.
+- Ofis görüşmeleri: Emre — gece hedefi + ölçütler; SORU kademe/dil/yön → K-74 (50 mm, döner kanca, yandan, ters açı); Al □ + iki yerleşim KARAR'ı; Emre köşe-içi varsayımını bildirdi → ikisi paralel; İ-56…İ-60 bulguları; İÇ/DIŞ adlandırması. Deniz — gece hedefi + R0–R5 matrisi; ön okuma doğrulandı (S1 500 kg kazanç 0, S2 çelik alt sınır + LC); K-78 (uzun kenar lama) ve K-79 sorusu → yeniden koşu (V1 1,04 / V2 1,06; 2 diş = karşı iki yüz) + DÜZELTME (pencere 22) → §4 güncellendi.
+- Varsayımlar / TAHMİN'ler: Δz ≤ 10 mm, kaldırma ≤ 250/400 N; CAD eksik kalemler +2–3 kg; İÇ'te yük boyda 1060 / ende 660 (dikdörtgen yük); Al değerleri bellekten; Al maliyet ≈ ×2 €/kg.
+- Açık sorular ve riskler: Sami K-77 (+ Al malzeme, 20 mm kademe); DIŞ katlı 1304 (İ-56); 25 kg payı iki yerleşimde de 0–6 kg; Al ince et çarpma (LC-K1c); pencere köprüsü FEA yok; Ayşe denetimi yok.
+- Sonraki adım: 12-12 Emre İ-56…İ-59 düzeltmesi + Deniz CAD çerçeve/FEA + Elif Al doğrulaması; Sami cevabıyla §23 kesinleştirme ve arayüzler a2.7.
+
 ## 2026-12-10 01:35 — K-64…K-67, şartname v1.12, arayüzler a2.6, DD-L8 v0.2 incelemesi (ŞARTLI), entegrasyon
 - Görev: Selin (12-10 vardiya). Sami kararları cevapsız → varsayılanları işlemek; Emre/Deniz arayüz soruları; SD-DD-01/02 resim kapısı hazırlığı; inceleme + kararlar + skor + entegrasyon + Sami'ye ≤ 3 karar.
 - Yaptıklarım:
