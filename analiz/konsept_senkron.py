@@ -259,6 +259,358 @@ def alt_sinir():
     return rows
 
 
+
+# ================================================================= BÖLÜM 2 — konsept çerçeveleri (cerceve.py)
+def kesit_c(b, t, mat, delik=0.0):
+    s = kutu(b, t, mat, delik)
+    return s
+
+
+def set_modeli(H, mat, sec, X="kilitli", kol="ucgen", travers=True, kesisim=True):
+    """2 ünite seti. Ünite A x = 0, B x = BX; dikmeler y = 0 / BY. Dikme tabanı mafsallı mesnet (köşe kavrama).
+    X: "kilitli" (teleskop boyu mandallı, çekme+basınç), "yok" (serbest kayan X → taşıyıcı değil).
+    kol: "ucgen" (yatay kol üstte dikme tepeleri arası + çapraz kol bir dikmenin altından diğerinin tepesine, her uzun
+         kenarda) | "emre" (Emre 12-11 (a): yarım kollar x 600'de birleşir — yatay A tepesinden, çapraz B altından).
+    travers: kısa uç üst traversi iç dikmelere kaynaklı (rijit)."""
+    E = MAT[mat]["E"]; Gm = MAT[mat]["Gm"]
+    M = C.Model(E=E, Gm=Gm)
+    Lov = 2 * LT_MAX - H
+    z_ek = (H + Lov) / 2      # iç boru bindirme bitişi (üstünde yalnız iç boru)
+    dis, ic, xs, kc, ky, tr = sec["dikme_dis"], sec["dikme_ic"], sec["x"], sec["kol_c"], sec["kol_y"], sec["travers"]
+    dik = {}
+    for u, x in (("A", 0.0), ("B", BX)):
+        for k, y in ((1, 0.0), (2, BY)):
+            zs = sorted(set([0.0, 50.0, 400.0, H / 2, z_ek, H - 30.0, H]))
+            nd = [M.dugum_ekle([x, y, z]) for z in zs]
+            M.sabitle(nd[0], (0, 1, 2))
+            M.sabitle(nd[0], (5,))           # dikme kendi ekseni etrafında dönmesin (burulma tekilliği)
+            for a, b, za, zb in zip(nd[:-1], nd[1:], zs[:-1], zs[1:]):
+                M.cubuk(a, b, dis if zb <= z_ek + 1e-6 else ic, n=2, ad=f"dikme {u}{k}", grup="dikme")
+            dik[(u, k)] = dict(zip(zs, nd))
+    # X (kısa uç düzlemi)
+    xel = []
+    if X == "kilitli":
+        for u in ("A", "B"):
+            a1, a2 = dik[(u, 1)], dik[(u, 2)]
+            p1 = (a1[50.0], a2[H - 30.0]); p2 = (a2[50.0], a1[H - 30.0])
+            if kesisim:
+                c = M.dugum_ekle((M.dugum[p1[0]] + M.dugum[p1[1]]) / 2)
+                M.cubuk(p1[0], c, xs, n=2, ad=f"X {u}1", grup="X", mafsal_i=True)
+                M.cubuk(c, p1[1], xs, n=2, ad=f"X {u}1", grup="X", mafsal_j=True)
+                cm = M.mafsal(c)
+                M.cubuk(p2[0], cm, xs, n=2, ad=f"X {u}2", grup="X", mafsal_i=True)
+                M.cubuk(cm, p2[1], xs, n=2, ad=f"X {u}2", grup="X", mafsal_j=True)
+            else:
+                M.cubuk(p1[0], p1[1], xs, n=4, ad=f"X {u}1", grup="X", mafsal_i=True, mafsal_j=True)
+                M.cubuk(p2[0], p2[1], xs, n=4, ad=f"X {u}2", grup="X", mafsal_i=True, mafsal_j=True)
+    if travers:
+        for u in ("A", "B"):
+            M.cubuk(dik[(u, 1)][H], dik[(u, 2)][H], tr, n=4, ad=f"travers {u}", grup="travers")
+    # uzun kenar kolları
+    if kol == "ucgen":
+        for k, (ua, ub) in ((1, ("A", "B")), (2, ("B", "A"))):
+            M.cubuk(dik[(ua, k)][H - 30.0], dik[(ub, k)][H - 30.0], ky, n=4, ad=f"kol yatay {k}", grup="kol_y",
+                    mafsal_i=True, mafsal_j=True)
+            M.cubuk(dik[(ub, k)][50.0], dik[(ua, k)][H - 30.0], kc, n=4, ad=f"kol çapraz {k}", grup="kol_c",
+                    mafsal_i=True, mafsal_j=True)
+    else:  # Emre (a): yarım kollar ortada birleşir (rijit düğüm, uçlar mafsallı)
+        for k, (ua, ub) in ((1, ("A", "B")), (2, ("B", "A"))):
+            ya = dik[(ua, k)][H - 30.0]; yb = dik[(ub, k)][50.0]
+            xm = BX / 2; y = 0.0 if k == 1 else BY
+            m_ = M.dugum_ekle([xm, y, H - 30.0])
+            M.cubuk(ya, m_, ky, n=2, ad=f"kol yatay {k}", grup="kol_y", mafsal_i=True)
+            M.cubuk(yb, m_, kc, n=4, ad=f"kol çapraz {k}", grup="kol_c", mafsal_i=True)
+    tepe = {key: v[H] for key, v in dik.items()}
+    return M, dik, tepe
+
+
+def lc_set(m, H):
+    """Set yük durumları: (ad, {köşe: Fz düşey aşağı N}, [(köşe, z, Fx, Fy, Mx, My)], gerekli α)."""
+    W = m * G; F4 = 0.5 * W
+    K = [("A", 1), ("A", 2), ("B", 1), ("B", 2)]
+    def eks(ex, ey, fak):
+        out = {}
+        for (u, k) in K:
+            sx = -1 if u == "A" else 1; sy = -1 if k == 1 else 1
+            out[(u, k)] = W / 4 * fak * (1 + sx * 2 * ex / BX + sy * 2 * ey / BY)
+        return out
+    duz = {c: W / 4 for c in K}
+    hG = 750.0   # üst yük ağırlık merkezi başlık üstünde (TAHMİN)
+    L = [
+        ("K3a φK·eks", eks(-200, -133, PHI_K), [], 3.0),
+        ("K2b köşe", {("A", 1): 0.6 * 1.5 * W, ("A", 2): 0.2 * 1.5 * W, ("B", 1): 0.2 * 1.5 * W, ("B", 2): 0.0}, [], 3.0),
+        ("K2c tek ünite", {("A", 1): 0.75 * W, ("A", 2): 0.75 * W, ("B", 1): 0, ("B", 2): 0},
+         [(("A", 1), "H", W * math.sin(math.radians(3)) / 2, 0, 0, 0), (("A", 2), "H", W * math.sin(math.radians(3)) / 2, 0, 0, 0)], 3.0),
+        ("K4y", duz, [(("A", 1), "H", 0, F4, -F4 * Z_BAS, 0)], 3.0),
+        ("K4x", duz, [(("A", 1), "H", F4, 0, 0, F4 * Z_BAS)], 3.0),
+        ("K1a x", duz, [(("A", 1), 400.0, 2500.0, 0, 0, 0)], 2.0),
+        ("K1a y", duz, [(("A", 1), 400.0, 0, 2500.0, 0, 0)], 2.0),
+        ("F3 direk x", eks(-200, -133, 1.0), [(("A", 1), "H2", 1840.0, 0, 0, 0)], 2.0),
+        ("F3 direk y", eks(-200, -133, 1.0), [(("A", 1), "H2", 0, 1840.0, 0, 0)], 2.0),
+    ]
+    for yon in ("x", "y"):
+        aF = 0.25 * W
+        dz = {}
+        for (u, k) in K:
+            s_ = (-1 if u == "A" else 1) if yon == "x" else (-1 if k == 1 else 1)
+            b_ = BX if yon == "x" else BY
+            dz[(u, k)] = W / 4 + s_ * aF * hG / (2 * b_)
+        yat = [(c, "H", aF / 4 if yon == "x" else 0, aF / 4 if yon == "y" else 0, 0, 0) for c in K]
+        L.append((f"F1 0,25g {yon}", dz, yat, 3.0))
+    return L
+
+
+def konsept_kontrol(H, m, mat, sec, **kw):
+    """Her LC: çöz + özdeğer; dikme (Ncr = λ·N), X/kollar (kademeli eleman Ncr) §13.1.4 α. En zayıf noktayı döner."""
+    fy = MAT[mat]["fy"]
+    sonuc = []
+    for ad, dusey, yatay, req in lc_set(m, H):
+        M, dik, tepe = set_modeli(H, mat, sec, **kw)
+        Y = {}
+        for c, F in dusey.items():
+            Y.setdefault(tepe[c], np.zeros(6))[2] -= F
+        for c, z, fx, fy_, mx, my in yatay:
+            zz = H if z == "H" else (H / 2 if z == "H2" else z)
+            nd = dik[c][zz]
+            v = Y.setdefault(nd, np.zeros(6)); v[0] += fx; v[1] += fy_; v[3] += mx; v[4] += my
+        try:
+            r = M.coz(Y)
+            lam = float(M.burkulma(r["N"], 1)[0][0])
+        except Exception as ex:  # mekanizma
+            sonuc.append(dict(lc=ad, hata=str(ex)[:60], alfa_min=0.0)); continue
+        u_tepe = max(np.linalg.norm(M.oteleme(r["u"], n)[:2]) for n in tepe.values())
+        # eleman grupları
+        en = {}
+        for n, e in enumerate(M.eleman):
+            g = e["grup"]; f = r["uc"][n]
+            N = -r["N"][n]  # basınç +
+            Mm = max(math.hypot(f[4], f[5]), math.hypot(f[10], f[11]))
+            key = e["ad"]
+            d = en.setdefault(key, dict(g=g, N=0.0, M=0.0, s=e["s"]))
+            d["N"] = max(d["N"], N); d["M"] = max(d["M"], Mm)
+        amin, kr = 1e9, ""
+        for key, d in en.items():
+            g = d["g"]
+            if g == "dikme":
+                s = sec["dikme_ic_net"]
+                N = d["N"]
+                Lov = 2 * LT_MAX - H
+                e_tot = H / 200 + 0.248 * ((GAP + 0.5 + 0.2 * sec["dikme_dis"]["tnom"]) / Lov) * H
+                Ncr = max(lam, 1e-6) * max(N, 1.0)
+                a = alfa(max(N, 0), d["M"], s, Ncr, e_tot, fy) if N > 0 else fy / max(d["M"] / s["W_net"], 1e-9)
+            elif g in ("X", "kol_c"):
+                Lm = math.hypot(H - 80, BY) if g == "X" else math.hypot(H - 80, BX)
+                oran = 0.5 if (g == "X" and kw.get("kesisim", True)) else 1.0
+                te = teleskop_eleman(sec["x" if g == "X" else "kol_c"], sec["x_ic" if g == "X" else "kol_c_ic"],
+                                     Lm, mat, Lt=1150.0, Lcr_oran=oran)
+                s = sec["x_ic" if g == "X" else "kol_c_ic"]
+                if te is None:
+                    a = 0.0
+                else:
+                    a = alfa(max(d["N"], 0), d["M"], s, te["Ncr"], te["e"], fy) if d["N"] > 0 else \
+                        fy / max((abs(d["N"]) / s["A_net"] + d["M"] / s["W_net"]), 1e-9)
+            else:
+                s = d["s"]; Lm = BX if g == "kol_y" else BY
+                Ncr = math.pi ** 2 * MAT[mat]["E"] * s["Iy"] / Lm ** 2
+                a = alfa(max(d["N"], 0), d["M"], s, Ncr, Lm / 200, fy) if d["N"] > 0 else fy / max(d["M"] / s["W_net"] + abs(d["N"]) / s["A_net"], 1e-9)
+            a = min(a, lam) if g == "dikme" else a
+            if a / req < amin:
+                amin, kr = a / req, f"{key} (α {a:.2f}, N {d['N']/1e3:.1f} kN, M {d['M']/1e6:.2f} kN·m)"
+        sonuc.append(dict(lc=ad, lam=round(lam, 2), oran=round(amin, 3), kritik=kr, u_tepe=round(u_tepe, 1)))
+    return sonuc
+
+
+def kesit_seti(mat, d=(65, 3), x=(45, 2), kc=(55, 2.5), ky=(35, 2), tr=(40, 2)):
+    dd = kutu(*d, mat)
+    S = dict(dikme_dis=dd, dikme_ic=ic_boru(dd, mat, 0.0), dikme_ic_net=ic_boru(dd, mat, D_DELIK),
+             x=kutu(*x, mat), kol_c=kutu(*kc, mat), kol_y=kutu(*ky, mat), travers=kutu(*tr, mat))
+    S["x_ic"] = ic_boru(S["x"], mat, D_DELIK); S["kol_c_ic"] = ic_boru(S["kol_c"], mat, D_DELIK)
+    return S
+
+
+def kutle_seti(S, H):
+    kg = 2 * (S["dikme_dis"]["kg_m"] + S["dikme_ic"]["kg_m"]) * LT_MAX / 1000
+    kg += 2 * (S["x"]["kg_m"] + S["x_ic"]["kg_m"]) * 1.15
+    kg += (S["kol_c"]["kg_m"] + S["kol_c_ic"]["kg_m"]) * 1.15 + S["kol_y"]["kg_m"] * BX / 1000
+    kg += S["travers"]["kg_m"] * BY / 1000
+    return kg
+
+
+def konsept(m=750):
+    out = {}
+    durumlar = {
+        "a-Al □ kilitli X + travers + üçgen kol": dict(mat="6082-T6", S=kesit_seti("6082-T6"), kw=dict(X="kilitli", kol="ucgen")),
+        "a-Al □ serbest kayan X (mandalsız) + travers": dict(mat="6082-T6", S=kesit_seti("6082-T6"), kw=dict(X="yok", kol="ucgen")),
+        "a-Al □ kilitli X + Emre yarım kollar (x 600 düğüm)": dict(mat="6082-T6", S=kesit_seti("6082-T6"), kw=dict(X="kilitli", kol="emre")),
+        "a-Al □ kilitli X, kesişim pimsiz": dict(mat="6082-T6", S=kesit_seti("6082-T6"), kw=dict(X="kilitli", kol="ucgen", kesisim=False)),
+        "a-S350 □ (60×1,75) kilitli X": dict(mat="S350GD", S=kesit_seti("S350GD", d=(60, 1.75), x=(35, 1.5), kc=(50, 1.5), ky=(35, 1.5), tr=(40, 1.5)),
+                                              kw=dict(X="kilitli", kol="ucgen")),
+    }
+    for ad, D in durumlar.items():
+        for H in (1000, 1750):
+            res = konsept_kontrol(H, m, D["mat"], D["S"], **D["kw"])
+            ok = [r for r in res if "hata" not in r]
+            w = min(ok, key=lambda r: r["oran"]) if ok else None
+            lmin = min((r["lam"] for r in ok), default=0)
+            kg = kutle_seti(D["S"], H) + M_EK[D["mat"]]
+            out[f"{ad} H{H}"] = dict(H=H, kg_unite=round(kg, 1), oran_min=w["oran"] if w else 0, en_zayif=w, lam_min=lmin,
+                                     tum=res)
+            print(f"{ad:<52} H{H}: oran_min {w['oran'] if w else 0:.2f} [{w['lc'] if w else '-'}: {w['kritik'] if w else ''}] "
+                  f"λ_min {lmin:.2f}  ünite ≈ {kg:.1f} kg")
+    return out
+
+
+
+# ================================================================= (b) makas / pantograf  ve  (c) halat-tambur
+def makas(m=750, n=3, Lb=811.5, b=50.0, t=6.0, mat="S350GD"):
+    """Emre (b): kısa uç düzleminde n katlı makas, lama b×t, pim-pim Lb. Alt kızak pawl ile kilitli.
+    Düzlem içi: cerceve.py 2B (x serbestlikleri tutulu); düzlem dışı: zayıf eksen Ncr el hesabı.
+    Kızak kuvveti (sanal iş): F = P·n·w/h."""
+    W = m * G; fy = MAT[mat]["fy"]; E = MAT[mat]["E"]
+    s = dict(b=b, t=t, A=b * t, Iy=b * t ** 3 / 12, Iz=t * b ** 3 / 12, J=b * t ** 3 / 3, W=t * b * b / 6,
+             A_net=(b - 13) * t, W_net=t * (b * b - 13 ** 2) / 6, kg_m=b * t * MAT[mat]["rho"] * 1000)
+    s_ip = dict(s, Iy=s["Iz"])  # düzlem içi rijitlik (x tutulu olduğu için Iy/Iz yalnız düzlem içinde anlamlı)
+    out = []
+    for H in (1000, 1250, 1500, 1750):
+        h = H / n
+        if h >= Lb:
+            out.append(dict(H=H, hata="h ≥ çubuk boyu")); continue
+        w = math.sqrt(Lb ** 2 - h ** 2)
+        M = C.Model(E=E, Gm=MAT[mat]["Gm"])
+        sol = [M.dugum_ekle([0, 0, k * h]) for k in range(n + 1)]
+        sag = [M.dugum_ekle([0, w, k * h]) for k in range(n + 1)]
+        for k in range(n):
+            c = M.dugum_ekle([0, w / 2, (k + 0.5) * h])
+            M.cubuk(sol[k], c, s_ip, n=2, grup="makas", ad=f"k{k}a", mafsal_i=True, ref=np.array([1.0, 0, 0]))
+            M.cubuk(c, sag[k + 1], s_ip, n=2, grup="makas", ad=f"k{k}a", mafsal_j=True, ref=np.array([1.0, 0, 0]))
+            cm = M.mafsal(c)
+            M.cubuk(sag[k], cm, s_ip, n=2, grup="makas", ad=f"k{k}b", mafsal_i=True, ref=np.array([1.0, 0, 0]))
+            M.cubuk(cm, sol[k + 1], s_ip, n=2, grup="makas", ad=f"k{k}b", mafsal_j=True, ref=np.array([1.0, 0, 0]))
+        for nd in range(len(M.dugum)):
+            M.sabitle(nd, (0, 4, 5))        # düzlem dışı + düzlem dışı dönmeler tutulu (2B)
+        M.sabitle(sol[0], (0, 1, 2)); M.sabitle(sag[0], (0, 1, 2))   # sabit mafsal + kilitli kızak
+        res = {}
+        for ad, P in (("statik W/2", W / 2), ("K2c 1,5W", 1.5 * W), ("K3a köşe çifti", W / 4 * PHI_K * (FE + 1.0))):
+            Y = {sol[n]: np.array([0, 0, -P / 2, 0, 0, 0.0]), sag[n]: np.array([0, 0, -P / 2, 0, 0, 0.0])}
+            r = M.coz(Y)
+            Nmax = float(max(-r["N"])); Mmax = float(max(max(abs(f[3]), abs(f[9])) for f in r["uc"]))  # düzlem içi moment (yerel x etrafında değil) — aşağıda ayrıca
+            Mip = float(max(max(math.hypot(f[4], f[5]), math.hypot(f[10], f[11])) for f in r["uc"]))
+            F_kizak = P * n * w / h
+            # düzlem dışı burkulma: yarım çubuk (kesişim pimi düzlem dışını tutarsa) ve tam çubuk
+            Ncr_dis_yarim = math.pi ** 2 * E * s["Iy"] / (Lb / 2) ** 2
+            Ncr_dis_tam = math.pi ** 2 * E * s["Iy"] / Lb ** 2
+            sd = dict(A_net=s["A_net"], W_net=s["W_net"])
+            a_ip = alfa(Nmax, Mip, sd, math.pi ** 2 * E * s["Iz"] / (Lb / 2) ** 2, Lb / 2 / 200, fy)
+            sw = dict(A_net=s["A_net"], W_net=(b - 13) * t * t / 6)
+            a_oop_y = alfa(Nmax, 0.0, sw, Ncr_dis_yarim, Lb / 2 / 200, fy)
+            a_oop_t = alfa(Nmax, 0.0, sw, Ncr_dis_tam, Lb / 200, fy)
+            res[ad] = dict(P_kN=round(P / 1e3, 2), F_kizak_kN=round(F_kizak / 1e3, 1), N_max_kN=round(Nmax / 1e3, 1),
+                           M_ip_kNm=round(Mip / 1e6, 3), S_ic=round(a_ip, 2), S_b_dis_yarim=round(a_oop_y, 2),
+                           S_b_dis_tam=round(a_oop_t, 2), Ncr_dis_yarim_kN=round(Ncr_dis_yarim / 1e3, 1))
+        out.append(dict(H=H, h=round(h), w=round(w), aci_deg=round(math.degrees(math.atan2(h, w)), 1),
+                        kg_cubuklar_unite=round(2 * n * Lb / 1000 * s["kg_m"], 2), lc=res))
+    return out
+
+
+def makas_gerekli(m=750, n=3, Lb=811.5, H=1000, mat="6082-T6"):
+    """Makas çubuğu için S_b ≥ 3 sağlayan en hafif □ kesit (düzlem dışı tam boy, iyimser: eğilme yok) — kütle alt sınırı."""
+    W = m * G; h = H / n; w = math.sqrt(Lb ** 2 - h ** 2)
+    P = W / 4 * PHI_K * (FE + 1.0)
+    # çubuk eksenel kuvveti alt sınırı: kızak kuvveti F = P·n·w/h, iki çubuk paylaşır, çubuk doğrultusuna izdüşüm
+    N = P * n * w / h / 2 / (w / Lb)
+    best = None
+    for b, t in adaylar(mat):
+        s = kutu(b, t, mat, 13.0)
+        a = alfa(N, 0.0, s, math.pi ** 2 * MAT[mat]["E"] * s["Iy"] / Lb ** 2, Lb / 200, MAT[mat]["fy"])
+        kg = 2 * n * Lb / 1000 * s["kg_m"]
+        if a >= 3.0 and (best is None or kg < best[2]):
+            best = (s["ad"], round(a, 2), round(kg, 2))
+    return dict(H=H, N_cubuk_kN=round(N / 1e3, 1), en_hafif=best)
+
+
+def halat(m=750):
+    """Emre (c): iç L halatla asılı, Ø5 halat, makara z 926, alt mil Ø16×2, tambur Ø40, tek pawl."""
+    W = m * G
+    F_kose = W / 4 * PHI_K * FE                      # K3a en yüklü köşe
+    F_unite = W / 4 * PHI_K * (FE + 1.0)             # aynı ünitenin iki köşesi
+    MBL = 15.5e3   # Ø5 6×19 IWRC, 1770 sınıfı ≈ 15–16 kN (TAHMİN, katalog değeri DOĞRULANMADI)
+    r_t = 20.0
+    T = F_unite * r_t                                # mil burulması (iki tambur ortak milde, pawl ucunda)
+    def Wt(D, t):
+        d = D - 2 * t
+        return math.pi * (D ** 4 - d ** 4) / (16 * D)
+    tau_y = 350 / math.sqrt(3)
+    mil = {f"Ø{D}×{t}": round(tau_y / (T / Wt(D, t)), 2) for D, t in ((16, 2), (25, 2.5), (30, 3), (40, 3))}
+    # pawl: 6 dişli çark, taban dairesi Ø ≈ 60 (TAHMİN) → diş kuvveti T / 30
+    F_pawl = T / 30.0
+    return dict(F_kose_kN=round(F_kose / 1e3, 1), F_unite_kN=round(F_unite / 1e3, 1),
+                S_halat_tek=round(MBL / F_kose, 2), not_halat="halat (f_u modu) için §13.0-G2 S ≥ 2,5; kaldırma halatlarında yaygın ≥ 5",
+                T_mil_Nm=round(T / 1e3), S_mil_burulma=mil, F_pawl_kN=round(F_pawl / 1e3, 1),
+                uzama_halat_mm=round(F_kose * 2 * 1900 / (0.55 * 19.6 * 100e3), 1))   # Ø5 metalik alan ≈ 0,55·19,6 = 10,8 mm², E_halat ≈ 100 GPa, halat boyu ≈ 2 × 1900 (TAHMİN)
+
+
+# ================================================================= BÖLÜM 3 — mandal dişi
+def mandal(m=750, t_al=3.0, b_dis=22.0):
+    """Yaylı mandal dişi: dikme eksenel kuvvetinin tamamı (teleskop eklemi) dişten geçer.
+    Diş: dış boru üst bileziğinde (çelik yuva) yataklı, iç borunun penceresine girer. Kol a = t_dış + boşluk + t_iç/2.
+    Pencere köprüsü (iç boru, Al): ezilme EN 1999-1-8 / 1993-1-8 Tablo 3.4 biçimi F_b = 2,5·α_b·f_u·b·t, α_b = e1/(3·h_w)
+    (dikdörtgen pencereye uyarlama, TAHMİN) ve köprü kesme-sökülmesi V = 2·e1·t·f_u/√3; f_u modları /1,25 (G2).
+    Köprü kuralı p ≥ 2,2·h_w (EN 1993-1-8 Tablo 3.3 p1 ≥ 2,2·d0; Al için aynı kabul, DOĞRULANMALI)."""
+    W = m * G
+    yukler = {
+        "K3a köşe (φK 3,65 × eks 1,70)": W / 4 * PHI_K * FE,
+        "Kaçırma: traversle bağlı iki dikmede tek mandal taşır (K3a ünite)": W / 4 * PHI_K * (FE + 1.0),
+        "K2b köşe 0,6·1,5W": 0.6 * 1.5 * W,
+    }
+    fu_al = MAT["6082-T6"]["fu"]
+    out = dict(yukler_kN={k: round(v / 1e3, 1) for k, v in yukler.items()})
+    # kaçırma → bir sonraki dişe kayma: düşme h = p, φ = 1 + √(1 + 2h/δ_st), δ_st 5 mm (§14.4 TAHMİN)
+    out["kayma_phi"] = {f"p {p}": round(1 + math.sqrt(1 + 2 * p / 5.0), 2) for p in (10, 15, 25, 30, 50)}
+    rows = []
+    for p in (25, 30, 40, 50):
+        for hw in (10, 12, 14):
+            if p < 2.2 * hw:
+                continue
+            e1 = p - hw
+            for t in (2.5, 3.0, 4.0):
+                for nd in (1, 2):
+                    ab = min(e1 / (3 * hw), 1.0)
+                    Fb = nd * 2.5 * ab * fu_al * b_dis * t / 1.25
+                    Vs = nd * 2 * e1 * t * fu_al / math.sqrt(3) / 1.25
+                    F = yukler["K3a köşe (φK 3,65 × eks 1,70)"]; Fk = yukler["Kaçırma: traversle bağlı iki dikmede tek mandal taşır (K3a ünite)"]
+                    rows.append(dict(p=p, h_w=hw, t_al=t, dis_sayisi=nd, S_ezilme=round(Fb / F, 2), S_kopma=round(Vs / F, 2),
+                                     S_kacirma=round(min(Fb, Vs) / Fk, 2), gecer=min(Fb, Vs) / F >= 2.0))
+    out["kopru"] = rows
+    # diş (çelik): kesme + eğilme; kol a
+    disler = []
+    for ad, (b, s_, fy_, fu_) in {"yaprak yay 20×2,5 (yük taşıyan)": (20, 2.5, 1100, 1500),
+                                  "yaprak yay 20×4": (20, 4.0, 1100, 1500),
+                                  "blok diş 22×10 C45 QT": (22, 10, 430, 650),
+                                  "blok diş 22×12 C45 QT": (22, 12, 430, 650)}.items():
+        a_kol = 3.0 + 0.5 + 1.5 + 1.0    # t_dış + boşluk + t_iç/2 + yuva payı (TAHMİN)
+        for lad, F in yukler.items():
+            if not lad.startswith("K3a"):
+                continue
+            tau = F / (b * s_)
+            sig = F * a_kol / (b * s_ ** 2 / 6)
+            disler.append(dict(dis=ad, S_kesme=round(fu_ / math.sqrt(3) / 1.25 / tau, 2), S_egilme=round(fy_ / sig, 2)))
+    out["dis"] = disler
+    return out
+
+
+def bx_duyarlilik(m=750):
+    """Kerem: dikmeler uçta dışarıda → BX ≈ 1200 + 2·35 (TAHMİN 1270), BY aynı."""
+    global BX
+    eski = BX; out = {}
+    for bx in (1150.0, 1270.0):
+        BX = bx
+        r = konsept_kontrol(1750, m, "6082-T6", kesit_seti("6082-T6"), X="kilitli", kol="ucgen")
+        w = min(r, key=lambda q: q["oran"])
+        out[f"BX {bx:.0f}"] = dict(oran_min=w["oran"], lc=w["lc"], kritik=w["kritik"], lam_min=min(q["lam"] for q in r))
+    BX = eski
+    return out
+
+
 if __name__ == "__main__":
     ne = sys.argv[1] if len(sys.argv) > 1 else "alt"
     res = {}
@@ -274,4 +626,12 @@ if __name__ == "__main__":
             print(f"{r['senaryo'][:4]} {r['mat']:<17} H{r['H']} {r['m']:>3} kg → ünite {r['kg']:5.1f} kg {'≤25' if r['gecer'] else '>25'} | "
                   f"dikme {r['dikme']['kesit']} {r['dikme']['kg']} ({r['dikme']['kritik']}) | X {r['x']['kesit']} {r['x']['kg']} "
                   f"({r['x']['kritik']}) | kolÇ {r['kol_c']['kesit']} {r['kol_c']['kg']} | kolY {r['kol_y']['kesit']} {r['kol_y']['kg']}")
+    if ne in ("konsept", "hepsi"):
+        res["konsept"] = konsept()
+    if ne in ("diger", "hepsi"):
+        res["makas"] = makas(); res["makas_Al_gerekli"] = [makas_gerekli(H=h) for h in (1000, 1750)]
+        res["halat"] = halat(); res["mandal"] = mandal(); res["bx_duyarlilik"] = bx_duyarlilik()
+        print(json.dumps({k: res[k] for k in ("makas", "makas_Al_gerekli", "halat", "bx_duyarlilik")}, ensure_ascii=False, indent=0, default=float))
+        md = res["mandal"]; print(md["yukler_kN"], md["kayma_phi"]); [print(d) for d in md["dis"]]
+        [print(r) for r in md["kopru"] if r["t_al"] == 3.0]
     json.dump(res, open(p, "w"), ensure_ascii=False, indent=1, default=float)
