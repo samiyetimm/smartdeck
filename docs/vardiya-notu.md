@@ -1,5 +1,21 @@
 # Vardiya Notu
 
+## 2026-12-10 sabah (canlı) — SAMİ KARARLARI: SENKRON TELESKOPİK MEKANİZMA (kararlar.md son 5 satır, bağlayıcı)
+- **Bütün elemanlar teleskopik ve birbirine bağlı:** ünitenin bir tarafı yukarı çekilince diğer taraf ve X'ler eş zamanlı uzar/kısalır. K-64 (1) "teleskop yok" ve (2) "4 kademe + lama takımı" geri alındı.
+- **Ünite ≤ 25 kg toplam**, set = 2 ünite, tek personel kurar (S-a/K-54 değişti).
+- **Kilit:** açarken kademede kendiliğinden "tık" (yaylı mandal); kapatırken mandala basılı tutup indirme. Ayrı pim işlemi yok.
+- **Yükseklik:** çift katlı dorse ara kat mekanizması gibi aşağı-yukarı, sık kademe.
+- DD-L8 detay işleri BEKLEMEDE (orta ek, K-67 rev 2, SD-DD-02 resmi). Ankraj sorusu (rapor-12-10 karar 1) yeni konsepte taşınır.
+
+### Bu gece (12-11 00:21) ilk iş — senkron mekanizma KONSEPT gecesi (Kerem + Emre + Deniz aynı anda; Elif kısa kütle girdisi gerekirse)
+1. **Kerem:** şartname §23 taslağı (5 Sami kararı) + konsept değerlendirme ölçütleri; açık çelişkiyi sayısal yaz: teleskop + ≤ 25 kg + kenara kadar yük + 66 palet (zarf 16/11). Hangi şart esnerse ne kazanılır (Sami'ye seçenek).
+2. **Emre:** en az 3 senkron konsept, kaba build123d kinematik model + açık/katlı/ara poz: (a) üst kiriş bağlantılı teleskop dikme + serbest kayan teleskop X + yaylı mandal kademesi; (b) makas (X orta mafsallı); (c) senkron halat/zincir/mil. Her biri: tek kişinin bir tarafı çekmesiyle hareket, mandal "tık" + bas-tut-indir detayı, katlı boy/hacim, zarf.
+3. **Deniz:** her konsept için kaba burkulma/kütle (H1750 750 kg, S_b ≥ 3,0) ve ≤ 25 kg ünite için gereken malzeme (çelik / Al 6082-T6); mandal/kademe dişi kaba yük kontrolü.
+4. Referans araştırması (TAHMİN yazma): çift katlı dorse ara kat sistemlerinde ray kademe adımı ve kilit tipi — kaynaklı (Kerem ya da Emre, web).
+5. Çıktı: `docs/konsept-senkron.md` (artı/eksi tablosu, skor tablosu satırları) + renderlar → Sami seçer. Sabah raporunda karar maddesi.
+
+---
+
 ## 2026-12-10 00:21 vardiyası — yapıldı
 - Ofis: Kerem ‖ Emre ‖ Deniz aynı anda (tek dalga), aralarında doğrudan yazıştılar (v0.2 → v0.2a → v0.2b aynı gece). Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ.
 - Emre: DD-L8 v0.2b (53,29 kg, katlı 84,0 L / 1136, zarf 14,5/10,0, çakışma 0, STEP). Renderlar v0.2 halinde.
