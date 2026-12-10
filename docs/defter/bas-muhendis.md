@@ -4,6 +4,21 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-10 01:35 — K-64…K-67, şartname v1.12, arayüzler a2.6, DD-L8 v0.2 incelemesi (ŞARTLI), entegrasyon
+- Görev: Selin (12-10 vardiya). Sami kararları cevapsız → varsayılanları işlemek; Emre/Deniz arayüz soruları; SD-DD-01/02 resim kapısı hazırlığı; inceleme + kararlar + skor + entegrasyon + Sami'ye ≤ 3 karar.
+- Yaptıklarım:
+  - K-64 varsayılan (teleskop yok, 4 kademe H1000/1250/1500/1750 + 4 konumlu bilezik delik kolonu, katlı ≤ 1150), şartname v1.12 §22.8.
+  - K-65: zarf 16/11 (14/9 mesajım hataydı), SD-DD-06 çıkar, kelepçe/cıvata RED, ankraj yolu açık; arayüzler a2.6 §6.7 (uzun kenar açıklığı z −122…−22).
+  - K-66: alt düğüm z −25, bilezik yarığı, ped kulağı, UB yatay pim; kaçıklık 71,05/70,05 → Deniz S_b ≥ 3,42 ile KABUL.
+  - K-67 + rev 2: λ_sis + S_b birlikte; UB kulak t8 + e1 20 (UB-02 çatal/iç kutu); lama ucu kısa uçta pul, uzun 30×5; ankrajsız çözüm yok.
+  - İnceleme `docs/inceleme-2026-12-10.md`: resim kapısı hazırlığı (§1), kalite kapısı (TASLAK), İ-46…İ-54; sonuç **ŞARTLI** (çerçeve GEÇER S_b 3,42/4,03/3,72/3,50, λ_sis ≥ 5,2; İ-50 ankraj KRİTİK).
+  - Skor tablosu DD-L8 v0.2 birleştirme satırı; `docs/entegrasyon/2026-12-10.md` (Sami 2 karar: ankraj ★ (a) kanca; K-64 onayı).
+- Ürettiğim dosyalar: `docs/sartname.md`, `docs/kararlar.md`, `docs/arayuzler.md`, `docs/inceleme-2026-12-10.md`, `docs/skor-tablosu.md`, `docs/entegrasyon/2026-12-10.md`, bu defter.
+- Ofis görüşmeleri: Emre — gece hedefi, K-64; ACİL K-62↔K-61 → K-65; zarf sorusu → 16/11; v0.2 onayları → K-66; kulak/pul zarf uyarısı → K-67 rev 1 (sonra inceleme ile rev 2, Emre defterindeki rev 1'in yerine geçer). Deniz — gece hedefi, K-64; ankrajsız çözüm sorusu → yok (S_dev 0,47); λ_sis 2,42 sorusu → Kg çift sayımı, düzeltildi 5,2; kulak/lama/ankraj → K-67; rev 2 bildirildi.
+- Varsayımlar / TAHMİN'ler: uzun lama 30×5 ezilme ≈ 3,1 / yan ≈ 2,6 (t ölçeklemesi); kütle +≈ 2 kg; kanca seçeneğinde çatal açıklığın ortasından girer; ahşap lif dik ≈ 3 MPa (Emre).
+- Açık sorular ve riskler: ankraj (Sami); orta ek + bilezik FEA (Deniz gece sonunda koşuyordu); UB-02 kulak zarfı; K-64 onayı; T-14.1 DD-L8 mekanizması; Ayşe denetimi yok.
+- Sonraki adım: 12-11 SD-DD-02 resim kapısı (orta ek FEA GEÇER ise), K-67 rev 2 modeli incelemesi, ankraj kararı → DL-2 rev 3.
+
 ## 2026-12-09 03:00 — DD-L8 inceleme (İ-35…İ-45), K-58…K-62, şartname v1.11a, arayüzler a2.5c, skor, entegrasyon
 - Görev: Selin (12-09 vardiya, aşama 2). Emre DD-L8 CAD + Deniz çerçeve incelemesi, gece içi KARAR'lar, skor tablosu, entegrasyon.
 - Yaptıklarım:
