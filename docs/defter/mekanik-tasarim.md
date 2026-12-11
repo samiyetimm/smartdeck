@@ -4,6 +4,69 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-12 01:00 — SK-a İÇ R4 (sürgü mandal, □75/□68×4, eksik kalemler) + ilk A3 teknik resim SD-SK-MN-00 (build123d, STEP VAR)
+- Görev: Selin (12-12 00:21). SK-a İÇ R4: K-79 kademe, K-80 sürgü mandal, dikme □75×3, İ-59 eksik kalemler; kütle/katlı/zarf/çakışma; STEP + render; sürgü mandal grubu için ilk A3 teknik resim; Deniz'e geometri, Kerem'e BİLGİ; web3d.
+- Yaptıklarım:
+  - **Model R4** (`_ks.py` blok yeniden yazıldı, `SK_a.py`, `calistir.py`):
+    - Dikme Al 6082-T6 dış □75×3 (z 8…948), iç □68×4 (L 960, K-85), boşluk 0,5/taraf, bindirme 166; Al köşe r_o = t (EN 755-9 extrüzyon).
+    - Sürgü mandal grubu SD-SK-MN-00: bilezik t4 H70 + flanş t5 (dış boru alnına oturur); köşe başına 4 sürgü C45 22×16, burun 11,3, pah 3×45°, yük yüzü düz; strok 5 (burun s 12,5 / geri 7,5); −x kılavuz 12 (yatak 7+4 = 11, K-83), +x kılavuz 33 + uzun sürgü (MN-01L/03L); kılavuz üst et 12 (K-84); her sürgüde kendi yayı (Ø6 delik + Ø3 tapa pimi, bağımsız); sütunlar ±15 (K-87); ET-01 gösterge penceresi 20×18 + iç □ renk şeritleri.
+    - **R3 hatası düzeltildi:** R3'te sürgünün altı boştu (bilezik penceresi 22 yüksek), yük yolu yalnız kılavuz kaynağındaydı. R4: bilezik penceresi 22,2×16,2 yük yatağı, dış Al pencere +1/taraf.
+    - Kademe K-79: pencere 24×11,5 (K-84), adım 40, sıra B 20 kaydırmalı, ızgara 1010…1750; en üst pencere travers kaynağından 58 (≥ 30).
+    - Sürgü grubu dış üst −24'e indi (H1010'da X üst ucu −x kılavuzunu kesiyordu; şimdi 1,5 açık).
+    - Eksik kalemler kaba: taban pençesi SD-SK-AY-01 (üst tahta alın yüzü, z −22…8), üst başlık pençesi DK-07, bowden statik yolu MN-06 (bilezik y0 → z −7 uç bandı → bilezik y800; H'den bağımsız) + terazi + tetik MN-08 (TR-03 iptal, K-87), uç tapaları TP-01/02, X lama 34×3.
+    - Çapraz kol alt düğüm z 40 → 18 (K-87 a; Deniz bindirme 141 ile S_b 3,19 GEÇER, K-88).
+  - **Sonuçlar (modelden):**
+    - Ünite **21,45 kg** (Al 11,66); hâlâ eksik ≈ 0,8–1,2 (TAHMİN) → ≈ 22,5 ≤ 23,8 ✓.
+    - Katlı 172 × 820,5 × 1149,4 = **162,2 L**, en uzun **1149,4 ✓** (R3 135 L: +27 L, +x kılavuz 33 ve kol katlama yeri kaydı).
+    - Zarf uç **16,0** / yan **10,5** ✓ (66 palet); çatal açıklığı ihlali 0; yük zarfı köşe kolonu 7,4 L (seçenek 2 bedeli; +x kılavuzlar).
+    - Çakışma **0** (H1750, H1010, katlı); pim/yay–delik temasları ayrı (18).
+  - **Teknik resim** `SD-SK-MN-00_teknik_resim.pdf` (2 sayfa A3, ISO 5457/7200, birinci açı):
+    - S1: grup 1:1 ön/sol/üst + A–A 2:1 kesit (kilitli), balon 1–7, parça listesi (kütleler modelden, grup 1,293 kg), notlar, kritik toleranslar (sürgü h11, bilezik penceresi +0,1/0, sütun ±15 ±0,1, burun s 12,5/7,5 ±0,1, burun 11,3 0/−0,1, yük yüzü ⊥ 0,05, teleskop 0,5/min 0,25), izometrik.
+    - S2: MN-01 C–C/üst/sol 3:1 tam ölçülü, MN-03 2:1, B–B 2:1 (geri çekik, pay ≥ 1,0), varyant tablosu (01L/03L/02/07), bilezik delik/pencere tablosu, notlar.
+    - "Kontrol eden" boş (Kerem), durum "denetim bekliyor".
+    - Öz kontrol (CLAUDE.md B): çerçeve ✓, antet ✓, ≥ 3 görünüş + kesit ✓, ölçüler (sürgü, kılavuz) ✓, ISO 2768-mK ✓, kritik toleranslar ✓, balon + liste ✓.
+    - **Etiket: TASLAK — eksik:** DK-03 bilezik ayrı parça resmi, ISO 2553 kaynak sembolleri (yalnız notta), perçin delikleri (AÇIK).
+  - web3d: `python3 cad/web3d.py --varyant SK-a --yer A` → `cad/cikti/web3d/SK-a-IC/{H1000(=H1010),H1750,katli,model}.json`. GLB'ler trimesh ile açıldı (190/190/73 geometri). SK-a kurulum animasyonu yok, üretilmedi.
+  - Skor tablosuna R4 satırı eklendi.
+- Ürettiğim dosyalar:
+  - `cad/konsept_senkron/_ks.py`, `SK_a.py`, `calistir.py`
+  - `cad/resim_SK_MN.py`
+  - `cad/cikti/SK-a/A/{ozet.json, SK-a_A_H1750_izo.png, SK-a_A_katli_izo.png, SK-a_A_mandal_yakin.png}`
+  - `cad/cikti/SK-a/A/step/{SK-a_A_set_H1750, SK-a_A_set_H1010, SK-a_A_unite_katli}.step` (eski R3 H1000.step silindi)
+  - `cad/cikti/SK-a/A/resim/{SD-SK-MN-00_teknik_resim.pdf, SD-SK-MN-00_s1.png, _s2.png}`
+  - `cad/cikti/web3d/SK-a-IC/*.json`, `docs/skor-tablosu.md`
+- Ofis görüşmeleri:
+  - **Deniz:**
+    - □75×3/□68×3 teyidi → evet (bindirme ≥ 160 kalsın).
+    - Sürgü el hesabı: kılavuz üst RED (t ≥ 12) → uygulandı. Aynı yüzde iki sütun çift arızada RED → □68×4 + ±15 ile GEÇER.
+    - R4 geometrisini gönderdim → hepsi GEÇER (sürgü 9,44/8,73, bilezik −x 4,48, kılavuz üst 7,65, Al pencere 5,79, köprü 2,89/1,82, çerçeve S_b 3,19).
+    - Yatay kol uç ofsetini düzelttim: dx 63,5 / dy 15,5 → Deniz S_b 3,22.
+  - **Kerem:**
+    - Kılavuz 33 uç bandında sığmıyor → K-83: −x yatak ≥ 11 + bilezik yatağı, +x 33.
+    - K-84: t4, pencere 11,5, burun 11,3, kılavuz üst 12.
+    - −y yatak 6–8 < 11 olduğunu bildirdim → K-85: □68×4, ±x düzen.
+    - K-86 ±14 → ±15 önerdim → K-87 ±15 kabul; z 18; AY-01 numarası; TR-03 iptal, tetik MN-08.
+    - K-88: z 18 kesin.
+    - Parça numaraları a2.7 (SD-SK-*).
+- Varsayımlar / TAHMİN'ler:
+  - Yay MN-07 (d 0,7, Dm 4,8, k ≈ 4,7 N/mm).
+  - Bowden statik yolu ve tetik yeri (ergonomi Zeynep).
+  - Pençe derinliği 22.
+  - Al köşe radyüsü r_o = t (Deniz r_o 6 aldı; ≤ 6 olduğu sürece köprü sonucu geçerli).
+  - Renk şeridi düzeni (5 kademede bir renk).
+  - Kalan eksik kütle +0,8–1,2.
+- Açık sorular ve riskler:
+  - Bilezik → Al dış boru kalkma bağlantısı (perçin ≥ 2 Ø6, TAHMİN; kalkma kuvveti hesaplanmadı).
+  - Al–çelik yalıtım (İ-64).
+  - Bowden "terazi" mekanizması (4 sürgüyü tek telle çeker; +x kuyrukları palet içinde) detaylanmadı.
+  - Yük zarfı köşe kolonu 5,15 → 7,4 L büyüdü (+x kılavuz 33) → Sami'nin seçenek 2 bedeline eklenmeli.
+  - Yatay kol tek parça (K-81) Sami bilgisi bekliyor.
+  - DIŞ (B) yerleşimi R4 parametreleriyle çalıştırılmadı (px −78 ayarlı, kontrol edilmedi).
+- Sonraki adım:
+  - DK-03 bilezik parça resmi + kaynak sembolleri → SD-SK-MN-00 "çizim"e yükselsin; Kerem kontrolü, Ayşe denetimi.
+  - Bowden terazisi ve tetik mekanizması geometrisi.
+  - Kurulum ara pozu (ikinci palet iniyor) SK-a için.
+
 ## 2026-12-11 01:20 — Senkron teleskop konseptleri SK-a/b/c (build123d, KONSEPT/TASLAK, STEP VAR)
 - Görev: Selin (12-11 vardiyası). En az 3 senkron teleskopik konsept; kaba katı model, ünite + EUR palet, 3 poz; renderlar ve karşılaştırma PNG'si; geometri erken Deniz'e; konsept-senkron §2; isteğe bağlı web3d.
 - Yaptıklarım:
