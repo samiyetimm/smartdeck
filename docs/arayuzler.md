@@ -385,6 +385,7 @@ Eksik kalemler (İ-59, Emre R4'te modele girer): MN-06 bowden, MN-07 yaylar, pim
 | SK-4a | K-84 değişiklikleri | — | Bilezik DK-03 **t4**; iç boru pencere **24 +0,2/0 × 11,5 +0,2/0**; −x kılavuz üst parçası t ≥ 12 / dolu blok, boşluk ≤ 1,5; SK-2 bağlantı kapasitesi ≥ 22,8 kN/köşe. SK-4'teki 12 ve bilezik t3 değerlerinin yerine geçer | K-84 |
 | SK-4b | K-85 (şartlı) | — | İç boru DK-02 **□68×4** (SK-1 boşluğu değişmez); 4 sürgü ±x yüzlerinde, sütunlar −13 / +13; burun s 12,5 kilitli / 7,5 geri çekik (SK-5'teki 10,5 / 5,5'in yerine) | K-85 (K-86 ile kesin) |
 | SK-4c | K-86 | — | Pencere sütunları ±14 ±0,1 (ara şerit 4); §7.3 ve SK-4b'deki ±13'ün yerine. K-85 FEA ile kesin | K-86 |
+| SK-4d | K-87 | — | Sütunlar **±15 ±0,1** (SK-4c'nin yerine). SD-SK-AY-01 taban pençesi (palet üst tahtası alın yüzü, z −22…8); SD-SK-MN-08 bırakma tetiği (y0 bileziği altı); SD-SK-TR-03 İPTAL. Katlı ≤ 1150 için çapraz kol alt düğümü z 18 ya da döner pençe | K-87 |
 | SK-14 | Malzeme çifti | — | Al 6082-T6 (DK-01/02, TR-01, KL-01) [SAMİ ONAYI BEKLİYOR]; çelik bilezik/kılavuz S355 galvaniz (Sendzimir, §13.x); sürgü C45 QT (galvaniz yerine Zn-Ni/fosfat, TAHMİN → Elif); yaylar paslanmaz | Elif |
 
 ## Değişiklik geçmişi
