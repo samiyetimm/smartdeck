@@ -190,10 +190,11 @@ def r4_modeli(H, mat, sec, z_kol=40.0, **kw):
             pa = ofs(dik[ka][30.0], dx=s_ * dxl, dy=s_ * (7.5 if ka == k1 else -7.5))
             pb = ofs(dik[kb][H - 15.0], dx=s_ * dxl, dy=s_ * (7.5 if kb == k1 else -7.5))
             M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama_X"], ad=f"X lama {u}{j}", grup="lama_X", cekme=True)
-    for (ka, kb, dy) in ((("A", 1), ("B", 2), 20.5), (("B", 1), ("A", 2), -20.5)):
+    KX, KY = kw.get("kol_ofs", (63.5, 15.5))   # Emre R4 düzeltme: yatay kol ucu travers ucuna bitişik (x 101), y 3…103
+    for (ka, kb, dy) in ((("A", 1), ("B", 2), KY), (("B", 1), ("A", 2), -KY)):
         xa = pos[ka][0]; xb = pos[kb][0]
-        pa = ofs(dik[ka][H - 10.0], dx=37.5 if xa < 600 else -37.5, dy=dy)
-        pb = ofs(dik[kb][H - 10.0], dx=37.5 if xb < 600 else -37.5, dy=dy)
+        pa = ofs(dik[ka][H - 10.0], dx=KX if xa < 600 else -KX, dy=dy)
+        pb = ofs(dik[kb][H - 10.0], dx=KX if xb < 600 else -KX, dy=dy)
         M.cubuk(pa, pb, sec["ust_bag"], n=4, ad=f"yatay kol {ka[0]}", grup="kol_y", mafsal_i=True, mafsal_j=True,
                 ref=np.array([0, 0, 1.0]))
     for (ka, kb, dy) in ((("A", 2), ("B", 1), 42.5), (("B", 2), ("A", 1), -42.5)):

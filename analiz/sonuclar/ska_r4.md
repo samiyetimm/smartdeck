@@ -46,15 +46,15 @@ Temas modellenmedi (yük yüzüne düzgün çekiş); ağ yakınsadı. Fiziksel d
 
 ## 4. R4 çerçeve (cerceve.py 3D + özdeğer, §13; PyNite statik çapraz kontrol)
 Emre R4: dikme eksenleri (37,5; 37,5), BX 1125 / BY 725; dış □75×3 z 0…948, iç □68×4; X lama 34×3 uçları dx −50 / −43,5, dy ±7,5, z 30 → H−15;
-travers ve yatay kol ▭100×20×2,5 z H−10 (yatay kol uç ofseti dx 37,5 / dy 20,5 TAHMİN); çapraz kol lama 34×3 (dx ±20, dy 42,5).
+travers ve yatay kol ▭100×20×2,5 z H−10 (yatay kol ucu travers ucuna bitişik: uç ofseti dx 63,5 / dy 15,5, Emre düzeltmesi; ilk koşu dx 37,5 / dy 20,5 TAHMİN ile S_b 3,19); çapraz kol lama 34×3 (dx ±20, dy 42,5).
 | Varyant | H1010 | H1250 | H1500 | H1750 S_b (kritik) | H1750 S_y | λ_min | Hüküm |
 |---|---|---|---|---|---|---|---|
-| iç □68×4, Lov 166, δ_max 2,1 | 3,24 | 3,24 | 3,22 | 3,19 (travers A, K4x) | 3,83 (dikme A1, F3) | 12,2 | GEÇER |
-| iç □68×4, Lov 166, δ_max 1,8 (gerçek boşluk SK-1 max 0,9/taraf) | — | — | — | 3,19 | 3,84 | 12,2 | GEÇER |
-| **iç □68×4, Lov 141, çapraz kol z 18 (K-87)** | 3,25 | 3,24 | 3,22 | **3,19 (travers A, K4x)** | 3,82 | 12,5 | **GEÇER** |
-| iç □68×3 (kıyas) | — | — | 3,19 | 3,06 (dikme A2, K4y) | 3,05 | 12,2 | GEÇER (sınırda) |
+| iç □68×4, Lov 166, δ_max 2,1 | 3,28 | 3,27 | 3,25 | 3,22 (travers A, K4x) | 3,84 (dikme A1, F3) | 12,7 | GEÇER |
+| iç □68×4, Lov 166, δ_max 1,8 (gerçek boşluk SK-1 max 0,9/taraf) | — | — | — | 3,22 | 3,85 | 13,5 | GEÇER |
+| **iç □68×4, Lov 141, çapraz kol z 18 (K-87)** | 3,29 | 3,27 | 3,25 | **3,22 (travers A, K4x)** | 3,83 | 13,3 | **GEÇER** |
+| iç □68×3 (kıyas) | — | — | 3,22 | 3,06 (dikme A2, K4y) | 3,05 | 13,3 | GEÇER (sınırda) |
 H1750 ayrıntı (Lov 141): dikme K3a α 7,04, K4y ≥ 3,64 (LC'de X lama belirleyici), K1a 4,15–4,19, F3 3,82; X lama 34×3 K4y S 2,43 (T 9,8 kN; 34×2,5 2,05
-idi); travers K4x 3,19. PyNite ↔ cerceve.py eksenel kuvvet farkı: K4y %0,24, K3a %0,02. Gerçek boşlukla δ_max etkisi ≈ 0 (kırık terimi L/200'ün
+idi); travers K4x 3,22 (ilk ofsetle 3,19). Tablodaki dikme/X lama ayrıntıları ilk ofset koşusundan (kol ofseti dikmeyi etkilemiyor: S_y 3,82 → 3,83). PyNite ↔ cerceve.py eksenel kuvvet farkı: K4y %0,25, K3a %0,02. Gerçek boşlukla δ_max etkisi ≈ 0 (kırık terimi L/200'ün
 yanında küçük; Lov 141'de bile).
 
 ## 5. LC-K1c Al ince et çarpması (kaba, TAHMİN)
@@ -67,4 +67,5 @@ daha yüksek. Ezik (kalıcı) olabilir: teleskop kayması sıkışır → kullan
 2. Bilezik kalkma (yukarı itme, K1/forklift) perçin/cıvatası hesaplanmadı; aşağı yük flanştan geçiyor.
 3. C45 QT galvaniz (temper kaybı, H gevrekliği) ve Al–çelik galvanik yalıtım → Elif.
 4. 6082-T6 değerleri bellekten (f_o 250 / f_u 290) — %10 düşük çıkarsa kaçırma-1 köprü S 2,6, bilezik değişmez; travers S_b ≈ 2,9 (f_o'ya duyarlı) → yeniden koş.
-5. Travers ▭100×20×2,5 artık H1750'de belirleyici (3,19, pay %6).
+5. Travers ▭100×20×2,5 artık H1750'de belirleyici (3,22, pay %7).
+6. FEA'da iç □ dış radyüsü 6 alındı; Emre modelinde r_o = t = 4 (düz yüz ±30, pencere kenarı 27 → teğete 3 mm) — FEA biraz muhafazakâr, yeniden koşu gerekmez.
