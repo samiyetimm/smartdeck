@@ -1,25 +1,25 @@
 {
- "durum": "TASLAK (2026-12-10) — DD-L8 v0.2b ince dış dikme: X dilleri dikmeye 70 mm'ye çekildi, alt diller forklift çatal açıklıklarından çıkarıldı (takoz izinde), üst kirişlere yatay pimli kulak, bilezik ped bağlantısı FEA ile iki kez düzeltildi. build123d katı model + STEP, çakışma 0, 33 set / 66 palet zarfı ✓. Çerçeve ve bilezik hesapta GEÇER; orta katlanma eki H1750'de RED (1,96 < 2,0) ve ankraj açık → etiket yok. Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
+ "durum": "KONSEPT/TASLAK (2026-12-12) — SK-a İÇ R4 senkron teleskop: Al 6082-T6 □75×3 dış / □68×4 iç teleskop dikme köşe içinde, köşe başına 4 bağımsız yaylı C45 sürgü mandal (açarken 'tık', kapatırken tetik), 40 mm pencere iki sıra → 20 mm kademe (38 kademe, H1010–H1750). build123d katı model + STEP, çakışma 0, zarf 16,0/10,5 (66 palet ✓). Çerçeve H1750 S_b 3,22 / S_y 3,83, sürgü ve pencere köprüsü (CalculiX) GEÇER. Sürgü geri çekik payı 0 bulundu (İ-68, K-89 düzeltmesi modele 12-13). Al değerleri doğrulanmadı, Ayşe denetimi yok → ONAYSIZ, etiket yok. Kurulum ▶ animasyonu hâlâ eski paket B (iç köşe) modeliyle.",
  "olcular": [
   [
    "Ünite kütlesi",
-   "53,3 kg",
-   "CAD v0.2b; 3 modül, en ağır elle taşınan 18,8 kg (≤ 25 kg)"
+   "21,45 kg",
+   "CAD R4 (≤ 25 kg ✓); cıvata/kaynak/kilitler ile ≈ 22,5 kg TAHMİN"
   ],
   [
    "Katlanmış",
-   "84,0 L",
-   "en uzun 1136 mm (hedef ≤ 1150 ✓)"
+   "162,2 L",
+   "en uzun 1149,4 mm (hedef ≤ 1150 ✓)"
   ],
   [
    "İzinli yük",
    "750 kg",
-   "hedef H1000–H1750; etiket henüz yok (ankraj + orta ek)"
+   "hedef H1010–H1750; etiket henüz yok (denetim + Al doğrulaması)"
   ],
   [
    "H1750 (750 kg)",
-   "S_b 3,50 GEÇER (çerçeve)",
-   "orta ek RED 1,96; ankraj açık"
+   "S_b 3,22 GEÇER (çerçeve)",
+   "pay %7; Al f_o −%10 → ≈ 2,9 RED riski (TAHMİN)"
   ]
  ]
 }
