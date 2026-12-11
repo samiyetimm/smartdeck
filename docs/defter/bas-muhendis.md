@@ -16,7 +16,8 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Açık sorular ve riskler: Sami K-77/Al/20 mm; −x sürgü devrilme (Deniz); bilezik ↔ Al bağlantısı 18,1 kN; sürgü fail-safe (yatay sürgü yay kırılmasında kapalı kalmaz); ankraj; Ayşe denetimi yok.
 - EK (≈ 01:05): Deniz −x sürgü hesabı GEÇER (şartlı) → K-84: kaçırma-1 olası S ≥ 2, çift arıza kaza S ≥ 1; bilezik t4, pencere h 11,5, kılavuz üst t ≥ 12; aynı yüz iki sütun Al köprü 0,98 AÇIK (Deniz yeniden koşu). Emre + Deniz'e KARAR gönderildi.
 - EK (≈ 01:15): Deniz el hesabı (pencere h 11,5): aynı yüz iki sütun — çift arıza 1,01 GEÇER, kaçırma-1 1,60 RED (iç □68×3,5 1,87 RED, □68×4 2,13 GEÇER ≈ +0,7 kg/dikme); sıra B ±y t3 2,01 / 1,26 GEÇER. Karar (K-85) CalculiX FEA sonrasına bırakıldı; ön sıra (i) ±x + □68×4 (zarf değişmez, ≈ +1,4 kg/ünite), (ii) ±y — Emre'den −y yan bantta yatak boyu soruldu.
-- Sonraki adım: 2. tur — K-85 (FEA + Emre −y yatağı), Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
+- EK (≈ 01:25): Emre −y yatak 6–8 < 11 → K-85 (şartlı): ±x aynı yüz + iç □68×4, burun s 12,5 / 7,5; ±y RED. Emre + Deniz'e KARAR; Deniz FEA kaçırma-1 < 2 ise ACİL.
+- Sonraki adım: 2. tur — K-85 FEA teyidi, Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
 
 ## 2026-12-11 01:40 — Senkron teleskop konsept gecesi: şartname v1.13 §23, referans, çelişki tablosu, Sami'ye 3 seçenek (K-72…K-79), inceleme İ-56…İ-65
 - Görev: Selin (12-11 00:21). Sami 12-10 dört kararı → §23 + konsept ölçütleri; açık çelişkiyi sayısal yaz + Sami'ye ≤ 3 seçenek; çift katlı dorse referans araştırması (kaynaklı); `docs/konsept-senkron.md` sahibi; Emre/Deniz çıktılarında kapı, skor, entegrasyon.
