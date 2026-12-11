@@ -80,6 +80,23 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   - Öneri İÇ'e (seçenek 2) döndü. 12-12 ana iş İÇ; DIŞ yalnız kaba fizibilite (3 kademe + X), render yok.
   - Yatay kol tek parça şimdilik kabul (Sami'ye bilgi).
   - Sonraki adım buna göre güncellendi: İÇ'te sürgü kılavuzu ≥ 33 mm, bağımsız yaylar, gösterge penceresi modele.
+- EK 2 (Deniz fc9e3f8, konsept_senkron.md §8, rapor sonrası):
+  - **R3 İÇ:** H1010 ve H1250 GEÇER; H1500 S_b 2,88 ve H1750 2,21 RED.
+    - Kök neden: X uç bandında, dikme ekseninin 45 mm önünde (x ofseti; ≤ 20 kuralı yalnız y içinmiş).
+    - Çözüm: dikme □75×3 / iç □68×3 → H1750 S_b ≥ 3,08. X lama 34×2,5 → 34×3.
+  - **DIŞ X:**
+    - □45 + çekme laması RED.
+    - Pimli 3 parçalı X 81 mm > 70 bant.
+    - Öneri: çift çekme laması 34×3 (İÇ ile aynı parça).
+  - **Sürgü (K-80):**
+    - Gövde 22×10 GEÇER.
+    - Kılavuz RED (kılavuzlu boy ≈ 8, U üst plakası S 0,08).
+    - Gereken: bilezikte t6 lokal ped + ≥ 10 mm dolu çelik kılavuz bloğu (L ≥ 16, yük noktası ağızdan ≤ 5) → S 2,80. 33 mm kılavuz gerekmiyor.
+  - 12-12 İÇ işi buna göre:
+    - □75/□68 dikme (köşe cebi ≈ 80 → kontrol).
+    - X 34×3.
+    - Kılavuz bloğu + ped.
+    - Zarf payını yeniden ölçmek (dikme büyüyünce uç bandı/cep).
 
 ## 2026-12-10 00:40 — DD-L8 v0.2: K-62 + K-63 rev 1 + UB yatay pimli kulak + K-64 (TASLAK, STEP VAR)
 - Görev: Selin (vardiya notu 12-10 ilk iş 2 ve 6). İşler: v0.1 RED'ini düzeltmek (K-62 takoz izi, K-63 rev 1 iki dil e ≤ 70, İ-37 b UB kulağı), İ-41 render düzeltmesi, STEP, çakışma, zarf, katlı ölçüleri, geometriyi Deniz'e vermek, kurulum_anim "PB-H1750" anahtarı.
