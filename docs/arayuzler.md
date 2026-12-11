@@ -382,6 +382,7 @@ Eksik kalemler (İ-59, Emre R4'te modele girer): MN-06 bowden, MN-07 yaylar, pim
 | SK-11 | KL-01 yatay kol ↔ ünite A/B başlığı | Pim (ünite bağlantısı) | z H−20…H; tek parça, katlarken KL-02 orta ek. Katlı en uzun ≤ 1150 (R3 1149) | K-81 |
 | SK-12 | KL-03/04 çapraz kol ↔ dikme altı / karşı dikme tepesi | Pim | Yan bant y 801…809 (≤ 11 tasarım), yalnız çekme | K-78 |
 | SK-13 | Zarflar | — | Dorse: uç ≤ 16 / yan ≤ 11 (tasarım), ≤ 19 / 13 (mutlak) — R3 15,5 / 10,0 ✓. Yük zarfı: köşe kolonu dışında ayak izi z 0…H − 20 boş; köşe kolonu derinliği e_k (R3 80 mm) → **§23.9-5 açık madde** | §22.2, §23.9 |
+| SK-4a | K-84 değişiklikleri | — | Bilezik DK-03 **t4**; iç boru pencere **24 +0,2/0 × 11,5 +0,2/0**; −x kılavuz üst parçası t ≥ 12 / dolu blok, boşluk ≤ 1,5; SK-2 bağlantı kapasitesi ≥ 22,8 kN/köşe. SK-4'teki 12 ve bilezik t3 değerlerinin yerine geçer | K-84 |
 | SK-14 | Malzeme çifti | — | Al 6082-T6 (DK-01/02, TR-01, KL-01) [SAMİ ONAYI BEKLİYOR]; çelik bilezik/kılavuz S355 galvaniz (Sendzimir, §13.x); sürgü C45 QT (galvaniz yerine Zn-Ni/fosfat, TAHMİN → Elif); yaylar paslanmaz | Elif |
 
 ## Değişiklik geçmişi

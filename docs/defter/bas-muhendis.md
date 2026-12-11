@@ -14,6 +14,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Ofis görüşmeleri: Emre — BİLGİ parça no + kritik toleranslar (≈ 00:35); Emre SORU kılavuz ≥ 33 uç bandında sığmıyor (11,5) → KARAR K-83 (a) şartlı, (b) yedek, (c) RED. Deniz — K-83 girdisi + −x sürgü eğilme/ezilme/devrilme kontrol isteği, □75/□68 teyidi istendi (cevap bekleniyor).
 - Varsayımlar / TAHMİN'ler: iç □68×3 (boşluk 0,5); teleskop min/max 0,25/0,9 (EN 755-9 doğrulanmadı); e_k ≈ 85–90; pim Ø10; bowden ≤ 50 N; □75 +0,8 kg.
 - Açık sorular ve riskler: Sami K-77/Al/20 mm; −x sürgü devrilme (Deniz); bilezik ↔ Al bağlantısı 18,1 kN; sürgü fail-safe (yatay sürgü yay kırılmasında kapalı kalmaz); ankraj; Ayşe denetimi yok.
+- EK (≈ 01:05): Deniz −x sürgü hesabı GEÇER (şartlı) → K-84: kaçırma-1 olası S ≥ 2, çift arıza kaza S ≥ 1; bilezik t4, pencere h 11,5, kılavuz üst t ≥ 12; aynı yüz iki sütun Al köprü 0,98 AÇIK (Deniz yeniden koşu). Emre + Deniz'e KARAR gönderildi.
 - Sonraki adım: 2. tur — Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
 
 ## 2026-12-11 01:40 — Senkron teleskop konsept gecesi: şartname v1.13 §23, referans, çelişki tablosu, Sami'ye 3 seçenek (K-72…K-79), inceleme İ-56…İ-65
