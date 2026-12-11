@@ -10,9 +10,9 @@ CIKTI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUTUN = [("SK-a", "A", "SK-a üst traversli\nİÇ (köşe içi; dosya A)"), ("SK-a", "B", "SK-a üst traversli\nDIŞ (uçta dışarıda; dosya B)"),
          ("SK-b", "A", "SK-b makas / pantograf\n(A)"), ("SK-c", "A", "SK-c kremayer–pinyon mili\n(A)")]
 # Deniz Arslan 12-11 analiz/sonuclar/konsept_senkron.md (kaba, kafes kabulü) — yapısal hüküm
-YAPI = {("SK-a", "A"): "R2 CAD 0,56 RED → R3 düzeltildi (▭100, kaçıklık 12,5/20); Deniz beklenen 1,06 — koşu bekliyor",
-        ("SK-a", "B"): "R2 CAD 0,43 RED → R3: ▭100 + kol 20 mm; X □35 kaçık 62 → □55 gerekli (AÇIK)",
-        ("SK-b", "A"): "ELENDİ (Kerem): lama S_b < 1, kızak 24,5 kN", ("SK-c", "A"): "SK-a'nın senkron alt seçeneği (mil yalnız senkron)"}
+YAPI = {("SK-a", "A"): "R2: 0,56 RED → R3 düzeltildi\n(beklenen 1,06; Deniz koşusu bekliyor)",
+        ("SK-a", "B"): "R2: 0,43 RED → R3 kısmi\n(X □55 gerekli, banda sığmıyor: AÇIK)",
+        ("SK-b", "A"): "ELENDİ: lama S_b < 1,\nkızak 24,5 kN", ("SK-c", "A"): "SK-a'nın senkron alt seçeneği\n(mil yalnız senkron)"}
 
 
 def _kirp(img, pay=10):
@@ -28,7 +28,7 @@ def main():
     fig.text(0.01, 0.985, "SmartDeck senkron teleskop konseptleri — karşılaştırma (KONSEPT/TASLAK, çizim değildir)",
              fontsize=15, weight="bold", va="top")
     fig.text(0.01, 0.958, "Sami 2026-12-10 kararları: tüm elemanlar teleskop ve birlikte hareket · ünite ≤ 25 kg · açarken 'tık', kapatırken bas-tut · "
-             "kademe 20 mm (K-79: 2 sıra pencere × adım 40; 38 kademe H1010…H1750). Dikme Al 6082-T6 □65×3/□58×3 (Deniz/Kerem 12-11). Modeller build123d, kütleler CAD'den.",
+             "kademe 20 mm (K-79: 2 sıra pencere × adım 40; 38 kademe H1010…H1750).\nDikme Al 6082-T6 □65×3/□58×3 (Deniz/Kerem 12-11). Modeller build123d, kütleler CAD'den.",
              fontsize=9, va="top", color="#333")
     n = len(SUTUN)
     satir = []
@@ -50,7 +50,7 @@ def main():
                       f"{len(p['cakisma'])} / {len(oz['poz']['H1010']['cakisma'])} / {len(oz['katli']['cakisma'])}",
                       YAPI[(ad, yer)]])
     basliklar = ["ünite kg (CAD)", "katlı en uzun mm", "katlı kutu L", "zarf uç / yan mm", "çift katlı dorse palet", "yük zarfı ihlali\n(köşe derinlik)",
-                 "parça / çeşit", "kilit", "çakışma\nH1750/H1010/katlı", "yapısal (Deniz)"]
+                 "parça / çeşit", "kilit", "çakışma\nH1750/H1010/katlı", "yapısal\n(Deniz)"]
     ax = fig.add_axes([0.11, 0.0, 0.885, 0.20]); ax.axis("off")
     hucre = [[satir[i][k] for i in range(n)] for k in range(len(basliklar))]
     t = ax.table(cellText=hucre, rowLabels=basliklar, colLabels=[s[2].replace("\n", " ") for s in SUTUN], loc="center", cellLoc="center")

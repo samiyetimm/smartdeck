@@ -33,7 +33,7 @@ def unite(H, yer="A", katli=False, kanca_acik=False):
                   kutu(hx0, hx1, 340, 352, H - 55, zt) + kutu(hx0, hx1, 448, 460, H - 55, zt), K.SARI, "senkron"))
     tr.append(Oge("bırakma tetiği", "SK-TR-03", kutu(hx0 + 2, hx1 - 2, 375, 425, H - 82, H - 72), K.KIRMIZI, "senkron"))
     tr += K.x_kulaklari(H, yer, "travers")
-    bilgi = {"mekanizma": "rijit travers (iç dikmeler birleşik)", "kilit_sayisi": "4 diş (köşe başına 2) + 2 X kilidi, tek tetik + bowden",
+    bilgi = {"mekanizma": "rijit travers (iç dikmeler birleşik)", "kilit_sayisi": "köşe başına 4 sürgü diş + 2 X kilidi, tek tetik + bowden",
              "kademe_mm": K.KADEME, **d, **xd, **kd}
     return o + x + k + tr, bilgi
 

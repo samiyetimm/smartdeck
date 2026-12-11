@@ -144,7 +144,7 @@
  "parca_cesidi": 19,
  "bilgi": {
   "mekanizma": "rijit travers (iç dikmeler birleşik)",
-  "kilit_sayisi": "4 diş (köşe başına 2) + 2 X kilidi, tek tetik + bowden",
+  "kilit_sayisi": "köşe başına 4 sürgü diş + 2 X kilidi, tek tetik + bowden",
   "kademe_mm": 20.0,
   "px": -68.0,
   "dis_ust": 964.0,
