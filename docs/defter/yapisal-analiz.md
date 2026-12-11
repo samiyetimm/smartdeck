@@ -27,6 +27,14 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   - **Emre CAD:** SK-a A aynen 0,56, B aynen 0,43 RED; düzeltilmiş (▭100×20×2,5; ofset ≤ 20 ya da □75×3/□70×3; B X □55×2,5) A 1,06–1,12, B 1,15.
   - **K-79 mandal:** 2 diş = aynı sıranın karşı iki yüzü; köşede 4 diş gövdesi (sıra A ±y, sıra B ±x, 20 kaydırılmış), 2'si taşır.
   - Ofis: Kerem (K-78/K-79 cevabı + düzeltme bildirimi), Emre (CAD sonuçları ve düzeltme listesi).
+- EK-2 (Selin 2. tur: SK-a İÇ R3, Emre 72dd038/599b0b5; `konsept_senkron.md` §8, commit fc9e3f8):
+  - `r3_modeli`: CAD geometrisi (_ks.py) birebir — dikme eksenleri, BX 1135 / BY 735, bindirme 1916 − H, pencere 24, X lama ofseti x −45/−38,5 + y 12,5, kol ofsetleri; rijit ofset Kg'siz; yassı kesitte çift eksenli eğilme.
+  - **□65×3 (CAD): S_b 3,14 / 3,11 / 2,88 / 2,21 (H1010…1750), S_y 2,82…2,05, λ ≥ 9,2 → H1500/H1750 RED** (dikme A2 K4y, X'in 45 mm x ofseti). **□75×3/□68×3: S_b ≥ 3,08, S_y ≥ 3,06, λ ≥ 11,2 → GEÇER**; X lama 34×2,5 S 2,05 sınırda → 34×3.
+  - **K-80 sürgü:** gövde 22×10 GEÇER (kaçırma eğilme 2,77, kesme 3,86); CAD kılavuzu (L ≈ 8, U üst plaka t3) RED (1,06 / 0,08) → bilezik t6 ped + ≥ 10 dolu blok (L ≥ 16) → 2,80; "33 mm" gerekmiyor, zarfa sığmıyor.
+  - **DIŞ X:** □45 + lama RED (α 1,34), pimli □ X zarf RED (81 > 70), öneri çift çekme laması 34×3.
+  - DÜZELTME: 1. turdaki "X/kol ofseti ≤ 20" kuralı yalnız düzlem içi (y) için doğruydu; İÇ yerleşimde düzlem dışı x ofseti 45 mm geometriden gelir.
+  - Ofis: Emre (DIŞ X cevabı, R3 düzeltmeleri), Kerem (tek özet mesaj).
+  - TAHMİN: C45 QT f_y 430/f_u 650; kılavuz doğrusal basınç; S355 ezilme 1,5 f_y; çerçevede mafsal/kaynak ideal; Cm = 1.
 
 ## 2026-12-10 02:15 — DD-L8 v0.2/v0.2a: CAD-K60 GEÇER; kulak/lama ucu RED→çözüm; orta ek FEA RED; bilezik FEA v0.2 RED → v0.2a (ped uzantısı kökü kaldı)
 - Görev: Selin (vardiya 12-10 00:21): A) CalculiX FEA bilezik burulması/ped + orta ek (İ-38), 2 ağ; B) Emre v0.2 geometrisiyle CAD-K60 (36 LC, t8, 750 kg, H1000–H1750) + UB-01/02 yatay pimli kulak el hesabı. Kerem ek soruları: ankrajsız devrilme, λ_sis, lama ucu.
