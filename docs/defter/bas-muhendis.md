@@ -16,6 +16,7 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - Ofis görüşmeleri: Emre — gece hedefi + ölçütler; SORU kademe/dil/yön → K-74 (50 mm, döner kanca, yandan, ters açı); Al □ + iki yerleşim KARAR'ı; Emre köşe-içi varsayımını bildirdi → ikisi paralel; İ-56…İ-60 bulguları; İÇ/DIŞ adlandırması. Deniz — gece hedefi + R0–R5 matrisi; ön okuma doğrulandı (S1 500 kg kazanç 0, S2 çelik alt sınır + LC); K-78 (uzun kenar lama) ve K-79 sorusu → yeniden koşu (V1 1,04 / V2 1,06; 2 diş = karşı iki yüz) + DÜZELTME (pencere 22) → §4 güncellendi.
 - Varsayımlar / TAHMİN'ler: Δz ≤ 10 mm, kaldırma ≤ 250/400 N; CAD eksik kalemler +2–3 kg; İÇ'te yük boyda 1060 / ende 660 (dikdörtgen yük); Al değerleri bellekten; Al maliyet ≈ ×2 €/kg.
 - Açık sorular ve riskler: Sami K-77 (+ Al malzeme, 20 mm kademe); DIŞ katlı 1304 (İ-56); 25 kg payı iki yerleşimde de 0–6 kg; Al ince et çarpma (LC-K1c); pencere köprüsü FEA yok; Ayşe denetimi yok.
+- EK (gece sonu, Emre R3 72dd038): K-80 sürgü diş kabul (döner kanca yan zarfı 19,7); K-81 Sami önerisi DIŞ → **İÇ ★** (DIŞ katlı 1303, X □55 sığmıyor; İÇ 16,1 kg / 1149 / 15,5–10,0); inceleme §4 EK (İ-58/İ-65 kapandı, İ-66/İ-67); skor ve entegrasyon güncellendi. Emre'ye KARAR (K-80/K-81) — teyit etti.
 - Sonraki adım: 12-12 Emre İ-56…İ-59 düzeltmesi + Deniz CAD çerçeve/FEA + Elif Al doğrulaması; Sami cevabıyla §23 kesinleştirme ve arayüzler a2.7.
 
 ## 2026-12-10 01:35 — K-64…K-67, şartname v1.12, arayüzler a2.6, DD-L8 v0.2 incelemesi (ŞARTLI), entegrasyon
