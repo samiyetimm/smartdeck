@@ -1,5 +1,21 @@
 # Vardiya Notu
 
+## 2026-12-12 00:21 vardiyası — yapıldı
+- Ofis: Kerem ‖ Emre ‖ Deniz aynı anda; Kerem 2. turda kapı + entegrasyon. Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ. Sami'den 12-11 kararlarına cevap yok → K-81 (İÇ) varsayılan.
+- Emre: SK-a İÇ R4 (build123d + STEP + 3 render), 21,45 kg, katlı 162,2 L / 1149,4, zarf 16,0/10,5, çakışma 0. SD-SK-MN-00 A3 2 sayfa TASLAK (`cad/cikti/SK-a/A/resim/`).
+- Deniz: `analiz/sonuclar/ska_r4.md` — sürgü/kılavuz/bilezik GEÇER, köprü CalculiX GEÇER (2,89/1,82), çerçeve H1750 S_b 3,22 / S_y 3,83.
+- Kerem: v1.14 §23.9, a2.7, K-82…K-89, inceleme-2026-12-12 (İ-68 kritik: geri çekik sürgü payı 0 → K-89 s 11,5/6,5), entegrasyon 2026-12-12.
+- 3D sürüm 10: pozlar `cad/cikti/web3d/SK-a-IC/` (model.json'a "paket" + bilgi elle birleştirildi — web3d.py main_sk bunu yapmıyor, Emre eklemeli); kurulum.json/PB-H1750 yayında eski paket B.
+
+### Bu gece (12-13 00:21) ilk iş
+1. Sami kararlarını oku (rapor-2026-12-12 madde 8–10: yerleşim, Al, kademe + iki el kapatma). Cevap yoksa İÇ/Al/20 mm varsayılan sürer.
+2. **Elif (öncelik):** 6082-T6 f_o/f_u/HAZ EN 1999-1-1 doğrulaması (travers payı %7), Al–çelik galvanik yalıtım, C45 QT galvaniz, −25 °C.
+3. **Emre:** K-89 modele (s 11,5/6,5), DK-03 bilezik parça resmi, ISO 2553 sembolleri, perçin delikleri → SD-SK-MN-00 çizim kapısına; web3d.py main_sk'ya bilgi/paket birleştirme; kurulum anı pozu.
+4. **Deniz:** bilezik kalkma perçini, K-89 ezilme, Elif değerleriyle travers yeniden.
+5. Kerem sonda kapı + entegrasyon. Ayşe: hiç denetim yok → kullanım hakkı varsa 3. ajan (Elif yerine ya da sonra). Zeynep: kapatma ergonomisi (ihtiyaçta).
+
+---
+
 ## 2026-12-10 sabah (canlı) — SAMİ KARARLARI: SENKRON TELESKOPİK MEKANİZMA (kararlar.md son 5 satır, bağlayıcı)
 - **Bütün elemanlar teleskopik ve birbirine bağlı:** ünitenin bir tarafı yukarı çekilince diğer taraf ve X'ler eş zamanlı uzar/kısalır. K-64 (1) "teleskop yok" ve (2) "4 kademe + lama takımı" geri alındı.
 - **Ünite ≤ 25 kg toplam**, set = 2 ünite, tek personel kurar (S-a/K-54 değişti).

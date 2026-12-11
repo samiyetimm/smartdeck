@@ -4,6 +4,15 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-12 01:45 — Gece vardiyası: SK-a İÇ R4, ilk A3 taslak resim, 3D sürüm 10
+- Görev: zamanlanmış çalışma vardiyası; rapor-12-11 yarım kalanları + entegrasyon 12-11 §8.
+- Yaptıklarım: araç testi GEÇTİ; ofisi sıfırladım; Kerem + Emre + Deniz aynı anda; Kerem'i 2. tur (kapı + entegrasyon) için uyandırdım; web3d_bilgi + SK-a-IC/model.json (paket alanı elle) güncelledim; 3D sürüm 10 yayında (SK-a İÇ R4 pozları); rapor-2026-12-12, vardiya notu, ofis kimlikleri. (12-11 vardiya kapanışı eksikti; bu kayıt onu da kapsar: 12-11 özeti rapor-2026-12-11.md'de.)
+- Ürettiğim dosyalar: docs/rapor-2026-12-12.md, docs/vardiya-notu.md, iletisim/ofis.md, cad/web3d_bilgi.json, cad/cikti/web3d/SK-a-IC/model.json
+- Ofis görüşmeleri: aracılık yok; Kerem–Emre–Deniz doğrudan yazıştı (K-83…K-88 gece içinde kapandı).
+- Varsayımlar / TAHMİN'ler: Sami 12-11 kararlarına cevap yok → K-81 (İÇ) varsayılanı. web3d.py ve kurulum_anim.py varsayılan koşusu yapılmadı (paket B değişmedi); kurulum.json + PB-H1750.json yayında aynen kaldı.
+- Açık sorular ve riskler: Al değerleri doğrulanmadı (S_b payı %7); İ-68/K-89 modele girmedi; Ayşe hiçbir SK/DD-L8 çıktısını denetlemedi.
+- Sonraki adım: 12-13 Elif (Al) + Emre (K-89, DK-03 resmi) + Deniz; Ayşe denetimi kullanım hakkı varsa.
+
 ## 2026-12-10 02:15 — Gece vardiyası: DD-L8 v0.2b, rapor, 3D sürüm 9
 - Görev: zamanlanmış çalışma vardiyası (Sami'nin kalıcı talimatı); vardiya notu 12-10 ilk iş listesi.
 - Yaptıklarım: araç testi (GEÇTİ); ofisi sıfırladım; Kerem + Emre + Deniz'i aynı anda başlattım; web3d_bilgi güncelledim (53,3 kg / 84 L–1136 / 750 kg hedef / H1750 çerçeve S_b 3,50, orta ek RED); web3d + kurulum_anim + DD-L8 JSON üretildi, 3D görüntüleyici sürüm 9 yayında; rapor-2026-12-10, vardiya notu, ofis kimlikleri.
