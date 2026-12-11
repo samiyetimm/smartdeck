@@ -2,8 +2,8 @@
 
 | Alan | Değer |
 |---|---|
-| Sürüm | **a2.5 (2026-12-09; §6 DD-L8 taslağı)**, önceki a2.4 (2026-12-08; §5.10), önceki a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
-| Referans varyant | **v1.11 itibarıyla DD-L8 ince dış dikme (§6, konsept çalışması; iç köşe elendi, Sami S-b).** Arşiv: **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
+| Sürüm | **a2.7 (2026-12-12; §7 SK-a İÇ)**, önceki a2.6 (2026-12-10), a2.5 (2026-12-09; §6 DD-L8 taslağı), önceki a2.4 (2026-12-08; §5.10), önceki a2.3 (2026-12-07 gündüz; yalnız I-12), önceki a2.2 (2026-12-07 01:30), önceki a2.1 (2026-12-06 02:00), Baş Mühendis (Kerem Yıldız) |
+| Referans varyant | **v1.14 itibarıyla SK-a İÇ (§7; K-81 varsayılanı, Sami onayı bekliyor). DD-L8 (§6) BEKLEMEDE.** Önceki: v1.11 itibarıyla DD-L8 ince dış dikme (§6, konsept çalışması; iç köşe elendi, Sami S-b).** Arşiv: **V2 (v1.3 kesitleri, a1.6–a1.7; §2–§3 tabloları rev A ölçüsüdür, güncel değerler §5.4)** — eski: V2 (v1.2 kesitleri) — `analiz/sonuclar/v12_ozet.md`, `analiz/sonuclar/bom_V2.csv` |
 | Durum | Taslak, ONAYSIZ (yapisal-analiz + kalite-test denetimi bekliyor; CLAUDE.md kural 2) |
 | Kural | Bu dosyayı yalnız Baş Mühendis değiştirir. Parça no değişikliği önce Emre Kaya'ya (mekanik-tasarim) KARAR mesajıyla bildirilir. |
 
@@ -311,9 +311,83 @@ Koordinat §2 (z = 0 alt palet üst yüzü; zemin z = −144). Dışa taşma pal
 | DL-3 (rev 4) | X lama takımı | 4 renk kodlu yarım lama takımı (H1000/1250/1500/1750) | K-64 |
 | DL-4 (rev 1) | Orta ek | Katlı en uzun ≤ 1150 (≤ 1100 kalktı); orta ek kuralı aynen | K-64 |
 
+## 7. a2.7 (2026-12-12) — SK-a İÇ (senkron üst traversli teleskop, köşe içi) parça ağacı ve arayüz tablosu (K-81 varsayılanı, Sami onayı bekliyor; K-82)
+Durum: KONSEPT → detay tasarım girişi. Referans model `cad/konsept_senkron/` (Emre R3 12-11; R4 12-12). §6 DD-L8 BEKLEMEDE, arşiv. Ölçüler Emre R3 modelinden; R4 kesit değişikliği (□75×3) Deniz 12-11 önerisi. TAHMİN etiketliler Emre R4 / Deniz hesabıyla kesinleşir.
+
+### 7.1 Numaralandırma
+`SD-SK-<grup>-<no>` (SK = senkron konsept alt montajı; Emre'nin model kodu `SK-..-..` + "SD-" öneki). `00` = grup / kaynaklı alt montaj. Bir numara bir kez kullanılır (SK-b/SK-c'de kullanılan MN-04, MN-05, MK-*, SN-* başka parçaya verilmez).
+| Grup | Alt montaj |
+|---|---|
+| U | Ünite (2 özdeş ünite; ünite 2 = ünite 1'in z etrafında 180°'si) |
+| DK | Dikme (dış/iç teleskop, bilezik, başlık, taban) |
+| MN | Sürgü mandal (diş, kılavuz, yay, bowden) |
+| TR | Üst travers ve senkron/kaldırma elemanları |
+| XC | Kısa uç X (çekme kayışı) |
+| KU | Kulaklar (X, kol uçları) |
+| KL | Uzun kenar kolları (yatay kol, çapraz kol) |
+| PM | Pimler, burçlar, tutsak halkalar |
+| AY | Ayak / ankraj (ayrıldı — K-61 ankraj yolu AÇIK) |
+| ET | Etiket, kademe gösterge penceresi, renk bandı |
+
+### 7.2 Parça ağacı (ünite başına adet; kütle Emre CAD ölçer)
+```
+SD-SK-00 SmartDeck SK-a İÇ seti (2 × SD-SK-U-00 + bağlantı)
+└─ SD-SK-U-00 Ünite
+   ├─ SD-SK-DK-00 Dikme grubu ×2 (y 0 ve ayna y 800)
+   │  ├─ SD-SK-DK-01 Dış dikme □75×3 EN AW-6082-T6 [SAMİ ONAYI], L ≈ 940 (R3 □65'te 940; R4 Emre) ×1
+   │  ├─ SD-SK-DK-02 İç dikme □68×3 EN AW-6082-T6 (TAHMİN, boşluk 0,5/taraf), L ≈ 960, iki sıra pencere 24×12 ×1
+   │  ├─ SD-SK-DK-04 Başlık plakası t8 (üst palet bloğu oturur; iç boruya bağlı) ×1
+   │  ├─ SD-SK-DK-05 Taban plakası t8, 70×70 → R4'te ≥ dış kesit (palet üst tahtası üstünde) ×1
+   │  └─ SD-SK-MN-00 Sürgü mandal grubu ×1  ← 12-12 ilk A3 teknik resim
+   │     ├─ SD-SK-DK-03 Bilezik, çelik S355 (TAHMİN) t3, H70, dış dikme üst ucunda, dış/bilezik penceresi ×1
+   │     ├─ SD-SK-MN-03 Sürgü kılavuzu (U, t3, bileziğe kaynaklı; +x boy ≥ 33, −x kısa kutu ≈ 11,5, K-83) ×4
+   │     ├─ SD-SK-MN-01 Sürgü diş C45 QT, kesit 22 (genişlik) × 16 (z; R4 14, Emre), yük yüksekliği 10, alt yüz pahlı ×4 (sıra A: 2, sıra B: 2)
+   │     ├─ SD-SK-MN-07 Sürgü basma yayı (paslanmaz, −25 °C) ×4 (her sürgü bağımsız)
+   │     ├─ SD-SK-MN-02 Yay tapası / sürgü durdurma ×4
+   │     └─ SD-SK-MN-06 Bowden + çekme halkası (bas-tut-indir; 4 sürgüyü birlikte çeker) ×1
+   ├─ SD-SK-TR-00 Senkron / travers grubu ×1
+   │  ├─ SD-SK-TR-01 Üst travers ▭100×20×2,5 Al, z H−20…H (iki iç dikmeyi rijit bağlar = senkron) ×1
+   │  ├─ SD-SK-TR-02 Kaldırma kolu / tutamak (tek tutma noktası, §23.2-1) ×1
+   │  └─ SD-SK-TR-03 Bırakma tetiği (MN-06 bowdenleri; ölü adam) ×1
+   ├─ SD-SK-XC-00 Kısa uç X ×1 takım (uç bandı x −16…0, yalnız çekme)
+   │  ├─ SD-SK-XC-01 X dış kayış U40×6×1,5 ×2
+   │  ├─ SD-SK-XC-02 X iç lama 34×2,5 (boy kilitli; kilit = AÇIK, §7.4 X-2) ×2
+   │  ├─ SD-SK-KU-01 X alt kulağı ×2, SD-SK-KU-02 X üst kulağı (hareketli uç) ×2
+   │  └─ SD-SK-PM-10 X uç ve kesişim pimleri ×5
+   ├─ SD-SK-KL-01 Yatay kol ▭100×20×2,5 Al, tek parça (boyu H'den bağımsız), z H−20…H ×1 (ünite başına yarım set: set'te 2, ünite A ↔ ünite B)
+   │  └─ SD-SK-KL-02 Yatay kol orta eki (katlarken rijit ek, TAHMİN) ×1
+   ├─ SD-SK-KL-03 Çapraz kol dış U40×8×1,5 ×1, SD-SK-KL-04 çapraz kol iç lama 34×3 ×1 (yan bandı y 801…809, yalnız çekme, K-78)
+   ├─ SD-SK-PM-10 Kol uç pimleri (tutsak) ×≈4
+   ├─ SD-SK-ET-01 Kademe gösterge penceresi + renk bandı etiketi ×2
+   └─ SD-SK-AY-0x Ankraj (≥ 22,2 kN/köşe, K-61 yeniden hesap) — AÇIK, numara ayrıldı
+```
+Eksik kalemler (İ-59, Emre R4'te modele girer): MN-06 bowden, MN-07 yaylar, pimlerin tutsak halkaları, kaynak dikişleri, ankraj, KL-02 orta ek, ET-01.
+
+### 7.3 Koordinat ve z referansı
+Ünite 1 köşesi: palet köşesi x = 0 (kısa uç dış yüzü), y = 0 (uzun kenar dış yüzü), z = 0 palet üst yüzü. Dikme köşe içinde x 0…75, y 0…75 (R3 □65: 0…65). H = üst palet oturma yüzü = başlık üst yüzü. Kademe ızgarası **H1010…H1750, 20 mm, 38 kademe** (K-82); sıra A H1010 + 40k, sıra B H1030 + 40k. **İÇ yerleşimde 4 sürgünün hepsi ±x yüzlerinde** (Emre R3 modeli): her yüzde iki sütun, sıra A dikme ekseninden y −13, sıra B y +13; her kademede aynı sıranın +x ve −x yüzündeki 2 sürgü taşır (karşı iki yüz). §23.5-9'daki "sıra A ±y, sıra B ±x" yazımı DIŞ/genel tanımdır; İÇ için bu satır geçerlidir (şartname §23.9-3).
+
+### 7.4 Arayüz / tolerans tablosu (SK-…)
+| No | Arayüz | Bağlantı | Ölçü / tolerans | Durum / kaynak |
+|---|---|---|---|---|
+| SK-1 | DK-01 dış ↔ DK-02 iç teleskop | Kayar geçme | Nominal boşluk **0,5/taraf** (75 − 2·3 = 69 iç; iç boru 68). Min 0,25 / max 0,9 (TAHMİN; Al ekstrüzyon kesit toleransı EN 755-9 DOĞRULANMADI → Elif). Köşe radyüsü: dış borunun iç radyüsü ≤ iç borunun dış radyüsü − 0,25. Bindirme H1750'de ≥ 160 (R3 İÇ 166) | Kritik tolerans (resimde ayrıca). δ_max = gerçek boşlukla (§20.3 K-47) |
+| SK-2 | DK-03 bilezik ↔ DK-01 dış dikme (çelik–Al) | **AÇIK:** perçin/cıvata (kaynak mümkün değil); galvanik ayrım (izolasyon pulu/boya) | Bilezik iç = dış kesit + 0,3/taraf (TAHMİN). Diş yükü (K3a 11,4 kN, kaçırma 18,1 kN) bilezik → dış dikmeye bu bağlantıdan geçer → bağlantı §13'e tabi | Deniz hesabı + Elif galvanik; K-82 |
+| SK-3 | MN-01 sürgü ↔ MN-03 kılavuz + DK-03 bilezik penceresi | Kayar; **yük bilezik pencere alt kenarına** (K-83) | Sürgü 22 h11 × z (R4 14, Emre); kılavuz iç 22,5 +0,2/0; bilezik penceresi sürgüye 0,2 boşluk (yük yatağı 22 × 3). Kılavuz yalnız yön: +x yüzü boy ≥ 33, −x (uç bandı) yüzü kilitliyken toplam yatak ≥ 11 + Deniz devrilme kontrolü (K-83; K-80'in ≥ 33'ü −x'te geçersiz). Strok 5 (K-83). Yük yüzü sürgü eksenine dik (0° … 3° ters açı, yük kapatma yönüne iter) | K-80; Deniz 12-12 sürgü eğilme/kesme + kılavuz ezilmesi |
+| SK-4 | MN-01 sürgü ↔ DK-02 iç boru penceresi | Diş–yuva (yük) | Pencere 24 +0,2/0 (genişlik) × 12 +0,2/0 (z); sürgü yan boşluğu 1/taraf; burun yük yüksekliği 10 (≤ 11,8 < 12). Pencere adımı **40 ±0,1** (sıra içi), sıra A ↔ B kaydırma **20 ±0,1** — ISO 2768-m yetmez, resimde ayrıca. Pencere kenar mesafesi iç boru uçlarından ≥ 20. Köşe R ≥ 3 (TAHMİN; Deniz pencere köprüsü FEA) | K-79; Deniz CalculiX köprü 12-12 |
+| SK-5 | MN-01 sürgü ↔ DK-01 dış Al pencere | Geçiş penceresi (yük taşımaz) | Dış Al pencere = bilezik penceresi +1/taraf (Al'a temas yok). Sürgü ekseni s (0 = bilezik dış yüzü): kilitli burun s 10,5 (iç boru iç yüzünden içeri ≤ 1), geri çekik s 5,5 (iç boru dış yüzüne pay ≥ 0,75). İki ölçü resimde kritik | K-83 |
+| SK-6 | MN-06 bowden ↔ MN-01 (4 adet) | Çekme | Bas-tut: 4 sürgü birlikte ≥ 7 mm geri; kol bırakılınca yay iter. Eldiven (§23.5-6), çekme kuvveti ≤ 50 N hedef (TAHMİN). Kılıf ve halka yan zarf ≤ 11 / uç ≤ 16 içinde | §23.5; Zeynep (ergonomi) |
+| SK-7 | DK-04 başlık ↔ DK-02 iç boru + TR-01 travers + KL-01 yatay kol | Kaynak/cıvata (Al–Al kaynak mümkün; HAZ dayanım düşüşü → Elif) | Başlık t8, üst yüz = H. Travers ve yatay kol z H−20…H (yük zarfı z ≤ H − 20 boş kalır) | Elif HAZ (6082-T6 kaynak sonrası ≈ %50, bellekten TAHMİN) |
+| SK-8 | DK-05 taban ↔ EUR palet üst tahtası | Oturma (+ ankraj AÇIK) | Taban t8; palet üst tahtası x 0…145 köşe bloğu üstünde. Çatal açıklıkları (a2.6 §6.7) boş | K-61 ankraj |
+| SK-9 | XC-01 ↔ XC-02 X kayışı | Kayar, boy kilitli her kademede | Yalnız çekme (§23.6-0). Boy kilidi mekanizması **AÇIK** (Emre R4 önerir; serbest kayan X RED, §23.5-10) | Emre / Deniz |
+| SK-10 | X ↔ dikme (KU-01/02) | Pim SD-SK-PM-10 | X ucu dikme ekseninden kaçıklık ≤ 20 (R3: 12,5). Pim Ø10 TAHMİN; delik Ø10,5 H11, e1 ≥ 1,2·d0 (EN 1993-1-8 Tablo 3.3; Al için EN 1999-1-1 → Deniz) | Deniz |
+| SK-11 | KL-01 yatay kol ↔ ünite A/B başlığı | Pim (ünite bağlantısı) | z H−20…H; tek parça, katlarken KL-02 orta ek. Katlı en uzun ≤ 1150 (R3 1149) | K-81 |
+| SK-12 | KL-03/04 çapraz kol ↔ dikme altı / karşı dikme tepesi | Pim | Yan bant y 801…809 (≤ 11 tasarım), yalnız çekme | K-78 |
+| SK-13 | Zarflar | — | Dorse: uç ≤ 16 / yan ≤ 11 (tasarım), ≤ 19 / 13 (mutlak) — R3 15,5 / 10,0 ✓. Yük zarfı: köşe kolonu dışında ayak izi z 0…H − 20 boş; köşe kolonu derinliği e_k (R3 80 mm) → **§23.9-5 açık madde** | §22.2, §23.9 |
+| SK-14 | Malzeme çifti | — | Al 6082-T6 (DK-01/02, TR-01, KL-01) [SAMİ ONAYI BEKLİYOR]; çelik bilezik/kılavuz S355 galvaniz (Sendzimir, §13.x); sürgü C45 QT (galvaniz yerine Zn-Ni/fosfat, TAHMİN → Elif); yaylar paslanmaz | Elif |
+
 ## Değişiklik geçmişi
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| a2.7 | 2026-12-12 | §7 (K-81 varsayılanı, K-82): SK-a İÇ parça ağacı SD-SK-* (DK, MN, TR, XC, KU, KL, PM, AY, ET), sürgü mandal grubu SD-SK-MN-00, koordinat/kademe ızgarası H1010…H1750, arayüz/tolerans tablosu SK-1…SK-14 (teleskop 0,5/taraf, sürgü–kılavuz h11/+0,2, pencere adımı ±0,1, bilezik–Al bağlantısı AÇIK); K-83 (yük bilezik penceresine, −x kısa yatak, strok 5). Kerem Yıldız. |
 | a2.6 | 2026-12-10 | §6.7 (K-64, K-65): zarf 16/11 teyit, bilezik delik kolonu 4 konum, SD-DD-06 v0.2'de yok (ankraj yolu açık), uzun kenar çatal açıklığı z −122…−22 düzeltmesi, 4 lama takımı, katlı ≤ 1150. Kerem Yıldız. |
 | a2.5c | 2026-12-09 | §6.6 (K-62): alt diller ve kavrama yalnız köşe takozu izinde, çatal açıklıkları açık; §6.5 lama boyları düzeltildi (İ-44). Kerem Yıldız. |
 | a2.5b | 2026-12-09 | §6.5 (K-60): K-58 sabit üst düğüm iptal (Deniz RED), X üst ucu bilezikte, H'ye özgü yarım lama takımı, uzun kenar üst dili UB-02 ucunda. Kerem Yıldız. |

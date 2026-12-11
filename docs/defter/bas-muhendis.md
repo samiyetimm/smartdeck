@@ -4,6 +4,18 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-12 00:50 — ARA KAYIT (1. tur): şartname v1.14 §23.9, arayüzler a2.7 §7 SK-a İÇ (SD-SK-*), K-82, K-83
+- Görev: Selin (12-12 00:21). §23 kesinleştirme (K-79/K-80, İÇ yük zarfı, Al [SAMİ ONAYI]), arayüzler a2.7 parça ağacı + tolerans tablosu, Emre'ye erken numara BİLGİ'si, Emre/Deniz sorularına cevap. Sami 12-11 kararlarına cevap yok → K-81 varsayılanı (İÇ) sürüyor.
+- Yaptıklarım:
+  - Arayüzler a2.7 §7: numaralandırma SD-SK-<grup>-<no> (DK, MN, TR, XC, KU, KL, PM, AY, ET; Emre model kodu + "SD-", kullanılmış no tekrar yok); parça ağacı (dikme grubu DK-00, sürgü mandal grubu MN-00 = bilezik + 4 sürgü + 4 kılavuz + 4 yay + 4 tapa + bowden, travers TR-00, X XC-00, kollar KL-01…04, ankraj AY ayrıldı); koordinat ve kademe ızgarası H1010…H1750 (İÇ'te 4 sürgü ±x yüzlerinde, sıra A −13 / B +13); arayüz tablosu SK-1…SK-14 (teleskop 0,5/taraf min 0,25; sürgü 22 h11 / kılavuz +0,2/0; pencere 24×12 +0,2/0, adım 40 ±0,1, kaydırma 20 ±0,1; bilezik–Al bağlantısı AÇIK; zarflar; malzeme çifti).
+  - Şartname v1.14 §23.9 (TASLAK): referans SK-a İÇ, Al 6082-T6 + şartlar (galvanik ayrım, HAZ, LC-K1c, −25 °C) [SAMİ ONAYI BEKLİYOR], kademe 38 × 20 mm H1010…H1750 [SAMİ], sürgü mandal (K-80 + K-83), İÇ yük zarfı açık maddesi (köşe kolonu e_k 80 → R4 ≈ 85–90 TAHMİN → alt yük boyda ≈ 1020–1040 ya da ende ≈ 620–640; tam ayak izi İÇ'te sağlanmaz) [SAMİ], dikme □75×3/□68×3 geçici, kütle ≈ 19–20 kg TAHMİN, açık maddeler (bilezik bağlantısı, sürgü fail-safe, X boy kilidi, ankraj, yatay kol teleskopsuz).
+  - K-82 (SK-a İÇ detay girişi), K-83 (sürgü yükü bilezik pencere alt kenarına; −x kılavuz kısa yatak ≥ 11; strok 5).
+- Ürettiğim dosyalar: `docs/sartname.md`, `docs/arayuzler.md`, `docs/kararlar.md`, bu defter.
+- Ofis görüşmeleri: Emre — BİLGİ parça no + kritik toleranslar (≈ 00:35); Emre SORU kılavuz ≥ 33 uç bandında sığmıyor (11,5) → KARAR K-83 (a) şartlı, (b) yedek, (c) RED. Deniz — K-83 girdisi + −x sürgü eğilme/ezilme/devrilme kontrol isteği, □75/□68 teyidi istendi (cevap bekleniyor).
+- Varsayımlar / TAHMİN'ler: iç □68×3 (boşluk 0,5); teleskop min/max 0,25/0,9 (EN 755-9 doğrulanmadı); e_k ≈ 85–90; pim Ø10; bowden ≤ 50 N; □75 +0,8 kg.
+- Açık sorular ve riskler: Sami K-77/Al/20 mm; −x sürgü devrilme (Deniz); bilezik ↔ Al bağlantısı 18,1 kN; sürgü fail-safe (yatay sürgü yay kırılmasında kapalı kalmaz); ankraj; Ayşe denetimi yok.
+- Sonraki adım: 2. tur — Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
+
 ## 2026-12-11 01:40 — Senkron teleskop konsept gecesi: şartname v1.13 §23, referans, çelişki tablosu, Sami'ye 3 seçenek (K-72…K-79), inceleme İ-56…İ-65
 - Görev: Selin (12-11 00:21). Sami 12-10 dört kararı → §23 + konsept ölçütleri; açık çelişkiyi sayısal yaz + Sami'ye ≤ 3 seçenek; çift katlı dorse referans araştırması (kaynaklı); `docs/konsept-senkron.md` sahibi; Emre/Deniz çıktılarında kapı, skor, entegrasyon.
 - Yaptıklarım:
