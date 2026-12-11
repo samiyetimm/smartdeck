@@ -1,91 +1,161 @@
 {
  "konsept": "SK-a",
  "yerlesim": "A",
- "tarih": "2026-12-11",
- "durum": "KONSEPT/TASLAK · build123d · E. Kaya 2026-12-11 · kontrol eden: — · denetim bekliyor",
+ "tarih": "2026-12-12",
+ "durum": "KONSEPT/TASLAK R4 · build123d · E. Kaya 2026-12-12 · kontrol eden: — · denetim bekliyor",
  "poz": {
   "H1750": {
    "zarf": {
-    "uc_mm": 15.5,
-    "yan_mm": 10.0,
+    "uc_mm": 16.0,
+    "yan_mm": 10.5,
     "uc_16": true,
     "yan_11": true,
     "dorse_palet": 66
    },
    "yuk_zarfi": {
-    "ihlal_parca": 48,
+    "ihlal_parca": 72,
     "ornek": [
+     "basma",
      "bilezik",
-     "diş",
-     "diş A+x",
-     "diş A−x",
-     "diş B+x",
-     "diş B−x",
-     "diş kılavuzu A+x",
-     "diş kılavuzu B+x"
+     "dış dikme",
+     "iç dikme",
+     "kademe şeridi 37",
+     "kademe şeridi 38",
+     "kılavuz A+x",
+     "kılavuz B+x"
     ],
-    "ihlal_L": 5.15,
-    "uc_derinlik_mm": 80.0
+    "ihlal_L": 7.38,
+    "uc_derinlik_mm": 112.0
    },
    "catal_acikligi_ihlal": [],
    "cakisma": [],
-   "pim_delik_temasi": 9
+   "pim_delik_temasi": 18
   },
   "H1010": {
    "zarf": {
-    "uc_mm": 15.5,
-    "yan_mm": 10.0,
+    "uc_mm": 16.0,
+    "yan_mm": 10.5,
     "uc_16": true,
     "yan_11": true,
     "dorse_palet": 66
    },
    "yuk_zarfi": {
-    "ihlal_parca": 48,
+    "ihlal_parca": 72,
     "ornek": [
+     "basma",
      "bilezik",
-     "diş",
-     "diş A+x",
-     "diş A−x",
-     "diş B+x",
-     "diş B−x",
-     "diş kılavuzu A+x",
-     "diş kılavuzu B+x"
+     "dış dikme",
+     "iç dikme",
+     "kademe şeridi 1",
+     "kademe şeridi 2",
+     "kılavuz A+x",
+     "kılavuz B+x"
     ],
-    "ihlal_L": 5.15,
-    "uc_derinlik_mm": 80.0
+    "ihlal_L": 7.38,
+    "uc_derinlik_mm": 112.0
    },
    "catal_acikligi_ihlal": [],
    "cakisma": [],
-   "pim_delik_temasi": 9
+   "pim_delik_temasi": 18
   }
  },
- "kutle_kg": 16.13,
- "kutle_Al_kg": 9.16,
+ "kutle_kg": 21.45,
+ "kutle_Al_kg": 11.66,
  "kutle_tablo": {
-  "SK-DK-01": {
+  "SD-SK-AY-01": {
    "adet": 2,
-   "kg": 3.622,
+   "kg": 0.215,
+   "malz": "çelik"
+  },
+  "SD-SK-DK-01": {
+   "adet": 2,
+   "kg": 4.313,
    "malz": "Al"
   },
-  "SK-DK-02": {
+  "SD-SK-DK-02": {
    "adet": 2,
-   "kg": 2.945,
+   "kg": 4.785,
    "malz": "Al"
   },
-  "SK-DK-03": {
+  "SD-SK-DK-03": {
    "adet": 2,
-   "kg": 0.764,
+   "kg": 1.4,
    "malz": "çelik"
   },
-  "SK-DK-04": {
+  "SD-SK-DK-04": {
    "adet": 2,
-   "kg": 0.531,
+   "kg": 0.706,
    "malz": "çelik"
   },
-  "SK-DK-05": {
+  "SD-SK-DK-05": {
    "adet": 2,
-   "kg": 0.615,
+   "kg": 0.804,
    "malz": "çelik"
+  },
+  "SD-SK-DK-07": {
+   "adet": 2,
+   "kg": 0.319,
+   "malz": "çelik"
+  },
+  "SD-SK-ET-01": {
+   "adet": 4,
+   "kg": 0.0,
+   "malz": "PE"
+  },
+  "SD-SK-MN-01": {
+   "adet": 4,
+   "kg": 0.16,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-01L": {
+   "adet": 4,
+   "kg": 0.392,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-02": {
+   "adet": 8,
+   "kg": 0.012,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-03": {
+   "adet": 4,
+   "kg": 0.165,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-03L": {
+   "adet": 4,
+   "kg": 0.453,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-06": {
+   "adet": 1,
+   "kg": 0.158,
+   "malz": "bowden"
+  },
+  "SD-SK-MN-06T": {
+   "adet": 2,
+   "kg": 0.016,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-07": {
+   "adet": 8,
+   "kg": 0.005,
+   "malz": "çelik"
+  },
+  "SD-SK-MN-08": {
+   "adet": 1,
+   "kg": 0.036,
+   "malz": "çelik"
+  },
+  "SD-SK-TP-01": {
+   "adet": 2,
+   "kg": 0.014,
+   "malz": "PE"
+  },
+  "SD-SK-TP-02": {
+   "adet": 2,
+   "kg": 0.031,
+   "malz": "PE"
   },
   "SK-KL-01": {
    "adet": 1,
@@ -112,21 +182,6 @@
    "kg": 0.046,
    "malz": "çelik"
   },
-  "SK-MN-01": {
-   "adet": 8,
-   "kg": 0.308,
-   "malz": "çelik"
-  },
-  "SK-MN-02": {
-   "adet": 8,
-   "kg": 0.004,
-   "malz": "çelik"
-  },
-  "SK-MN-03": {
-   "adet": 8,
-   "kg": 0.092,
-   "malz": "çelik"
-  },
   "SK-PM-10": {
    "adet": 5,
    "kg": 0.021,
@@ -134,17 +189,12 @@
   },
   "SK-TR-01": {
    "adet": 1,
-   "kg": 1.04,
+   "kg": 1.009,
    "malz": "Al"
   },
   "SK-TR-02": {
    "adet": 1,
    "kg": 0.271,
-   "malz": "çelik"
-  },
-  "SK-TR-03": {
-   "adet": 1,
-   "kg": 0.031,
    "malz": "çelik"
   },
   "SK-XK-01": {
@@ -154,12 +204,12 @@
   },
   "SK-XK-02": {
    "adet": 2,
-   "kg": 1.415,
+   "kg": 1.697,
    "malz": "çelik"
   }
  },
- "parca_sayisi": 53,
- "parca_cesidi": 19,
+ "parca_sayisi": 76,
+ "parca_cesidi": 29,
  "bilgi": {
   "mekanizma": "rijit travers (iç dikmeler birleşik)",
   "kilit_sayisi": "köşe başına 4 sürgü diş + 2 X kilidi, tek tetik + bowden",
@@ -168,36 +218,36 @@
   "dis_ust": 948.0,
   "ic_ust": 1742.0,
   "ic_alt": 782.0,
-  "z_pim": 888.0,
-  "z_burun": 934.0,
+  "z_pim": 878.0,
+  "z_burun": 924.0,
   "bindirme": 166.0,
   "dis_yuzu": "x",
   "sira_tasiyan": "B",
   "X_boy_pim_pim": 1846.9,
   "X_bindirme": 273.1,
-  "X_kesit": "U40×6×1,5+lama 34×2,5 (çekme)",
-  "capraz_pim_pim": 2005.3,
-  "capraz_bindirme": 154.7,
+  "X_kesit": "U40×6×1,5+lama 34×3 (çekme)",
+  "capraz_pim_pim": 2018.4,
+  "capraz_bindirme": 141.6,
   "yatay_kol_boy": 998.0,
   "capraz_kacik_mm": 20.0
  },
  "zarf": {
-  "uc_mm": 15.5,
-  "yan_mm": 10.0,
+  "uc_mm": 16.0,
+  "yan_mm": 10.5,
   "uc_16": true,
   "yan_11": true,
   "dorse_palet": 66
  },
- "eksik_kalemler": "CAD kütlesinde yok: bowden + tetik mekanizması, diş yayları, cıvata/somun, kaynak dikişi, ayak pençesi, uç tapaları, X/kol kilitleri (Deniz TAHMİN +2–3 kg; İ-59)",
+ "eksik_kalemler": "R4: modelde kaba blok VAR: taban pençesi DK-06, üst başlık pençesi DK-07, bowden statik yolu MN-06 + terazi + tetik MN-08, uç tapaları TP-01/02, yaylar MN-07. HÂLÂ YOK: tetik iç mekanizması, cıvata/somun, kaynak dikişi, X/kol kilitleri, yatay kol orta eki KL-02 (TAHMİN +0,8–1,2 kg)",
  "yuk_zarfi_notu": "A yerleşiminde köşe kolonu (≈ 70×70, bilezikte ≈ 80) yük zarfına girer: ihlal değil, Sami seçeneği 2'nin bedeli (İ-60)",
  "katli": {
   "boyut_mm": [
-   144.5,
-   813.0,
+   172.0,
+   820.5,
    1149.4
   ],
   "en_uzun_mm": 1149.4,
-  "hacim_L": 135.0,
+  "hacim_L": 162.2,
   "cakisma": []
  },
  "render": [
@@ -205,5 +255,5 @@
   "cad/cikti/SK-a/A/SK-a_A_katli_izo.png",
   "cad/cikti/SK-a/A/SK-a_A_mandal_yakin.png"
  ],
- "sure_s": 91.2
+ "sure_s": 74.0
 }

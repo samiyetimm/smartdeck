@@ -31,11 +31,23 @@ def unite(H, yer="A", katli=False, kanca_acik=False):
     zt = H - 10 if yer == "A" else H - TRAVERS[1]
     tr.append(Oge("kaldırma kolu", "SK-TR-02", kutu(hx0, hx1, 340, 460, H - 70, H - 55) +
                   kutu(hx0, hx1, 340, 352, H - 55, zt) + kutu(hx0, hx1, 448, 460, H - 55, zt), K.SARI, "senkron"))
-    tr.append(Oge("bırakma tetiği", "SK-TR-03", kutu(hx0 + 2, hx1 - 2, 375, 425, H - 82, H - 72), K.KIRMIZI, "senkron"))
+    if yer != "A": tr.append(Oge("bırakma tetiği", "SK-TR-03", kutu(hx0 + 2, hx1 - 2, 375, 425, H - 82, H - 72), K.KIRMIZI, "senkron"))
     tr += K.x_kulaklari(H, yer, "travers")
+    ek = K.eksik_kalemler(H, yer) if yer == "A" else []
+    # uç tapaları (PE, t5): yatay kol iki ucu + iç dikme alt ucu (aynı zamanda teleskop kayma pabucu)
+    if yer == "A" and not katli:
+        x0k = TRAVERS[0] + 1.0; xk1 = K.P.PALET_L - x0k; b_, h_, t_ = K.KOL_Y
+        for xa_ in (x0k, xk1 - 5.0):
+            ek.append(Oge(f"uç tapası yatay kol x{int(xa_)}", "SD-SK-TP-01", kutu(xa_, xa_ + 5.0, 3.0 + t_, 3.0 + b_ - t_, H - h_ + t_, H - t_), K.PE, "kol", "PE"))
+    if yer == "A":
+        dd = K.dikme_geom(H, yer); o_ = (K.D_DIS - K.D_IC) / 2; ti = K.D_T_IC
+        for f in (lambda s: s, ayna_y):
+            ek.append(Oge("uç tapası iç dikme alt", "SD-SK-TP-02", f(kutu(o_ + ti + 1.5, o_ + K.D_IC - ti - 1.5, o_ + ti + 1.5, o_ + K.D_IC - ti - 1.5, dd["ic_alt"], dd["ic_alt"] + 5.0)), K.PE, "dikme", "PE"))
+    tr += ek
     bilgi = {"mekanizma": "rijit travers (iç dikmeler birleşik)", "kilit_sayisi": "köşe başına 4 sürgü diş + 2 X kilidi, tek tetik + bowden",
              "kademe_mm": K.KADEME, **d, **xd, **kd}
     return o + x + k + tr, bilgi
 
 
 YAKIN = {"merkez": "kanca y0"}
+REVIZYON = "R4 (12-12): □75/□68 Al, sürgü mandal K-80/K-83/K-84, kademe 40/20, eksik kalemler kaba"

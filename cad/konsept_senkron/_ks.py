@@ -54,9 +54,11 @@ def L_kesit(a, b, t, ri=None):
     return s
 
 
-def kutu_kesit(b, h, t):
+def kutu_kesit(b, h, t, ro=None, ri=None):
     """Dikdörtgen boru kesiti b×h×t (EN 10219-2: ro = 2t, ri = t), merkezli."""
-    return RectangleRounded(b, h, 2 * t) - RectangleRounded(b - 2 * t, h - 2 * t, t)
+    ro = 2 * t if ro is None else ro    # çelik EN 10219-2: ro 2t; Al extrüzyon (EN 755-9) R4: ro = t, ri 0,5
+    ri = (t if ro >= 2 * t else 0.5) if ri is None else ri
+    return RectangleRounded(b, h, ro) - RectangleRounded(b - 2 * t, h - 2 * t, ri)
 
 
 def U_kesit(b, h, t):
@@ -132,28 +134,45 @@ def pencereler(s, x0, x1, yc, b, h, zler):
 
 
 # =================================================================================================================
-# 12-11 R1 (Deniz ACİL + Kerem KARAR): 16/11 bandında teleskop L dikme RED (R0: L60/52×4 S_b 0,80…1,02; L100×5 1,83).
-# Dikme = Al 6082-T6 kapalı □65×3 dış / □58×3 iç (boşluk 0,5/taraf). İki yerleşim:
-#   "A" köşe İÇİ cep 70×70 (dikme x 0…65, y 0…65, palet üstünde z 0'dan; dış zarf 16/11 korunur → 66 palet; yük köşe kolonu kadar kısalır)
-#   "B" uçta DIŞARIDA (dikme x −67,5…−2,5, y 0…65, zemin z −144'ten; yük kenara kadar; uç zarfı 70 → dorse 60 palet)
-# R2 (Deniz 12-11 konsept_senkron.md): mandal = çelik blok diş ≥ 22×10 (C45 QT) çelik bilezikte, köşe başına 2 diş (karşı yüzler),
-# pencere h 12, adım 50 (p ≥ 40), köşe R ≥ 3; kollar dikmeden dikmeye (yatay: tepe–tepe; çapraz: alt–karşı tepe).
+# R4 (12-12, E. Kaya): SK-a İÇ. Dikme Al 6082-T6 □75×3 dış / □68×3 iç (Deniz 12-11: H1750 S_b ≥ 3,08; boşluk 0,5/taraf).
+# Sürgü mandal grubu SD-SK-MN-00 (K-80 + K-83): yük yolu burun üstü → çelik bilezik pencere ALT KENARI (s 0…3, 0,2 boşluk);
+# dış Al pencere bilezikten +1/taraf büyük (Al'a temas yok); kılavuz (MN-03) yalnız yön verir. Strok 5: burun kilitli s 10,5
+# (iç □ iç yüzünden 1 içeri), geri çekik s 5,5 (iç □ dış yüzü s 6,5 → pay 1,0). Karşı yüz sürgüleri bağımsız yaylı (MN-07 her
+# sürgüde kendi deliğinde, MN-02 tapa pimine dayanır). −x (uç bandı) kılavuz s −13…0 → kilitli yatak 8 + 3 = 11 (K-83 ≥ 11);
+# +x (palet içi) kılavuz 33 (K-83), uzun sürgü. Kademe K-79: pencere 24×12, adım 40, iki sıra 20 kaydırmalı (sıra A t −15, B t +15).
+# s ekseni: 0 = bilezik dış yüzü, + dikme eksenine doğru; t: yüz düzleminde yatay; z: yukarı.
 # =================================================================================================================
-D_DIS, D_IC, D_T = 65.0, 58.0, 3.0
+D_DIS, D_IC, D_T = 75.0, 68.0, 3.0
 YER = {
     "A": dict(px=0.0, py=0.0, dis_yuz="x", z_alt=8.0, L_dis=940.0, L_ic=960.0, bant=(-16.0, 0.0), taban=(0.0, 8.0)),
-    "B": dict(px=-68.0, py=4.5, dis_yuz="y", z_alt=-136.0, L_dis=1100.0, L_ic=1100.0, bant=(-71.0, 0.0), taban=(-144.0, -136.0)),
+    "B": dict(px=-78.0, py=4.5, dis_yuz="y", z_alt=-136.0, L_dis=1100.0, L_ic=1100.0, bant=(-81.0, 0.0), taban=(-144.0, -136.0)),
 }
-BILEZIK_H, BILEZIK_T = 70.0, 3.0         # çelik bilezik (diş yükü Al cidara değil bileziğe; Kerem/Deniz 12-11)
-DIS_B, DIS_H = 22.0, 10.0                # çelik diş genişlik (x) × yük yüksekliği (z) (Deniz R2: ≥ 22×10 C45 QT)
-PENCERE_B, PENCERE_H = 24.0, 12.0        # iç borudaki yuva (x × z), adım KADEME; köşe R3 (modelde keskin)
-KAP_T = 8.0                              # iç boru başlık plakası (üst palet bloğu buna oturur)
-AL = (0.78, 0.80, 0.84); AL_IC = (0.88, 0.90, 0.93)
+BILEZIK_H, BILEZIK_T, FLANS_T = 70.0, 4.0, 5.0   # K-84: t3 → t4   # bilezik bandı 65 + üst flanş t5 (dış boru alın yüzüne oturur) = H75
+DIS_B, DIS_H = 22.0, 16.0                # sürgü kesiti t × z (C45 QT, 22 h11 × 16 h11; a2.7 §7)
+BURUN_H = 11.3                           # K-84: burun üstü ≤ 11,3 (iç □ penceresi 11,5)
+STROK = 5.0
+D_T_IC = 4.0                             # iç boru eti (Kerem 12-12: 3 ya da 4, Deniz FEA'sına göre)
+S_UC = BILEZIK_T + D_T + 0.5 + D_T_IC + 1.0; S_CEK = S_UC - STROK   # K-85: t_ic 4 → kilitli 12,5 / geri çekik 7,5
+KIL_L = {"dis": 12.0, "ic": 33.0}        # kılavuz boyu: dış (uç bandı, −x) / iç (palet içi, +x)
+KIL_IC = (22.5, 16.5); KIL_T = 2.0; KIL_UST_T = 12.0   # kılavuz iç t × z (+0,2/0), yan/alt et 2, ÜST et 12 (K-84, kuyruk tepkisi)
+BIL_PEN = (22.2, 16.2)                   # bilezik penceresi (sürgüye 0,2 boşluk) — YÜK YATAĞI
+AL_PEN_PAY = 1.0                         # dış Al pencere bilezik penceresinden +1/taraf
+SUTUN_T = 15.0                           # sıra A t −15, sıra B t +15
+PIM_D = 3.0                              # MN-02 yay tapa pimi Ø3 (kılavuz yanaklarından geçer)
+DELIK_D, DELIK_L = 6.0, 13.0             # sürgüde yay deliği Ø6 × 13 (kuyruktan)
+YAY = dict(d=0.7, Dm=4.8, L0=12.0, n_t=6)  # MN-07 basma yayı (TAHMİN; EN 10270-1 SH)
+PENCERE_B, PENCERE_H = 24.0, 11.5        # K-84: h 12 → 11,5 (+0,2/0); adım 40, iki sıra 20 kaydırmalı
+HAZ_PAY = 30.0                           # en üst pencere – travers/başlık kaynağı ≥ 30 (Deniz 12-12)
+KAP_T = 8.0
+GOSTERGE = dict(b=20.0, h=18.0, z_ust=-48.0)   # ET-01 kademe gösterge penceresi (−x yüzü, dis_ust'e göre)
+AL = (0.78, 0.80, 0.84); AL_IC = (0.88, 0.90, 0.93); MAVI = (0.10, 0.35, 0.75); PE = (0.12, 0.12, 0.13)
+RHO.update({"PE": 0.95e-6, "bowden": 3.0e-6})
+RENK_KADEME = [(0.85, 0.10, 0.10), (0.95, 0.55, 0.05), (0.95, 0.85, 0.10), (0.15, 0.60, 0.20), (0.10, 0.35, 0.75), (0.45, 0.20, 0.65), (0.95, 0.95, 0.95), (0.10, 0.10, 0.10)]
 
 
-def kare_boru(x0, y0, b, t, z0, z1, h=None):
+def kare_boru(x0, y0, b, t, z0, z1, h=None, ro=None, ri=None):
     h = b if h is None else h
-    return Pos(x0 + b / 2, y0 + h / 2, z0) * extrude(kutu_kesit(b, h, t), z1 - z0)
+    return Pos(x0 + b / 2, y0 + h / 2, z0) * extrude(kutu_kesit(b, h, t, ro, ri), z1 - z0)
 
 
 def dikme_geom(H, yer):
@@ -161,106 +180,165 @@ def dikme_geom(H, yer):
     dis_ust = g["z_alt"] + g["L_dis"]
     ic_ust = H - KAP_T
     ic_alt = ic_ust - g["L_ic"]
-    z_pim = dis_ust - 60.0                # diş pimi (bilezik içinde)
-    z_burun = z_pim + 46.0                # diş üst (yük) yüzü = pencere üst kenarı (kilitli)
-    return dict(px=px, dis_ust=dis_ust, ic_ust=ic_ust, ic_alt=ic_alt, z_pim=z_pim, z_burun=z_burun,
+    z_burun = dis_ust - 24.0              # sürgü yük (üst) yüzü = kilitli pencerenin üst kenarı (R4: −24; H1010'da X lama kılavuz üstünü 1,5 açıkla geçer)
+    return dict(px=px, dis_ust=dis_ust, ic_ust=ic_ust, ic_alt=ic_alt, z_pim=z_burun - 46.0, z_burun=z_burun,
                 bindirme=dis_ust - ic_alt)
 
 
-def kanca(yuz, n, z_pim, acik=False, merkez=None):
-    """Yaylı sürgü diş (çelik blok C45 QT, kesit 22 (genişlik) × 16 (z), burun yük yüksekliği 10; Deniz R2 ≥ 22×10).
-    R3 (12-11): döner kanca yerine öteleme sürgüsü — döner kancanın geri çekilince sırtı 6,5 mm dışarı çıkıp yan bandı (11)
-    aşıyordu; sürgü yalnız n doğrultusunda 7 mm kayar. Yük düz üst yüze dik (kayma yönüne dik) → yük altında açılamaz;
-    alt yüz pahlı → iç boru kalkarken pencere alt kenarı sürgüyü iter, sonraki pencerede yay 'tık'. Bas-tut: sürgü sırtındaki
-    kulp bowdenle dışarı çekilir. yuz: bilezik dış yüzünde dişin ortası (x, y); n: içeri doğru birim vektör."""
-    prof = Polygon((-5, 32), (0, 32), (13, 36.5), (13, 46), (-5, 46), (-5, 32), align=None)   # iç cidarda burun yüksekliği ≤ 11,8 < pencere 12
-    n = np.asarray(n, float); up = np.array([0, 0, 1.0]); zd = np.cross(n, up)
-    kay = -7.0 if acik else 0.0
-    o = np.array([yuz[0], yuz[1], z_pim]) - zd * DIS_B / 2 + n * kay
-    pl = Plane(origin=tuple(o), x_dir=tuple(n), z_dir=tuple(zd))
-    k = extrude(pl * prof, DIS_B)
-    # kılavuz yuvası (bileziğe kaynaklı U: iki yan + üst, t3; sürgü 0,5 boşlukla içinde) + yay tapası (pim)
-    kul = []
-    yz = np.array([yuz[0], yuz[1], 0.0])
-    for sg in (-1, 1):
-        c = yz + zd * sg * (DIS_B / 2 + 2.0) - n * 5.0
-        if merkez is not None and np.linalg.norm(c[:2] - merkez) < np.linalg.norm(yz[:2] - merkez):
-            continue            # yüzün ortasındaki ortak kılavuz plakası komşu sürgüde (tek plaka)
-        a = np.abs(zd) * 1.5 + np.abs(n) * 5.0
-        kul.append(kutu(c[0] - a[0], c[0] + a[0], c[1] - a[1], c[1] + a[1], z_pim + 28, z_pim + 50))
-    yon_dis = 0.0 if merkez is None else np.sign(np.dot(yz[:2] - merkez, zd[:2]))
-    c = yz - n * 5.0 + zd * yon_dis * 1.0
-    a = np.abs(zd) * (DIS_B / 2 + 2.5 - (1.0 if merkez is not None else -1.0)) + np.abs(n) * 5.0
-    ust = kutu(c[0] - a[0], c[0] + a[0], c[1] - a[1], c[1] + a[1], z_pim + 46.5, z_pim + 50)
-    for q in kul:
-        ust = ust + q
-    pim_ = silindir(np.array([yuz[0], yuz[1], z_pim + 38]) - n * 10.5, n, 3.0, 2.0)   # yay tapası (Ø6, sembolik)
-    return [k, pim_, ust]
+def _yerel(yuz, n, t_off):
+    """yüz merkezi (bilezik dış yüzü) + sütun ofseti → (o, n, tv): yerel s, t, z → dünya."""
+    n = np.asarray(n, float); tv = np.cross([0, 0, 1.0], n)
+    o = np.array([yuz[0], yuz[1], 0.0]) + tv * t_off
+    return o, n, tv
+
+
+def _blok(o, n, tv, s0, s1, t0, t1, z0, z1):
+    """yerel kutu (s, t, z aralıkları) → dünya kutusu (eksenler dünya eksenine paralel)."""
+    pts = [o + n * s + tv * t + np.array([0, 0, z]) for s in (s0, s1) for t in (t0, t1) for z in (z0, z1)]
+    a = np.min(pts, 0); b = np.max(pts, 0)
+    return kutu(a[0], b[0], a[1], b[1], a[2], b[2])
+
+
+def surgu_profil(Lk):
+    """sürgü yan profili (s, z−z_burun): kuyruk s = −(Lk−5) kilitliyken; gövde 16 (s ≤ 3, bilezik yatağı), burun 11,5,
+    alt yüz pahı 45° (s 7,5 → 10,5), üst yük yüzü düz (z = 0, sürgü eksenine dik)."""
+    s_k = -(Lk - STROK)
+    bt = BILEZIK_T
+    return [(s_k, -DIS_H), (bt, -DIS_H), (bt, -BURUN_H), (S_UC - 3.0, -BURUN_H), (S_UC, -BURUN_H + 3.0), (S_UC, 0.0), (s_k, 0.0)]
+
+
+def surgu_grubu(yuz, n, t_off, z_b, kilitli, tip, tag):
+    """Tek sürgü + kılavuz + tapa pimi + yay (SD-SK-MN-01/02/03/07). tip 'dis' (−x) ya da 'ic' (+x)."""
+    o, n, tv = _yerel(yuz, n, t_off)
+    Lk = KIL_L[tip]; kay = 0.0 if kilitli else -STROK
+    prof = surgu_profil(Lk)
+    pl = Plane(origin=tuple(o + n * kay + np.array([0, 0, z_b]) + tv * DIS_B / 2), x_dir=tuple(n), z_dir=tuple(-tv))   # yerel y = +z
+    s = extrude(pl * Polygon(*prof, align=None), DIS_B)
+    s_k = prof[0][0] + kay
+    # yay deliği Ø6 × 13 kuyruktan + tapa pimi yarığı (t boyunca, z merkezde, s 0…8 kuyruktan)
+    zc = z_b - DIS_H / 2
+    s = s - silindir(o + n * (s_k + DELIK_L / 2) + np.array([0, 0, zc]), n, DELIK_D / 2, DELIK_L)
+    s = s - _blok(o, n, tv, s_k - 0.1, s_k + 8.0, -DIS_B, DIS_B, zc - PIM_D / 2 - 0.1, zc + PIM_D / 2 + 0.1)
+    s_pim = -(Lk - STROK) + 2.0          # pim, kilitli kuyruktan 2 içeride (geri çekikte 7)
+    pim = silindir(o + n * s_pim + np.array([0, 0, zc]), tv, PIM_D / 2, KIL_IC[0] + 2 * KIL_T)
+    # yay: pim yüzü (s_pim + 1,5) → delik dibi
+    s_dip = s_k + DELIK_L; Ly = s_dip - (s_pim + PIM_D / 2)
+    yay = silindir(o + n * (s_pim + PIM_D / 2 + Ly / 2) + np.array([0, 0, zc]), n, (YAY["Dm"] + YAY["d"]) / 2, Ly) - \
+        silindir(o + n * (s_pim + PIM_D / 2 + Ly / 2) + np.array([0, 0, zc]), n, (YAY["Dm"] - YAY["d"]) / 2, Ly + 1)
+    # kılavuz: dikdörtgen kutu (iç 22,5 × 16,5, et 2), s −Lk…0, bilezik dış yüzüne kaynaklı; üstte bowden ucu yarığı
+    zi0, zi1 = z_b - DIS_H - 0.25, z_b + 0.25
+    kil = _blok(o, n, tv, -Lk, 0.0, -KIL_IC[0] / 2 - KIL_T, KIL_IC[0] / 2 + KIL_T, zi0 - KIL_T, zi1 + KIL_UST_T) - \
+        _blok(o, n, tv, -Lk - 1, 1.0, -KIL_IC[0] / 2, KIL_IC[0] / 2, zi0, zi1)
+    return [Oge(f"sürgü {tag}", "SD-SK-MN-01" if tip == "dis" else "SD-SK-MN-01L", s, SARI, "mandal"),
+            Oge(f"yay tapa pimi {tag}", "SD-SK-MN-02", pim, PIM, "mandal"),
+            Oge(f"kılavuz {tag}", "SD-SK-MN-03" if tip == "dis" else "SD-SK-MN-03L", kil, GALV, "mandal"),
+            Oge(f"basma yayı {tag}", "SD-SK-MN-07", yay, KIRMIZI, "mandal")], dict(Ly_kilitli=round(Ly, 2), s_kuyruk=round(s_k, 2))
+
+
+def _pencere_kes(o, n, tv, t_off, z0, z1, s0, s1, b):
+    return _blok(o, n, tv, s0, s1, t_off - b / 2, t_off + b / 2, z0, z1)
 
 
 def dikmeler(H, yer, kanca_acik=False):
-    """İki köşe dikmesi (y = 0 ve ayna y = 800): dış □ + iç □ + başlık + taban + çelik bilezik + köşe başına 4 sürgü diş
-    (K-79: iki sıra, sıra B sıra A'ya göre 20 mm kaydırılmış; her kademede karşı yüzlerdeki 2 diş taşır, öbür 2'si iç boru
-    cidarına yaslanıp 7 mm geride bekler). Dişler A'da ±x yüzlerinde (uç bandı 16), B'de ±y yüzlerinde (dikme y'de 4 mm içeri
-    → geri çekik diş sırtı y −11); her yüzde iki sütun: sıra A (−13), sıra B (+13)."""
+    """İki köşe dikmesi (y 0 ve ayna y 800): dış □75×3 + iç □68×3 + başlık + taban + çelik bilezik (flanşlı) + köşe başına
+    4 sürgü (−x yüzünde 2: uç bandı, kısa; +x yüzünde 2: palet içi, uzun) + ET-01 gösterge penceresi. Her kademede aynı sıranın
+    karşı yüzlerdeki 2 sürgüsü taşır; öbür sıranın 2 sürgüsü iç boru cidarına yaslanıp 5 mm geride bekler."""
     g = YER[yer]; d = dikme_geom(H, yer); px, py = d["px"], g["py"]
     out = []
     xc = px + D_DIS / 2; yc = py + D_DIS / 2
-    zb = d["z_burun"]
-    o = (D_DIS - D_IC) / 2
+    zb = d["z_burun"]; du = d["dis_ust"]
+    o_ = (D_DIS - D_IC) / 2
     bt = BILEZIK_T
     sira_tasiyan = "A" if any(abs(H - h) < 1e-6 for h in SIRA_A) else ("B" if any(abs(H - h) < 1e-6 for h in SIRA_B) else "-")
+    yuzler = [((px - bt, yc), (1, 0, 0), "dis", "−x"), ((px + D_DIS + bt, yc), (-1, 0, 0), "ic", "+x")]
+    bilgi = {}
     for ay in (False, True):
         f = ayna_y if ay else (lambda s: s)
         tag = "y800" if ay else "y0"
-        dis = kare_boru(px, py, D_DIS, D_T, g["z_alt"], d["dis_ust"])
-        ic = kare_boru(px + o, py + o, D_IC, D_T, d["ic_alt"], d["ic_ust"])
-        bil = kare_boru(px - bt, py - bt, D_DIS + 2 * bt, bt, d["dis_ust"] - BILEZIK_H, d["dis_ust"])
-        pw = 26.0
-        if g["dis_yuz"] == "x":
-            pen = [kutu(px - bt - 1, px + D_T + 1, yc - pw, yc + pw, zb - 20, zb + 2), kutu(px + D_DIS - D_T - 1, px + D_DIS + bt + 1, yc - pw, yc + pw, zb - 20, zb + 2)]
-        else:
-            pen = [kutu(xc - pw, xc + pw, py - bt - 1, py + D_T + 1, zb - 20, zb + 2), kutu(xc - pw, xc + pw, py + D_DIS - D_T - 1, py + D_DIS + bt + 1, zb - 20, zb + 2)]
-        for w in pen:
-            dis = dis - w; bil = bil - w
-        # iç boru pencereleri: kademe Hk kilitliyken pencere üst kenarı = z_burun → iç boruda üst kenarlar z_burun + (H − Hk)
-        for sira, Hs, ds in (("A", SIRA_A, -13.0), ("B", SIRA_B, 13.0)):
+        dis = kare_boru(px, py, D_DIS, D_T, g["z_alt"], du, ro=D_T)          # Al extrüzyon ro = t (K-87: pencere kenarı radyüs teğetinden ≥ 1)
+        ic = kare_boru(px + o_, py + o_, D_IC, D_T_IC, d["ic_alt"], d["ic_ust"], ro=D_T_IC)
+        bil = kare_boru(px - bt, py - bt, D_DIS + 2 * bt, bt, du - BILEZIK_H, du, ro=D_T + bt, ri=D_T)   # iç radyüs = dış Al ro
+        fl = kutu(px - bt, px + D_DIS + bt, py - bt, py + D_DIS + bt, du, du + FLANS_T) - \
+            kutu(px + o_ - 0.75, px + o_ + D_IC + 0.75, py + o_ - 0.75, py + o_ + D_IC + 0.75, du - 1, du + FLANS_T + 1)
+        bil = bil + fl
+        mandal = []
+        for yuz, n, tip, nm in yuzler:
+            o, nn, tv = _yerel(yuz, n, 0.0)
+            for sira, t_off in (("A", -SUTUN_T), ("B", SUTUN_T)):
+                kil = (not kanca_acik) and sira == sira_tasiyan
+                # bilezik penceresi (yatak, 22,2 × 16,2) ve dış Al pencere (+1/taraf)
+                bil = bil - _pencere_kes(o, nn, tv, t_off, zb - BIL_PEN[1] + 0.1, zb + 0.1, -0.5, bt + 0.5, BIL_PEN[0])
+                dis = dis - _pencere_kes(o, nn, tv, t_off, zb - BIL_PEN[1] - AL_PEN_PAY + 0.1, zb + AL_PEN_PAY + 0.1, bt - 0.5, bt + D_T + 0.5, BIL_PEN[0] + 2 * AL_PEN_PAY)
+                og, b_ = surgu_grubu(yuz, n, t_off, zb, kil, tip, f"{sira}{nm} {tag}")
+                mandal += og; bilgi[f"{tip}"] = b_
+        # iç boru pencereleri (iki sıra, ±x yüzleri): kademe Hk kilitliyken pencere üst kenarı = z_burun
+        for sira, Hs, t_off in (("A", SIRA_A, -SUTUN_T), ("B", SIRA_B, SUTUN_T)):
             for Hk in Hs:
                 zt = zb + (H - Hk)
-                if not (d["ic_alt"] + 20 < zt - PENCERE_H and zt < d["ic_ust"] - 20):
+                if not (d["ic_alt"] + 20 < zt - PENCERE_H and zt < d["ic_ust"] - KAP_T - HAZ_PAY - 4):
                     continue
-                if g["dis_yuz"] == "x":
-                    for (xa, xb) in ((px + o - 1, px + o + D_T + 1), (px + o + D_IC - D_T - 1, px + o + D_IC + 1)):
-                        ic = ic - kutu(xa, xb, yc + ds - PENCERE_B / 2, yc + ds + PENCERE_B / 2, zt - PENCERE_H, zt)
-                else:
-                    for (ya, yb) in ((py + o - 1, py + o + D_T + 1), (py + o + D_IC - D_T - 1, py + o + D_IC + 1)):
-                        ic = ic - kutu(xc + ds - PENCERE_B / 2, xc + ds + PENCERE_B / 2, ya, yb, zt - PENCERE_H, zt)
+                for yuz, n, tip, nm in yuzler:
+                    o, nn, tv = _yerel(yuz, n, 0.0)
+                    ic = ic - _pencere_kes(o, nn, tv, t_off, zt - PENCERE_H, zt, bt + D_T + 0.5 - 1, bt + D_T + 0.5 + D_T_IC + 1, PENCERE_B)
+        # ET-01 gösterge penceresi (−x yüzü, bilezik + dış Al) + iç boruda kademe renk şeritleri (boya, 0,2 mm sembolik)
+        o, nn, tv = _yerel(yuzler[0][0], yuzler[0][1], 0.0)
+        zg1 = du + GOSTERGE["z_ust"]; zg0 = zg1 - GOSTERGE["h"]
+        bil = bil - _pencere_kes(o, nn, tv, 0.0, zg0, zg1, -0.5, bt + 0.5, GOSTERGE["b"])
+        dis = dis - _pencere_kes(o, nn, tv, 0.0, zg0, zg1, bt - 0.5, bt + D_T + 0.5, GOSTERGE["b"])
+        zgm = (zg0 + zg1) / 2
+        ser = None
+        for i, Hk in enumerate(H_LISTE):
+            z = zgm + (H - Hk)
+            if zg0 - 30 < z < zg1 + 30 and z - 3 > d["ic_alt"]:
+                q = _pencere_kes(o, nn, tv, 0.0, z - 3, z + 3, bt + D_T + 0.3, bt + D_T + 0.5, 7.0)
+                out.append(Oge(f"kademe şeridi {i + 1} {tag}", "SD-SK-ET-01", f(q), RENK_KADEME[(i // 5) % 8], "dikme", "PE"))
         kap = kutu(px, px + D_DIS, py, py + D_DIS, H - KAP_T, H)
-        tab = kutu(px, px + 70, 0, 70, *g["taban"]) if yer == "A" else kutu(px - 2.5, px + D_DIS + 2.5, py, py + D_DIS + 10, *g["taban"])
-        out += [Oge(f"dış dikme {tag}", "SK-DK-01", f(dis), AL, "dikme", "Al"),
-                Oge(f"iç dikme {tag}", "SK-DK-02", f(ic), AL_IC, "dikme", "Al"),
-                Oge(f"bilezik {tag}", "SK-DK-03", f(bil), GALV, "dikme"),
-                Oge(f"başlık {tag}", "SK-DK-04", f(kap), GALV_KOYU, "dikme"),
-                Oge(f"taban {tag}", "SK-DK-05", f(tab), GALV_KOYU, "dikme")]
-        if g["dis_yuz"] == "x":
-            yuzler = [((px - bt, yc + ds), (1, 0, 0), f"{s_}−x") for s_, ds in (("A", -13.0), ("B", 13.0))] + \
-                     [((px + D_DIS + bt, yc + ds), (-1, 0, 0), f"{s_}+x") for s_, ds in (("A", -13.0), ("B", 13.0))]
-        else:
-            yuzler = [((xc + ds, py - bt), (0, 1, 0), f"{s_}−y") for s_, ds in (("A", -13.0), ("B", 13.0))] + \
-                     [((xc + ds, py + D_DIS + bt), (0, -1, 0), f"{s_}+y") for s_, ds in (("A", -13.0), ("B", 13.0))]
-        for yuz, n, nm in yuzler:
-            k, p_, kul = kanca(yuz, n, d["z_pim"], kanca_acik or nm[0] != sira_tasiyan,
-                               merkez=np.array([px - bt if n[0] > 0 else (px + D_DIS + bt if n[0] < 0 else xc),
-                                                py - bt if n[1] > 0 else (py + D_DIS + bt if n[1] < 0 else yc)]))
-            out += [Oge(f"diş {nm} {tag}", "SK-MN-01", f(k), SARI, "mandal"), Oge(f"diş yay tapası {nm} {tag}", "SK-MN-02", f(p_), PIM, "mandal"),
-                    Oge(f"diş kılavuzu {nm} {tag}", "SK-MN-03", f(kul), GALV, "mandal")]
-    return out, {**d, "dis_yuzu": g["dis_yuz"], "sira_tasiyan": sira_tasiyan}
+        tab = kutu(px, px + D_DIS + 5, 0, D_DIS + 5, *g["taban"])
+        out += [Oge(f"dış dikme {tag}", "SD-SK-DK-01", f(dis), AL, "dikme", "Al"),
+                Oge(f"iç dikme {tag}", "SD-SK-DK-02", f(ic), AL_IC, "dikme", "Al"),
+                Oge(f"bilezik {tag}", "SD-SK-DK-03", f(bil), GALV, "dikme"),
+                Oge(f"başlık {tag}", "SD-SK-DK-04", f(kap), GALV_KOYU, "dikme"),
+                Oge(f"taban {tag}", "SD-SK-DK-05", f(tab), GALV_KOYU, "dikme")]
+        out += [Oge(e.ad, e.no, f(e.s), e.renk, e.grup, e.malz) for e in mandal]
+    return out, {**d, "dis_yuzu": g["dis_yuz"], "sira_tasiyan": sira_tasiyan, "surgu": bilgi}
+
+
+def eksik_kalemler(H, yer):
+    """İ-59 kaba bloklar (R4): taban pençesi (DK-06), üst başlık pençesi (DK-07), bowden kılıfı + halka (MN-06, yol rezervi),
+    uç tapaları (TP-01). Hepsi TAHMİN ölçü; işlev ve yer gösterir."""
+    d = dikme_geom(H, yer); px = d["px"]; du = d["dis_ust"]
+    out = []
+    for ay in (False, True):
+        f = ayna_y if ay else (lambda s: s)
+        tag = "y800" if ay else "y0"
+        # taban pençesi: L lama t4, palet uç (x −4…0) ve yan (y −4…0) yüzlerinden üst tahta alın yüzünü kavrar (z −22…8)
+        pen = kutu(-4, 0, -4, 80, -P.EP_UST_T, 8) + kutu(-4, 30, -4, 0, -P.EP_UST_T, 8)   # yan bacak x ≤ 30 (çapraz kol alt ucu)   # yalnız üst tahta kalınlığı (22)
+        out.append(Oge(f"taban pençesi {tag}", "SD-SK-AY-01", f(pen), GALV_KOYU, "dikme"))
+        # üst başlık pençesi: L lama t4 H25 başlığın −x ve −y kenarında yukarı (üst paletin köşe bloğunu ortalar)
+        ub = kutu(-4, 0, -4, 75, H - 8, H + 25) + kutu(-4, 75, -4, 0, H - 8, H + 25)
+        out.append(Oge(f"üst başlık pençesi {tag}", "SD-SK-DK-07", f(ub), GALV_KOYU, "dikme"))
+        # bowden kılıfı Ø5 (yol rezervi, kaba, R4): yalnız STATİK parçalar arasında (bilezik y0 ↔ bilezik y800) → boy H'den
+        # bağımsız, gevşek halka yok. Yol: bilezik altı −y yan bandı (y −10…−5) aşağı → z −7 (palet üst tahtası alın yüzü hizası,
+        # X'in altında) uç bandı boyunca (x −13,5…−8,5) → karşı köşe. Tetik (MN-08) y0 bileziğinin −y yüzünde, el yüksekliği ≈ 900.
+        if not ay:
+            segs = [((32.5, -7.5, du - 70), (32.5, -7.5, -7.0)), ((32.5, -7.5, -7.0), (-11.0, -7.5, -7.0)),
+                    ((-11.0, -7.5, -7.0), (-11.0, P.PALET_W + 7.5, -7.0)), ((-11.0, P.PALET_W + 7.5, -7.0), (32.5, P.PALET_W + 7.5, -7.0)),
+                    ((32.5, P.PALET_W + 7.5, -7.0), (32.5, P.PALET_W + 7.5, du - 66))]
+            bw = None
+            for a_, b_ in segs:
+                a_, b_ = np.array(a_, float), np.array(b_, float)
+                c = silindir((a_ + b_) / 2, b_ - a_, 2.5, np.linalg.norm(b_ - a_) + 5.0)
+                bw = c if bw is None else bw + c
+            out.append(Oge("bowden kılıfı (statik yol)", "SD-SK-MN-06", bw, (0.15, 0.15, 0.15), "senkron", "bowden"))
+            out.append(Oge("bırakma tetiği (bilezikte)", "SD-SK-MN-08", kutu(15, 50, -10.5, -4.5, du - 92, du - 70), KIRMIZI, "senkron"))
+        out.append(Oge(f"bowden terazisi {tag}", "SD-SK-MN-06T", f(kutu(-15.0, -6.0, 20, 58, du - 46, du - 43)), GALV, "senkron"))
+    return out
 
 
 # --- X (uç düzlemi, iki katman) ---------------------------------------------------------------------------------------
 # A (bantta 16 mm): yalnız çekme alan teleskop kayış U 40×6×1,5 + lama 34×2,5, boyu kilitli (Deniz 12-11 (1)).
 # B (bant 70 mm): Al □35×2 dış / □30×2 iç teleskop, boyu kilitli (Deniz: □35×2 kesişimde pimliyse; pimsiz □45×2).
-XU = (40.0, 6.0, 1.5); XL = (34.0, 2.5)
+XU = (40.0, 6.0, 1.5); XL = (34.0, 3.0)   # R4: lama 34×3 (Deniz 12-11 S 2,05 → 34×3)
 XB = (35.0, 30.0, 2.0)
 X_BOY = 1060.0
 X_Y = {"A": (45.0, 755.0), "B": (95.0, 705.0)}
@@ -296,7 +374,7 @@ def x_kayislari(H, yer, y_alt=None, y_ust=None, z_alt=None, dz_ust=None, XU=XU, 
                 Oge(f"X{i+1} alt pim", "SK-PM-10", silindir(p0 + dvec * 15, (1, 0, 0), 5.0, kal), PIM, "X"),
                 Oge(f"X{i+1} üst pim", "SK-PM-10", silindir(p1 - dvec * 15, (1, 0, 0), 5.0, kal), PIM, "X")]
     L = float(np.hypot(y_ust - y_alt, H - dz_ust - z_alt))
-    return out, {"X_boy_pim_pim": round(L, 1), "X_bindirme": round(2 * X_BOY - L, 1), "X_kesit": "U40×6×1,5+lama 34×2,5 (çekme)" if yer == "A" else "Al □35×2/□30×2"}
+    return out, {"X_boy_pim_pim": round(L, 1), "X_bindirme": round(2 * X_BOY - L, 1), "X_kesit": "U40×6×1,5+lama 34×3 (çekme)" if yer == "A" else "Al □35×2/□30×2"}
 
 
 def kulak(x0, x1, y0, y1, z0, z1, ad, grup="X"):
@@ -349,14 +427,14 @@ def kollar(H, yer, katli=False, x_bas=None):
         a = a - kutu(x0 - 1, x0 + 20, 3.0, 3.0 + b_, H - h_ - 1, H - h_ + t_ + 0.5) if False else a
     else:                                       # dikme tepesindeki menteşede aşağı katlanır (+x dişinin önünde)
         # ortada rijit ek (kilitli menteşe/manşon, TAHMİN): iki yarım katlı boy ≈ Lk/2 → katlı en uzunu belirlemez
-        xf = px + D_DIS + BILEZIK_T + 16.0
+        xf = px + D_DIS + BILEZIK_T + KIL_L["ic"] + 3.0   # R4: +x kılavuzun (33) önünde
         Lk = (x_karsi - x0) / 2
         a = kutu(xf, xf + h_, 3.0, 3.0 + b_, H - 20 - Lk, H - 20)
         a = a - kutu(xf + t_, xf + h_ - t_, 3.0 + t_, 3.0 + b_ - t_, H - 21 - Lk, H - 19)
         a2 = kutu(xf + h_ + 1, xf + 2 * h_ + 1, 3.0, 3.0 + b_, H - 20 - Lk, H - 20)
         a = a + (a2 - kutu(xf + h_ + 1 + t_, xf + 2 * h_ + 1 - t_, 3.0 + t_, 3.0 + b_ - t_, H - 21 - Lk, H - 19))
     out.append(Oge("yatay kol ▭100×20×2,5", "SK-KL-01", a, AL, "kol", "Al"))
-    z0 = 40.0 if yer == "A" else -20.0
+    z0 = 18.0 if yer == "A" else -20.0   # R4 (K-87 a): 40 → 18, katlı en uzun ≤ 1150
     KB = KOL_BOY[yer]
     xa = px + D_DIS / 2 + 20.0         # alt düğüm dikme ekseninden 20 mm (Deniz R3 ≤ 20)
     yk = P.PALET_W + 1 + KOL_U[1] / 2
