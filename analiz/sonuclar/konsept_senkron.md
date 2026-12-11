@@ -203,3 +203,57 @@ bowden/yay/cıvata hariçse M_EK farkı (≈ 2–3 kg) ayrıca eklenmeli.
 - Net kesit: her z'de yalnız bir sıranın 2 karşı yüzü delikli → modeldeki (2 yüz, 22 mm) kabul geçerli; köşe kemerleri sağlam.
 - Emre CAD: dişler ±y yüzlerinde (tek sıra, adım 50, pencere 24×12) — K-79'a göre ±x yüzlerine 2. sıra (yarım adım) eklenmeli;
   A yerleşiminde (köşe içi) ±x yüzünde yer kontrolü Emre'de.
+
+## 8. SK-a İÇ R3 (Emre 72dd038 / 599b0b5) — 3D çerçeve, sürgü (K-80), DIŞ X
+
+Script: `python3 analiz/konsept_senkron.py r3` (`r3_modeli`, `r3`, `surgu_k80`). Geometri CAD'den (`cad/konsept_senkron/_ks.py`):
+dikme eksenleri (32,5; 32,5)/(32,5; 767,5), karşı ünite 180° döndürülmüş → BX 1135, BY 735; dış □65×3 z 0…948, iç □58×3
+z H−968…H−8 (bindirme 1916 − H: H1750 166, H1010 906), pencere 24×12 adım 40 (net kesit: 2 karşı yüz × 24);
+travers ▭100×20×2,5 z H−10 iç dikmelere rijit; X yalnız-çekme lama 34×2,5 (S350, Ø10,5 delik) uçları dikme ekseninden
+**x'te −45 / −38,5 (X uç bandında, dikme köşe içinde)** ve y'de 12,5; yatay kol ▭100×20×2,5 iki ucu mafsal (ofset 33,5 / 20,5);
+çapraz kol yalnız-çekme lama 34×3, ofset (20; 37,5). Ofsetler rijit kısa eleman (Kg'siz). Yassı kesitlerde çift eksenli eğilme
+(|M_y| + |M_z|·W_y/W_z). 750 kg, LC: K3a, K2b, K2c, K4x/y, K1a x/y, F3 x/y, F1 x/y (§14). S_b grubu (gerekli 3,0): K3a/K2/K4/F1;
+S_y grubu (gerekli 2,0): K1a/F3; lamalar S_y ≥ 2.
+
+| Dikme | H | S_b min (eleman, LC) | S_y min (K1a/F3) | λ_cr,sis min | Hüküm |
+|---|---|---|---|---|---|
+| □65×3/□58×3 (CAD) | 1010 | 3,14 (travers K4x) | 2,82 (dikme K1a x) | 11,1 | GEÇER |
+| | 1250 | 3,11 (travers K4x) | 2,57 | 11,4 | GEÇER |
+| | 1500 | **2,88** (dikme A2 K4y, N 9,6 kN, M 0,34) | 2,39 | 11,7 | **RED** |
+| | 1750 | **2,21** (dikme A2 K4y, N 10,9 kN, M 0,39) | 2,05 (dikme F3 x) | 9,2 | **RED** |
+| **□75×3/□68×3** | 1010 | 3,29 (travers) | 4,11 | 11,2 | GEÇER |
+| | 1250 | 3,28 | 3,77 | 11,5 | GEÇER |
+| | 1500 | 3,25 | 3,53 | 11,7 | GEÇER |
+| | 1750 | ≥ 3,08 (sıkışan elemanlar); X lama S 2,05 (T 9,6 kN) belirleyici | 3,06 | 11,9 | GEÇER (X lama sınırda) |
+
+Kök neden: X, kısa uç bandında (x ≈ −12) dikme ekseninin (x 32,5) 45 mm önünde → K4y'de X lama çekmesinin düşey bileşeni
+(≈ 8–9 kN) × 45 mm ≈ 0,39 kN·m dikme tepesinde eğilme; H1750'de bindirme 166 ile kırık kusuru da büyük. 12-11 ilk turda
+verdiğim "ofset ≤ 20" yalnız y yönünü kapsıyordu; İÇ yerleşimde x ofseti (düzlem dışı) geometriden gelir, küçültülemez →
+**dikme □75×3 / □68×3** (+≈ 1,2 kg/ünite) ya da X kulağını dikme eksenine taşıyan çelik kulak plakası (bilezikte, yük zarfına girer).
+X lama 34×2,5 S 2,05 sınırda → **34×3** öneririm (+≈ 0,2 kg). Statik S (S_y grubu) □75 ile ≥ 3,06.
+
+### 8.1 K-80 sürgü diş (C45 QT 22×10; f_y 430 / f_u 650 TAHMİN) — el hesabı
+
+Yük noktası iç Al cidar ortası; kılavuz basıncı doğrusal dağılım p_max = F/(b·L)·(4 + 6a/L), sınır 1,5·f_y (S355, 532 MPa).
+
+| Durum | F/sürgü kN | S eğilme (a 5) | S kesme | S kılavuz CAD (L 8: bilezik t3 + U içinde 5) | S kılavuz L 16 (bilezik pedi t6 + dolu blok 10) | S kılavuz L 33 (K-80) | CAD U üst plaka t3 |
+|---|---|---|---|---|---|---|---|
+| K3a, köşede 2 sürgü | 5,70 | 5,53 | 7,73 | 2,12 | 5,60 | 13,8 | 0,17 |
+| Kaçırma: çiftin bir sürgüsü oturmamış | 11,40 | 2,77 | 3,86 | **1,06** | 2,80 | 6,91 | 0,08 |
+| Kaçırma: bir köşe oturmamış (öbür köşe 2 sürgü) | 9,06 | 3,48 | 4,86 | **1,34** | 3,52 | 8,70 | 0,11 |
+| Çift arıza (tek sürgü ünite K3a; bilgi) | 18,11 | 1,74 | 2,43 | 0,67 | 1,76 | 4,35 | 0,05 |
+
+Sonuç: **sürgü gövdesi GEÇER** (eğilme ≥ 2,77, kesme ≥ 3,86, kaçırma dahil). **CAD kılavuzu RED:** kılavuzlu boy ≈ 8 mm
+(K3a 2,12 sınırda, kaçırma 1,06–1,34) ve sürgü kuyruğunun tepkisi (≈ 1,63 F) 3 mm U üst plakasına biniyor (S 0,08–0,17).
+Gereken: kılavuzlu boy **≥ 16 mm** (bilezikte t6 lokal ped + ≥ 10 mm dolu çelik kılavuz bloğu, kuyruk tepkisi bloğun dolu
+gövdesinde) → kaçırmada S ≥ 2,80. K-80'in 33 mm'si zarfa sığmaz (−x/−y yüzünde bant 16/11 − bilezik 3) ve gerekli değil;
+L ≥ 16 + a ≤ 5 kuralı yeterli (TAHMİN, FEA/test ile doğrulanmalı). Kütle etkisi ≈ +0,3 kg/ünite (TAHMİN).
+
+### 8.2 DIŞ X (Emre sorusu): □45 X + çekme laması mı, 3 parçalı pimli X mi?
+DIŞ geometri (X uçları y 95 → 705, z −20 → H−60, 610 yatay açıklık), K4y tam çapraz kuvveti 9,5 (H1500) / 10,9 kN (H1750):
+- **□45 + karşı çapraz çekme laması:** yük bir yönde lamayı gevşetir → □45 tüm kuvveti tam boyda basınçta taşır:
+  □45×2 α 1,34 (H1750) / 2,22 (H1500) **RED**; □55×2,5 2,80 RED; □60×2,5 3,58 GEÇER (≈ +1,7 kg/X).
+- **3 parçalı pimli □ X (kesişim pimi, iki çapraz da basınç taşır):** L/2, N/2 → □45×2 α 6,3 (H1750) bol GEÇER; □40×2 yeterli,
+  ama iki katman 2 × 40 + 1 = 81 > 70 mm DIŞ bandı (K-81) → zarf RED; orta kovan kinematiği ek parça.
+- **Önerim: çift çekme laması (İÇ ile aynı parça, 34×3 S350)** — iki yön de çekmeyle karşılanır, bant ≤ 2 × 6 mm, parça ortaklığı;
+  basınçlı □ X yalnız zarf izin verirse.

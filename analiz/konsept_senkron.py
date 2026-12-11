@@ -287,7 +287,7 @@ def yassi(b, h, t, mat):
                 ad=f"▭{b:g}×{h:g}×{t:g}", tnom=t)
 
 
-RIJIT = dict(b=50, t=10, A=1e4, Iy=1e8, Iz=1e8, J=1e8, W=1e6, A_net=1e4, W_net=1e6, kg_m=0.0)
+RIJIT = dict(b=50, t=10, A=5e3, Iy=5e6, Iz=5e6, J=5e6, W=1e5, A_net=5e3, W_net=1e5, kg_m=0.0)   # ≈ 10× dikme EI, kısa kol
 OFS = {"x_e": 0.0, "kol_e": 0.0}   # X uç düğümü dikme ekseninden y yönünde içeri; çapraz kol alt düğümü x yönünde içeri (Emre CAD 62 / 57)
 
 
@@ -409,7 +409,7 @@ def konsept_kontrol(H, m, mat, sec, **kw):
     fy = MAT[mat]["fy"]
     sonuc = []
     for ad, dusey, yatay, req in lc_set(m, H):
-        M, dik, tepe = set_modeli(H, mat, sec, **kw)
+        M, dik, tepe = kw.get("model", set_modeli)(H, mat, sec, **{k: v for k, v in kw.items() if k != "model"})
         Y = {}
         for c, F in dusey.items():
             Y.setdefault(tepe[c], np.zeros(6))[2] -= F
@@ -428,7 +428,7 @@ def konsept_kontrol(H, m, mat, sec, **kw):
                     e["aktif"] = True; e["s"] = dict(e["s"], A=e["s"]["A"] / 2)
             NN = r["N"].copy()
             for n, e in enumerate(M.eleman):
-                if e["cekme"]:
+                if e["cekme"] or e["grup"] == "ofset":   # rijit ofset Kg'si sahte burkulma verir (12-10 RIJIT_KG_YOK dersi)
                     NN[n] = 0.0
             lam = float(M.burkulma(NN, 1)[0][0])
             for e, a_, s_ in gecici:
@@ -442,6 +442,10 @@ def konsept_kontrol(H, m, mat, sec, **kw):
             g = e["grup"]; f = r["uc"][n]
             N = -r["N"][n]  # basınç +
             Mm = max(math.hypot(f[4], f[5]), math.hypot(f[10], f[11]))
+            if g in ("travers", "kol_y") and "Iz" in e["s"] and e["s"]["Iz"] > 1.5 * e["s"]["Iy"]:
+                # yassı kesit: çift eksenli eğilme → zayıf eksen (düşey, Iy) eşdeğeri: |My| + |Mz|·W_y/W_z
+                ss = e["s"]; Wy = ss["Iy"] / (ss["W"] and (ss["Iy"] / ss["W"])); Wz = ss["Iz"] / (ss["b"] / 2)
+                Mm = max(abs(f[4]) + abs(f[5]) * Wy / Wz, abs(f[10]) + abs(f[11]) * Wy / Wz)
             key = e["ad"]
             d = en.setdefault(key, dict(g=g, N=0.0, M=0.0, T=0.0, s=e["s"]))
             d["N"] = max(d["N"], N); d["M"] = max(d["M"], Mm); d["T"] = max(d["T"], -N)
@@ -756,6 +760,117 @@ def konsept_cad(m=750):
     return out
 
 
+
+# ================================================================= BÖLÜM 8 — SK-a İÇ R3 (Emre 72dd038, cad/konsept_senkron/_ks.py)
+def r3_modeli(H, mat, sec, **kw):
+    """SK-a A (İÇ) R3 geometrisi, CAD'den (_ks.py): dikme eksenleri (32,5; 32,5) / (32,5; 767,5), karşı ünite 180° döndürülmüş
+    (1167,5; 767,5) / (1167,5; 32,5); dış □65×3 z 0…948 (taban z 8 → mesnet z 0), iç □58×3 z H−968…H−8, mandal z 888;
+    travers ▭100×20×2,5 z H−10 iç dikmelere kaynaklı (rijit); X: yalnız-çekme lama 34×2,5 (U40 dış katman seri), uçlar
+    (x −12,5 / −6, y 45 → 755, z 30 → H−15) → dikme ekseninden dx −45 / −38,5, dy 12,5 (rijit ofset);
+    yatay kol ▭100×20×2,5 z H−10, y 53 (dy +20,5), uçlar dikme yüzünde (dx ±33,5), iki ucu mafsal (menteşe);
+    çapraz kol: yalnız-çekme lama 34×3, alt (x 52,5, y 805, z 40) → karşı dikme (x 1147,5, y 805, z H−30): ofset (±20, 37,5)."""
+    E = MAT[mat]["E"]
+    M = C.Model(E=E, Gm=MAT[mat]["Gm"])
+    z_ek = 948.0
+    dis, ic = sec["dikme_dis"], sec["dikme_ic"]
+    pos = {("A", 1): (32.5, 32.5), ("A", 2): (32.5, 767.5), ("B", 1): (1167.5, 767.5), ("B", 2): (1167.5, 32.5)}
+    zs = sorted(set([0.0, 30.0, 40.0, 400.0, H / 2, z_ek, H - 30.0, H - 15.0, H - 10.0, H]))
+    dik = {}
+    for c, (x, y) in pos.items():
+        nd = [M.dugum_ekle([x, y, z]) for z in zs]
+        M.sabitle(nd[0], (0, 1, 2)); M.sabitle(nd[0], (5,))
+        for a, b, za, zb in zip(nd[:-1], nd[1:], zs[:-1], zs[1:]):
+            M.cubuk(a, b, dis if zb <= z_ek + 1e-6 else ic, n=2, ad=f"dikme {c[0]}{c[1]}", grup="dikme")
+        dik[c] = dict(zip(zs, nd))
+
+    def ofs(nd, dx=0.0, dy=0.0):
+        q = M.dugum_ekle(M.dugum[nd] + np.array([dx, dy, 0.0]))
+        M.eleman_ekle(nd, q, RIJIT, ad="ofset", grup="ofset")
+        return q
+    # ünite yerel → global: ünite B için (dx, dy) işaret değiştirir (180° dönme)
+    def sg(u):
+        return 1.0 if u == "A" else -1.0
+    for u in ("A", "B"):
+        s_ = sg(u)
+        k1, k2 = (u, 1), (u, 2)       # A: k1 y 32,5, k2 y 767,5 ; B: k1 y 767,5, k2 y 32,5 (döndürülmüş)
+        # travers (rijit kaynak)
+        M.cubuk(dik[k1][H - 10.0], dik[k2][H - 10.0], sec["travers"], n=4, ad=f"travers {u}", grup="travers")
+        # X lamaları: katman 1 alt k1 → üst k2 ; katman 2 alt k2 → üst k1
+        for j, (ka, kb, dxl) in enumerate(((k1, k2, -45.0), (k2, k1, -38.5)), 1):
+            pa = ofs(dik[ka][30.0], dx=s_ * dxl, dy=s_ * (12.5 if ka == k1 else -12.5))
+            pb = ofs(dik[kb][H - 15.0], dx=s_ * dxl, dy=s_ * (12.5 if kb == k1 else -12.5))
+            M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama_X"], ad=f"X lama {u}{j}", grup="lama_X", cekme=True)
+    # yatay kollar: A'nın kolu y ≈ 0 kenarında (A1–B2), B'ninki y ≈ 800 kenarında (B1–A2)
+    for (ka, kb, dy) in ((("A", 1), ("B", 2), 20.5), (("B", 1), ("A", 2), -20.5)):
+        xa = pos[ka][0]; xb = pos[kb][0]
+        pa = ofs(dik[ka][H - 10.0], dx=33.5 if xa < 600 else -33.5, dy=dy)
+        pb = ofs(dik[kb][H - 10.0], dx=33.5 if xb < 600 else -33.5, dy=dy)
+        M.cubuk(pa, pb, sec["ust_bag"], n=4, ad=f"yatay kol {ka[0]}", grup="kol_y", mafsal_i=True, mafsal_j=True,
+                ref=np.array([0, 0, 1.0]))
+    # çapraz kollar (yalnız çekme): A'nınki y ≈ 800 kenarında: A2 alt → B1 tepe ; B'ninki y ≈ 0: B2 alt → A1 tepe
+    for (ka, kb, dy) in ((("A", 2), ("B", 1), 37.5), (("B", 2), ("A", 1), -37.5)):
+        xa = pos[ka][0]; xb = pos[kb][0]
+        pa = ofs(dik[ka][40.0], dx=20.0 if xa < 600 else -20.0, dy=dy)
+        pb = ofs(dik[kb][H - 30.0], dx=-20.0 if xb > 600 else 20.0, dy=dy)
+        M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama"], ad=f"çapraz kol {ka[0]}", grup="lama_kol", cekme=True)
+    tepe = {c: v[H] for c, v in dik.items()}
+    return M, dik, tepe
+
+
+def r3(m=750, Hs=(1010, 1250, 1500, 1750), d=(65, 3)):
+    global BX, BY, LT_MAX, D_DELIK
+    eski = (BX, BY, LT_MAX, D_DELIK)
+    BX, BY, LT_MAX, D_DELIK = 1135.0, 735.0, 958.0, 24.0      # 2·958 − H = 1916 − H = CAD bindirmesi; pencere 24×12
+    S = kesit_seti("6082-T6", d=d)
+    S["lama"] = lama_kesit(34, 3); S["lama_X"] = lama_kesit(34, 2.5)
+    S["ust_bag"] = yassi(100, 20, 2.5, "6082-T6"); S["travers"] = yassi(100, 20, 2.5, "6082-T6")
+    out = {}
+    for H in Hs:
+        res = konsept_kontrol(H, m, "6082-T6", S, model=r3_modeli)
+        ok = [r for r in res if "hata" not in r]
+        sb = [r for r in ok if r["lc"].startswith(("K3a", "K2", "K4", "F1"))]
+        sy = [r for r in ok if r["lc"].startswith(("K1a", "F3"))]
+        wb = min(sb, key=lambda r: r["oran"]); wy = min(sy, key=lambda r: r["oran"])
+        lmin = min(r["lam"] for r in ok); lc_l = min(ok, key=lambda r: r["lam"])["lc"]
+        out[f"H{H}"] = dict(Sb_grubu=dict(oran=wb["oran"], S=round(3 * wb["oran"], 2), lc=wb["lc"], kritik=wb["kritik"]),
+                            Sy_grubu=dict(oran=wy["oran"], S=round(2 * wy["oran"], 2), lc=wy["lc"], kritik=wy["kritik"]),
+                            lam_min=lmin, lam_lc=lc_l, u_tepe_max=max(r["u_tepe"] for r in ok), tum=res)
+        print(f"R3 İÇ □{d[0]}×{d[1]} H{H}: S_b-grubu oran {wb['oran']:.3f} [{wb['lc']}: {wb['kritik']}] | S_y-grubu oran {wy['oran']:.3f} "
+              f"[{wy['lc']}: {wy['kritik']}] | λ_min {lmin:.2f} ({lc_l})")
+    BX, BY, LT_MAX, D_DELIK = eski
+    return out
+
+
+
+def surgu_k80():
+    """K-80 yaylı sürgü diş (C45 QT, genişlik b 22, yük yüksekliği h 10; f_y 430 / f_u 650 TAHMİN, EN 10083-2 +QT DOĞRULANMALI).
+    Yük noktası: iç Al cidarın ortası. Kılavuz basıncı: doğrusal basınç dağılımı (konsol pim–delik): p_max = F/(b·L)·(4 + 6a/L),
+    a = kılavuz ön ucundan yük noktasına, L = kılavuzlu boy. Çelik kılavuz ezilme sınırı 1,5·f_y (S355: 532 MPa; EN 1993-1-8
+    Tablo 3.10 pim ezilmesi biçimi, f_y tabanlı → S ≥ 2). CAD R3 (72dd038, _ks.kanca): kılavuz = bilezik deliği (t 3) + dışarıda
+    3 mm U plaka (sürgü kuyruğu 5 mm içinde) → L ≈ 8, a ≈ 5 (bilezik iç yüzü n 3 → yük n 8)."""
+    W = 750 * G
+    yuk = {"K3a, köşede 2 sürgü paylaşır": W / 4 * PHI_K * FE / 2,
+           "kaçırma: çiftin bir sürgüsü oturmamış (bağımsız yay)": W / 4 * PHI_K * FE,
+           "kaçırma: bir köşe oturmamış, öbür köşenin 2 sürgüsü ünite K3a": W / 4 * PHI_K * (FE + 1.0) / 2,
+           "çift arıza: tek sürgü ünite K3a (tasarım durumu değil, bilgi)": W / 4 * PHI_K * (FE + 1.0)}
+    b, h, fy, fu, fb = 22.0, 10.0, 430.0, 650.0, 1.5 * 355.0
+    kil = {"CAD R3: L 8, a 5": (8.0, 5.0), "bilezik pedi t6 + blok 10 (L 16, a 5)": (16.0, 5.0), "K-80: L 33, a 5": (33.0, 5.0)}
+    out = {}
+    for ad, F in yuk.items():
+        r = dict(F_kN=round(F / 1e3, 2), S_egilme=round(fy / (F * 5.0 / (b * h * h / 6)), 2),
+                 S_kesme=round(fu / math.sqrt(3) / 1.25 / (1.5 * F / (b * h)), 2))
+        for k, (L, a) in kil.items():
+            p = F / (b * L) * (4 + 6 * a / L)
+            r[f"S_kilavuz [{k}]"] = round(fb / p, 2)
+        # CAD U kılavuz üst plakası: kuyruk tepkisi R_B = F·(a_yük)/(kol) ≈ 1,63 F, 3 mm plaka iki yan plakaya kaynaklı
+        RB = 1.63 * F
+        sig_yan = (RB * 5.0 / 2) / (3 * 22 ** 2 / 6)          # iki yan plaka konsol (n 10 boy, yük ortası 5)
+        r["S_U_yan_plaka (CAD)"] = round(355 / sig_yan, 2)
+        r["S_U_ust_plaka (CAD, 27 açıklık, 10 genişlik, t3)"] = round(355 / ((RB * 27 / 8) / (10 * 9 / 6)), 2)
+        out[ad] = r
+    return out
+
+
 if __name__ == "__main__":
     ne = sys.argv[1] if len(sys.argv) > 1 else "alt"
     res = {}
@@ -773,6 +888,12 @@ if __name__ == "__main__":
                   f"({r['x']['kritik']}) | kolÇ {r['kol_c']['kesit']} {r['kol_c']['kg']} | kolY {r['kol_y']['kesit']} {r['kol_y']['kg']}")
     if ne in ("konsept", "hepsi"):
         res["konsept"] = konsept()
+    if ne in ("r3", "hepsi"):
+        res["r3_ic_72dd038"] = r3()
+        res["r3_ic_72dd038_dikme75x3"] = r3(d=(75, 3))
+        res["surgu_k80"] = surgu_k80()
+        for k, v in res["surgu_k80"].items():
+            print(k, v)
     if ne in ("cad", "hepsi"):
         res["cad_f000b68"] = konsept_cad()
     if ne in ("k78", "hepsi"):
