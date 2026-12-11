@@ -70,7 +70,16 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
   - Eksik kalemleri kaba blok olarak modele eklemek (İ-59).
   - X/kol kilitlerinin ve bowden yolunun geometrisi.
   - Ayak pençesi.
-
+- EK (Kerem KARAR K-80/K-81, rapor sonrası):
+  - Yaylı sürgü diş KABUL. Şartlar:
+    - Uç alt yüzü pahlı.
+    - Yük yüzü sürgü eksenine dik.
+    - Kılavuz boyu ≥ 1,5 × kesit (TAHMİN).
+    - Karşı yüz sürgüleri bağımsız yaylı.
+    - Kademe gösterge penceresi.
+  - Öneri İÇ'e (seçenek 2) döndü. 12-12 ana iş İÇ; DIŞ yalnız kaba fizibilite (3 kademe + X), render yok.
+  - Yatay kol tek parça şimdilik kabul (Sami'ye bilgi).
+  - Sonraki adım buna göre güncellendi: İÇ'te sürgü kılavuzu ≥ 33 mm, bağımsız yaylar, gösterge penceresi modele.
 
 ## 2026-12-10 00:40 — DD-L8 v0.2: K-62 + K-63 rev 1 + UB yatay pimli kulak + K-64 (TASLAK, STEP VAR)
 - Görev: Selin (vardiya notu 12-10 ilk iş 2 ve 6). İşler: v0.1 RED'ini düzeltmek (K-62 takoz izi, K-63 rev 1 iki dil e ≤ 70, İ-37 b UB kulağı), İ-41 render düzeltmesi, STEP, çakışma, zarf, katlı ölçüleri, geometriyi Deniz'e vermek, kurulum_anim "PB-H1750" anahtarı.
