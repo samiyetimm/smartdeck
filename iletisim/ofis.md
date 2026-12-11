@@ -12,9 +12,9 @@ Bu gece ofiste (aynı anda): Kerem Yıldız (bas-muhendis) — §23 kesinleştir
 | Rol | İsim | Kimlik (agentId) | Durum |
 |---|---|---|---|
 | arge-lideri | Selin Aydın | ana oturum | çalışıyor |
-| bas-muhendis | Kerem Yıldız | (başlatılıyor) | |
-| mekanik-tasarim | Emre Kaya | (başlatılıyor) | |
-| yapisal-analiz | Deniz Arslan | (başlatılıyor) | |
+| bas-muhendis | Kerem Yıldız | a565a7b17afa358a0 | 1. tur bitti; 2. tur (kapı + entegrasyon) |
+| mekanik-tasarim | Emre Kaya | a9d16aa01ba1a3c66 | bitti (R4 + SD-SK-MN-00 taslak) |
+| yapisal-analiz | Deniz Arslan | a42f50769f0fecb31 | bitti (ska_r4 GEÇER) |
 
 ### Önceki geceler (kimlikler eskidir, uyandırma için kullanma)
 - 2026-12-11: Kerem a689e90036271d5af, Emre a00d47d6dfac734e7, Deniz af7322de55488a716
