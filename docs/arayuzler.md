@@ -386,6 +386,7 @@ Eksik kalemler (İ-59, Emre R4'te modele girer): MN-06 bowden, MN-07 yaylar, pim
 | SK-4b | K-85 (şartlı) | — | İç boru DK-02 **□68×4** (SK-1 boşluğu değişmez); 4 sürgü ±x yüzlerinde, sütunlar −13 / +13; burun s 12,5 kilitli / 7,5 geri çekik (SK-5'teki 10,5 / 5,5'in yerine) | K-85 (K-86 ile kesin) |
 | SK-4c | K-86 | — | Pencere sütunları ±14 ±0,1 (ara şerit 4); §7.3 ve SK-4b'deki ±13'ün yerine. K-85 FEA ile kesin | K-86 |
 | SK-4d | K-87 | — | Sütunlar **±15 ±0,1** (SK-4c'nin yerine). SD-SK-AY-01 taban pençesi (palet üst tahtası alın yüzü, z −22…8); SD-SK-MN-08 bırakma tetiği (y0 bileziği altı); SD-SK-TR-03 İPTAL. Katlı ≤ 1150 için çapraz kol alt düğümü z 18 ya da döner pençe | K-87 |
+| SK-5a | K-89 | — | Sürgü kilitli burun s **11,5** / geri çekik **6,5** (SK-4b'deki 12,5 / 7,5 ve SK-5'in yerine); pay ≥ 0,75. Bilezik yük yatağı toleransı galvaniz sonrası | K-89, İ-68 |
 | SK-14 | Malzeme çifti | — | Al 6082-T6 (DK-01/02, TR-01, KL-01) [SAMİ ONAYI BEKLİYOR]; çelik bilezik/kılavuz S355 galvaniz (Sendzimir, §13.x); sürgü C45 QT (galvaniz yerine Zn-Ni/fosfat, TAHMİN → Elif); yaylar paslanmaz | Elif |
 
 ## Değişiklik geçmişi

@@ -4,6 +4,19 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-12 03:20 — 2. tur: kalite kapısı SD-SK-MN-00 (TASLAK), İ-68…İ-74, K-89, skor, entegrasyon 2026-12-12
+- Görev: Selin (2. tur). Kalite kapısı (standart C) SD-SK-MN-00; skor satırı SK-a İÇ R4 kontrolü; entegrasyon 2026-12-12 (çelişkiler, K-82…K-88, Sami ≤ 3 karar, 12-13 kartı).
+- Yaptıklarım:
+  - Kapı: A1/A3/A4/B1/B2/B4 ✓; A2, A5 (kurulum pozu yok), A6, B3 (DK-03 resmi, ISO 2553, galvaniz sonrası tolerans) kısmi; Ayşe yok → **TASLAK**. Kontrol eden alanı boş kalır.
+  - **İ-68 KRİTİK:** geri çekik burun s 7,5 = iç □ dış yüzü s 7,5 (4 + 3 + 0,5) → pay 0, min boşlukta −0,25 → kapatmada takılma; resim notu "pay ≥ 1,0" yanlış. **K-89:** burun 11,5 / 6,5, strok 5, −x yatak 11 korunur. İ-69…İ-74 (DK-03 resmi, galvaniz toleransı, bilezik kalkma perçini, etiket, iki el kapatma, köşe kolonu 7,4 L).
+  - Skor satırı: S_b 3,19–3,22 → 3,22, S_y 3,83; kapı sonucu eklendi. Diğer sayılar (21,45 / 162,2 / 1149,4 / 16,0–10,5) doğru.
+  - Entegrasyon `docs/entegrasyon/2026-12-12.md`: 8 tutarsızlık + çözüm, Sami 3 karar (yerleşim + 7,4 L; Al + %7 pay riski; 20 mm + iki el kapatma), 12-13 kartı (Elif ilk iş).
+- Ürettiğim dosyalar: `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`, `docs/kararlar.md` (K-89), `docs/sartname.md` (§23.9-4f), `docs/arayuzler.md` (SK-5a), `docs/skor-tablosu.md`, bu defter.
+- Ofis görüşmeleri: 2. turda yok (Emre/Deniz bitirmişti; İ-68 uyandırmaya değmedi, 12-13 kartında ilk iş). 1. turdaki görüşmeler ara kayıtta.
+- Varsayımlar / TAHMİN'ler: galvaniz kalınlığı 55–85 µm/yüz; K-89 sonrası ezilme ≈ 1,64 (çift arıza); e_k ≈ 85–90.
+- Açık sorular ve riskler: Sami 3 karar; Al değerleri (travers pay %7); bilezik kalkma; fail-safe; Ayşe denetimi.
+- Sonraki adım: 12-13 K-89 + DK-03 resim kapısı; Elif sonucu ile §23.9-2 kesinleştirme.
+
 ## 2026-12-12 00:50 — ARA KAYIT (1. tur): şartname v1.14 §23.9, arayüzler a2.7 §7 SK-a İÇ (SD-SK-*), K-82, K-83
 - Görev: Selin (12-12 00:21). §23 kesinleştirme (K-79/K-80, İÇ yük zarfı, Al [SAMİ ONAYI]), arayüzler a2.7 parça ağacı + tolerans tablosu, Emre'ye erken numara BİLGİ'si, Emre/Deniz sorularına cevap. Sami 12-11 kararlarına cevap yok → K-81 varsayılanı (İÇ) sürüyor.
 - Yaptıklarım:
