@@ -1,0 +1,23 @@
+{
+ "tarih": "2026-12-11",
+ "varyant": "SK-a-DIŞ",
+ "pozlar": {
+  "H1000": {
+   "ad": "SK-a DIŞ açık en alçak (H1010)",
+   "parca": 106,
+   "kb": 473
+  },
+  "H1750": {
+   "ad": "SK-a DIŞ açık en yüksek (H1750)",
+   "parca": 106,
+   "kb": 473
+  },
+  "katli": {
+   "ad": "SK-a DIŞ tek ünite katlı",
+   "parca": 53,
+   "kb": 312
+  }
+ },
+ "durum": "KONSEPT/TASLAK",
+ "ozet_dosyasi": "cad/cikti/SK-a/B/ozet.json"
+}

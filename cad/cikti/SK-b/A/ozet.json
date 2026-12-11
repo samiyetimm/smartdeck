@@ -7,74 +7,74 @@
   "H1750": {
    "zarf": {
     "uc_mm": 16.0,
-    "yan_mm": 11.0,
+    "yan_mm": 10.0,
     "uc_16": true,
     "yan_11": true,
-    "dorse_palet": 33
+    "dorse_palet": 66
    },
    "yuk_zarfi": {
-    "ihlal_parca": 34,
+    "ihlal_parca": 50,
     "ornek": [
      "bilezik",
-     "diş dış",
-     "diş iç",
-     "diş kulağı iç",
-     "diş pimi iç",
-     "dış dikme",
-     "iç dikme",
-     "taban"
+     "diş",
+     "diş A+x",
+     "diş A−x",
+     "diş B+x",
+     "diş B−x",
+     "diş kılavuzu A+x",
+     "diş kılavuzu B+x"
     ],
-    "ihlal_L": 5.34,
-    "uc_derinlik_mm": 70.0
+    "ihlal_L": 5.15,
+    "uc_derinlik_mm": 80.0
    },
    "catal_acikligi_ihlal": [],
    "cakisma": [],
-   "pim_delik_temasi": 27
+   "pim_delik_temasi": 23
   },
-  "H1000": {
+  "H1010": {
    "zarf": {
     "uc_mm": 16.0,
-    "yan_mm": 11.0,
+    "yan_mm": 10.0,
     "uc_16": true,
     "yan_11": true,
-    "dorse_palet": 33
+    "dorse_palet": 66
    },
    "yuk_zarfi": {
-    "ihlal_parca": 34,
+    "ihlal_parca": 50,
     "ornek": [
      "bilezik",
-     "diş dış",
-     "diş iç",
-     "diş kulağı iç",
-     "diş pimi iç",
-     "dış dikme",
-     "iç dikme",
-     "taban"
+     "diş",
+     "diş A+x",
+     "diş A−x",
+     "diş B+x",
+     "diş B−x",
+     "diş kılavuzu A+x",
+     "diş kılavuzu B+x"
     ],
-    "ihlal_L": 5.34,
-    "uc_derinlik_mm": 70.0
+    "ihlal_L": 5.15,
+    "uc_derinlik_mm": 80.0
    },
    "catal_acikligi_ihlal": [],
    "cakisma": [],
-   "pim_delik_temasi": 27
+   "pim_delik_temasi": 23
   }
  },
- "kutle_kg": 19.68,
- "kutle_Al_kg": 7.44,
+ "kutle_kg": 20.33,
+ "kutle_Al_kg": 8.23,
  "kutle_tablo": {
   "SK-DK-01": {
    "adet": 2,
-   "kg": 3.64,
+   "kg": 3.622,
    "malz": "Al"
   },
   "SK-DK-02": {
    "adet": 2,
-   "kg": 3.152,
+   "kg": 2.945,
    "malz": "Al"
   },
   "SK-DK-03": {
    "adet": 2,
-   "kg": 0.817,
+   "kg": 0.764,
    "malz": "çelik"
   },
   "SK-DK-04": {
@@ -89,12 +89,7 @@
   },
   "SK-KL-01": {
    "adet": 1,
-   "kg": 0.363,
-   "malz": "Al"
-  },
-  "SK-KL-02": {
-   "adet": 1,
-   "kg": 0.285,
+   "kg": 1.658,
    "malz": "Al"
   },
   "SK-KL-03": {
@@ -128,18 +123,18 @@
    "malz": "çelik"
   },
   "SK-MN-01": {
-   "adet": 4,
-   "kg": 0.395,
+   "adet": 8,
+   "kg": 0.308,
    "malz": "çelik"
   },
   "SK-MN-02": {
-   "adet": 4,
-   "kg": 0.049,
+   "adet": 8,
+   "kg": 0.004,
    "malz": "çelik"
   },
   "SK-MN-03": {
-   "adet": 4,
-   "kg": 0.048,
+   "adet": 8,
+   "kg": 0.092,
    "malz": "çelik"
   },
   "SK-MN-04": {
@@ -163,12 +158,12 @@
    "malz": "çelik"
   }
  },
- "parca_sayisi": 50,
- "parca_cesidi": 20,
+ "parca_sayisi": 61,
+ "parca_cesidi": 19,
  "bilgi": {
   "mekanizma": "3 katlı makas (alt/üst ray)",
-  "kilit_sayisi": "2 kanca + 1 pawl, tek pedal + bowden",
-  "kademe_mm": 50.0,
+  "kilit_sayisi": "4 diş + 1 kızak pawl, tek pedal + bowden",
+  "kademe_mm": 20.0,
   "px": 0.0,
   "dis_ust": 948.0,
   "ic_ust": 1742.0,
@@ -176,9 +171,12 @@
   "z_pim": 888.0,
   "z_burun": 934.0,
   "bindirme": 166.0,
-  "capraz_pim_pim": 1965.4,
-  "capraz_bindirme": 194.6,
-  "yatay_bindirme": 132.0,
+  "dis_yuzu": "x",
+  "sira_tasiyan": "B",
+  "capraz_pim_pim": 2005.3,
+  "capraz_bindirme": 154.7,
+  "yatay_kol_boy": 1068.0,
+  "capraz_kacik_mm": 20.0,
   "makas": {
    "z_b": 30.0,
    "z_t": 1705.0,
@@ -190,19 +188,21 @@
  },
  "zarf": {
   "uc_mm": 16.0,
-  "yan_mm": 11.0,
+  "yan_mm": 10.0,
   "uc_16": true,
   "yan_11": true,
-  "dorse_palet": 33
+  "dorse_palet": 66
  },
+ "eksik_kalemler": "CAD kütlesinde yok: bowden + tetik mekanizması, diş yayları, cıvata/somun, kaynak dikişi, ayak pençesi, uç tapaları, X/kol kilitleri (Deniz TAHMİN +2–3 kg; İ-59)",
+ "yuk_zarfi_notu": "A yerleşiminde köşe kolonu (≈ 70×70, bilezikte ≈ 80) yük zarfına girer: ihlal değil, Sami seçeneği 2'nin bedeli (İ-60)",
  "katli": {
   "boyut_mm": [
-   126.0,
-   822.0,
-   1170.0
+   145.0,
+   813.0,
+   1169.4
   ],
-  "en_uzun_mm": 1170.0,
-  "hacim_L": 121.2,
+  "en_uzun_mm": 1169.4,
+  "hacim_L": 137.8,
   "cakisma": []
  },
  "render": [
@@ -210,5 +210,5 @@
   "cad/cikti/SK-b/A/SK-b_A_katli_izo.png",
   "cad/cikti/SK-b/A/SK-b_A_mandal_yakin.png"
  ],
- "sure_s": 19.9
+ "sure_s": 89.8
 }

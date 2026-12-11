@@ -9,20 +9,21 @@ from _ks import Oge, kutu, ayna_y
 
 AD = "SK-a"
 BASLIK = "SK-a üst traversli senkron teleskop"
-TRAVERS = (60.0, 20.0, 2.0)          # Al □60×20×2 (A: z H−20…H palet izinde; B: bantta 60×40)
+TRAVERS = (100.0, 20.0, 2.5)         # R3 (Deniz İ-57): Al ▭100×20×2,5, z H−20…H
 
 
 def unite(H, yer="A", katli=False, kanca_acik=False):
     o, d = K.dikmeler(H, yer, kanca_acik)
     x, xd = K.x_kayislari(H, yer)
-    k, kd = K.kollar(H, yer, katli)
     px = d["px"]
+    k, kd = K.kollar(H, yer, katli, x_bas=(px + 2.5 + TRAVERS[0] + 1.0) if yer == "B" else TRAVERS[0] + 1.0)
     if yer == "A":
         x0, x1, z0 = 0.0, TRAVERS[0], H - TRAVERS[1]
     else:
-        x0, x1, z0 = px + 2.5, px + K.D_DIS - 2.5, H - TRAVERS[1]
-    t = kutu(x0, x1, K.D_DIS, K.P.PALET_W - K.D_DIS, z0, H)
-    t = t - kutu(x0 + 2, x1 - 2, K.D_DIS - 1, K.P.PALET_W - K.D_DIS + 1, z0 + 2, H - 2)
+        x0, x1, z0 = px + 2.5, px + 2.5 + TRAVERS[0], H - TRAVERS[1]
+    py = K.YER[yer]["py"]
+    t = kutu(x0, x1, py + K.D_DIS, K.P.PALET_W - py - K.D_DIS, z0, H)
+    t = t - kutu(x0 + TRAVERS[2], x1 - TRAVERS[2], py + K.D_DIS - 1, K.P.PALET_W - py - K.D_DIS + 1, z0 + TRAVERS[2], H - TRAVERS[2])
     tr = [Oge("üst travers", "SK-TR-01", t, K.AL, "senkron", "Al")]
     # kaldırma kolu + bırakma tetiği (traversin ortası, bantta)
     b0 = K.YER[yer]["bant"][0]
@@ -32,7 +33,7 @@ def unite(H, yer="A", katli=False, kanca_acik=False):
                   kutu(hx0, hx1, 340, 352, H - 55, zt) + kutu(hx0, hx1, 448, 460, H - 55, zt), K.SARI, "senkron"))
     tr.append(Oge("bırakma tetiği", "SK-TR-03", kutu(hx0 + 2, hx1 - 2, 375, 425, H - 82, H - 72), K.KIRMIZI, "senkron"))
     tr += K.x_kulaklari(H, yer, "travers")
-    bilgi = {"mekanizma": "rijit travers (iç dikmeler birleşik)", "kilit_sayisi": "2 kanca + 2 X kayış kilidi, tek tetik",
+    bilgi = {"mekanizma": "rijit travers (iç dikmeler birleşik)", "kilit_sayisi": "4 diş (köşe başına 2) + 2 X kilidi, tek tetik + bowden",
              "kademe_mm": K.KADEME, **d, **xd, **kd}
     return o + x + k + tr, bilgi
 

@@ -4,6 +4,74 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-11 01:20 — Senkron teleskop konseptleri SK-a/b/c (build123d, KONSEPT/TASLAK, STEP VAR)
+- Görev: Selin (12-11 vardiyası). En az 3 senkron teleskopik konsept; kaba katı model, ünite + EUR palet, 3 poz; renderlar ve karşılaştırma PNG'si; geometri erken Deniz'e; konsept-senkron §2; isteğe bağlı web3d.
+- Yaptıklarım:
+  - **R0, L dikme bantta:** Deniz RED verdi (L60/52×4 S_b 0,80–1,02; L100×5 1,83). Kerem KARARI ile dikme Al 6082-T6 □65×3 / □58×3 oldu; iki yerleşim: İÇ (köşe içi, dosyada A) ve DIŞ (uçta dışarıda, dosyada B).
+  - **Konseptler:**
+    - SK-a: üst traversli rijit senkron.
+    - SK-b: 3 katlı makas + kızak pawl.
+    - SK-c: kremayer–pinyon senkron mili.
+  - **Ortak:**
+    - Çelik bilezik, X (İÇ'te çekme kayışı U40×6×1,5 + lama; DIŞ'ta Al □35/□30).
+    - Kollar dikmeden dikmeye (Deniz R2): yatay kol üstte; çapraz kol yan bantta, çekme lamaları.
+  - **R3 (Deniz İ-57 + K-79 sonrası):**
+    - Travers ve yatay kol ▭100×20×2,5 Al; yatay kol tek parça, katlarken ortada rijit ek (TAHMİN).
+    - X ucu kaçıklığı İÇ'te 12,5, kol düğümü 20.
+    - Köşe başına 4 yaylı **sürgü** diş (22 × 10 yük), iki sıra pencere 24×12, adım 40, 20 mm kaydırma → **20 mm efektif kademe**, ızgara 1010…1750.
+    - Döner kanca yerine sürgü: geri çekik döner kancanın sırtı yan zarfı 19,7'ye taşıyordu.
+  - **Sonuçlar (modelden, R3):**
+
+    | | Kütle (kg, Al payı) | Katlı | Zarf uç/yan | Not |
+    |---|---|---|---|---|
+    | SK-a İÇ | 16,13 (9,16) | 145×813×1149 = 135,0 L, en uzun 1149 | 15,5/10,0 | 66 palet, yük zarfı köşe 5,15 L |
+    | SK-a DIŞ | 17,82 (13,13) | 148,1 L, en uzun 1303 ✗ | 73,8/10,5 | 60 palet, yük zarfı 0 |
+    | SK-b İÇ | 20,33 | 1169 | — | ELENDİ (İ-61) |
+    | SK-c İÇ | 15,70 | 1149 | — | — |
+
+  - Çakışma: hepsinde 3 pozda (H1750, H1010, katlı) 0. Pim–delik temasları ayrı sayıldı; konsept modelinde delik açılmadı. Çatal açıklığı ihlali 0.
+  - Bindirme: dikme İÇ 166, DIŞ 322. X İÇ 273. Çapraz kol İÇ 155, DIŞ 169.
+  - Kütlelerde bowden, yay, cıvata, pençe ve kaynak yok (+2–3 kg TAHMİN, İ-59; ozet.json "eksik_kalemler").
+  - STEP her konsept/yerleşim için: set H1750, set H1010, katlı ünite.
+  - Renderlar: izometrik açık + katlı + mandal yakın plan. Karşılaştırma PNG'si 4 sütun + tablo.
+  - **web3d:** `python3 cad/web3d.py --varyant SK-a --yer B` (ve `--yer A`) → `cad/cikti/web3d/SK-a-DIS/`, `SK-a-IC/` (H1000.json = H1010 pozu, H1750, katli, model). DD-L8 ve varsayılan yol değişmedi.
+- Ürettiğim dosyalar:
+  - `cad/konsept_senkron/{_ks,SK_a,SK_b,SK_c,calistir,karsilastir}.py`
+  - `cad/cikti/SK-a/{A,B}/**`, `cad/cikti/SK-b/A/**`, `cad/cikti/SK-c/A/**` (ozet.json, step/, 3 PNG)
+  - `cad/cikti/konsept-senkron-karsilastirma.png`
+  - `cad/web3d.py` (main_sk), `cad/cikti/web3d/SK-a-{IC,DIS}/*.json`
+  - `docs/konsept-senkron.md` §2, `docs/skor-tablosu.md` (2 R3 satırı)
+- Ofis görüşmeleri:
+  - **Kerem:**
+    - Kademe referansı sordum → KARAR 50 mm, yassı döner kanca 25×8, zarf varsayımı doğru. Sonra K-79: 40 × 2 sıra = 20 mm.
+    - BİLGİ verdim: dikme yük zarfına girmeli → KARAR İÇ/DIŞ iki yerleşim (K-77 Sami seçenekleri).
+    - İnceleme İ-56…İ-65 geldi. Cevaplar §2'de ve mesajda. Döner kanca → sürgü sapmasının onayını istedim.
+  - **Deniz:**
+    - Ön geometriyi gönderdim. Cevap: L RED; Al □ şart; serbest X RED; yaprak yay dil RED → çelik blok diş ≥ 22×10, köşe başına 2 (sonra 4).
+    - CAD kütle ve boylarını gönderdim → çerçeve koşusu: İÇ 0,56, DIŞ 0,43 RED (▭40 kol basıncı, kaçıklık 62/57, X □35) → R3 düzeltmeleri.
+    - DIŞ'ta X □55 iki katmanı (111) 70 mm banda sığmıyor diye sordum; cevap bekleniyor.
+- Varsayımlar / TAHMİN'ler:
+  - Yatay kolun ortadaki rijit eki.
+  - Sürgü kılavuz ölçüleri, yay ve bowden.
+  - X kilitleri modelde blok olarak yok.
+  - İÇ'te travers ve yatay kol z H−20…H, palet izinde.
+  - H1000 → H1010 (20 mm ızgarası 1750'yi tutsun diye).
+  - Çapraz kol katlıyken 3° eğik (dişi geçsin diye).
+- Açık sorular ve riskler:
+  - **İ-56:** DIŞ katlı 1303 > 1150. Dikme zeminden başladığı için tek başına 1154. Çözüm adayı 3 kademe dikme + 3 parçalı çapraz kol.
+  - DIŞ X □55 sığmıyor.
+  - Yatay kol tek parça → Sami'nin "bütün elemanlar teleskopik" kararıyla çelişiyor (boyu H ile değişmiyor) → Sami'ye sorulmalı.
+  - Sürgü diş Kerem'in döner kanca kararından sapma (onay bekliyor).
+  - R3 çerçeve koşusu Deniz'de. Ayşe denetimi yok.
+  - Al–çelik galvanik yalıtımı (İ-64, Elif).
+- Sonraki adım (12-12):
+  - Deniz R3 sonucu.
+  - DIŞ X kararı ve 3 kademe dikme (İ-56).
+  - Eksik kalemleri kaba blok olarak modele eklemek (İ-59).
+  - X/kol kilitlerinin ve bowden yolunun geometrisi.
+  - Ayak pençesi.
+
+
 ## 2026-12-10 00:40 — DD-L8 v0.2: K-62 + K-63 rev 1 + UB yatay pimli kulak + K-64 (TASLAK, STEP VAR)
 - Görev: Selin (vardiya notu 12-10 ilk iş 2 ve 6). İşler: v0.1 RED'ini düzeltmek (K-62 takoz izi, K-63 rev 1 iki dil e ≤ 70, İ-37 b UB kulağı), İ-41 render düzeltmesi, STEP, çakışma, zarf, katlı ölçüleri, geometriyi Deniz'e vermek, kurulum_anim "PB-H1750" anahtarı.
 - Yaptıklarım:

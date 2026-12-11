@@ -48,7 +48,7 @@ def zarf(ogeler):
     dx = max(-lo[0], hi[0] - P.PALET_L); dy = max(-lo[1], hi[1] - P.PALET_W)
     sira = int(13620 // (P.PALET_L + 2 * dx))
     return {"uc_mm": round(float(dx), 1), "yan_mm": round(float(dy), 1), "uc_16": bool(dx <= 16), "yan_11": bool(dy <= 11),
-            "dorse_palet": 3 * sira if 3 * (P.PALET_W + 2 * dy) <= 2480 else 2 * sira}
+            "dorse_palet": 2 * (3 * sira if 3 * (P.PALET_W + 2 * dy) <= 2480 else 2 * sira)}   # çift katlı dorse (13 620 × 2 480)
 
 
 def yuk_zarfi(ogeler, H):
@@ -129,12 +129,12 @@ def renderler(ad, M, yer, out, ozet):
     H = 1750.0
     s, _ = set_(M, H, yer)
     pal = K.palet(0.0, "alt") + K.palet(H + P.PALET_H, "üst")
-    d = K.dikme_geom(H, yer); px = d["px"]
+    _, d = K.dikmeler(H, yer); px = d["px"]
     xc = px + K.D_DIS / 2
     et = [("SK-DK-02 iç □58×3 (Al)", (xc, 0, 1400), (-60, 10)),
           ("SK-DK-01 dış □65×3 (Al)", (px, 0, 500), (-70, -20)),
-          ("SK-DK-03 çelik bilezik + 2 diş", (xc, 0, d["dis_ust"] - 30), (-80, 25)),
-          ("SK-KL-01/02 yatay kol (teleskop)", (600, 20, H), (10, 30)),
+          ("SK-DK-03 çelik bilezik + 4 sürgü diş", (xc, 0, d["dis_ust"] - 30), (-80, 25)),
+          ("SK-KL-01 yatay kol ▭100×20×2,5", (600, 20, H), (10, 30)),
           ("SK-KL-03/04 çapraz kol (yan bant)", (600, 805, 900), (40, -10))]
     if ad == "SK-a":
         et.append(("SK-TR-01 üst travers + kaldırma kolu", (-10, 400, H - 30), (-60, 30)))
@@ -148,19 +148,35 @@ def renderler(ad, M, yer, out, ozet):
     yol = os.path.join(out, f"{ad}_{yer}_H1750_izo.png")
     RN.sahne(aglar, yol, elev=20, azim=-125, baslik=f"{M.BASLIK} — yerleşim {yer} — set H1750 (2 ünite + 2 EUR palet) · KONSEPT/TASLAK",
              alt_yazi=f"Ünite {ozet['kutle_kg']} kg (Al {ozet['kutle_Al_kg']}) · zarf uç {ozet['zarf']['uc_mm']} / yan {ozet['zarf']['yan_mm']} mm · "
-                      f"katlı {ozet['katli']['hacim_L']} L, en uzun {ozet['katli']['en_uzun_mm']} mm · kademe 50 mm · {DURUM}",
+                      f"katlı {ozet['katli']['hacim_L']} L, en uzun {ozet['katli']['en_uzun_mm']} mm · kademe 20 mm (2 sıra × 40) · {DURUM}",
              etiketler=et, olcek=((0, -150, -144), 500.0, "x", "500 mm"), dpi=160)
     # katlı ünite
-    k, _ = M.unite(1000.0, yer, katli=True)
+    k, _ = M.unite(K.H_ALT, yer, katli=True)
     yol2 = os.path.join(out, f"{ad}_{yer}_katli_izo.png")
     lo = np.min([_bb(e.s)[0] for e in k], 0)
     RN.sahne([ag(e) for e in k], yol2, elev=22, azim=-125,
-             baslik=f"{M.BASLIK} — yerleşim {yer} — tek ünite katlı (H1000, kollar katlı) · KONSEPT/TASLAK",
+             baslik=f"{M.BASLIK} — yerleşim {yer} — tek ünite katlı (H1010, kollar katlı) · KONSEPT/TASLAK",
              alt_yazi=f"Katlı kutu {' × '.join(str(round(x)) for x in ozet['katli']['boyut_mm'])} mm = {ozet['katli']['hacim_L']} L · {DURUM}",
              etiketler=[("çapraz kol (dikine katlı)", (lo[0] + 30, 805, 900), (40, 0)), ("yatay kol (aşağı katlı)", (px + 75, 20, 600), (40, 10))],
              olcek=((lo[0], -60, lo[2]), 200.0, "y", "200 mm"), dpi=160)
-    # mandal yakın plan: dikme y0 üst bölgesi, x = dikme ekseni düzleminde kesit (diş burnu pencerede)
-    kes = kutu(px - 30, xc, -40, 110, d["dis_ust"] - 120, d["dis_ust"] + 40)
+    # mandal yakın plan: dikme y0 üst bölgesi, sıra A sürgü sütunu düzleminde kesit (burun pencerede)
+    g = K.YER[yer]; py = g["py"]; yc = py + K.D_DIS / 2; zt = d["dis_ust"]
+    if g["dis_yuz"] == "x":
+        kes = kutu(px - 40, px + K.D_DIS + 40, py - 20, yc - 13, zt - 120, zt + 40); azim = 70
+        o3 = ((px - 30, yc - 13, zt - 118), 50.0, "x", "50 mm")
+        et3 = [(f"sürgü diş sıra A C45 QT ({'taşıyor' if d.get('sira_tasiyan') == 'A' else '7 mm geride; bu kademede sıra B taşır'})", (px - 8, yc - 13, zt - 20), (-60, 30)),
+               ("karşı yüz sürgü diş A", (px + K.D_DIS + 8, yc - 13, zt - 20), (40, 30)),
+               ("iç □58×3, pencere 24×12, adım 40", (px + 6, yc - 13, zt - 80), (-70, -20)),
+               ("çelik bilezik t3 + kılavuz", (px - 3, yc - 13, zt - 60), (-70, -40)),
+               ("dış □65×3", (px + K.D_DIS, yc - 13, zt - 110), (50, -15))]
+    else:
+        kes = kutu(px - 20, xc - 13, py - 40, py + K.D_DIS + 40, zt - 120, zt + 40); azim = 18
+        o3 = ((xc - 13, py - 30, zt - 118), 50.0, "y", "50 mm")
+        et3 = [(f"sürgü diş sıra A C45 QT ({'taşıyor' if d.get('sira_tasiyan') == 'A' else '7 mm geride; bu kademede sıra B taşır'})", (xc - 13, py - 8, zt - 20), (-60, 30)),
+               ("karşı yüz sürgü diş A", (xc - 13, py + K.D_DIS + 8, zt - 20), (40, 30)),
+               ("iç □58×3, pencere 24×12, adım 40", (xc - 13, py + 6, zt - 80), (-70, -20)),
+               ("çelik bilezik t3 + kılavuz", (xc - 13, py - 3, zt - 60), (-70, -40)),
+               ("dış □65×3", (xc - 13, py + K.D_DIS, zt - 110), (50, -15))]
     yak = []
     for e in M.unite(H, yer)[0]:
         if not _kes(_bb(e.s), _bb(kes), 0.0):
@@ -168,17 +184,14 @@ def renderler(ad, M, yer, out, ozet):
         r = e.s & kes
         if r.volume > 0.1:
             yak.append(Oge(e.ad, e.no, r, e.renk, e.grup, e.malz))
-    zb = d["z_burun"]
     yol3 = os.path.join(out, f"{ad}_{yer}_mandal_yakin.png")
-    RN.sahne([ag(e, 0.1) for e in yak], yol3, elev=12, azim=28,
-             baslik=f"{ad} mandal yakın plan (kesit x = dikme ekseni): çelik bilezik, 2 yaylı döner diş 22×10, iç □ pencere 24×12 adım 50 · KONSEPT/TASLAK",
-             alt_yazi="Diş burnu üst yüzü düz: pencere üst kenarı yükü oturtur; pim burnun altında → yük dişi içeri döndürür (yük altında açılmaz). "
-                      "Alt yüz pahlı: iç boru kalkarken pencere kenarı dişi iter, sonraki pencerede yay 'tık'. Bas-tut: diş sırtı bowdenle dışarı çekilir. " + DURUM,
-             etiketler=[("diş (iç yüz) C45 QT", (xc, K.D_DIS + 8, zb - 5), (40, 20)), ("diş (dış yüz)", (xc, -8, zb - 5), (-40, 20)),
-                        ("iç □58×3 pencere 24×12", (xc, K.D_DIS - 6, zb - 60), (50, -20)),
-                        ("çelik bilezik t3", (xc, K.D_DIS + 3, d["dis_ust"] - 65), (50, -10)),
-                        ("dış □65×3", (xc, K.D_DIS, d["dis_ust"] - 105), (-60, -15))],
-             olcek=((xc, -30, d["dis_ust"] - 118), 50.0, "y", "50 mm"), dpi=200)
+    RN.sahne([ag(e, 0.1) for e in yak], yol3, elev=14, azim=azim,
+             baslik=f"{ad} mandal yakın plan (kesit: sıra A sürgü sütunu): çelik bilezik, köşe başına 4 yaylı sürgü diş 22×(10 yük), "
+                    f"iç □ pencere 24×12, iki sıra × adım 40 = 20 mm kademe · H1750'de taşıyan sıra: {d.get('sira_tasiyan', '?')} · KONSEPT/TASLAK",
+             alt_yazi="Sürgü burnunun üst yüzü düz: pencere üst kenarı yükü oturtur; yük kayma yönüne dik → yük altında açılmaz. Alt yüz pahlı: iç boru "
+                      "kalkarken pencere kenarı sürgüyü iter, sonraki pencerede yay 'tık'. Taşımayan sıranın sürgüleri iç boru cidarına yaslanıp 7 mm geride "
+                      "bekler. Bas-tut: sürgü kulpları bowdenle (travers tetiği) dışarı çekilir. " + DURUM,
+             etiketler=et3, olcek=o3, dpi=200)
     return [yol, yol2, yol3]
 
 
@@ -193,7 +206,7 @@ def kos(ad, yer, render=False, step=False):
     oz["bilgi"] = {k: (float(v) if isinstance(v, (np.floating,)) else v) for k, v in bilgi.items() if not isinstance(v, dict)}
     if "makas" in bilgi:
         oz["bilgi"]["makas"] = {k: float(v) for k, v in bilgi["makas"].items()}
-    for H in (1750.0, 1000.0):
+    for H in (K.H_UST, K.H_ALT):
         s, _ = set_(M, H, yer)
         u_ = s[:len(s) // 2]
         ck, pim = cakisma(u_)
@@ -202,7 +215,9 @@ def kos(ad, yer, render=False, step=False):
         if step:
             step_yaz(s, os.path.join(out, "step", f"{ad}_{yer}_set_H{int(H)}.step"))
     oz["zarf"] = oz["poz"]["H1750"]["zarf"]
-    k, _ = M.unite(1000.0, yer, katli=True)
+    oz["eksik_kalemler"] = "CAD kütlesinde yok: bowden + tetik mekanizması, diş yayları, cıvata/somun, kaynak dikişi, ayak pençesi, uç tapaları, X/kol kilitleri (Deniz TAHMİN +2–3 kg; İ-59)"
+    oz["yuk_zarfi_notu"] = "A yerleşiminde köşe kolonu (≈ 70×70, bilezikte ≈ 80) yük zarfına girer: ihlal değil, Sami seçeneği 2'nin bedeli (İ-60)" if yer == "A" else "B: yük zarfı serbest (yük kenara kadar)"
+    k, _ = M.unite(K.H_ALT, yer, katli=True)
     ck, pim = cakisma(k)
     oz["katli"] = katli_olcu(k); oz["katli"]["cakisma"] = ck
     if step:

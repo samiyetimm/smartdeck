@@ -60,7 +60,7 @@ def unite(H, yer="A", katli=False, kanca_acik=False):
     out.append(Oge("üst kızak", "SK-MK-04", kutu(xk0, xk1, yB - 20, yB + 20, m["z_t"] - 10, m["z_t"] + 24), K.GALV_KOYU, "senkron"))
     out.append(Oge("pawl (kızak)", "SK-MN-04", kutu(xk0, xk1, yB + 21, yB + 45, m["z_b"] - 26, m["z_b"] - 16), K.SARI, "mandal"))
     out.append(Oge("bırakma pedalı", "SK-MN-05", kutu(xr0 + 1, xr0 + 13, 736, 760, m["z_b"] - 50, m["z_b"] - 38), K.KIRMIZI, "mandal"))
-    bilgi = {"mekanizma": "3 katlı makas (alt/üst ray)", "kilit_sayisi": "2 kanca + 1 pawl, tek pedal + bowden",
+    bilgi = {"mekanizma": "3 katlı makas (alt/üst ray)", "kilit_sayisi": "4 diş + 1 kızak pawl, tek pedal + bowden",
              "kademe_mm": K.KADEME, "makas": m, **d, **kd}
     return o + k + out, bilgi
 

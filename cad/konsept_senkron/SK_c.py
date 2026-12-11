@@ -42,7 +42,7 @@ def unite(H, yer="A", katli=False, kanca_acik=False):
     y0 = K.D_DIS + 4.0 + KREM[1]
     out.append(Oge("senkron mil", "SK-SN-06", silindir((xs, K.P.PALET_W / 2, zp), (0, 1, 0), 2.5 if yer == "A" else 4.0, K.P.PALET_W - 2 * y0 + 2), K.GALV_KOYU, "senkron"))
     out += K.x_kulaklari(H, yer, "iç dikme başlığı", y_alt=100.0, y_ust=700.0, xk=(-2.7, 0.0) if yer == "A" else None)
-    bilgi = {"mekanizma": "kremayer–pinyon senkron mili", "kilit_sayisi": "2 kanca + 2 X kayış kilidi, tek tetik + bowden",
+    bilgi = {"mekanizma": "kremayer–pinyon senkron mili", "kilit_sayisi": "4 diş + 2 X kilidi, tek tetik + bowden",
              "kademe_mm": K.KADEME, "pinyon_tur_mm": round(np.pi * 11, 1), **d, **xd, **kd}
     return o + x + k + out, bilgi
 

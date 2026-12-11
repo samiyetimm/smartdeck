@@ -59,9 +59,41 @@ def main_ddl8():
     json.dump(ozet, open(os.path.join(out, "model.json"), "w"), ensure_ascii=False, indent=1)
 
 
+def main_sk(varyant="SK-a", yer="B"):
+    """Senkron teleskop konsepti (Emre 2026-12-11, KONSEPT/TASLAK): python3 cad/web3d.py --varyant SK-a [--yer A|B]
+    → cad/cikti/web3d/SK-a-<IC|DIS>/{H1750,H1000,katli,model}.json (H1000 dosyası = H1010 pozu, 20 mm ızgarası)."""
+    sys.path.insert(0, os.path.join(CAD, "konsept_senkron"))
+    import _ks as K
+    import calistir as C
+    M = C.KONSEPT[varyant]
+    etiket = {"A": "İÇ", "B": "DIŞ"}[yer]
+    out = os.path.join(OUT, f"{varyant}-{ {'A': 'IC', 'B': 'DIS'}[yer] }"); os.makedirs(out, exist_ok=True)
+    pozlar = {}
+    for dosya, H, katli, ad in (("H1000", K.H_ALT, False, f"{varyant} {etiket} açık en alçak (H{int(K.H_ALT)})"),
+                                ("H1750", K.H_UST, False, f"{varyant} {etiket} açık en yüksek (H1750)"),
+                                ("katli", K.H_ALT, True, f"{varyant} {etiket} tek ünite katlı")):
+        if katli:
+            ogeler = M.unite(H, yer, katli=True)[0]; pal = []
+        else:
+            ogeler = C.set_(M, H, yer)[0]; pal = K.palet(0.0, "alt") + K.palet(H + K.P.PALET_H, "üst")
+        g = {}
+        for e in ogeler:
+            g.setdefault(e.grup, {})[e.ad] = C.ag(e)
+        glb = trimesh.exchange.gltf.export_glb(sahne(g, [C.ag(e) for e in pal]))
+        json.dump({"bicim": "glb-base64", "glb": base64.b64encode(glb).decode()}, open(os.path.join(out, f"{dosya}.json"), "w"))
+        pozlar[dosya] = {"ad": ad, "parca": len(ogeler), "kb": os.path.getsize(os.path.join(out, f"{dosya}.json")) // 1024}
+        print(dosya, pozlar[dosya])
+    ozet = {"tarih": datetime.date.today().isoformat(), "varyant": f"{varyant}-{etiket}", "pozlar": pozlar, "durum": "KONSEPT/TASLAK",
+            "ozet_dosyasi": f"cad/cikti/{varyant}/{yer}/ozet.json"}
+    json.dump(ozet, open(os.path.join(out, "model.json"), "w"), ensure_ascii=False, indent=1)
+
+
 def main():
     if "--varyant" in sys.argv and sys.argv[sys.argv.index("--varyant") + 1].upper() == "DD-L8":
         return main_ddl8()
+    if "--varyant" in sys.argv and sys.argv[sys.argv.index("--varyant") + 1].upper().startswith("SK-"):
+        yer = sys.argv[sys.argv.index("--yer") + 1] if "--yer" in sys.argv else "B"
+        return main_sk(sys.argv[sys.argv.index("--varyant") + 1].replace("sk", "SK"), yer)
     os.makedirs(OUT, exist_ok=True)
     pozlar = {}
     for poz, ad in [("H1000", "Açık en alçak (H1000)"), ("H1750", "Açık en yüksek (H1750)"), ("katlı", "Katlanmış ünite")]:

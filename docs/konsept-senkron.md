@@ -26,7 +26,64 @@ Yöntem: web araması 2026-12-11 (WebSearch/WebFetch). Yalnız sayfada okunan de
 5. Bulunamayan: E-track / decking ray yuva adımı (inç) resmi değeri, mandal dil ölçüleri. Üretici teknik föyü (PDF) erişilirse eklenir.
 
 ## 2. Konseptler (Emre)
-(Emre ekleyecek)
+Durum: KONSEPT/TASLAK. Çizim standardı iddiası yok. Kontrol eden: —. Denetim bekliyor.
+Model: build123d, gerçek kesitler (□ köşe radyüslü, iç ve dış boru ayrı, pencereler açık). Kod `cad/konsept_senkron/` (`_ks.py` ortak; `SK_a.py`, `SK_b.py`, `SK_c.py`; `calistir.py` kontrol + STEP + render; `karsilastir.py`).
+Çalıştırma: `python3 cad/konsept_senkron/calistir.py SK-a --yer AB --render --step` ve ardından `python3 cad/konsept_senkron/karsilastir.py`. 3B görüntüleyici: `python3 cad/web3d.py --varyant SK-a --yer B`.
+Ölçüler modelden alındı (`cad/cikti/SK-*/<A|B>/ozet.json`). Kütleler bowden, yay, cıvata, kaynak, pençe ve uç tapası olmadan verildi; Deniz bunlar için +2–3 kg TAHMİN ediyor (İ-59).
+**Yerleşim adı (Kerem 12-11):** İÇ = köşe içi = dosyada "A" (66 palet). DIŞ = uçta dışarıda = dosyada "B" (60 palet).
+
+**Revizyon R3 (bu gece, Deniz R2/İ-57 ve K-79 sonrası; bu bölümdeki sayılar R3):**
+- Travers ve yatay kol Al ▭100×20×2,5. Yatay kol tek parça, travers ucundan karşı ünitenin traversine gider. Katlarken ortadaki rijit ekte ikiye katlanır (TAHMİN).
+- X uçları İÇ'te dikmenin önüne alındı; dikme ekseninden 12,5 mm kaçık. Çapraz kolun alt düğümü 20 mm kaçık.
+- Mandal K-79'a göre: köşe başına 4 yaylı **sürgü** diş (C45, kesit 22, yük yüksekliği 10), iki sıra pencere 24×12, adım 40, iki sıra arası 20 mm kaydırma → **20 mm efektif kademe**. Izgara 1010…1750, 38 kademe; H1000 → H1010 oldu.
+  - Döner kanca yerine sürgü seçmemin nedeni: geri çekilen döner kancanın sırtı 6,5 mm dışarı çıkıyor ve yan zarfı 19,7 mm'ye taşıyordu. Sürgü yalnız kendi ekseninde 7 mm kayıyor, yük kayma yönüne dik (yük altında açılamaz). Kerem'in döner kanca kararından sapma; onaya sunuyorum.
+  - Dişlerin yeri: İÇ'te ±x yüzlerinde (uç bandında geri çekik sırt x −15). DIŞ'ta ±y yüzlerinde; bunun için dikme y'de 4,5 mm içeri alındı, geri çekik sırt y −10,5.
+
+| | SK-a İÇ (A) | SK-a DIŞ (B) | SK-b İÇ — ELENDİ (İ-61) | SK-c İÇ (SK-a'nın senkron alt seçeneği, İ-62) |
+|---|---|---|---|---|
+| Hareket zinciri (tek kişi) | Traversin ortasındaki sarı kol kaldırılır. İki iç □ dikme traverse kaynaklı olduğundan birlikte kalkar; X ve çapraz kol teleskopları kendiliğinden uzar | aynı | Bir başlık kaldırılır. 3 katlı makas bütün katları eşit açar ve öbür dikmeyi götürür | Bir başlıktaki tutamak kaldırılır. Kremayer pinyonu döndürür, Ø5 mil öbür pinyonu, öbür iç dikme aynı miktarda kalkar |
+| "Tık" / bas-tut | Her 20 mm'de karşı yüzdeki 2 sürgü "tık" eder. Traversteki kırmızı tetik bas-tut ile bowden 8 sürgüyü + 2 X kilidini çeker | aynı | 4 diş/köşe + kızak pawl, pedal | aynı (tetik tutamakta) |
+| Kademe adımı | 20 mm efektif (2 sıra × 40) | 20 | dikme 20; kızak kremayeri 8 → H adımı 17,6…47 | 20 |
+| Dikme | Al □65×3 / □58×3. Dış z 8…948, iç L 960. H1750'de bindirme **166** | Al □65×3 / □58×3. Dış z −136…964, iç L 1100. Bindirme 322 | = İÇ | = İÇ |
+| X | Bantta, yalnız çekme: U40×6×1,5 + lama 34×2,5 (çelik), kilitli. Pim-pim 1847, bindirme 273 | Al □35×2 / □30×2, pimsiz. Pim-pim 1830. **Deniz'e göre □55×2,5 gerekli; iki katman 111 mm, 70 mm banda sığmıyor (AÇIK)** | makas lama 40×5 × 6 | = İÇ |
+| Kollar | Yatay ▭100×20×2,5, L 998. Çapraz U40×8×1,5 + lama 34×3, yan bantta; pim-pim 2005, bindirme 155 | Yatay L 1129. Çapraz pim-pim 2131, bindirme 169 | = İÇ | = İÇ |
+| Ünite kütlesi (CAD, eksikler hariç) | **16,1 kg** (Al 9,2) | **17,8 kg** (Al 13,1) | 20,3 | 15,7 |
+| Katlı kutu / en uzun | 145 × 813 × 1149 = **135 L / 1149 mm** | 139 × 821 × 1303 = **148 L / 1303 mm ✗** (İ-56) | 138 L / 1169 ✗ | 136 L / 1149 |
+| Dış zarf uç / yan (mm) | **15,5 / 10,0** (16/11 ✓, pay 0,5 / 1,0) | **73,8 / 10,5** → 60 palet | 16,0 / 10,0 | 16,0 / 10,0 |
+| Yük zarfı | Köşe kolonu 5,15 L (cep 70×70, bilezik bölgesinde 80). Seçenek 2'nin bedeli (İ-60) | **0** (yük kenara kadar) | = İÇ | = İÇ |
+| Çatal açıklığı / çakışma | 0 / 0 (H1750, H1010, katlı; pim–delik temasları hariç) | 0 / 0 | 0 / 0 | 0 / 0 |
+| Parça / çeşit | 53 / 19 (ünite) | 53 / 19 | 61 / 19 | 61 / 22 |
+
+**Artı / eksi**
+- **SK-a İÇ.**
+  - Artı: 66 palet. Zarf 16/11 içinde. Katlı boy 1149 ≤ 1150. En hafif ünite. Senkron zinciri en kısa (rijit travers).
+  - Eksi: her palette köşe kolonu (yük boy ya da en kısalır). X bantta ancak çekme kayışı olabiliyor (iki X + kilit). Travers palet izinde z H−20…H.
+- **SK-a DIŞ.**
+  - Artı: yük kenara kadar. Yük zarfı 0.
+  - Eksi: 60 palet. Katlı 1303 > 1150. X □55 gereği uç bandına sığmıyor (2 × 55 > 70). Al payı büyük (13 kg).
+- **SK-b:** tek pawl senkronu zarif ama makas lamaları zayıf eksende yetmiyor. Kızak kuvvetleri büyük. Elendi.
+- **SK-c:** traversi kaldırıyor; üst palet yalnız başlıklarda oturuyor. Mil yalnız senkron yapıyor, yük dişte. Pinyon, kremayer ve mil yatağı 16 mm banda zor sığıyor (mil Ø5, katmanlar 5 mm). SK-a'ya alt seçenek.
+
+**İnceleme cevapları (İ-56…İ-60, İ-65)**
+- **İ-56 (DIŞ katlı 1303):** İç boru 1100'ü Deniz'in V1 boyu olarak almıştım; bindirme 322 bu yüzden. Asıl sınır başka:
+  - DIŞ dikme zeminden başlıyor (z −144). Katlı yükseklik bu yüzden en az H_alt + 144 = 1154 > 1150; dikme tek başına sınırı aşıyor.
+  - 1303'ün kaynağı çapraz kol: 1150 + 1150 iki parça, alt düğüm z −20.
+  - ≤ 1150 için iki yol: (i) dikme 3 kademe (dış 760 / orta / iç) ve çapraz kol 3 parça. (ii) DIŞ'ta H_alt'ı 1000'den 1006'ya indirmek yetmez (1150 = 1006 + 144); ayrıca ayak pabucunun katlanması gerekir.
+  - 12-12 işi.
+- **İ-57:** R3'te travers/kol ▭100×20×2,5 ve kaçıklık 12,5/20 yapıldı (İÇ).
+  - DIŞ'ta X dikme düzleminde kaldığı için kaçıklık hâlâ 62.
+  - DIŞ'ta X □55×2,5 iki katmanı (111 mm) 70 mm banda sığmıyor. Bunu Deniz'e soru olarak gönderdim: (ii) bir □45 X + bir çekme laması mı, yoksa (iii) 3 parçalı pimli X mi?
+  - R3 çerçeve koşusu Deniz'de (12-12).
+- **İ-58:** yapıldı. K-79 iki sıra, adım 40, 20 mm efektif.
+- **İ-59:** `ozet.json`'a "eksik_kalemler" satırı eklendi. Kaba blokları modele eklemek 12-12 işi.
+- **İ-60:** `ozet.json`'a "yuk_zarfi_notu" eklendi: ihlal değil, seçenek bedeli.
+- **İ-65:** İÇ'te uç pay 0,5 (15,5), yan pay 1,0 (10,0).
+
+**Renderlar (KONSEPT/TASLAK):**
+- `cad/cikti/SK-a/A/SK-a_A_{H1750_izo,katli_izo,mandal_yakin}.png`
+- `cad/cikti/SK-a/B/…`, `cad/cikti/SK-b/A/…`, `cad/cikti/SK-c/A/…`
+- Karşılaştırma: `cad/cikti/konsept-senkron-karsilastirma.png`
+- STEP: `cad/cikti/SK-*/<A|B>/step/` (set H1750, set H1010, katlı ünite)
 
 ## 3. Analiz (Deniz)
 Kaynak: `analiz/sonuclar/konsept_senkron.md` (script `analiz/konsept_senkron.py`, §13 kapalı form + cerceve.py 3D set; KABA, TAHMİN'ler orada).
