@@ -21,7 +21,8 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 - EK (≈ 01:55): Emre R4 21,31 kg, zarf 16,0/10,5, çakışma 0; K-87: sütun ±15, katlı 1171 → (a) alt düğüm z 18 / (b) döner pençe, AY-01, MN-08, TR-03 iptal. Deniz'e ±15 + bindirme 141 S_b soruldu.
 - EK (≈ 02:05): Deniz ±15 köprü 2,89/1,82 + R4 çerçeve H1750 S_b 3,19 (Lov 141) → K-88: (a) kesin, döner pençe yok; Emre katlı boyu ölçecek.
 - EK (≈ 02:15): Emre z 18 ile katlı 172 × 820,5 × 1149,4 = 162,2 L (R3 135,0 L → +27 L, skor S2'de eksi), en uzun 1149,4 ≤ 1150 ✓; ünite 21,45 kg; çakışma 0; köşe radyüsü EN 755-9 r_o = t (dış 3, iç 4) → pencere kenarı 27 / düz yüz yarısı 30 ✓; SK-1 radyüs şartı (dış iç r ≈ 0 ≤ iç dış r 4 − 0,25) ✓.
-- Sonraki adım: 2. tur — kalite kapısı (MN-00 A3), skor SK-a İÇ R4 (21,45 kg / 162,2 L / 1149,4 / S_b 3,19 / 16,0–10,5), Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
+- EK (≈ 02:25): Deniz yatay kol ofseti düzeltmesiyle R4 yeniden koşu: S_b 3,22 (pay %7, travers K4x), S_y 3,83, λ 13,9; risk f_o −%10 → ≈ 2,9 TAHMİN → Elif kritik.
+- Sonraki adım: 2. tur — kalite kapısı (MN-00 A3), skor SK-a İÇ R4 (21,45 kg / 162,2 L / 1149,4 / S_b 3,22 / 16,0–10,5), Emre R4 + A3 SD-SK-MN-00 resmi kalite kapısı (standart C), skor tablosu SK-a İÇ R4, `docs/inceleme-2026-12-12.md`, `docs/entegrasyon/2026-12-12.md`.
 
 ## 2026-12-11 01:40 — Senkron teleskop konsept gecesi: şartname v1.13 §23, referans, çelişki tablosu, Sami'ye 3 seçenek (K-72…K-79), inceleme İ-56…İ-65
 - Görev: Selin (12-11 00:21). Sami 12-10 dört kararı → §23 + konsept ölçütleri; açık çelişkiyi sayısal yaz + Sami'ye ≤ 3 seçenek; çift katlı dorse referans araştırması (kaynaklı); `docs/konsept-senkron.md` sahibi; Emre/Deniz çıktılarında kapı, skor, entegrasyon.
