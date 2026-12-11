@@ -4,6 +4,25 @@ Her çalışmanın sonunda en üste (başlığın altına) yeni bir kayıt eklen
 
 <!-- YENİ KAYITLAR BURAYA -->
 
+## 2026-12-12 03:00 — SK-a İÇ R4: sürgü (K-83/84), pencere köprüsü CalculiX (K-85/86/87), R4 çerçeve
+- Görev: Selin (vardiya 12-12 00:21): (1) K-80 sürgü diş + kılavuz + Al pencere köprüsü → Emre'ye; (2) köprü + bilezik CalculiX 2 ağ; (3) R4 çerçeve H1000/1500/1750 750 kg, S_b/S_y; (4) LC-K1c, T-M1/T-M2.
+- Yaptıklarım (tam tablo `analiz/sonuclar/ska_r4.md`):
+  - **Sürgü (R4 22×16 C45 QT, bilezik t4):** K3a / kaçırma-1 / çift arıza: eğilme 9,44 / 4,72 / 2,97; kesme 8,73 / 4,37 / 2,75; bilezik pencere kenarı (R1 = 1,83F!) 4,48 / 2,24 / 1,41; Al pencere ezilmesi 5,79 / 2,90 / 1,82; kılavuz üst et 12 7,65 / 3,83 / 2,41; flanş–dış boru 28 / 18 → **GEÇER**. İlk tur (K-83 geometrisi, bilezik t3, U üst t3): bilezik 1,97, U üst plaka 0,24 **RED** → K-84 (t4, h 11,5, üst et ≥ 12, c_g ≤ 1,5). Kılavuz ≥ 33 gerekmez.
+  - **Pencere köprüsü CalculiX (`ska_fea_kopru.py`, C3D10, 2 ağ 1,2 / 0,95 mm; p99 −%3, τ +%1 → yakınsadı):** aynı yüz □68×4 ±13: yırtılma 2,96 / 1,87, gövde p99 1,57 / 0,99; ±14: 2,94 / 1,85, 1,91 / 1,20; **±15 (R4, K-87): 2,89 / 1,82, p99 1,98 / 1,25, tepe 228 MPa → GEÇER**. t3 aynı yüz: 2,23 / 1,41 ama p99 1,13 (gövde akar) → □68×4 (K-85). El hesabı (iç düzlem 17 mm) muhafazakârdı: FEA'da iki kesme düzlemi eşit (44/46 MPa).
+  - **R4 çerçeve (Emre eksenleri 37,5; BX 1125 / BY 725; X dx −50/−43,5; iç □68×4; X lama 34×3):** S_b 3,25 / 3,24 / 3,22 / **3,19** (H1010…1750, travers ▭100×20×2,5 K4x belirleyici), H1750 S_y 3,82 (dikme F3), X lama 2,43, λ ≥ 12,0; Lov 141 + çapraz kol z 18 (K-87) ile aynı; δ_max 1,8 vs 2,1 farksız; iç t3 kıyas 3,06. PyNite ↔ cerceve.py ΔN %0,24.
+  - **LC-K1c kaba:** akma çizgisi 10,4–14,5 kN vs 2,5 kN → S 4,1–5,8 (TAHMİN, Tablo 7.11 Al uyarlaması).
+- Ürettiğim dosyalar: `analiz/ska_r4.py`, `analiz/ska_fea_kopru.py`, `analiz/sonuclar/ska_r4.md`, `analiz/sonuclar/ska_r4.json`, `analiz/sonuclar/fea/ska_kopru_*.json` (ağ/frd `is_ska_kopru/` git dışı).
+- Ofis görüşmeleri:
+  - Emre: kesit teyidi (□75×3/□68×3 bindirme 166 = 12-11 koşusu) → evet; bilezik/kılavuz/pencere geometrisi sordum → R4 geometri listesi geldi (bilezik t4 + flanş t5, sürgü 22×16, −x yatak 11, kılavuz üst et 12, sütun ±15). El hesabı, R4 sürgü, FEA ve çerçeve sonuçlarını gönderdim.
+  - Kerem: K-83 girdisi (yük bilezik penceresine) → sürgü sonuçları + kaçırma-1 sınıfı sorusu → **K-84** (kaçırma-1 OLASI S ≥ 2; t4, h 11,5, üst et ≥ 12, ≥ 22,8 kN/köşe). Aynı yüz iki sütun sorusu → el hesabı t3 1,60 RED, t4 2,13 → **K-85** (±x aynı yüz + □68×4). FEA → **K-86** (ölçüt yırtılma + gövde p99 ≥ 1,0; şerit 4) → **K-87** (±15, kenar–radyüs teğeti ≥ 1; Lov 141 sorusu → S_b 3,19 GEÇER).
+- Varsayımlar / TAHMİN'ler: C45 QT 430/650; Al 6082-T6 f_o 250 / f_u 290 (bellekten, DOĞRULANMADI); sürgü kolu 7,5 (bilezik kenarı merkezi; iç kenara yığılırsa 5,5 — daha az elverişsiz değil); kuyruk tepkisi yayılı; FEA temassız düzgün çekiş, tek malzeme (gerilme E'den bağımsız); yatay kol uç ofseti dx 37,5 / dy 20,5; çerçevede mafsal/kaynak ideal; K1c Al uyarlaması.
+- Açık sorular ve riskler: (1) temaslı FEA yok → T-M1 şart; (2) bilezik kalkma (yukarı itme) perçin/cıvatası hesaplanmadı; (3) C45 QT + galvaniz, Al–çelik galvanik → Elif; (4) 6082 değerleri %10 düşükse travers S_b ≈ 2,9 (TAHMİN, eğilme baskın → f_o ile doğrusal) → RED olur; (5) travers artık belirleyici (pay %6); (6) bilezik FEA (görev 2'nin ikinci yarısı) yapılmadı — el hesabı ≥ 2,24, flanş 28 → öncelik düşük.
+- Test önerileri (Ayşe için):
+  - **T-M1 pencere köprüsü:** iç □68×4 Al numune (3 pencere sırası, ±15 düzeni, h 11,5, R1), gerçek sürgü + bilezik ile tek pencereden yukarı bastırma; kuvvet–yer değiştirme, 11,4 kN'da kalıcı şekil değişimi ≤ 0,2 mm, kopma ≥ 2 × 11,4 = 22,8 kN (FEA öngörüsü yırtılma ≈ 33 kN), 3 numune; ayrıca 18,1 kN'da kopma yok.
+  - **T-M2 kaçırma düşmesi:** ünite H1750, bir köşede bir sürgü elle geri tutulmuş (kaçırma-1) ve bir köşe oturmamış (kaçırma-2) iken 750 kg yükün 30 mm'den oturtulması (φ_K ölçümü dahil, T-14.6 düzeni); kabul: sürgü/bilezik/pencerede çatlak yok, kademe sonrası kilit çalışır; çift arıza ayrıca 1 kez (kaza, kalıcı hasar kabul, düşme yok).
+  - **T-M3 çatal çarpması (öneri):** dış □75×3'e z 400'de 2,5 kN çatal ucu çarpması; ezik derinliği ve teleskop kayma kuvveti öncesi/sonrası.
+- Sonraki adım: Emre R4 nihai (yatay kol ofseti, perçin yeri) ile çerçeveyi kesin koş; bilezik kalkma hesabı; Elif 6082 değerleri gelince travers ve köprü yeniden; Kerem'e travers payı (%6) bilgisi.
+
 ## 2026-12-11 01:00 — Senkron teleskop: ≤25 kg fizibilite, konsept a/b/c çerçeveleri, mandal dişi
 - Görev: Selin (vardiya 12-11 00:21): Sami 12-10 kararları (senkron teleskop, ünite ≤ 25 kg, yaylı mandal, sık kademe) için (1) ≤ 25 kg alt sınır çelik/Al, (2) Emre'nin 3 konsepti kaba çerçeve, (3) mandal dişi, (4) sonuçlar + Kerem'e çelişki sayıları.
 - Yaptıklarım (tam tablo `analiz/sonuclar/konsept_senkron.md`):

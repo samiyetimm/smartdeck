@@ -219,5 +219,275 @@
    "A_net": 636.0,
    "S_basinc_K3a_kose": 13.9
   }
- }
+ },
+ "surgu_R4": {
+  "satir": [
+   {
+    "yuz": "−x (uç bandı)",
+    "durum": "K3a: köşede 2 sürgü",
+    "F_kN": 5.7,
+    "S_gerekli": 2.0,
+    "R1_kN": 10.45,
+    "R2_kN": 4.75,
+    "S_egilme": 9.44,
+    "S_kesme": 8.73,
+    "S_bilezik_t4": 4.48,
+    "S_Al_pencere_ezilme": 5.79,
+    "S_kilavuz_ust_t12": 7.65,
+    "surtunme_kN": 3.13
+   },
+   {
+    "yuz": "−x (uç bandı)",
+    "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+    "F_kN": 11.4,
+    "S_gerekli": 2.0,
+    "R1_kN": 20.9,
+    "R2_kN": 9.5,
+    "S_egilme": 4.72,
+    "S_kesme": 4.37,
+    "S_bilezik_t4": 2.24,
+    "S_Al_pencere_ezilme": 2.9,
+    "S_kilavuz_ust_t12": 3.83,
+    "surtunme_kN": 6.27
+   },
+   {
+    "yuz": "−x (uç bandı)",
+    "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+    "F_kN": 9.06,
+    "S_gerekli": 1.0,
+    "R1_kN": 16.6,
+    "R2_kN": 7.55,
+    "S_egilme": 5.94,
+    "S_kesme": 5.49,
+    "S_bilezik_t4": 2.82,
+    "S_Al_pencere_ezilme": 3.64,
+    "S_kilavuz_ust_t12": 4.82,
+    "surtunme_kN": 4.98
+   },
+   {
+    "yuz": "−x (uç bandı)",
+    "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+    "F_kN": 18.11,
+    "S_gerekli": 1.0,
+    "R1_kN": 33.21,
+    "R2_kN": 15.09,
+    "S_egilme": 2.97,
+    "S_kesme": 2.75,
+    "S_bilezik_t4": 1.41,
+    "S_Al_pencere_ezilme": 1.82,
+    "S_kilavuz_ust_t12": 2.41,
+    "surtunme_kN": 9.96
+   },
+   {
+    "yuz": "+x (palet içi)",
+    "durum": "K3a: köşede 2 sürgü",
+    "F_kN": 5.7,
+    "S_gerekli": 2.0,
+    "R1_kN": 7.12,
+    "R2_kN": 1.42,
+    "S_egilme": 9.44,
+    "S_kesme": 8.73,
+    "S_bilezik_t4": 6.58,
+    "S_Al_pencere_ezilme": 5.79,
+    "S_kilavuz_ust_t12": 70.16,
+    "surtunme_kN": 2.14
+   },
+   {
+    "yuz": "+x (palet içi)",
+    "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+    "F_kN": 11.4,
+    "S_gerekli": 2.0,
+    "R1_kN": 14.25,
+    "R2_kN": 2.85,
+    "S_egilme": 4.72,
+    "S_kesme": 4.37,
+    "S_bilezik_t4": 3.29,
+    "S_Al_pencere_ezilme": 2.9,
+    "S_kilavuz_ust_t12": 35.08,
+    "surtunme_kN": 4.27
+   },
+   {
+    "yuz": "+x (palet içi)",
+    "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+    "F_kN": 9.06,
+    "S_gerekli": 1.0,
+    "R1_kN": 11.32,
+    "R2_kN": 2.26,
+    "S_egilme": 5.94,
+    "S_kesme": 5.49,
+    "S_bilezik_t4": 4.14,
+    "S_Al_pencere_ezilme": 3.64,
+    "S_kilavuz_ust_t12": 44.15,
+    "surtunme_kN": 3.4
+   },
+   {
+    "yuz": "+x (palet içi)",
+    "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+    "F_kN": 18.11,
+    "S_gerekli": 1.0,
+    "R1_kN": 22.64,
+    "R2_kN": 4.53,
+    "S_egilme": 2.97,
+    "S_kesme": 2.75,
+    "S_bilezik_t4": 2.07,
+    "S_Al_pencere_ezilme": 1.82,
+    "S_kilavuz_ust_t12": 22.08,
+    "surtunme_kN": 6.79
+   }
+  ],
+  "flans_dis_boru_alni": {
+   "alan_mm2": 864,
+   "S_K3a_kose": 28.4,
+   "S_kacirma_kose": 17.9
+  }
+ },
+ "cerceve_R4": {
+  "ic4_Lov166_dmax2.1": {
+   "H1010": {
+    "S_b": 3.24,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.24, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 5.11,
+    "lc_y": "K1a x",
+    "kritik_y": "dikme A1 (α 5.11, N 1.9 kN, M 0.61 kN·m)",
+    "lam_min": 11.47,
+    "hata": [],
+    "Lov": 906.0
+   },
+   "H1250": {
+    "S_b": 3.24,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.24, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 4.71,
+    "lc_y": "K1a x",
+    "kritik_y": "dikme A1 (α 4.71, N 1.9 kN, M 0.68 kN·m)",
+    "lam_min": 11.79,
+    "hata": [],
+    "Lov": 666.0
+   },
+   "H1500": {
+    "S_b": 3.22,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.22, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 4.41,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 4.41, N 3.2 kN, M 0.69 kN·m)",
+    "lam_min": 12.03,
+    "hata": [],
+    "Lov": 416.0
+   },
+   "H1750": {
+    "S_b": 3.19,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.19, N 0.2 kN, M 0.31 kN·m)",
+    "S_y": 3.83,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 3.83, N 3.3 kN, M 0.80 kN·m)",
+    "lam_min": 12.2,
+    "hata": [],
+    "Lov": 166.0
+   }
+  },
+  "ic4_Lov166_dmax1.8": {
+   "H1750": {
+    "S_b": 3.19,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.19, N 0.2 kN, M 0.31 kN·m)",
+    "S_y": 3.84,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 3.84, N 3.3 kN, M 0.80 kN·m)",
+    "lam_min": 12.2,
+    "hata": [],
+    "Lov": 166.0
+   }
+  },
+  "ic4_Lov141_zkol18_dmax2.1": {
+   "H1010": {
+    "S_b": 3.25,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.25, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 5.13,
+    "lc_y": "K1a x",
+    "kritik_y": "dikme A1 (α 5.13, N 1.9 kN, M 0.61 kN·m)",
+    "lam_min": 12.01,
+    "hata": [],
+    "Lov": 881.0
+   },
+   "H1250": {
+    "S_b": 3.24,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.24, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 4.73,
+    "lc_y": "K1a x",
+    "kritik_y": "dikme A1 (α 4.73, N 1.9 kN, M 0.68 kN·m)",
+    "lam_min": 12.24,
+    "hata": [],
+    "Lov": 641.0
+   },
+   "H1500": {
+    "S_b": 3.22,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.22, N 0.2 kN, M 0.30 kN·m)",
+    "S_y": 4.42,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 4.42, N 3.2 kN, M 0.69 kN·m)",
+    "lam_min": 12.4,
+    "hata": [],
+    "Lov": 391.0
+   },
+   "H1750": {
+    "S_b": 3.19,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.19, N 0.2 kN, M 0.31 kN·m)",
+    "S_y": 3.82,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 3.82, N 3.3 kN, M 0.80 kN·m)",
+    "lam_min": 12.52,
+    "hata": [],
+    "Lov": 141.0
+   }
+  },
+  "ic3_Lov166_dmax2.1": {
+   "H1500": {
+    "S_b": 3.19,
+    "lc_b": "K4x",
+    "kritik_b": "travers A (α 3.19, N 0.2 kN, M 0.31 kN·m)",
+    "S_y": 3.53,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 3.53, N 3.2 kN, M 0.69 kN·m)",
+    "lam_min": 12.02,
+    "hata": [],
+    "Lov": 416.0
+   },
+   "H1750": {
+    "S_b": 3.06,
+    "lc_b": "K4y",
+    "kritik_b": "dikme A2 (α 3.06, N 11.0 kN, M 0.44 kN·m)",
+    "S_y": 3.05,
+    "lc_y": "F3 direk x",
+    "kritik_y": "dikme A1 (α 3.05, N 3.3 kN, M 0.80 kN·m)",
+    "lam_min": 12.19,
+    "hata": [],
+    "Lov": 166.0
+   }
+  }
+ },
+ "cerceve_R4_pynite": [
+  {
+   "lc": "K4y",
+   "H": 1750,
+   "max_dN": 26.5,
+   "Nmax": 11023.5,
+   "oran": 0.0024,
+   "eleman": "dikme A2"
+  },
+  {
+   "lc": "K3a φK·eks",
+   "H": 1750,
+   "max_dN": 2.5,
+   "Nmax": 11564.1,
+   "oran": 0.0002,
+   "eleman": "dikme A1"
+  }
+ ]
 }

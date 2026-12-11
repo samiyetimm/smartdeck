@@ -129,6 +129,184 @@ def kopru():
     return out
 
 
+# ---------------------------------------------------------------------------------------------------- R4 sürgü (Emre geometrisi)
+def surgu_r4():
+    """Emre R4 (12-12): sürgü 22 × 16 C45 QT, bilezik t4 (s 0…4), yük iç cidar ağırlık merkezi s 9,5; bilezik kenarı temas
+    merkezi s 2 → a 7,5 (muhafazakâr; iç kenara yığılırsa 5,5). −x kuyruk s −7 → d_t 9 (merkezden). Kılavuz üst et 12,
+    açıklık 22,5, boy (s) 12; kuyruk tepkisi sürgü genişliği boyunca yayılı → M = R2·L/8. +x sürgü kuyruk s −28 → d_t 30."""
+    rows = []
+    for yuz, a, dt, ub in (("−x (uç bandı)", 7.5, 9.0, 12.0), ("+x (palet içi)", 7.5, 30.0, 33.0)):
+        for ad, (F, Sreq) in YUK.items():
+            R2 = F * a / dt; R1 = F + R2
+            sig = 6 * F * a / (22 * 16 ** 2)
+            tau = 1.5 * max(F, R2) / (22 * 16); tau_b = 1.5 * F / (22 * 11.3)
+            sig_u = (R2 * 22.5 / 8) / (ub * 12 ** 2 / 6)
+            rows.append(dict(yuz=yuz, durum=ad, F_kN=round(F / 1e3, 2), S_gerekli=Sreq, R1_kN=round(R1 / 1e3, 2), R2_kN=round(R2 / 1e3, 2),
+                             S_egilme=round(FY_C45 / sig, 2), S_kesme=round(FU_C45 / math.sqrt(3) / 1.25 / max(tau, tau_b), 2),
+                             S_bilezik_t4=round(1.5 * FY_ST / (R1 / (22 * 4.0)), 2),
+                             S_Al_pencere_ezilme=round(1.5 * FO_AL / (F / (22 * 4.0)), 2),
+                             S_kilavuz_ust_t12=round(FY_ST / sig_u, 2),
+                             surtunme_kN=round(0.15 * (F + R1 + R2) / 1e3, 2)))
+    flans = dict(alan_mm2=864, S_K3a_kose=round(1.5 * FO_AL * 864 / F_KOSE, 1), S_kacirma_kose=round(1.5 * FO_AL * 864 / F_KAC, 1))
+    return dict(satir=rows, flans_dis_boru_alni=flans)
+
+
+# ---------------------------------------------------------------------------------------------------- R4 çerçeve
+import numpy as np                       # noqa: E402
+sys.path.insert(0, KOK)
+import konsept_senkron as KS             # noqa: E402
+import cerceve as C                      # noqa: E402
+
+
+def r4_modeli(H, mat, sec, z_kol=40.0, **kw):
+    """R4 (Emre 12-12): dikme eksenleri (37,5; 37,5)/(37,5; 762,5), ünite B 180° → (1162,5; 762,5)/(1162,5; 37,5); BX 1125, BY 725.
+    Dış □75×3 z 0…948, iç □68×4 z H−968…H−8; travers ▭100×20×2,5 z H−10 (rijit kaynak). X lama 34×3 (yalnız çekme):
+    alt (x −12,5 / −6, y 45, z 30) → üst (y 755, z H−15) → dikme ekseninden dx −50 / −43,5, dy ±7,5. Yatay kol ▭100×20×2,5 z H−10,
+    uçlar dikme yüzünde dx ±37,5, dy 20,5 (TAHMİN, R3 ile aynı), iki ucu mafsal. Çapraz kol lama 34×3: alt (dx +20, dy 42,5, z z_kol)
+    → karşı dikme (dx −20, dy 42,5, z H−30). Ofsetler rijit (Kg'siz)."""
+    E = KS.MAT[mat]["E"]
+    M = C.Model(E=E, Gm=KS.MAT[mat]["Gm"])
+    z_ek = 948.0
+    dis, ic = sec["dikme_dis"], sec["dikme_ic"]
+    pos = {("A", 1): (37.5, 37.5), ("A", 2): (37.5, 762.5), ("B", 1): (1162.5, 762.5), ("B", 2): (1162.5, 37.5)}
+    zs = sorted(set([0.0, z_kol, 30.0, 400.0, H / 2, z_ek, H - 30.0, H - 15.0, H - 10.0, H]))
+    dik = {}
+    for c, (x, y) in pos.items():
+        nd = [M.dugum_ekle([x, y, z]) for z in zs]
+        M.sabitle(nd[0], (0, 1, 2)); M.sabitle(nd[0], (5,))
+        for a, b, za, zb in zip(nd[:-1], nd[1:], zs[:-1], zs[1:]):
+            M.cubuk(a, b, dis if zb <= z_ek + 1e-6 else ic, n=2, ad=f"dikme {c[0]}{c[1]}", grup="dikme")
+        dik[c] = dict(zip(zs, nd))
+
+    def ofs(nd, dx=0.0, dy=0.0):
+        q = M.dugum_ekle(M.dugum[nd] + np.array([dx, dy, 0.0]))
+        M.eleman_ekle(nd, q, KS.RIJIT, ad="ofset", grup="ofset")
+        return q
+    for u in ("A", "B"):
+        s_ = 1.0 if u == "A" else -1.0
+        k1, k2 = (u, 1), (u, 2)
+        M.cubuk(dik[k1][H - 10.0], dik[k2][H - 10.0], sec["travers"], n=4, ad=f"travers {u}", grup="travers")
+        for j, (ka, kb, dxl) in enumerate(((k1, k2, -50.0), (k2, k1, -43.5)), 1):
+            pa = ofs(dik[ka][30.0], dx=s_ * dxl, dy=s_ * (7.5 if ka == k1 else -7.5))
+            pb = ofs(dik[kb][H - 15.0], dx=s_ * dxl, dy=s_ * (7.5 if kb == k1 else -7.5))
+            M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama_X"], ad=f"X lama {u}{j}", grup="lama_X", cekme=True)
+    for (ka, kb, dy) in ((("A", 1), ("B", 2), 20.5), (("B", 1), ("A", 2), -20.5)):
+        xa = pos[ka][0]; xb = pos[kb][0]
+        pa = ofs(dik[ka][H - 10.0], dx=37.5 if xa < 600 else -37.5, dy=dy)
+        pb = ofs(dik[kb][H - 10.0], dx=37.5 if xb < 600 else -37.5, dy=dy)
+        M.cubuk(pa, pb, sec["ust_bag"], n=4, ad=f"yatay kol {ka[0]}", grup="kol_y", mafsal_i=True, mafsal_j=True,
+                ref=np.array([0, 0, 1.0]))
+    for (ka, kb, dy) in ((("A", 2), ("B", 1), 42.5), (("B", 2), ("A", 1), -42.5)):
+        xa = pos[ka][0]; xb = pos[kb][0]
+        pa = ofs(dik[ka][z_kol], dx=20.0 if xa < 600 else -20.0, dy=dy)
+        pb = ofs(dik[kb][H - 30.0], dx=-20.0 if xb > 600 else 20.0, dy=dy)
+        M.eleman_ekle(M.mafsal(pa), M.mafsal(pb), sec["lama"], ad=f"çapraz kol {ka[0]}", grup="lama_kol", cekme=True)
+    tepe = {c: v[H] for c, v in dik.items()}
+    return M, dik, tepe
+
+
+def pynite_kontrol(M, Y):
+    """cerceve.py modelini (aktif gergi kümesi numpy çözümünden) PyNite'a aktar, aynı yükle çöz, eksenel kuvvet farkı.
+    Mafsal düğümleri ana düğüme eşlenir ve eleman ucu dönme serbest (release); dönme yayı (k_m) ihmal."""
+    from Pynite import FEModel3D
+    ana = {m: a for a, m in M.yay}
+    m = FEModel3D(); m.add_material("M", M.E, M.G, 0.3, 1e-9)
+    for k, x in enumerate(M.dugum):
+        if k not in ana:
+            m.add_node(f"N{k}", *map(float, x))
+    for d in sorted(M.mesnet):
+        pass
+    sup = {}
+    for k in range(len(M.dugum)):
+        dofs = [M.dof[k][i] in M.mesnet for i in range(6)]
+        if any(dofs) and k not in ana:
+            m.def_support(f"N{k}", *dofs)
+    eler = []
+    for n, e in enumerate(M.eleman):
+        if not e["aktif"]:
+            continue
+        s = e["s"]; i, j = e["i"], e["j"]
+        ri, rj = i in ana, j in ana
+        ii, jj = ana.get(i, i), ana.get(j, j)
+        sn = f"S{n}"; m.add_section(sn, s["A"], s["Iy"], s["Iz"], s["J"])
+        T, L = M._T(e)
+        # yerel y ekseni cerceve.py ile hizalı olsun: PyNite rotation açısını referans vektörden hesapla (yassı kesitler için)
+        m.add_member(f"E{n}", f"N{ii}", f"N{jj}", "M", sn)
+        mem = m.members[f"E{n}"]
+        Tp = np.asarray(mem.T())[:3, :3]
+        yc, yp = T[1, :3], Tp[1, :3]
+        ang = math.degrees(math.atan2(np.dot(np.cross(yp, yc), Tp[0, :3]), np.dot(yp, yc)))
+        if abs(ang) > 1e-6:
+            m.members[f"E{n}"].rotation = ang
+        if ri or rj:
+            m.def_releases(f"E{n}", Ryi=ri, Rzi=ri, Ryj=rj, Rzj=rj, Rxi=ri and s["J"] < 1)
+        eler.append(n)
+    for d, f in Y.items():
+        dd = ana.get(d, d)
+        for k, nm in enumerate(("FX", "FY", "FZ", "MX", "MY", "MZ")):
+            if abs(f[k]) > 0:
+                m.add_node_load(f"N{dd}", nm, float(f[k]), case="L")
+    m.add_load_combo("C", {"L": 1.0})
+    m.analyze(check_statics=False, check_stability=False, sparse=True)
+    return {n: -float(np.asarray(m.members[f"E{n}"].f("C")).ravel()[0]) for n in eler}
+
+
+def r4(m=750, Hs=(1010, 1250, 1500, 1750), t_ic=4.0, Lov1750=166.0, dmax=None, z_kol=40.0, x_lama=(34, 3), etiket=""):
+    """Lov(H) = Lov1750 + (1750 − H) (dış üst sabit, iç alt H ile iner). dmax: gerçek boşlukla δ_max (None → §13 genel
+    GAP 1 + 0,5 + 0,2·t = 2,1)."""
+    eski = (KS.BX, KS.BY, KS.LT_MAX, KS.D_DELIK, KS.GAP)
+    KS.BX, KS.BY, KS.D_DELIK = 1125.0, 725.0, 24.0
+    KS.LT_MAX = (Lov1750 + 1750.0) / 2
+    if dmax is not None:
+        KS.GAP = dmax - 0.5 - 0.2 * 3.0
+    S = KS.kesit_seti("6082-T6", d=(75, 3))
+    S["dikme_ic"] = KS.kutu(68, t_ic, "6082-T6"); S["dikme_ic_net"] = KS.kutu(68, t_ic, "6082-T6", 24.0)
+    S["lama"] = KS.lama_kesit(34, 3); S["lama_X"] = KS.lama_kesit(*x_lama)
+    S["ust_bag"] = KS.yassi(100, 20, 2.5, "6082-T6"); S["travers"] = KS.yassi(100, 20, 2.5, "6082-T6")
+    out = {}
+    try:
+        for H in Hs:
+            res = KS.konsept_kontrol(H, m, "6082-T6", S, model=r4_modeli, z_kol=z_kol)
+            ok = [r for r in res if "hata" not in r]
+            sb = [r for r in ok if r["lc"].startswith(("K3a", "K2", "K4", "F1"))]
+            sy = [r for r in ok if r["lc"].startswith(("K1a", "F3"))]
+            wb = min(sb, key=lambda r: r["oran"]); wy = min(sy, key=lambda r: r["oran"])
+            lmin = min(r["lam"] for r in ok)
+            out[f"H{H}"] = dict(S_b=round(3 * wb["oran"], 2), lc_b=wb["lc"], kritik_b=wb["kritik"],
+                                S_y=round(2 * wy["oran"], 2), lc_y=wy["lc"], kritik_y=wy["kritik"], lam_min=lmin,
+                                hata=[r["lc"] for r in res if "hata" in r], Lov=2 * KS.LT_MAX - H)
+            print(f"R4{etiket} H{H} Lov {2*KS.LT_MAX-H:.0f}: S_b {3*wb['oran']:.2f} [{wb['lc']}: {wb['kritik']}] | S_y {2*wy['oran']:.2f} "
+                  f"[{wy['lc']}: {wy['kritik']}] | λ_min {lmin:.2f}")
+    finally:
+        KS.BX, KS.BY, KS.LT_MAX, KS.D_DELIK, KS.GAP = eski
+    return out
+
+
+def r4_pynite(H=1750, lc="K4y"):
+    """Tek LC çapraz kontrol: numpy (cerceve.py) ↔ PyNite eksenel kuvvetleri."""
+    eski = (KS.BX, KS.BY)
+    KS.BX, KS.BY = 1125.0, 725.0
+    S = KS.kesit_seti("6082-T6", d=(75, 3))
+    S["dikme_ic"] = KS.kutu(68, 4, "6082-T6"); S["dikme_ic_net"] = KS.kutu(68, 4, "6082-T6", 24.0)
+    S["lama"] = KS.lama_kesit(34, 3); S["lama_X"] = KS.lama_kesit(34, 3)
+    S["ust_bag"] = KS.yassi(100, 20, 2.5, "6082-T6"); S["travers"] = KS.yassi(100, 20, 2.5, "6082-T6")
+    ad, dusey, yatay, _ = [L for L in KS.lc_set(750, H) if L[0].startswith(lc)][0]
+    M, dik, tepe = r4_modeli(H, "6082-T6", S)
+    Y = {}
+    for c, F in dusey.items():
+        Y.setdefault(tepe[c], np.zeros(6))[2] -= F
+    for c, z, fx, fy_, mx, my in yatay:
+        zz = H if z == "H" else (H / 2 if z == "H2" else z)
+        v = Y.setdefault(dik[c][zz], np.zeros(6)); v[0] += fx; v[1] += fy_; v[3] += mx; v[4] += my
+    r = M.coz(Y)
+    Np = pynite_kontrol(M, Y)
+    KS.BX, KS.BY = eski
+    d = [(abs(Np[n] - r["N"][n]), n) for n in Np if M.eleman[n]["grup"] != "ofset"]
+    Nmax = max(abs(r["N"][n]) for n in Np)
+    dm, nm = max(d)
+    return dict(lc=ad, H=H, max_dN=round(dm, 1), Nmax=round(Nmax, 1), oran=round(dm / Nmax, 4), eleman=M.eleman[nm]["ad"])
+
+
 # ---------------------------------------------------------------------------------------------------- ana
 if __name__ == "__main__":
     ne = sys.argv[1] if len(sys.argv) > 1 else "el"
@@ -147,4 +325,18 @@ if __name__ == "__main__":
         print(res["kilavuz_bosluk"]); print(res["baglanti"])
         for k, v in res["kopru_el"].items():
             print(k, v)
-    json.dump(res, open(p, "w"), ensure_ascii=False, indent=1)
+    if ne == "surgu_r4":
+        res["surgu_R4"] = surgu_r4()
+        for r in res["surgu_R4"]["satir"]:
+            print(r)
+        print(res["surgu_R4"]["flans_dis_boru_alni"])
+    if ne == "cerceve":
+        res["cerceve_R4"] = {
+            "ic4_Lov166_dmax2.1": r4(),
+            "ic4_Lov166_dmax1.8": r4(dmax=1.8, Hs=(1750,), etiket=" δ1,8"),
+            "ic4_Lov141_zkol18_dmax2.1": r4(Lov1750=141.0, z_kol=18.0, etiket=" Lov141"),
+            "ic3_Lov166_dmax2.1": r4(t_ic=3.0, Hs=(1500, 1750), etiket=" iç t3"),
+        }
+        res["cerceve_R4_pynite"] = [r4_pynite(1750, "K4y"), r4_pynite(1750, "K3a")]
+        print(res["cerceve_R4_pynite"])
+    json.dump(res, open(p, "w"), ensure_ascii=False, indent=1, default=float)
