@@ -1,21 +1,21 @@
 {
- "tarih": "2026-12-11",
+ "tarih": "2026-12-12",
  "varyant": "SK-a-İÇ",
  "pozlar": {
   "H1000": {
    "ad": "SK-a İÇ açık en alçak (H1010)",
-   "parca": 106,
-   "kb": 440
+   "parca": 152,
+   "kb": 487
   },
   "H1750": {
    "ad": "SK-a İÇ açık en yüksek (H1750)",
-   "parca": 106,
-   "kb": 440
+   "parca": 152,
+   "kb": 487
   },
   "katli": {
    "ad": "SK-a İÇ tek ünite katlı",
-   "parca": 53,
-   "kb": 287
+   "parca": 74,
+   "kb": 310
   }
  },
  "durum": "KONSEPT/TASLAK",
