@@ -1,0 +1,223 @@
+{
+ "yukler_kN": {
+  "K3a_kose": 11.4,
+  "kacirma_kose": 18.11,
+  "FE": 1.698
+ },
+ "surgu_K83": [
+  {
+   "durum": "K3a: köşede 2 sürgü",
+   "F_kN": 5.7,
+   "S_gerekli": 2.0,
+   "R1_bilezik_kN": 8.92,
+   "R2_kuyruk_kN": 3.22,
+   "sigma_egilme": 55.0,
+   "S_egilme": 7.76,
+   "S_kesme": 8.5,
+   "S_bilezik_ezilme": 3.94,
+   "S_Al_ezilme_b22": 4.34,
+   "S_Al_ezilme_R3_b18": 3.55,
+   "S_kilavuz_ust_t3": 0.24,
+   "t_kilavuz_ust_gerek": 8.6
+  },
+  {
+   "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+   "F_kN": 11.4,
+   "S_gerekli": 2.0,
+   "R1_bilezik_kN": 17.84,
+   "R2_kuyruk_kN": 6.44,
+   "sigma_egilme": 111.0,
+   "S_egilme": 3.88,
+   "S_kesme": 4.25,
+   "S_bilezik_ezilme": 1.97,
+   "S_Al_ezilme_b22": 2.17,
+   "S_Al_ezilme_R3_b18": 1.78,
+   "S_kilavuz_ust_t3": 0.12,
+   "t_kilavuz_ust_gerek": 12.1
+  },
+  {
+   "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+   "F_kN": 9.06,
+   "S_gerekli": 1.0,
+   "R1_bilezik_kN": 14.17,
+   "R2_kuyruk_kN": 5.12,
+   "sigma_egilme": 88.0,
+   "S_egilme": 4.88,
+   "S_kesme": 5.35,
+   "S_bilezik_ezilme": 2.48,
+   "S_Al_ezilme_b22": 2.73,
+   "S_Al_ezilme_R3_b18": 2.24,
+   "S_kilavuz_ust_t3": 0.15,
+   "t_kilavuz_ust_gerek": 7.6
+  },
+  {
+   "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+   "F_kN": 18.11,
+   "S_gerekli": 1.0,
+   "R1_bilezik_kN": 28.35,
+   "R2_kuyruk_kN": 10.24,
+   "sigma_egilme": 176.0,
+   "S_egilme": 2.44,
+   "S_kesme": 2.67,
+   "S_bilezik_ezilme": 1.24,
+   "S_Al_ezilme_b22": 1.37,
+   "S_Al_ezilme_R3_b18": 1.12,
+   "S_kilavuz_ust_t3": 0.08,
+   "t_kilavuz_ust_gerek": 10.8
+  }
+ ],
+ "surgu_K83_dt8": [
+  {
+   "durum": "K3a: köşede 2 sürgü",
+   "F_kN": 5.7,
+   "S_gerekli": 2.0,
+   "R1_bilezik_kN": 10.33,
+   "R2_kuyruk_kN": 4.63,
+   "sigma_egilme": 55.0,
+   "S_egilme": 7.76,
+   "S_kesme": 8.5,
+   "S_bilezik_ezilme": 3.4,
+   "S_Al_ezilme_b22": 4.34,
+   "S_Al_ezilme_R3_b18": 3.55,
+   "S_kilavuz_ust_t3": 0.17,
+   "t_kilavuz_ust_gerek": 10.3
+  },
+  {
+   "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+   "F_kN": 11.4,
+   "S_gerekli": 2.0,
+   "R1_bilezik_kN": 20.66,
+   "R2_kuyruk_kN": 9.26,
+   "sigma_egilme": 111.0,
+   "S_egilme": 3.88,
+   "S_kesme": 4.25,
+   "S_bilezik_ezilme": 1.7,
+   "S_Al_ezilme_b22": 2.17,
+   "S_Al_ezilme_R3_b18": 1.78,
+   "S_kilavuz_ust_t3": 0.09,
+   "t_kilavuz_ust_gerek": 14.5
+  },
+  {
+   "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+   "F_kN": 9.06,
+   "S_gerekli": 1.0,
+   "R1_bilezik_kN": 16.41,
+   "R2_kuyruk_kN": 7.36,
+   "sigma_egilme": 88.0,
+   "S_egilme": 4.88,
+   "S_kesme": 5.35,
+   "S_bilezik_ezilme": 2.14,
+   "S_Al_ezilme_b22": 2.73,
+   "S_Al_ezilme_R3_b18": 2.24,
+   "S_kilavuz_ust_t3": 0.11,
+   "t_kilavuz_ust_gerek": 9.2
+  },
+  {
+   "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+   "F_kN": 18.11,
+   "S_gerekli": 1.0,
+   "R1_bilezik_kN": 32.83,
+   "R2_kuyruk_kN": 14.72,
+   "sigma_egilme": 176.0,
+   "S_egilme": 2.44,
+   "S_kesme": 2.67,
+   "S_bilezik_ezilme": 1.07,
+   "S_Al_ezilme_b22": 1.37,
+   "S_Al_ezilme_R3_b18": 1.12,
+   "S_kilavuz_ust_t3": 0.05,
+   "t_kilavuz_ust_gerek": 13.0
+  }
+ ],
+ "kilavuz_bosluk": {
+  "c_g_max": 1.53,
+  "R2_kol_1v5_F_kat": 4.33
+ },
+ "baglanti": {
+  "K3a köşe (S ≥ 2 → kapasite ≥ 22,8 kN)": 11.4,
+  "kaçırma köşe (kaza S ≥ 1 → kapasite ≥ 18,1 kN)": 18.11,
+  "gerekli tasarım kapasitesi kN": 22.8,
+  "seçenek A: bilezik flanşı dış boru üst ucuna oturur (alan 4·72·3 = 864 mm²)": 14.2,
+  "seçenek B: perçin/cıvata Ø6 Al t3 ezilmesi (k1 2,5, α_b 0,67, /1,25) adet gerek": 4
+ },
+ "kopru_el": {
+  "k79": {
+   "V_R_kN": 22.5,
+   "l_kesme": [
+    28.0,
+    28.0
+   ],
+   "satir": [
+    {
+     "durum": "K3a: köşede 2 sürgü",
+     "F_kN": 5.7,
+     "S_gerekli": 2.0,
+     "S_yirtilma": 3.95,
+     "S_kopru_egilme": 8.6
+    },
+    {
+     "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+     "F_kN": 11.4,
+     "S_gerekli": 2.0,
+     "S_yirtilma": 1.97,
+     "S_kopru_egilme": 4.3
+    },
+    {
+     "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+     "F_kN": 9.06,
+     "S_gerekli": 1.0,
+     "S_yirtilma": 2.48,
+     "S_kopru_egilme": 5.41
+    },
+    {
+     "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+     "F_kN": 18.11,
+     "S_gerekli": 1.0,
+     "S_yirtilma": 1.24,
+     "S_kopru_egilme": 2.71
+    }
+   ]
+  },
+  "r3": {
+   "V_R_kN": 17.7,
+   "l_kesme": [
+    28.0,
+    16.0
+   ],
+   "satir": [
+    {
+     "durum": "K3a: köşede 2 sürgü",
+     "F_kN": 5.7,
+     "S_gerekli": 2.0,
+     "S_yirtilma": 3.1,
+     "S_kopru_egilme": 8.6
+    },
+    {
+     "durum": "kaçırma-1: çiftin bir sürgüsü oturmamış (tek sürgü köşe yükü)",
+     "F_kN": 11.4,
+     "S_gerekli": 2.0,
+     "S_yirtilma": 1.55,
+     "S_kopru_egilme": 4.3
+    },
+    {
+     "durum": "kaçırma-2: bir köşe oturmamış, öbür köşe 2 sürgü",
+     "F_kN": 9.06,
+     "S_gerekli": 1.0,
+     "S_yirtilma": 1.95,
+     "S_kopru_egilme": 5.41
+    },
+    {
+     "durum": "kaçırma-3: bir köşe oturmamış + öbür köşede tek sürgü (çift arıza)",
+     "F_kN": 18.11,
+     "S_gerekli": 1.0,
+     "S_yirtilma": 0.98,
+     "S_kopru_egilme": 2.71
+    }
+   ]
+  },
+  "net_kesit": {
+   "A": 780.0,
+   "A_net": 636.0,
+   "S_basinc_K3a_kose": 13.9
+  }
+ }
+}
