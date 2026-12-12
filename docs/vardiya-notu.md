@@ -1,5 +1,19 @@
 # Vardiya Notu
 
+## 2026-12-12 sabah (canlı) — SAMİ KARARLARI: KONSEPT DONDU (kararlar.md son 4 satır, bağlayıcı)
+- KARAR 1 İÇ ✓ · KARAR 2 Al 6082-T6 ✓ · KARAR 3 20 mm kademe + iki elle kapatma ✓ → **SK-a İÇ R4 donmuş konsept.** SK-a DIŞ, SK-b, SK-c, DD-L8 kapandı.
+- **Gereksinim dondurma:** Kerem şartnamenin en başına "DEĞİŞMEZ ŞARTLAR" listesi (8–12 madde, sayısal, kaynaklı) yazar → sabah raporunda Sami onayına. Bundan sonra şart değişikliği yalnız etki notu + Sami onayıyla. İlkeye/değişmez şarta aykırı varsayılan YOK.
+- **Sami: "somut gelişmeler istiyorum."** Her gece ölçüt: standarda uygun (CLAUDE.md Çizim teslim standardı A+B+C) en az 1 bitmiş parça resmi; taslak sayısı değil bitmiş resim sayısı raporlanır. Sabah raporuna "Çizim ilerlemesi: X / N parça bitti" satırı eklenir (N = SK-a parça listesi, Kerem a2.8'de sayar).
+
+### Bu gece (12-13 00:21) ilk iş — GÜNCEL (aşağıdaki eski listenin yerine)
+1. **Kerem:** (a) "DEĞİŞMEZ ŞARTLAR" listesi taslağı (şartname v1.15 başı); (b) arayüzler a2.8: SK-a İÇ R4 tam parça listesi + çizim sırası (N parça) + her parçanın durumu (yok/taslak/bitti); (c) sonda kapı + entegrasyon.
+2. **Emre:** K-89 modele; SD-SK-MN-00'ı çizim kapısından geçir (DK-03 bilezik parça resmi, ISO 2553, perçin delikleri) → gece sonunda en az 1 parça "BİTTİ".
+3. **Elif (öncelik, Karar 2'nin şartı):** 6082-T6 EN 1999-1-1 f_o/f_u/HAZ, Al–çelik galvanik yalıtım, C45 QT galvaniz, −25 °C → Deniz'e değerler.
+4. **Deniz:** Elif değerleriyle travers yeniden (pay %7), bilezik kalkma perçini, K-89 ezilme.
+5. **Ayşe:** SD-SK-MN-00 ilk denetimi (kullanım hakkı: Elif ile aynı dalga değilse 2. dalgada). En fazla 3 ajan aynı anda.
+
+---
+
 ## 2026-12-12 00:21 vardiyası — yapıldı
 - Ofis: Kerem ‖ Emre ‖ Deniz aynı anda; Kerem 2. turda kapı + entegrasyon. Kimlikler `iletisim/ofis.md`. Araç testi GEÇTİ. Sami'den 12-11 kararlarına cevap yok → K-81 (İÇ) varsayılan.
 - Emre: SK-a İÇ R4 (build123d + STEP + 3 render), 21,45 kg, katlı 162,2 L / 1149,4, zarf 16,0/10,5, çakışma 0. SD-SK-MN-00 A3 2 sayfa TASLAK (`cad/cikti/SK-a/A/resim/`).
@@ -7,7 +21,7 @@
 - Kerem: v1.14 §23.9, a2.7, K-82…K-89, inceleme-2026-12-12 (İ-68 kritik: geri çekik sürgü payı 0 → K-89 s 11,5/6,5), entegrasyon 2026-12-12.
 - 3D sürüm 10: pozlar `cad/cikti/web3d/SK-a-IC/` (model.json'a "paket" + bilgi elle birleştirildi — web3d.py main_sk bunu yapmıyor, Emre eklemeli); kurulum.json/PB-H1750 yayında eski paket B.
 
-### Bu gece (12-13 00:21) ilk iş
+### (eski) Bu gece (12-13 00:21) ilk iş
 1. Sami kararlarını oku (rapor-2026-12-12 madde 8–10: yerleşim, Al, kademe + iki el kapatma). Cevap yoksa İÇ/Al/20 mm varsayılan sürer.
 2. **Elif (öncelik):** 6082-T6 f_o/f_u/HAZ EN 1999-1-1 doğrulaması (travers payı %7), Al–çelik galvanik yalıtım, C45 QT galvaniz, −25 °C.
 3. **Emre:** K-89 modele (s 11,5/6,5), DK-03 bilezik parça resmi, ISO 2553 sembolleri, perçin delikleri → SD-SK-MN-00 çizim kapısına; web3d.py main_sk'ya bilgi/paket birleştirme; kurulum anı pozu.

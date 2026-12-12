@@ -2,6 +2,13 @@
 
 ## 2026-11-30 GECESİ — Sami talimatı: ofiste yalnız Kerem, Emre, Zeynep (aynı anda). Can, Ayşe, Elif, Burak çalışmaz; Deniz yalnız gerekirse 2. aşamada kısa kontrol. Ayrıntı: `docs/vardiya-notu.md`.
 
+## 2026-12-12 SAMİ (canlı): KONSEPT DONDU — SK-a İÇ R4, Al 6082-T6, 20 mm kademe. Gereksinimler dondurulur (değişmez şartlar). Ölçüt: her gece standarda uygun bitmiş çizim. Ayrıntı: `docs/vardiya-notu.md`, `docs/kararlar.md` son 4 satır.
+- [ ] bas-muhendis: DEĞİŞMEZ ŞARTLAR listesi (şartname başı) → Sami onayı
+- [ ] bas-muhendis: SK-a İÇ R4 tam parça listesi + çizim sırası (arayüzler a2.8)
+- [ ] mekanik-tasarim: SD-SK-MN-00 çizim kapısı → ilk BİTMİŞ resim
+- [ ] malzeme-metalurji: 6082-T6 EN 1999-1-1 doğrulaması (Karar 2 şartı)
+- [ ] kalite-test: SD-SK-MN-00 ilk denetim
+
 ## TASARIM ODAĞI (Sami, 2026-11-29): ürün gerçek bir mühendis gibi çizilecek
 - [x] 2026-11-30 bas-muhendis: Parça ağacı + parça numaraları + arayüz tablosu (`docs/arayuzler.md` a1.2, referans V2)
 - [ ] mekanik-tasarim: build123d kurulumu bir kez dene; yoksa yedek yol. Önce dikme (A, L profil + B) ve ayak/pençe parçaları: katı model (STL/STEP) + ölçülü A3 teknik resim (PDF); sonra kol/X, pim/mandal, montaj; açık-yüksek, açık-alçak, katlanmış ve kurulum ara pozisyonu
